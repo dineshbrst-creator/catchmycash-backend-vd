@@ -16,19 +16,19 @@ import {lookToon as toon, LOOK_SKY, type Tod} from '../../look/look';
 import {drawWood, drawBrick, drawMatcap, drawPlaque, drawClock, drawInterior, INK} from '../../look/draw';
 import type {V3} from '../../core/clock';
 
-export const RAIL = {y: -0.3, z: 3.0, ground: -0.7, gauge: 0.8};
+export const RAIL = {y: -0.3, z: 3.0, ground: -0.7, gauge: 0.49};   // gauge = half of 4' 8.5" x 0.68
 /** near-platform furniture layout (railData.ts mirrors it): canopy centre x, benches, lamps, barrels, cart, churns, nameboard */
 export const PLAT = {canopy: 12, benches: [9, 15], lamps: [-19, -12, 19], barrels: [7.95, 16.95, -11.2], cart: [18, 7.4] as [number, number], churns: -16.6, board: -15.5};
 const FONT = '"Archivo Black", Impact, sans-serif';
 const hasDoc = typeof document !== 'undefined';
 const canvas = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')!] as const; };
-const tex = (c: HTMLCanvasElement, rep = false) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const tex = (c: HTMLCanvasElement, rep = false) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 const R = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 
 // ======================================================================= painters
 /** spoked driving wheel: iron tyre, red rim, 14 tapered spokes, hub with brass ring; transparent between the spokes */
 function paintWheel(spokes = 14, col = '#c8432a') {
-  const [c, g] = canvas(256, 256), C = 128;
+  const [c, g] = canvas(512, 512), C = 128; g.scale(2, 2);
   const ring = (ro: number, ri: number, f: string) => { g.beginPath(); g.arc(C, C, ro, 0, 7); g.arc(C, C, ri, 0, 7, true); g.fillStyle = f; g.fill(); };
   ring(127, 108, '#3a3640'); ring(108, 94, col);
   g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.arc(C, C, 120, 3.6, 5.2); g.arc(C, C, 114, 5.2, 3.6, true); g.fill();
@@ -45,9 +45,9 @@ function paintWheel(spokes = 14, col = '#c8432a') {
 /** smokebox door: riveted iron disc, hinge straps, brass number plate */
 function paintSmokebox(num: string) {
   const [c, g] = canvas(256, 256), C = 128, gr = g.createRadialGradient(100, 96, 10, C, C, 128);
-  gr.addColorStop(0, '#4a4652'); gr.addColorStop(1, '#232029'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  gr.addColorStop(0, '#5e5a66'); gr.addColorStop(1, '#2a2730'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.beginPath(); g.arc(C, C, 118, 0, 7); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
-  g.fillStyle = '#6a6672'; for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2; g.beginPath(); g.arc(C + Math.cos(a) * 106, C + Math.sin(a) * 106, 3.5, 0, 7); g.fill(); }
+  g.fillStyle = '#9a96a4'; for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2; g.beginPath(); g.arc(C + Math.cos(a) * 106, C + Math.sin(a) * 106, 3.5, 0, 7); g.fill(); }
   g.fillStyle = '#b8864e'; g.fillRect(40, 92, 70, 12); g.fillRect(40, 152, 70, 12); g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(40, 92, 70, 12); g.strokeRect(40, 152, 70, 12);
   g.beginPath(); g.arc(C, C, 40, 0, 7); g.fillStyle = '#e9b64a'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#8a5a1a'; g.stroke(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
   g.fillStyle = '#5a1e14'; g.font = `900 ${num.length > 1 ? 40 : 52}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(num, C, C + 3);
@@ -68,27 +68,27 @@ function paintPanel(w: number, h: number, lines: [string, number][], bg = '#8e2a
 }
 /** coach side: letterboard, arched lit windows with passengers, lined lower panels. Returns colour map + emissive (glass only) */
 function paintCoach(name: string, num: string, seed: number) {
-  const W = 1024, H = 240, [c, g] = canvas(W, H), [e, ge] = canvas(W, H), rnd = R(seed);
+  const W = 2048, H = 300, [c, g] = canvas(W, H), [e, ge] = canvas(W, H), rnd = R(seed);
   g.fillStyle = '#7a2b2b'; g.fillRect(0, 0, W, H); ge.fillStyle = '#000'; ge.fillRect(0, 0, W, H);
   const sh = g.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, 'rgba(255,255,255,.08)'); sh.addColorStop(1, 'rgba(0,0,0,.22)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#4e1a1a'; g.fillRect(0, 6, W, 40); g.fillStyle = '#e9b64a'; g.fillRect(0, 6, W, 3); g.fillRect(0, 43, W, 3);
-  g.font = `900 28px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(0,0,0,.5)'; g.fillText(name, W / 2 + 2, 29); g.fillStyle = '#f2c860'; g.fillText(name, W / 2, 27);
-  const n = 10, ww = 62, gap = (W - n * ww) / (n + 1);
+  g.fillStyle = '#4e1a1a'; g.fillRect(0, 8, W, 50); g.fillStyle = '#e9b64a'; g.fillRect(0, 8, W, 4); g.fillRect(0, 54, W, 4);
+  g.font = `900 36px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(0,0,0,.5)'; g.fillText(name, W / 2 + 2, 36); g.fillStyle = '#f2c860'; g.fillText(name, W / 2, 34);
+  const n = 14, ww = 76, gap = (W - n * ww) / (n + 1);
   for (let i = 0; i < n; i++) {
-    const x = gap + i * (ww + gap), y0 = 62, y1 = 150, path = (gg: CanvasRenderingContext2D) => { gg.beginPath(); gg.moveTo(x, y1); gg.lineTo(x, y0 + ww / 2); gg.arc(x + ww / 2, y0 + ww / 2, ww / 2, Math.PI, 0); gg.lineTo(x + ww, y1); gg.closePath(); };
+    const x = gap + i * (ww + gap), y0 = 76, y1 = 194, path = (gg: CanvasRenderingContext2D) => { gg.beginPath(); gg.moveTo(x, y1); gg.lineTo(x, y0 + ww / 2); gg.arc(x + ww / 2, y0 + ww / 2, ww / 2, Math.PI, 0); gg.lineTo(x + ww, y1); gg.closePath(); };
     const gl = g.createLinearGradient(0, y0, 0, y1); gl.addColorStop(0, '#ffe7b0'); gl.addColorStop(1, '#f0a050'); path(g); g.fillStyle = gl; g.fill();
     path(ge); const ge2 = ge.createLinearGradient(0, y0, 0, y1); ge2.addColorStop(0, '#fff0c8'); ge2.addColorStop(1, '#ffb060'); ge.fillStyle = ge2; ge.fill();
     g.save(); path(g); g.clip();
-    if (rnd() < 0.7) { const hx = x + ww * (0.3 + rnd() * 0.4), hy = y1 - 34, hc = ['#5a3040', '#3a2a3a', '#6a3a2a'][Math.floor(rnd() * 3)];
-      g.fillStyle = hc; g.beginPath(); g.arc(hx, hy, 12, 0, 7); g.fill(); g.fillRect(hx - 17, hy + 10, 34, 40);
-      if (rnd() < 0.5) { g.fillRect(hx - 15, hy - 12, 30, 5); g.fillRect(hx - 9, hy - 24, 18, 14); } }
-    g.fillStyle = '#8a3a22'; g.fillRect(x, y1 - 18, ww, 18); g.restore();
-    path(g); g.lineWidth = 7; g.strokeStyle = '#f1e2bf'; g.stroke(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 8, y0 + 18, 6, 50);
+    if (rnd() < 0.7) { const hx = x + ww * (0.3 + rnd() * 0.4), hy = y1 - 42, hc = ['#5a3040', '#3a2a3a', '#6a3a2a'][Math.floor(rnd() * 3)];
+      g.fillStyle = hc; g.beginPath(); g.arc(hx, hy, 14, 0, 7); g.fill(); g.fillRect(hx - 20, hy + 12, 40, 48);
+      if (rnd() < 0.5) { g.fillRect(hx - 18, hy - 14, 36, 6); g.fillRect(hx - 11, hy - 28, 22, 16); } }
+    g.fillStyle = '#8a3a22'; g.fillRect(x, y1 - 22, ww, 22); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x, y0 + ww * 0.62, ww, 3); g.restore();
+    path(g); g.lineWidth = 8; g.strokeStyle = '#f1e2bf'; g.stroke(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 10, y0 + 22, 6, 60);
   }
-  for (let i = 0; i < 4; i++) { const x = 30 + i * 246; g.lineWidth = 3; g.strokeStyle = '#e9b64a'; g.beginPath(); g.roundRect(x, 166, 224, 56, 8); g.stroke(); }
-  g.font = `900 24px ${FONT}`; g.fillStyle = '#f2c860'; g.fillText(`No ${num}`, W / 2, 194);
-  g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(0, 0, W, H);
+  for (let i = 0; i < 6; i++) { const pw = (W - 70) / 6; g.lineWidth = 3.5; g.strokeStyle = '#e9b64a'; g.beginPath(); g.roundRect(35 + i * pw + 6, 214, pw - 12, 64, 10); g.stroke(); }
+  g.font = `900 30px ${FONT}`; g.fillStyle = '#f2c860'; g.fillText(`No ${num}`, W / 2, 247);
+  g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(0, 0, W, H);
   return {map: tex(c), em: tex(e)};
 }
 function paintClerestory() {
@@ -164,14 +164,15 @@ export const useRailMats = (opt: {name?: string; num?: string; station?: string}
   const steam = [0.7, 0.4, 0.18].map((o) => toon({color: '#ffffff', transparent: true, opacity: o, depthWrite: false}));
   return {
     // locomotive
-    boiler: toon({color: '#2f6b5c'}, 0.6), boilerD: toon({color: '#24524a'}), black: toon({color: '#2a2630'}, 0.3), iron: toon({color: '#3a3640'}),
-    red: toon({color: '#c8432a'}, 0.4), redD: toon({color: '#8e2a20'}, 0.4), cream: toon({color: '#f1e2bf'}), brass: mc('brass'), chrome: mc('chrome'), steel: toon({color: '#c9ccd2'}, 0.8),
-    lampPlate: hasDoc ? toon({map: paintPanel(256, 220, [[num, 1.7]], '#c8432a')}) : toon({color: '#f1e2bf'}),
+    boiler: toon({color: '#2b6656'}, 0.8), boilerD: toon({color: '#1f4a40'}), black: toon({color: '#2c2b30'}, 0.6), iron: toon({color: '#3a3640'}),
+    red: toon({color: '#c8432a'}, 0.4), redD: toon({color: '#8e2a20'}, 0.4), redDS: toon({color: '#c8432a', side: THREE.DoubleSide}, 0.4),
+    fireGlow: new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 1.1, 0.35)}), cream: toon({color: '#f1e2bf'}), brass: mc('brass'), chrome: mc('chrome'), steel: toon({color: '#c9ccd2'}, 0.8),
+    lampPlate: hasDoc ? toon({map: paintPanel(384, 340, [[num, 1.7]], '#c8432a')}) : toon({color: '#f1e2bf'}),
     wheel: hasDoc ? toon({map: paintWheel(14), alphaTest: 0.5, side: THREE.DoubleSide}) : toon({color: '#c8432a'}),
     wheelS: hasDoc ? toon({map: paintWheel(10), alphaTest: 0.5, side: THREE.DoubleSide}) : toon({color: '#c8432a'}),
     smokebox: hasDoc ? toon({map: paintSmokebox(num)}) : toon({color: '#2a2630'}),
-    cabSide: hasDoc ? toon({map: paintPanel(512, 362, [[num, 1.6]])}) : toon({color: '#8e2a20'}),
-    tenderSide: hasDoc ? toon({map: paintPanel(1024, 340, [[name, 0.9]])}) : toon({color: '#8e2a20'}),
+    cabSide: hasDoc ? toon({map: paintPanel(768, 384, [[num, 1.6]])}) : toon({color: '#8e2a20'}),
+    tenderSide: hasDoc ? toon({map: paintPanel(1536, 376, [[name, 0.95]])}) : toon({color: '#8e2a20'}),
     coal: toon({color: '#2a2630', flatShading: true}), coalHi: toon({color: '#4a4652', flatShading: true}),
     lamp: new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 2.0, 1.3)}), lampWarm: new THREE.MeshBasicMaterial({color: new THREE.Color(2.2, 1.4, 0.6)}),
     glass: new THREE.MeshBasicMaterial({color: new THREE.Color(0.55, 0.68, 0.8)}), cabIn: toon({color: '#3a2420'}),
@@ -210,8 +211,7 @@ export type RailMats = ReturnType<typeof useRailMats>;
 // ======================================================================= primitives
 const box = new THREE.BoxGeometry(1, 1, 1), cyl = new THREE.CylinderGeometry(1, 1, 1, 20), cylX = new THREE.CylinderGeometry(1, 1, 1, 24).rotateZ(Math.PI / 2);
 const cylZ = new THREE.CylinderGeometry(1, 1, 1, 28).rotateX(Math.PI / 2), plane = new THREE.PlaneGeometry(1, 1), circ = new THREE.CircleGeometry(1, 32), sph = new THREE.SphereGeometry(1, 16, 12);
-const halfZ = new THREE.CylinderGeometry(1, 1, 1, 20, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2);   // upper half disc, axis z (splashers)
-const HALF_RING = new THREE.TorusGeometry(1, 0.035, 6, 28, Math.PI);
+const TORUS = new THREE.TorusGeometry(1, 0.1, 8, 24);
 const ico = new THREE.IcosahedronGeometry(1, 0), cone = new THREE.ConeGeometry(1, 1, 18);
 const lathe = (pts: [number, number][], seg = 24) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 const STACK = lathe([[0.17, 0], [0.19, 0.28], [0.24, 0.38], [0.44, 0.74], [0.48, 0.84], [0.46, 0.9], [0.38, 0.9], [0.3, 0.86]]);
@@ -233,41 +233,53 @@ const Rod: React.FC<{a: [number, number]; b: [number, number]; z: number; t: num
 };
 
 // ======================================================================= train
+// v2 proportions: a real 1870s American 4-4-0 scaled by 0.68 (characters are 1.4 m tall): 5 ft drivers on 7.5 ft centres, 4 ft boiler
+// on a 7 ft centre line, 4' 8.5" gauge, 15 ft stack top, 7 ft cab, 20 ft tender, 50 ft coaches, 9 ft 2 in body width.
+// The splashers are thin fenders over the drivers (only the arc above the running board shows), as on the real engines.
+export const LOCO = {smoke: [1.05, 3.12] as [number, number], len: 6.2, tender: [6.45, 10.45] as [number, number]};
+const FENDER = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2);   // upper half shell, axis z
+const fenderFace = (R: number, h: number) => { const a = Math.acos(h / R), s = new THREE.Shape(); s.absarc(0, 0, R, Math.PI / 2 - a, Math.PI / 2 + a, false); s.closePath(); return new THREE.ShapeGeometry(s, 16); };
+const fenderRim = (R: number, h: number) => { const a = Math.acos(h / R); return new THREE.TorusGeometry(R, 0.022, 6, 16, 2 * a).rotateZ(Math.PI / 2 - a); };
+
 /** spoked wheel, axis z, centre (x, r) on the rail (local y = 0), spun by `a` (rad). Children rotate with it. */
-const Wheel: React.FC<{m: RailMats; x: number; z: number; r: number; a: number; cap?: THREE.Material; w?: number; children?: React.ReactNode}> = ({m, x, z, r, a, cap, w = 0.12, children}) => (
+const Wheel: React.FC<{m: RailMats; x: number; z: number; r: number; a: number; cap?: THREE.Material; w?: number; children?: React.ReactNode}> = ({m, x, z, r, a, cap, w = 0.1, children}) => (
   <group position={[x, r, z]} rotation={[0, 0, a]}>
     <mesh geometry={cylZ} material={[m.iron, cap ?? m.wheel, cap ?? m.wheel]} scale={[r, r, w]} castShadow />
+    <mesh geometry={cylZ} material={m.iron} scale={[r * 0.97, r * 0.97, w + 0.03]} position={[0, 0, (z > 0 ? -1 : 1) * 0.02]} />{/* flange */}
     {children}
   </group>
 );
-/** a 2-axle truck (tender / coach) at local x, wheel radius r */
-const Truck: React.FC<{m: RailMats; x: number; r: number; a: number; base?: number}> = ({m, x, r, a, base = 0.75}) => (
-  <group>
+/** a 2-axle truck (tender / coach) at local x, wheel radius r: wheels, arch-bar side frames, journal boxes, bolster */
+const Truck: React.FC<{m: RailMats; x: number; r: number; a: number; base?: number}> = ({m, x, r, a, base = 0.72}) => {
+  const G = RAIL.gauge;
+  return (<group>
     {[-1, 1].map((s) => <React.Fragment key={s}>
-      <Wheel m={m} x={x - base / 2} z={s * RAIL.gauge} r={r} a={a} cap={m.wheelS} w={0.1} /><Wheel m={m} x={x + base / 2} z={s * RAIL.gauge} r={r} a={a} cap={m.wheelS} w={0.1} />
-      <M m={m.black} p={[x, r, s * (RAIL.gauge + 0.1)]} s={[base + 0.5, 0.16, 0.06]} /><M m={m.black} p={[x, r + 0.14, s * (RAIL.gauge + 0.1)]} s={[0.3, 0.16, 0.08]} />
-      <M m={m.brass} g={cylZ} p={[x - base / 2, r, s * (RAIL.gauge + 0.14)]} s={[0.05, 0.05, 0.03]} sh={false} /><M m={m.brass} g={cylZ} p={[x + base / 2, r, s * (RAIL.gauge + 0.14)]} s={[0.05, 0.05, 0.03]} sh={false} />
+      <Wheel m={m} x={x - base / 2} z={s * G} r={r} a={a} cap={m.wheelS} w={0.08} /><Wheel m={m} x={x + base / 2} z={s * G} r={r} a={a} cap={m.wheelS} w={0.08} />
+      <M m={m.black} p={[x, r + 0.1, s * (G + 0.09)]} s={[base + 0.42, 0.05, 0.04]} /><M m={m.black} p={[x, r - 0.08, s * (G + 0.09)]} s={[base * 0.7, 0.04, 0.04]} />
+      {[-1, 1].map((e) => <Tb key={e} a={[x + e * base * 0.35, r - 0.08, s * (G + 0.09)]} b={[x + e * (base / 2 + 0.05), r + 0.1, s * (G + 0.09)]} r={0.02} m={m.black} />)}
+      {[-1, 1].map((e) => <M key={e} m={m.iron} p={[x + e * base / 2, r, s * (G + 0.1)]} s={[0.13, 0.12, 0.07]} />)}
+      <M m={m.black} p={[x, r + 0.02, s * (G + 0.1)]} s={[0.14, 0.16, 0.07]} />
     </React.Fragment>)}
-    <M m={m.black} p={[x, r + 0.22, 0]} s={[0.4, 0.14, 1.8]} />
-  </group>
-);
+    <M m={m.black} p={[x, r + 0.17, 0]} s={[0.3, 0.1, 2 * G + 0.3]} />
+  </group>);
+};
 
-/** smoke puffs (world space). xAt(frame) = front x of the train at that frame; chimney top in local (1.0, 3.05). */
+/** smoke puffs (world space). xAt(frame) = front x of the train at that frame */
 const Smoke: React.FC<{m: RailMats; f: number; xAt: (f: number) => number}> = ({m, f, xAt}) => {
-  const out: React.ReactNode[] = [], N = 18;
+  const out: React.ReactNode[] = [], N = 18, [sx, sy] = LOCO.smoke;
   const v = Math.abs(xAt(f) - xAt(f - 1)), P = v > 0.15 ? 2 : v > 0.03 ? 3 : 5, base = Math.floor(f / P);
   for (let j = 0; j < N; j++) {
     const te = (base - j) * P, age = f - te; if (age < 0) continue;
     const rnd = R(((te * 7919) % 100000 + 100000) % 100000 + 13), life = age / (N * P);
     // a puff leaves the stack with the train's speed, loses it fast (drag), then rises and drifts back on the breeze
     const v0 = xAt(te) - xAt(te - 1), drag = (1 - Math.exp(-age / 6)) * 6;
-    const x = xAt(te) + 1.0 + v0 * drag + age * 0.01 + (rnd() - 0.5) * 0.25, y = RAIL.y + 3.0 + Math.pow(age, 0.75) * 0.09 + rnd() * 0.1, z = RAIL.z - age * 0.006 + (rnd() - 0.5) * 0.3;
-    const s = (0.18 + Math.min(0.45, age * 0.016)) * (0.8 + rnd() * 0.4), o = Math.min(3, Math.floor(life * 4));
+    const x = xAt(te) + sx + v0 * drag + age * 0.01 + (rnd() - 0.5) * 0.2, y = RAIL.y + sy + Math.pow(age, 0.75) * 0.09 + rnd() * 0.1, z = RAIL.z - age * 0.006 + (rnd() - 0.5) * 0.25;
+    const s = (0.16 + Math.min(0.42, age * 0.016)) * (0.8 + rnd() * 0.4), o = Math.min(3, Math.floor(life * 4));
     out.push(<mesh key={j} geometry={sph} material={m.smoke[o]} position={[x, y, z]} scale={[s, s * 0.85, s]} />);
   }
   return <>{out}</>;
 };
-/** white steam bursts at a local point: start frame f0, direction dir (world), n puffs */
+/** white steam bursts at a world point: start frame f0, direction dir, n puffs (each grows from small, fades out: no pop) */
 export const Steam: React.FC<{m: RailMats; f: number; f0: number; at: V3; dir: V3; dur?: number; n?: number; size?: number}> = ({m, f, f0, at, dir, dur = 40, n = 8, size = 0.25}) => {
   if (f < f0 || f > f0 + dur + 30) return null;
   const out: React.ReactNode[] = [];
@@ -276,171 +288,200 @@ export const Steam: React.FC<{m: RailMats; f: number; f0: number; at: V3; dir: V
       const te = f0 + ((i * 5 + k * 13) % Math.max(1, dur)), age = f - te; if (age < 0 || age > 30) continue;
       const rnd = R(i * 31 + k * 7 + 3), u = age / 30;
       const p: V3 = [at[0] + dir[0] * u * 1.6 + (rnd() - 0.5) * 0.3, at[1] + dir[1] * u * 1.6 + u * u * 0.8, at[2] + dir[2] * u * 1.6 + (rnd() - 0.5) * 0.3];
-      out.push(<mesh key={i * 3 + k} geometry={sph} material={m.steam[Math.min(2, Math.floor(u * 3))]} position={p} scale={size * (0.4 + u * 1.4)} />);
+      out.push(<mesh key={i * 3 + k} geometry={sph} material={m.steam[Math.min(2, Math.floor(u * 3))]} position={p} scale={size * (0.15 + u * 1.6)} />);
     }
   }
   return <>{out}</>;
 };
 
 export type TrainP = {x: number; f: number; xAt: (f: number) => number; coaches?: number; bell?: boolean; bob?: number};
-export const COACH_L = 7.0, COACH0 = 9.1, COACH_GAP = 0.55;
+export const COACH_L = 10.2, COACH0 = 10.9, COACH_GAP = 0.5;
 /** local x of coach i's start (from the loco front) */
 export const coachX = (i: number) => COACH0 + i * (COACH_L + COACH_GAP);
 export const trainLength = (n: number) => coachX(n) - COACH_GAP;
 
 const Loco: React.FC<{m: RailMats; x: number; f: number; bell: boolean}> = ({m, x, f, bell}) => {
-  const rD = 0.55, rL = 0.27, aD = -x / rD, aL = -x / rL, rc = 0.24, L = 1.6, yC = 0.74;
-  const ba = bell ? Math.sin(f * 0.42) * 0.55 : 0;
+  const G = RAIL.gauge, rD = 0.52, rL = 0.26, aD = -x / rD, aL = -x / rL, rc = 0.2, L = 2.2, yC = 0.7, zC = 0.74, bY = 1.48, bR = 0.42, sR = 0.47, board = 1.03;
+  const DR = [2.65, 4.2], ba = bell ? Math.sin(f * 0.42) * 0.55 : 0;
+  const face = useMemo(() => fenderFace(0.585, board - rD + 0.005), []), rim = useMemo(() => fenderRim(0.6, board - rD + 0.005), []);
   return (
     <group>
-      {/* frame, pilot beam, running boards with red valance */}
-      <M m={m.black} p={[2.7, 0.72, 0]} s={[4.6, 0.5, 1.0]} />
-      <M m={m.red} p={[0.42, 0.78, 0]} s={[0.16, 0.32, 2.1]} /><M m={m.brass} p={[0.33, 0.78, 0]} s={[0.02, 0.06, 2.1]} sh={false} />
+      {/* bar frames, pilot beam, running boards with a narrow red valance */}
+      <M m={m.black} p={[2.65, 0.72, 0]} s={[4.5, 0.36, 0.5]} />
+      <M m={m.red} p={[0.42, 0.74, 0]} s={[0.14, 0.28, 1.8]} /><M m={m.brass} p={[0.345, 0.74, 0]} s={[0.012, 0.05, 1.8]} sh={false} />
       {[-1, 1].map((s) => <React.Fragment key={s}>
-        <M m={m.black} p={[2.35, 1.0, s * 0.95]} s={[3.8, 0.05, 0.36]} />
-        <M m={m.red} p={[2.35, 0.9, s * 1.12]} s={[3.8, 0.17, 0.03]} /><M m={m.brass} p={[2.35, 0.985, s * 1.135]} s={[3.8, 0.02, 0.01]} sh={false} />
+        <M m={m.black} p={[2.65, board, s * 0.79]} s={[4.2, 0.035, 0.34]} />
+        <M m={m.red} p={[2.65, board - 0.06, s * 0.955]} s={[4.2, 0.09, 0.025]} /><M m={m.brass} p={[2.65, board + 0.005, s * 0.965]} s={[4.2, 0.016, 0.008]} sh={false} />
+        {[0.9, 2.0, 3.4, 4.5].map((bx) => <M key={bx} m={m.black} p={[bx, board - 0.12, s * 0.62]} s={[0.04, 0.22, 0.2]} r={[s * 0.6, 0, 0]} sh={false} />)}
       </React.Fragment>)}
-      {/* cowcatcher: fanned red slats from the beam to the tip */}
-      {Array.from({length: 11}, (_, i) => { const k = (i - 5) / 5; return <Tb key={i} a={[0.36, 0.92, k * 1.0]} b={[-0.55, 0.1, k * 0.32]} r={0.03} m={m.red} />; })}
-      <Tb a={[0.36, 0.92, -1.02]} b={[0.36, 0.92, 1.02]} r={0.04} m={m.black} /><Tb a={[-0.55, 0.1, -0.36]} b={[-0.55, 0.1, 0.36]} r={0.035} m={m.black} />
-      <Tb a={[0.36, 0.1, -1.0]} b={[-0.55, 0.1, -0.33]} r={0.035} m={m.black} /><Tb a={[0.36, 0.1, 1.0]} b={[-0.55, 0.1, 0.33]} r={0.035} m={m.black} />
-      <M m={m.brass} g={cylX} p={[0.2, 0.62, 0]} s={[0.36, 0.08, 0.08]} />{/* coupler */}
-      {/* smokebox + door, boiler with brass bands, handrails */}
-      <M m={m.black} g={cylX} p={[0.95, 1.6, 0]} s={[0.9, 0.62, 0.62]} />
-      <M m={m.smokebox} g={circ} p={[0.495, 1.6, 0]} s={0.6} r={[0, -Math.PI / 2, 0]} sh={false} />
-      <M m={m.black} g={cylX} p={[0.5, 1.6, 0]} s={[0.04, 0.64, 0.64]} sh={false} />
-      <M m={m.boiler} g={cylX} p={[2.8, 1.58, 0]} s={[2.9, 0.56, 0.56]} />
-      {[1.42, 2.15, 2.95, 3.75, 4.22].map((bx) => <M key={bx} m={m.brass} g={cylX} p={[bx, 1.58, 0]} s={[0.05, 0.575, 0.575]} sh={false} />)}
+      {/* cowcatcher: fanned red slats from the beam to the tip, iron frame */}
+      {Array.from({length: 13}, (_, i) => { const k = (i - 6) / 6; return <Tb key={i} a={[0.36, 0.86, k * 0.88]} b={[-0.62, 0.07, k * 0.26]} r={0.022} m={m.red} />; })}
+      <Tb a={[0.36, 0.86, -0.9]} b={[0.36, 0.86, 0.9]} r={0.03} m={m.black} /><Tb a={[-0.62, 0.07, -0.28]} b={[-0.62, 0.07, 0.28]} r={0.028} m={m.black} />
+      {[-1, 1].map((s) => <React.Fragment key={s}><Tb a={[0.36, 0.07, s * 0.9]} b={[-0.62, 0.07, s * 0.27]} r={0.028} m={m.black} /><Tb a={[0.36, 0.86, s * 0.9]} b={[0.36, 0.07, s * 0.9]} r={0.026} m={m.black} /></React.Fragment>)}
+      <M m={m.brass} g={cylX} p={[0.22, 0.6, 0]} s={[0.3, 0.06, 0.06]} />
+      {/* smokebox (front door with number), saddle, boiler with brass bands and jacket seams, handrails */}
+      <M m={m.black} g={cylX} p={[0.97, bY, 0]} s={[0.95, sR, sR]} />
+      <M m={m.smokebox} g={circ} p={[0.488, bY, 0]} s={sR - 0.02} r={[0, -Math.PI / 2, 0]} sh={false} />
+      <M m={m.black} g={TORUS} p={[0.49, bY, 0]} s={sR} r={[0, Math.PI / 2, 0]} sh={false} />
+      <M m={m.black} p={[1.35, 1.03, 0]} s={[0.66, 0.42, 1.0]} />
+      <M m={m.boiler} g={cylX} p={[3.1, bY, 0]} s={[3.3, bR, bR]} />
+      <M m={m.black} g={cylX} p={[1.46, bY, 0]} s={[0.04, sR - 0.01, sR - 0.01]} sh={false} />
+      {[1.5, 2.35, 3.25, 4.1, 4.72].map((bx) => <M key={bx} m={m.brass} g={cylX} p={[bx, bY, 0]} s={[0.04, bR + 0.012, bR + 0.012]} sh={false} />)}
+      {[1.92, 2.8, 3.68].map((bx) => <M key={bx} m={m.boilerD} g={cylX} p={[bx, bY, 0]} s={[0.012, bR + 0.004, bR + 0.004]} sh={false} />)}
       {[-1, 1].map((s) => <React.Fragment key={s}>
-        <Tb a={[0.75, 1.9, s * 0.6]} b={[4.2, 1.9, s * 0.6]} r={0.018} m={m.brass} />
-        {[0.9, 2.0, 3.1, 4.1].map((hx) => <Tb key={hx} a={[hx, 1.82, s * 0.53]} b={[hx, 1.9, s * 0.6]} r={0.012} m={m.brass} />)}
+        <Tb a={[0.72, bY + 0.3, s * 0.5]} b={[4.72, bY + 0.3, s * 0.5]} r={0.013} m={m.brass} />
+        {[0.85, 1.9, 3.0, 4.0, 4.65].map((hx) => <Tb key={hx} a={[hx, bY + 0.26, s * 0.42]} b={[hx, bY + 0.3, s * 0.5]} r={0.009} m={m.brass} />)}
+        <Tb a={[1.25, bY - 0.05, s * 0.44]} b={[1.35, yC + 0.38, s * 0.66]} r={0.045} m={m.black} />{/* outside steam pipe */}
+        <Tb a={[4.65, bY - 0.32, s * 0.4]} b={[1.7, board + 0.06, s * 0.6]} r={0.018} m={m.brass} />{/* injector feed */}
+        <Tb a={[4.8, 1.3, s * 0.66]} b={[2.4, 1.12, s * 0.66]} r={0.014} m={m.black} />{/* reach rod */}
       </React.Fragment>)}
       {/* balloon stack, headlamp, bell, domes, whistle, sand pipes */}
-      <M m={m.black} p={[1.0, 2.14, 0]} s={[0.5, 0.16, 0.45]} />
-      <mesh geometry={STACK} material={m.black} position={[1.0, 2.15, 0]} scale={[1.05, 1.0, 1.05]} castShadow />
-      <M m={m.brass} g={cyl} p={[1.0, 3.03, 0]} s={[0.47, 0.04, 0.47]} sh={false} />
-      <M m={m.iron} g={circ} p={[1.0, 3.0, 0]} s={0.34} r={[-Math.PI / 2, 0, 0]} sh={false} />
-      <group position={[0.5, 2.2, 0]}>
-        <M m={m.black} p={[0, -0.02, 0]} s={[0.4, 0.06, 0.3]} />
-        <M m={m.red} p={[0, 0.24, 0]} s={[0.44, 0.44, 0.46]} /><M m={m.black} p={[0, 0.5, 0]} s={[0.5, 0.06, 0.52]} />
-        <M m={m.black} g={cyl} p={[0.02, 0.6, 0]} s={[0.06, 0.14, 0.06]} /><M m={m.brass} p={[-0.225, 0.24, 0]} s={[0.02, 0.4, 0.42]} sh={false} />
-        <M m={m.lamp} g={circ} p={[-0.24, 0.24, 0]} s={0.16} r={[0, -Math.PI / 2, 0]} sh={false} />
-        <M m={m.brass} g={new THREE.TorusGeometry(1, 0.12, 8, 24)} p={[-0.24, 0.24, 0]} s={0.17} r={[0, Math.PI / 2, 0]} sh={false} />
-        {[-1, 1].map((s) => <M key={s} m={m.lampPlate} g={plane} p={[0, 0.24, s * 0.232]} s={[0.36, 0.32, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
+      <M m={m.black} p={[1.05, bY + sR - 0.03, 0]} s={[0.42, 0.12, 0.38]} />
+      <mesh geometry={STACK} material={m.black} position={[1.05, bY + sR - 0.02, 0]} scale={[1.0, 1.25, 1.0]} castShadow />
+      <M m={m.brass} g={cyl} p={[1.05, 3.08, 0]} s={[0.465, 0.035, 0.465]} sh={false} />
+      <M m={m.iron} g={circ} p={[1.05, 3.06, 0]} s={0.33} r={[-Math.PI / 2, 0, 0]} sh={false} />
+      <group position={[0.43, bY + sR + 0.02, 0]}>
+        <M m={m.black} p={[0, -0.02, 0]} s={[0.36, 0.05, 0.28]} />
+        <M m={m.red} p={[0, 0.22, 0]} s={[0.4, 0.4, 0.42]} /><M m={m.black} p={[0, 0.45, 0]} s={[0.46, 0.05, 0.48]} />
+        <M m={m.black} g={cyl} p={[0.02, 0.55, 0]} s={[0.05, 0.12, 0.05]} /><M m={m.brass} p={[-0.205, 0.22, 0]} s={[0.015, 0.37, 0.39]} sh={false} />
+        <M m={m.lamp} g={circ} p={[-0.215, 0.22, 0]} s={0.145} r={[0, -Math.PI / 2, 0]} sh={false} />
+        <M m={m.brass} g={TORUS} p={[-0.215, 0.22, 0]} s={0.155} r={[0, Math.PI / 2, 0]} sh={false} />
+        {[-1, 1].map((s) => <M key={s} m={m.lampPlate} g={plane} p={[0, 0.22, s * 0.212]} s={[0.34, 0.3, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
       </group>
-      <group position={[1.95, 2.12, 0]}>
-        <Tb a={[0, 0, -0.16]} b={[0, 0.34, -0.16]} r={0.02} m={m.brass} /><Tb a={[0, 0, 0.16]} b={[0, 0.34, 0.16]} r={0.02} m={m.brass} /><Tb a={[0, 0.34, -0.17]} b={[0, 0.34, 0.17]} r={0.02} m={m.brass} />
-        <group position={[0, 0.33, 0]} rotation={[ba, 0, 0]}><mesh geometry={BELL} material={m.brass} position={[0, -0.25, 0]} castShadow /></group>
+      <group position={[2.05, bY + bR - 0.02, 0]}>
+        <Tb a={[0, 0, -0.14]} b={[0, 0.3, -0.14]} r={0.016} m={m.brass} /><Tb a={[0, 0, 0.14]} b={[0, 0.3, 0.14]} r={0.016} m={m.brass} /><Tb a={[0, 0.3, -0.15]} b={[0, 0.3, 0.15]} r={0.016} m={m.brass} />
+        <group position={[0, 0.29, 0]} rotation={[ba, 0, 0]}><mesh geometry={BELL} material={m.brass} position={[0, -0.25, 0]} scale={0.9} castShadow /></group>
       </group>
-      <mesh geometry={DOME} material={m.brass} position={[2.75, 2.06, 0]} scale={[1.05, 1.15, 1.05]} castShadow />
-      <mesh geometry={DOME} material={m.boiler} position={[3.55, 2.06, 0]} scale={[0.85, 1.0, 0.85]} castShadow />
-      <M m={m.brass} g={cyl} p={[3.55, 2.1, 0]} s={[0.26, 0.05, 0.26]} sh={false} />
-      {[-1, 1].map((s) => <Tb key={s} a={[3.5, 2.05, s * 0.2]} b={[3.1, 0.95, s * 0.62]} r={0.02} m={m.brass} />)}
-      <mesh geometry={WHISTLE} material={m.brass} position={[4.05, 2.1, 0]} castShadow />
-      {/* cylinders, steam chests, guides */}
+      <mesh geometry={DOME} material={m.brass} position={[2.95, bY + bR - 0.04, 0]} scale={[0.92, 1.05, 0.92]} castShadow />
+      <mesh geometry={DOME} material={m.boiler} position={[3.9, bY + bR - 0.04, 0]} scale={[0.78, 0.85, 0.78]} castShadow />
+      <M m={m.brass} g={cyl} p={[3.9, bY + bR + 0.02, 0]} s={[0.235, 0.04, 0.235]} sh={false} />
+      {[-1, 1].map((s) => <Tb key={s} a={[3.88, bY + bR + 0.02, s * 0.18]} b={[3.55, board + 0.03, s * 0.64]} r={0.016} m={m.brass} />)}
+      <mesh geometry={WHISTLE} material={m.brass} position={[4.55, bY + bR - 0.02, 0]} castShadow />
+      {/* cylinders, steam chests, crosshead guides */}
       {[-1, 1].map((s) => <React.Fragment key={s}>
-        <M m={m.black} g={cylX} p={[1.3, yC, s * 1.0]} s={[0.62, 0.25, 0.25]} />
-        <M m={m.brass} g={cylX} p={[0.98, yC, s * 1.0]} s={[0.04, 0.26, 0.26]} sh={false} /><M m={m.brass} g={cylX} p={[1.62, yC, s * 1.0]} s={[0.04, 0.26, 0.26]} sh={false} />
-        <M m={m.boilerD} p={[1.3, 1.03, s * 0.98]} s={[0.56, 0.12, 0.34]} />
-        <M m={m.steel} p={[2.05, yC + 0.075, s * 1.0]} s={[0.9, 0.025, 0.04]} sh={false} /><M m={m.steel} p={[2.05, yC - 0.075, s * 1.0]} s={[0.9, 0.025, 0.04]} sh={false} />
+        <M m={m.black} g={cylX} p={[1.35, yC, s * zC]} s={[0.74, 0.22, 0.22]} />
+        <M m={m.brass} g={cylX} p={[0.97, yC, s * zC]} s={[0.035, 0.225, 0.225]} sh={false} /><M m={m.brass} g={cylX} p={[1.73, yC, s * zC]} s={[0.035, 0.225, 0.225]} sh={false} />
+        <M m={m.boilerD} p={[1.35, yC + 0.3, s * (zC - 0.02)]} s={[0.56, 0.16, 0.28]} /><M m={m.brass} p={[1.35, yC + 0.385, s * (zC - 0.02)]} s={[0.58, 0.012, 0.29]} sh={false} />
+        <M m={m.steel} p={[2.15, yC + 0.065, s * zC]} s={[0.84, 0.022, 0.035]} sh={false} /><M m={m.steel} p={[2.15, yC - 0.065, s * zC]} s={[0.84, 0.022, 0.035]} sh={false} />
       </React.Fragment>)}
-      {/* splashers over the drivers */}
-      {[2.4, 3.6].map((wx) => [-1, 1].map((s) => <React.Fragment key={wx + '' + s}>
-        <M m={m.red} g={halfZ} p={[wx, 1.0, s * RAIL.gauge]} s={[0.63, 0.63, 0.16]} />
-        <M m={m.brass} g={HALF_RING} p={[wx, 1.0, s * (RAIL.gauge + 0.08)]} s={0.63} sh={false} />
+      {/* thin fenders over the drivers: shell + face + brass rim, only the arc above the running board */}
+      {DR.map((wx) => [-1, 1].map((s) => <React.Fragment key={wx + '' + s}>
+        <group position={[wx, rD, s * G]}>
+          <mesh geometry={FENDER} material={m.redDS} scale={[0.6, 0.6, 0.14]} />
+          <mesh geometry={face} material={m.redDS} position={[0, 0, s * 0.07]} />
+          <mesh geometry={rim} material={m.brass} position={[0, 0, s * 0.072]} />
+        </group>
       </React.Fragment>))}
       {/* leading truck */}
       {[-1, 1].map((s) => <React.Fragment key={s}>
-        {[0.78, 1.5].map((wx) => <Wheel key={wx} m={m} x={wx} z={s * RAIL.gauge} r={rL} a={aL} cap={m.wheelS} w={0.1} />)}
-        <M m={m.black} p={[1.14, rL, s * (RAIL.gauge + 0.1)]} s={[1.1, 0.12, 0.05]} />
+        {[0.85, 1.6].map((wx) => <Wheel key={wx} m={m} x={wx} z={s * G} r={rL} a={aL} cap={m.wheelS} w={0.08} />)}
+        <M m={m.black} p={[1.22, rL + 0.06, s * (G + 0.08)]} s={[1.05, 0.06, 0.04]} />
+        {[0.85, 1.6].map((wx) => <M key={wx} m={m.iron} p={[wx, rL, s * (G + 0.09)]} s={[0.12, 0.12, 0.06]} />)}
       </React.Fragment>)}
       {/* drivers + crank pins + counterweights, side rods, main rods, crossheads */}
       {[-1, 1].map((s) => {
         const ph = s > 0 ? 0 : Math.PI / 2, th = aD + ph, px = rc * Math.cos(th), py = rc * Math.sin(th);
-        const pR: [number, number] = [3.6 + px, rD + py], pF: [number, number] = [2.4 + px, rD + py];
+        const pR: [number, number] = [DR[1] + px, rD + py], pF: [number, number] = [DR[0] + px, rD + py];
         const xc = pR[0] - Math.sqrt(L * L - (pR[1] - yC) ** 2);
         return <React.Fragment key={s}>
-          {[2.4, 3.6].map((wx) => <Wheel key={wx} m={m} x={wx} z={s * RAIL.gauge} r={rD} a={aD}>
-            <M m={m.red} p={[-Math.cos(ph) * 0.3, -Math.sin(ph) * 0.3, s * 0.065]} s={[0.2, 0.36, 0.03]} r={[0, 0, ph]} sh={false} />
-            <M m={m.brass} g={cylZ} p={[Math.cos(ph) * rc, Math.sin(ph) * rc, s * 0.09]} s={[0.05, 0.05, 0.1]} sh={false} />
-            <M m={m.brass} g={cylZ} p={[0, 0, s * 0.07]} s={[0.07, 0.07, 0.04]} sh={false} />
+          {DR.map((wx) => <Wheel key={wx} m={m} x={wx} z={s * G} r={rD} a={aD}>
+            <M m={m.red} p={[-Math.cos(ph) * 0.29, -Math.sin(ph) * 0.29, s * 0.055]} s={[0.17, 0.34, 0.025]} r={[0, 0, ph]} sh={false} />
+            <M m={m.brass} g={cylZ} p={[Math.cos(ph) * rc, Math.sin(ph) * rc, s * 0.13]} s={[0.038, 0.038, 0.18]} sh={false} />
+            <M m={m.brass} g={cylZ} p={[0, 0, s * 0.065]} s={[0.06, 0.06, 0.035]} sh={false} />
           </Wheel>)}
-          <Rod a={pF} b={pR} z={s * 0.96} t={0.08} d={0.04} m={m.steel} />
-          <Rod a={[xc, yC]} b={pR} z={s * 1.02} t={0.085} d={0.04} m={m.steel} />
-          <M m={m.steel} p={[(1.62 + xc) / 2, yC, s * 1.0]} s={[xc - 1.62, 0.04, 0.04]} sh={false} />
-          <M m={m.brass} p={[xc, yC, s * 1.0]} s={[0.16, 0.12, 0.07]} />
+          <Rod a={pF} b={pR} z={s * 0.64} t={0.065} d={0.03} m={m.steel} />
+          <Rod a={[xc, yC]} b={pR} z={s * 0.72} t={0.07} d={0.03} m={m.steel} />
+          <M m={m.steel} p={[(1.75 + xc) / 2, yC, s * zC]} s={[xc - 1.75, 0.032, 0.032]} sh={false} />
+          <M m={m.brass} p={[xc, yC, s * zC]} s={[0.14, 0.1, 0.06]} />
         </React.Fragment>;
       })}
-      {/* firebox + cab */}
-      <M m={m.black} p={[4.55, 0.82, 0]} s={[0.7, 0.4, 1.1]} />
-      <group position={[4.85, 0, 0]}>
-        <M m={m.cabIn} p={[0, 1.75, 0]} s={[1.1, 1.5, 2.0]} />
-        <M m={m.redD} p={[0, 1.08, 0]} s={[1.24, 0.16, 2.14]} />
+      {/* firebox between the frames + cab */}
+      <M m={m.black} p={[4.0, 0.85, 0]} s={[1.6, 0.8, 0.5]} />
+      <group position={[5.47, 0, 0]}>
+        <M m={m.cabIn} p={[0, 1.82, 0]} s={[1.35, 1.45, 1.8]} />
+        <M m={m.fireGlow} p={[-0.6, 1.4, 0]} s={[0.05, 0.22, 0.3]} sh={false} />
+        <M m={m.redD} p={[0, 1.1, 0]} s={[1.5, 0.12, 1.94]} />
         {[-1, 1].map((s) => <React.Fragment key={s}>
-          <M m={m.redD} p={[0, 1.5, s * 1.02]} s={[1.24, 0.84, 0.08]} />
-          <M m={m.cabSide} g={plane} p={[0, 1.5, s * 1.065]} s={[1.18, 0.8, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />
-          <M m={m.redD} p={[-0.56, 2.2, s * 1.02]} s={[0.12, 0.56, 0.08]} /><M m={m.redD} p={[0.56, 2.2, s * 1.02]} s={[0.12, 0.56, 0.08]} />
-          <M m={m.redD} p={[0, 2.5, s * 1.02]} s={[1.24, 0.08, 0.08]} /><M m={m.brass} p={[0, 1.93, s * 1.07]} s={[1.24, 0.03, 0.02]} sh={false} />
-          <Tb a={[0.66, 1.15, s * 1.08]} b={[0.66, 2.3, s * 1.08]} r={0.016} m={m.brass} />
+          <M m={m.redD} p={[0, 1.53, s * 0.95]} s={[1.5, 0.76, 0.05]} />
+          <M m={m.cabSide} g={plane} p={[0, 1.53, s * 0.977]} s={[1.44, 0.72, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />
+          {[-0.7, 0, 0.7].map((px) => <M key={px} m={m.redD} p={[px, 2.22, s * 0.95]} s={[0.1, 0.62, 0.06]} />)}
+          {[-0.35, 0.35].map((px) => <React.Fragment key={px}>
+            <M m={m.glass} g={plane} p={[px, 2.24, s * 0.955]} s={[0.58, 0.48, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />
+            <M m={m.redD} p={[px, 2.24, s * 0.96]} s={[0.58, 0.03, 0.02]} sh={false} /><M m={m.redD} p={[px, 2.24, s * 0.96]} s={[0.025, 0.48, 0.02]} sh={false} />
+          </React.Fragment>)}
+          <M m={m.redD} p={[0, 2.56, s * 0.95]} s={[1.5, 0.08, 0.06]} /><M m={m.brass} p={[0, 1.93, s * 0.982]} s={[1.5, 0.022, 0.012]} sh={false} />
+          <Tb a={[0.78, 1.15, s * 0.99]} b={[0.78, 2.35, s * 0.99]} r={0.013} m={m.brass} /><Tb a={[-0.78, 1.15, s * 0.99]} b={[-0.78, 2.35, s * 0.99]} r={0.013} m={m.brass} />
+          <M m={m.black} p={[0.62, 0.62, s * 0.95]} s={[0.3, 0.03, 0.22]} /><Tb a={[0.5, 0.62, s * 1.05]} b={[0.5, 1.05, s * 1.0]} r={0.012} m={m.black} /><Tb a={[0.74, 0.62, s * 1.05]} b={[0.74, 1.05, s * 1.0]} r={0.012} m={m.black} />
         </React.Fragment>)}
-        <M m={m.redD} p={[-0.6, 2.2, 0]} s={[0.06, 0.66, 2.1]} />
-        {[-1, 1].map((s) => <M key={s} m={m.glass} g={circ} p={[-0.64, 2.24, s * 0.62]} s={0.17} r={[0, -Math.PI / 2, 0]} sh={false} />)}
-        {[-1, 1].map((s) => <M key={s} m={m.brass} g={new THREE.TorusGeometry(1, 0.1, 8, 24)} p={[-0.645, 2.24, s * 0.62]} s={0.18} r={[0, Math.PI / 2, 0]} sh={false} />)}
-        <M m={m.black} p={[0, 2.62, 0.55]} s={[1.5, 0.07, 1.2]} r={[0.12, 0, 0]} /><M m={m.black} p={[0, 2.62, -0.55]} s={[1.5, 0.07, 1.2]} r={[-0.12, 0, 0]} />
-        <M m={m.black} g={cylX} p={[0, 2.69, 0]} s={[1.5, 0.05, 0.05]} sh={false} />
+        <M m={m.redD} p={[-0.72, 2.2, 0]} s={[0.05, 0.72, 1.9]} />
+        {[-1, 1].map((s) => <M key={s} m={m.glass} g={circ} p={[-0.75, 2.26, s * 0.62]} s={0.15} r={[0, -Math.PI / 2, 0]} sh={false} />)}
+        {[-1, 1].map((s) => <M key={s} m={m.brass} g={TORUS} p={[-0.752, 2.26, s * 0.62]} s={0.16} r={[0, Math.PI / 2, 0]} sh={false} />)}
+        {/* arched roof with overhang + drip rails + ridge vent */}
+        <M m={m.roof} p={[0, 2.69, 0.52]} s={[1.78, 0.05, 1.08]} r={[0.17, 0, 0]} /><M m={m.roof} p={[0, 2.69, -0.52]} s={[1.78, 0.05, 1.08]} r={[-0.17, 0, 0]} />
+        <M m={m.roof} g={cylX} p={[0, 2.77, 0]} s={[1.78, 0.04, 0.04]} sh={false} />
+        {[-1, 1].map((s) => <M key={s} m={m.redD} p={[0, 2.6, s * 1.04]} s={[1.78, 0.04, 0.03]} sh={false} />)}
+        <M m={m.black} p={[0, 2.83, 0]} s={[0.5, 0.08, 0.36]} />
       </group>
     </group>
   );
 };
 
 const Tender: React.FC<{m: RailMats; x: number}> = ({m, x}) => {
-  const a = -x / 0.3, cx = 7.05;
+  const a = -x / 0.29, cx = (LOCO.tender[0] + LOCO.tender[1]) / 2, len = LOCO.tender[1] - LOCO.tender[0];
   return (
     <group>
-      <M m={m.black} p={[cx, 0.82, 0]} s={[3.1, 0.22, 2.0]} />
-      <M m={m.redD} p={[cx, 1.47, 0]} s={[3.0, 1.06, 2.04]} />
-      {[-1, 1].map((s) => <M key={s} m={m.tenderSide} g={plane} p={[cx, 1.47, s * 1.025]} s={[2.94, 0.98, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
-      {[-1, 1].map((s) => <M key={s} m={m.black} p={[cx - 0.35, 2.12, s * 1.06]} s={[2.3, 0.24, 0.06]} r={[s * 0.3, 0, 0]} />)}
-      <M m={m.black} p={[cx + 1.3, 2.12, 0]} s={[0.4, 0.24, 2.04]} /><M m={m.brass} g={cyl} p={[cx + 1.3, 2.26, 0]} s={[0.24, 0.05, 0.24]} sh={false} />
-      <M m={m.black} p={[cx, 2.01, 0]} s={[3.0, 0.04, 2.04]} />
-      {Array.from({length: 26}, (_, i) => { const rr = R(i * 13 + 5); const px = cx - 1.35 + rr() * 2.3, pz = (rr() - 0.5) * 1.7, sc = 0.16 + rr() * 0.16;
-        return <mesh key={i} geometry={ico} material={i % 4 ? m.coal : m.coalHi} position={[px, 2.05 + sc * 0.5 + (1 - Math.abs(pz) / 0.9) * 0.18 * (px < cx + 0.6 ? 1 : 0.3), pz]} scale={[sc * 1.2, sc, sc]} rotation={[rr() * 3, rr() * 3, rr() * 3]} castShadow />; })}
-      <Truck m={m} x={cx - 0.85} r={0.3} a={a} /><Truck m={m} x={cx + 0.85} r={0.3} a={a} />
-      <M m={m.brass} g={cylX} p={[cx + 1.62, 0.66, 0]} s={[0.2, 0.07, 0.07]} />
-      {[-1, 1].map((s) => <M key={s} m={m.red} g={cyl} p={[cx + 1.52, 2.35, s * 0.86]} s={[0.07, 0.14, 0.07]} />)}
+      <M m={m.black} p={[cx, 0.84, 0]} s={[len, 0.18, 1.9]} />
+      <M m={m.redD} p={[cx, 1.43, 0]} s={[len - 0.1, 1.0, 1.9]} />
+      {[-1, 1].map((s) => <M key={s} m={m.tenderSide} g={plane} p={[cx, 1.43, s * 0.952]} s={[len - 0.16, 0.94, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
+      {[-1, 1].map((s) => <M key={s} m={m.black} p={[cx - 0.45, 2.05, s * 0.99]} s={[len - 1.0, 0.24, 0.05]} r={[s * 0.32, 0, 0]} />)}
+      <M m={m.black} p={[cx - 0.45, 2.05, 0]} s={[0.05, 0.24, 1.9]} />
+      <M m={m.black} p={[cx + len / 2 - 0.55, 1.97, 0]} s={[1.0, 0.07, 1.9]} />
+      <M m={m.iron} g={cyl} p={[cx + len / 2 - 0.55, 2.04, 0]} s={[0.22, 0.07, 0.22]} /><M m={m.brass} g={cyl} p={[cx + len / 2 - 0.55, 2.09, 0]} s={[0.23, 0.02, 0.23]} sh={false} />
+      <M m={m.black} p={[cx - 0.45, 1.94, 0]} s={[len - 1.0, 0.04, 1.88]} />
+      {Array.from({length: 40}, (_, i) => { const rr = R(i * 13 + 5); const px = cx - len / 2 + 0.2 + rr() * (len - 1.4), pz = (rr() - 0.5) * 1.6, sc = 0.09 + rr() * 0.11;
+        return <mesh key={i} geometry={ico} material={i % 4 ? m.coal : m.coalHi} position={[px, 1.98 + sc * 0.5 + (1 - Math.abs(pz) / 0.85) * 0.16, pz]} scale={[sc * 1.2, sc, sc]} rotation={[rr() * 3, rr() * 3, rr() * 3]} castShadow />; })}
+      <Tb a={[LOCO.tender[0] + 0.12, 1.95, 0.7]} b={[LOCO.tender[0] + 0.12, 2.3, 0.7]} r={0.015} m={m.iron} />
+      <mesh geometry={TORUS} material={m.iron} position={[LOCO.tender[0] + 0.12, 2.3, 0.7]} rotation={[Math.PI / 2, 0, 0]} scale={0.12} />
+      <Truck m={m} x={cx - 1.25} r={0.29} a={a} /><Truck m={m} x={cx + 1.25} r={0.29} a={a} />
+      <M m={m.brass} g={cylX} p={[LOCO.tender[1] + 0.12, 0.62, 0]} s={[0.24, 0.06, 0.06]} />
+      {[-1, 1].map((s) => <M key={s} m={m.red} g={cyl} p={[LOCO.tender[1] - 0.08, 2.08, s * 0.82]} s={[0.06, 0.12, 0.06]} />)}
     </group>
   );
 };
 
 const Coach: React.FC<{m: RailMats; x0: number; i: number; x: number; last: boolean}> = ({m, x0, i, x, last}) => {
-  const a = -x / 0.3, L = COACH_L, bx = x0 + L / 2, mat = m.coach[i % m.coach.length] ?? m.coachBody;
+  const a = -x / 0.29, L = COACH_L, bx = x0 + L / 2, mat = m.coach[i % m.coach.length] ?? m.coachBody, BL = L - 0.9;
   return (
     <group>
-      <M m={m.black} p={[bx, 0.9, 0]} s={[L, 0.14, 2.0]} />
-      <M m={m.coachBody} p={[bx, 1.67, 0]} s={[L - 1.0, 1.4, 2.0]} />
-      {[-1, 1].map((s) => <M key={s} m={mat} g={plane} p={[bx, 1.67, s * 1.005]} s={[L - 1.0, 1.4, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
+      <M m={m.black} p={[bx, 0.9, 0]} s={[L, 0.12, 2.0]} />
+      <M m={m.coachBody} p={[bx, 1.66, 0]} s={[BL, 1.38, 2.0]} />
+      {[-1, 1].map((s) => <M key={s} m={mat} g={plane} p={[bx, 1.66, s * 1.004]} s={[BL - 0.04, 1.36, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
       {[-1, 1].map((e) => <React.Fragment key={e}>
-        <M m={m.coachEnd} p={[bx + e * (L / 2 - 0.5), 1.67, 0]} s={[0.04, 1.4, 2.0]} sh={false} />
-        <M m={m.woodD} p={[bx + e * (L / 2 - 0.505), 1.5, 0]} s={[0.04, 1.05, 0.62]} sh={false} />
-        <M m={m.glassWarm} g={plane} p={[bx + e * (L / 2 - 0.53), 1.78, 0]} s={[0.36, 0.4, 1]} r={[0, e > 0 ? Math.PI / 2 : -Math.PI / 2, 0]} sh={false} />
+        <M m={m.coachEnd} p={[bx + e * BL / 2, 1.66, 0]} s={[0.04, 1.38, 2.0]} sh={false} />
+        <M m={m.woodD} p={[bx + e * (BL / 2 + 0.005), 1.5, 0]} s={[0.04, 1.05, 0.6]} sh={false} />
+        <M m={m.glassWarm} g={plane} p={[bx + e * (BL / 2 + 0.03), 1.78, 0]} s={[0.34, 0.38, 1]} r={[0, e > 0 ? Math.PI / 2 : -Math.PI / 2, 0]} sh={false} />
         {[-1, 1].map((s) => <React.Fragment key={s}>
-          <Tb a={[bx + e * (L / 2 - 0.02), 0.98, s * 0.95]} b={[bx + e * (L / 2 - 0.02), 1.85, s * 0.95]} r={0.02} m={m.brass} />
-          <Tb a={[bx + e * (L / 2 - 0.02), 1.6, s * 0.95]} b={[bx + e * (L / 2 - 0.02), 1.6, s * 0.4]} r={0.02} m={m.brass} />
-          <Tb a={[bx + e * (L / 2 - 0.02), 1.6, s * 0.95]} b={[bx + e * (L / 2 - 0.45), 1.6, s * 0.95]} r={0.02} m={m.brass} />
-          <M m={m.black} p={[bx + e * (L / 2 - 0.27), 0.55, s * 1.0]} s={[0.4, 0.04, 0.3]} /><M m={m.black} p={[bx + e * (L / 2 - 0.27), 0.28, s * 1.0]} s={[0.4, 0.04, 0.3]} />
+          <Tb a={[bx + e * (L / 2 - 0.02), 0.96, s * 0.95]} b={[bx + e * (L / 2 - 0.02), 1.85, s * 0.95]} r={0.016} m={m.brass} />
+          <Tb a={[bx + e * (L / 2 - 0.02), 1.6, s * 0.95]} b={[bx + e * (L / 2 - 0.02), 1.6, s * 0.4]} r={0.016} m={m.brass} />
+          <Tb a={[bx + e * (L / 2 - 0.02), 1.6, s * 0.95]} b={[bx + e * (BL / 2 + 0.02), 1.6, s * 0.95]} r={0.016} m={m.brass} />
+          <M m={m.black} p={[bx + e * (L / 2 - 0.22), 0.56, s * 0.98]} s={[0.36, 0.035, 0.28]} /><M m={m.black} p={[bx + e * (L / 2 - 0.22), 0.3, s * 0.98]} s={[0.36, 0.035, 0.28]} />
         </React.Fragment>)}
-        <M m={m.brass} g={cylX} p={[bx + e * (L / 2 + 0.12), 0.66, 0]} s={[0.26, 0.07, 0.07]} />
+        <M m={m.brass} g={cylX} p={[bx + e * (L / 2 + 0.1), 0.62, 0]} s={[0.22, 0.06, 0.06]} />
       </React.Fragment>)}
-      {/* roof: lower roof + clerestory deck */}
-      <M m={m.roofL} p={[bx, 2.43, 0.58]} s={[L, 0.07, 1.25]} r={[0.2, 0, 0]} /><M m={m.roofL} p={[bx, 2.43, -0.58]} s={[L, 0.07, 1.25]} r={[-0.2, 0, 0]} />
-      <M m={m.roof} p={[bx, 2.68, 0]} s={[L - 1.4, 0.28, 0.9]} />
-      {[-1, 1].map((s) => <M key={s} m={m.clere} g={plane} p={[bx, 2.68, s * 0.455]} s={[L - 1.45, 0.2, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
-      <M m={m.roofL} p={[bx, 2.86, 0.33]} s={[L - 1.2, 0.05, 0.72]} r={[0.16, 0, 0]} /><M m={m.roofL} p={[bx, 2.86, -0.33]} s={[L - 1.2, 0.05, 0.72]} r={[-0.16, 0, 0]} />
-      {[1.6, 3.5, 5.4].map((vx) => <M key={vx} m={m.black} g={cyl} p={[x0 + vx, 2.97, 0]} s={[0.06, 0.12, 0.06]} sh={false} />)}
-      {/* trucks + truss rods */}
-      <Truck m={m} x={x0 + 1.3} r={0.3} a={a} /><Truck m={m} x={x0 + L - 1.3} r={0.3} a={a} />
-      {[-0.6, 0.6].map((z) => <React.Fragment key={z}><Tb a={[x0 + 1.9, 0.84, z]} b={[x0 + 2.6, 0.48, z]} r={0.012} m={m.iron} /><Tb a={[x0 + 2.6, 0.48, z]} b={[x0 + L - 2.6, 0.48, z]} r={0.012} m={m.iron} /><Tb a={[x0 + L - 2.6, 0.48, z]} b={[x0 + L - 1.9, 0.84, z]} r={0.012} m={m.iron} /></React.Fragment>)}
-      {last && [-1, 1].map((s) => <group key={s} position={[x0 + L - 0.05, 2.1, s * 0.85]}><M m={m.black} p={[0, 0, 0]} s={[0.14, 0.2, 0.14]} /><M m={m.lampWarm} g={circ} p={[0.075, 0, 0]} s={0.05} r={[0, Math.PI / 2, 0]} sh={false} /></group>)}
+      {/* lower roof + clerestory deck with its window strip and ventilators */}
+      <M m={m.roofL} p={[bx, 2.42, 0.58]} s={[L, 0.06, 1.25]} r={[0.2, 0, 0]} /><M m={m.roofL} p={[bx, 2.42, -0.58]} s={[L, 0.06, 1.25]} r={[-0.2, 0, 0]} />
+      <M m={m.roof} p={[bx, 2.66, 0]} s={[L - 1.5, 0.26, 0.88]} />
+      {[-1, 1].map((s) => <M key={s} m={m.clere} g={plane} p={[bx, 2.66, s * 0.445]} s={[L - 1.55, 0.19, 1]} r={[0, s > 0 ? 0 : Math.PI, 0]} sh={false} />)}
+      <M m={m.roofL} p={[bx, 2.83, 0.33]} s={[L - 1.3, 0.045, 0.72]} r={[0.16, 0, 0]} /><M m={m.roofL} p={[bx, 2.83, -0.33]} s={[L - 1.3, 0.045, 0.72]} r={[-0.16, 0, 0]} />
+      {[1.8, 3.9, 6.0, 8.1].map((vx) => <M key={vx} m={m.black} g={cyl} p={[x0 + vx + 0.15, 2.94, 0]} s={[0.05, 0.1, 0.05]} sh={false} />)}
+      {/* trucks + truss rods with queen posts */}
+      <Truck m={m} x={x0 + 1.7} r={0.29} a={a} /><Truck m={m} x={x0 + L - 1.7} r={0.29} a={a} />
+      {[-0.6, 0.6].map((z) => <React.Fragment key={z}>
+        <Tb a={[x0 + 2.4, 0.84, z]} b={[x0 + 3.6, 0.45, z]} r={0.01} m={m.iron} /><Tb a={[x0 + 3.6, 0.45, z]} b={[x0 + L - 3.6, 0.45, z]} r={0.01} m={m.iron} /><Tb a={[x0 + L - 3.6, 0.45, z]} b={[x0 + L - 2.4, 0.84, z]} r={0.01} m={m.iron} />
+        {[3.6, L - 3.6].map((qx) => <Tb key={qx} a={[x0 + qx, 0.45, z]} b={[x0 + qx, 0.84, z]} r={0.012} m={m.iron} />)}
+      </React.Fragment>)}
+      <M m={m.black} p={[bx, 0.68, 0]} s={[1.0, 0.3, 0.5]} />{/* brake cylinder / tool box */}
+      {last && [-1, 1].map((s) => <group key={s} position={[x0 + L - 0.05, 2.1, s * 0.85]}><M m={m.black} p={[0, 0, 0]} s={[0.12, 0.18, 0.12]} /><M m={m.lampWarm} g={circ} p={[0.065, 0, 0]} s={0.045} r={[0, Math.PI / 2, 0]} sh={false} /></group>)}
     </group>
   );
 };
@@ -463,23 +504,26 @@ export const Train: React.FC<{m: RailMats; t: TrainP}> = ({m, t}) => {
 };
 
 // ======================================================================= track
+// v2: standard gauge to scale (0.98 m), 1.8 m ties every 0.42 m, rails with head / web / foot, tie plates, narrow ballast shoulder.
 export const Track: React.FC<{m: RailMats; x0?: number; x1?: number}> = ({m, x0 = -140, x1 = 140}) => {
   const ties = useMemo(() => {
-    const n = Math.floor((x1 - x0) / 0.7), im = new THREE.InstancedMesh(box, m.tie, n), o = new THREE.Object3D();
-    for (let i = 0; i < n; i++) { o.position.set(x0 + i * 0.7, RAIL.y - 0.15, RAIL.z); o.scale.set(0.24, 0.1, 2.3); o.rotation.set(0, ((i * 37) % 7 - 3) * 0.006, 0); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
-    im.receiveShadow = true; im.castShadow = false; return im;
+    const n = Math.floor((x1 - x0) / 0.42), im = new THREE.InstancedMesh(box, m.tie, n), pl = new THREE.InstancedMesh(box, m.iron, n * 2), o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) { const rz = ((i * 37) % 7 - 3) * 0.004; o.position.set(x0 + i * 0.42, RAIL.y - 0.145, RAIL.z); o.scale.set(0.16, 0.09, 1.8); o.rotation.set(0, rz, 0); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+      for (const s of [-1, 1]) { o.position.set(x0 + i * 0.42, RAIL.y - 0.097, RAIL.z + s * RAIL.gauge); o.scale.set(0.12, 0.012, 0.16); o.rotation.set(0, 0, 0); o.updateMatrix(); pl.setMatrixAt(i * 2 + (s > 0 ? 1 : 0), o.matrix); } }
+    im.receiveShadow = true; im.castShadow = false; pl.receiveShadow = true; return [im, pl];
   }, [m, x0, x1]);
   const ballast = useMemo(() => {
-    const s = new THREE.Shape(); s.moveTo(-1.9, 0); s.lineTo(-1.35, 0.24); s.lineTo(1.35, 0.24); s.lineTo(1.9, 0); s.closePath();
-    const g = new THREE.ExtrudeGeometry(s, {depth: x1 - x0, bevelEnabled: false}); return g;
+    const s = new THREE.Shape(); s.moveTo(-1.5, 0); s.lineTo(-1.05, 0.22); s.lineTo(1.05, 0.22); s.lineTo(1.5, 0); s.closePath();
+    return new THREE.ExtrudeGeometry(s, {depth: x1 - x0, bevelEnabled: false});
   }, [x0, x1]);
   return (
     <group>
       <mesh geometry={ballast} material={m.ballast} position={[x0, RAIL.ground, RAIL.z]} rotation={[0, Math.PI / 2, 0]} receiveShadow />
-      <primitive object={ties} />
+      <primitive object={ties[0]} /><primitive object={ties[1]} />
       {[-1, 1].map((s) => <React.Fragment key={s}>
-        <M m={m.railM} p={[(x0 + x1) / 2, RAIL.y - 0.035, RAIL.z + s * RAIL.gauge]} s={[x1 - x0, 0.07, 0.07]} sh={false} />
-        <M m={m.iron} p={[(x0 + x1) / 2, RAIL.y - 0.085, RAIL.z + s * RAIL.gauge]} s={[x1 - x0, 0.03, 0.14]} sh={false} />
+        <M m={m.railM} p={[(x0 + x1) / 2, RAIL.y - 0.022, RAIL.z + s * RAIL.gauge]} s={[x1 - x0, 0.044, 0.05]} sh={false} />
+        <M m={m.iron} p={[(x0 + x1) / 2, RAIL.y - 0.06, RAIL.z + s * RAIL.gauge]} s={[x1 - x0, 0.04, 0.018]} sh={false} />
+        <M m={m.iron} p={[(x0 + x1) / 2, RAIL.y - 0.084, RAIL.z + s * RAIL.gauge]} s={[x1 - x0, 0.012, 0.09]} sh={false} />
       </React.Fragment>)}
     </group>
   );

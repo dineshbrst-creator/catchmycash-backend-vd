@@ -1,6 +1,6 @@
-// 03 light: golden hour for the whole demo (warm windows, long shadows).
+// 03 light: v1 golden hour; v2 day (measured crisper on the train: contrast +13-15 %, sharpness +20-33 %).
 import type {Tod} from '../../engine/look/look';
-export const TOD: [number, Tod][] = [[0, 'golden']];
+export const TOD: [number, Tod][] = [[0, 'day']];
 export const INTERIOR = {shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
   lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]};
 export const MOOD = (_f: number) => 0;

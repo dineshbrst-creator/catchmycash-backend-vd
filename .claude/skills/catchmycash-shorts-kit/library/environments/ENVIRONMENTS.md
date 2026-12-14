@@ -22,20 +22,24 @@ Reference code: `code/src/engine/kits/`. All sets are low-poly 3D with flat toon
 - Small props: cigar-box till, coins, papers, idea bulb, smoke puffs.
 
 ## 4 · Rail kit — steam train + countryside station (`kits/rail/rail.tsx`, solids `railData.ts`) — built for CatchMyCash
-Demo: `src/videos/03_rail_showcase` (10.5 s, golden hour). Rendered **instead of** the town (own sky, grass, hills).
+Demo: `src/videos/03_rail_showcase` (10.5 s; v1 golden hour, v2 day = crisper). Rendered **instead of** the town (own sky, grass, hills).
 - **Train** `<Train m t={{x, f, xAt, coaches, bell, bob}} />` — front at `x`, faces −x, runs on the track at `RAIL.z` (3.0), rail top `RAIL.y` (−0.3).
   4-4-0 style loco: balloon stack with live smoke (`xAt(frame)` = the train's x over time, so the smoke trails right), box headlamp with
   number plates, brass bell (swings when `bell`), brass steam dome + sand dome + whistle + bands + handrails, smokebox door with number,
   red spoked drivers under red splashers, live crank pins, side rods, main rods + crossheads (all follow `x`), leading truck, fanned red cowcatcher,
   cab with gold-lined number panels and round spectacle windows; coal tender with lettering; N clerestory coaches (lettered letterboard,
   10 arched windows lit from inside with passenger silhouettes, end platforms with brass rails, trucks, truss rods, red tail lamps on the last).
-  Lengths: loco+tender 9.1 m, coach 7.0 m + 0.55 gap → `trainLength(n)`, `coachX(i)`.
+  Lengths: loco 6.2 m (+0.6 m pilot), tender 6.45..10.45, coach 10.2 m + 0.5 gap → `trainLength(n)`, `coachX(i)`, `LOCO`.
+  **v2 = real proportions**: a real 1870s American 4-4-0 scaled ×0.68 (characters 1.4 m). Error vs real, v1 → v2:
+  gauge +64% → 0%, boiler Ø +35% → +1%, body width +34% → +4%, coach length −32% → −1%, tender −28% → −4%,
+  driver spacing −23% → −1%, driver Ø +6% → +1%, stack top +7% → 0%. Splashers are thin fenders (v1 bug: full red half-discs).
+  Rails with head/web/foot + tie plates, 1.8 m ties every 0.42 m; 2× texture resolution (wheels 512, coach sides 2048).
 - `<Steam m f f0 at dir />` white bursts (drain cocks, whistle). `useRailMats({name, num, station})` sets the lettering.
 - **Station** `<Station m f tod signal />`: low near platform x −22..22, z 4.45..10.5 (people stand at y 0); canopy with scalloped valance,
   hanging double clock, benches, flower barrels, gas lamps, baggage cart with trunks, milk churns, nameboard (layout in `PLAT`);
   far platform + depot (board-and-batten, bay window, TICKETS, hip roof with deep eaves, lantern, chimney); water tower with spout;
   semaphore signal (`signal` = arm angle, −0.7 = clear); telegraph line; barn, wind pump, fence; ~90 trees; rolling hills; painted sky + mountains.
-- Scale: loco is ~2× a character's height (stack top y 2.75); the platform edge hides the lower third of the wheels (low 19th-century platform).
+- Scale: loco is ~2.2× a character's height (stack top y 2.82); the platform edge hides the lower third of the wheels (low 19th-century platform).
 - Camera tips: the parked train is not in `SOLIDS` (props sit inside it); frame it with `prop:` boxes at its stop position; keep the camera
   on the platform side (z > 4.5); long trains need a 3/4 angle in 9:16 (a side-on full train pushes the camera 60 m out).
 

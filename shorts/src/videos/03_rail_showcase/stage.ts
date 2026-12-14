@@ -12,7 +12,7 @@ export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: C
   train: {x: number; bob: number; bell: boolean}};
 export function stage(f: number): Stage {
   const x = trainX(f), ds = f - F_STOP, bob = ds > 0 ? Math.sin(ds * 0.55) * Math.exp(-ds / 14) * 3 : 0;
-  const front: V3 = [x + 0.5, 1.6, 3], door: V3 = [X_STOP + 9.6, 1.2, 3];
+  const front: V3 = [x + 0.5, 1.6, 3], door: V3 = [X_STOP + 11.2, 1.2, 3];
   const P: PersonP[] = [];
   P.push({who: 'lady', p: [1.2, 0, 6.3], ...seq(f, [[0, 'idle', 'happy'], [30, 'wave', 'happy'], [205, 'idle', 'happy'], [262, 'wave', 'happy']]), gaze: f < 200 ? front : door});
   P.push({who: 'tyke', p: [0.4, 0, 5.6], ...seq(f, [[0, 'bounce', 'surprised'], [90, 'wave', 'happy'], [176, 'cheer', 'happy']]), gaze: f < 200 ? front : 'cam'});

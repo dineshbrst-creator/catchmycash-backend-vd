@@ -2,14 +2,14 @@
 import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../engine/camera/takes_api';
 import {SHOT_REAL as R} from './timeline';
 export const PROPS: Props = {
-  loco: [[-3.3, 1.2, 3.0], [2.8, 1.5, 1.1]], drivers: [[-3.0, 0.45, 3.85], [1.3, 0.75, 0.2]], front: [[-5.6, 1.3, 3.0], [0.8, 1.3, 1.0]],
-  coach: [[6.6, 1.4, 3.0], [3.5, 1.3, 1.0]], consist: [[2.3, 1.2, 3.0], [8.3, 1.5, 1.1]],
+  loco: [[-2.9, 1.2, 3.0], [3.3, 1.6, 1.0]], front: [[-5.7, 1.3, 3.0], [0.85, 1.3, 0.95]],
+  coach: [[10.0, 1.4, 3.0], [5.1, 1.3, 1.0]], consist: [[4.25, 1.2, 3.0], [10.85, 1.5, 1.0]],
 };
 export const TAKES: Take[] = [
   {name: 'arrive', why: 'from the platform: the train rolls in behind the waving passengers', keys: [
     K(R.arrive, ['lady', 'tyke'], 'FS', -50, 8, 50, {push: 1.04})]},
   {name: 'wheels', why: 'the red drivers and rods roll into frame and stop, steam from the cylinders', keys: [
-    K(R.wheels, 'pt:-3.0,1.05,3.85,0.95', 'MCU', 8, 4, 40, {push: 1.05})]},
+    K(R.wheels, 'pt:-2.6,1.05,3.5,0.95', 'MCU', 0, 4, 40, {push: 1.05})]},
   {name: 'loco', why: 'low hero of the engine, push to the headlamp and stack', keys: [
     K(R.loco, 'prop:loco', 'FS', -38, 5, 44, {push: 1.04}),
     K(7.2, 'prop:front', 'MS', -48, 10, 40, {move: 'pullpush', lead: 0.3, dur: 0.9, push: 1.04})]},

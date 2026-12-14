@@ -1,6 +1,6 @@
 // ENGINE kit "rail": solid boxes for the checkers [x0, x1, y0, y1, z0, z1, name]. Mirrors rail.tsx (keep in sync).
 // The train is listed at its parked position (front x = xStop); a moving train is a story concern (keep the camera off the track).
-import {RAIL, PLAT, trainLength} from './rail';
+import {RAIL, PLAT, LOCO, trainLength} from './rail';
 type Box = [number, number, number, number, number, number, string];
 export function railSolids(xStop: number | null = null, coaches = 3): Box[] {
   const o: Box[] = [
@@ -17,8 +17,8 @@ export function railSolids(xStop: number | null = null, coaches = 3): Box[] {
   for (const x of [8.6, -6.6]) o.push([x - 0.13, x + 0.13, 0, 3.0, 0.37, 0.63, 'gas lamp']);
   for (const x of PLAT.barrels) o.push([x - 0.32, x + 0.32, 0, 0.75, 9.18, 9.82, 'flower barrel']);
   if (xStop !== null) {
-    o.push([xStop - 0.6, xStop + 5.45, RAIL.y, RAIL.y + 3.1, RAIL.z - 1.27, RAIL.z + 1.27, 'locomotive']);
-    o.push([xStop + 5.45, xStop + trainLength(coaches), RAIL.y, RAIL.y + 3.0, RAIL.z - 1.1, RAIL.z + 1.1, 'tender + coaches']);
+    o.push([xStop - 0.65, xStop + LOCO.len, RAIL.y, RAIL.y + 3.12, RAIL.z - 1.0, RAIL.z + 1.0, 'locomotive']);
+    o.push([xStop + LOCO.len, xStop + trainLength(coaches), RAIL.y, RAIL.y + 2.97, RAIL.z - 1.02, RAIL.z + 1.02, 'tender + coaches']);
   }
   return o;
 }
