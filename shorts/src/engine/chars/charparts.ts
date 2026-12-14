@@ -25,7 +25,7 @@ const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier 
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
-export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'bartender' | 'mechanic' | 'banker';
+export type Who = 'owner' | 'lady' | 'worker' | 'granny' | 'dandy' | 'miss' | 'shopgal' | 'gent' | 'tyke' | 'tinker' | 'parson' | 'cowpoke' | 'officer' | 'barkeep' | 'fixer' | 'tycoon';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -35,24 +35,24 @@ export type Look = {
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
   glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
 };
-// 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
-export const LOOKS: Record<Who, Look> = {
-  goldman: {skin: '#f7e4d2', hair: '#3a2a22', hairStyle: 'part', hat: 'fedora', hatCol: '#6b5240', hatBand: '#2a1f1a', outfit: 'suit', main: '#3d4a66', second: '#f4ead6', accent: '#d0532f', pants: '#2c3449', apron: true, glasses: true, shoe: '#2a1d1a'},
-  woman: {skin: '#f8e6d6', hair: '#7a3b22', hairStyle: 'bob', hat: 'cloche', hatCol: '#2f6f73', hatBand: '#f2e3c0', outfit: 'dress', main: '#d0532f', second: '#f4ead6', accent: '#7a2f1c', dots: '#f2e3c0', shoe: '#4a2418'},
-  man: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#5a5866', outfit: 'overalls', main: '#ece0c6', second: '#4f7fa0', accent: '#f2b234', bigArms: true, mustache: true, wide: 1.18, shoe: '#3a2620'},
-  grandma: {skin: '#f8e9dc', hair: '#dedbe4', hairStyle: 'bun', outfit: 'dress', main: '#8f6aa8', second: '#f7f0e2', accent: '#f2b234', lace: true, glasses: true, scale: 0.95, shoe: '#2a1d1a'},
-  youngman: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#e8c878', hatBand: '#d0532f', outfit: 'vest', main: '#f2b234', second: '#f4ead6', accent: '#2f6f73', pants: '#384a6b', shoe: '#3a2620'},
-  youngwoman: {skin: '#fbeadb', hair: '#e0a040', hairStyle: 'wave', outfit: 'dress', main: '#3f9a8c', second: '#f4ead6', accent: '#2f6f73', dots: '#bfe3d8', scale: 0.97, shoe: '#7a3b22'},
-  shopper: {skin: '#f7e4d2', hair: '#4a2a1e', hairStyle: 'bob', hat: 'cloche', hatCol: '#d0532f', hatBand: '#f2b234', outfit: 'dress', main: '#5b7fb5', second: '#f4ead6', accent: '#2c3449', dots: '#e9dcc0', shoe: '#2a1d1a'},
-  shopper2: {skin: '#dcae8c', hair: '#1e1612', hairStyle: 'part', hat: 'fedora', hatCol: '#4a4a58', hatBand: '#d0532f', outfit: 'suit', main: '#a8443a', second: '#f4ead6', accent: '#2f6f73', pants: '#3a3a48', mustache: true, shoe: '#2a1d1a'},
-  kid: {skin: '#f8e6d6', hair: '#7a4a2a', hairStyle: 'kid', hat: 'cap', hatCol: '#2f6f73', outfit: 'kid', main: '#f2b234', second: '#4a6a9a', accent: '#7a3b22', scale: 0.64, headK: 1.12, shoe: '#3a2620'},
-  magee: {skin: '#f4dcc6', hair: '#b8b4b0', hairStyle: 'part', hat: 'fedora', hatCol: '#8a6a48', hatBand: '#3a2a1e', outfit: 'suit', main: '#6b5440', second: '#f4ead6', accent: '#b2391f', pants: '#4a3a2c', glasses: true, mustache: true, shoe: '#2a1d1a'},
-  preacher: {skin: '#f2d4b8', hair: '#2a2024', hairStyle: 'part', hat: 'fedora', hatCol: '#26242c', hatBand: '#4a4650', outfit: 'suit', main: '#2b2a33', second: '#f8f4ea', accent: '#f8f4ea', pants: '#24232a', shoe: '#1a1618'},
-  rancher: {skin: '#e2b48e', hair: '#6a4a2a', hairStyle: 'part', hat: 'fedora', hatCol: '#c89a5a', hatBand: '#6a3a1e', outfit: 'vest', main: '#8a5a32', second: '#e8d8b8', accent: '#b2391f', pants: '#4a5a7a', mustache: true, wide: 1.1, shoe: '#5a3a22'},
-  cop: {skin: '#f0d0b2', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#26324e', outfit: 'suit', main: '#2e3c62', second: '#e8eaf0', accent: '#d8b040', pants: '#26324e', mustache: true, shoe: '#16161c'},
-  bartender: {skin: '#f2d4b8', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'vest', main: '#2b2a33', second: '#f8f4ea', accent: '#b2391f', pants: '#3a3a48', mustache: true, shoe: '#1a1618'},
-  mechanic: {skin: '#efcfb2', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#2a5f9a', outfit: 'overalls', main: '#f4ead6', second: '#2a5f9a', accent: '#f2b234', bigArms: true, wide: 1.12, shoe: '#3a2620'},
-  banker: {skin: '#f2d6bd', hair: '#4a4650', hairStyle: 'part', hat: 'fedora', hatCol: '#26242c', hatBand: '#4a4650', outfit: 'suit', main: '#7a7a86', second: '#f4ead6', accent: '#c8432a', pants: '#4a4a58', mustache: true, shoe: '#1a1618'},
+// CatchMyCash edition cast, palette kept to the oranges / teals / creams
+export const LOOKS: Record<Who, Look> = {   // CatchMyCash edition cast (renamed + restyled from the starter kit)
+  owner: {skin: '#f7e4d2', hair: '#3a2a22', hairStyle: 'part', hat: 'fedora', hatCol: '#3e3a52', hatBand: '#e0a030', outfit: 'suit', main: '#2f5a5e', second: '#f4ead6', accent: '#e0a030', pants: '#243c40', apron: true, glasses: true, mustache: true, shoe: '#2a1d1a'},
+  lady: {skin: '#f8e6d6', hair: '#4a2a1e', hairStyle: 'wave', hat: 'cloche', hatCol: '#7a3b5a', hatBand: '#f2e3c0', outfit: 'dress', main: '#3f7a9a', second: '#f4ead6', accent: '#2a4a6a', dots: '#f2e3c0', shoe: '#4a2418'},
+  worker: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#7a4a2a', outfit: 'overalls', main: '#f2e3c0', second: '#6a7a3a', accent: '#d0532f', bigArms: true, mustache: true, wide: 1.16, shoe: '#3a2620'},
+  granny: {skin: '#f8e9dc', hair: '#e8e4ea', hairStyle: 'bun', outfit: 'dress', main: '#3f8a7a', second: '#f7f0e2', accent: '#d0532f', lace: true, glasses: true, scale: 0.94, shoe: '#2a1d1a'},
+  dandy: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'part', hat: 'boater', hatCol: '#f2e3c0', hatBand: '#2f6f73', outfit: 'vest', main: '#c8432a', second: '#f4ead6', accent: '#f2b234', pants: '#2c3449', shoe: '#3a2620'},
+  miss: {skin: '#fbeadb', hair: '#7a3b22', hairStyle: 'bob', outfit: 'dress', main: '#e0a030', second: '#f4ead6', accent: '#7a3b22', dots: '#f8eccc', scale: 0.97, shoe: '#2f4f6a'},
+  shopgal: {skin: '#f7e4d2', hair: '#2a1f1a', hairStyle: 'bob', hat: 'cloche', hatCol: '#2f6f73', hatBand: '#f2b234', outfit: 'dress', main: '#a8443a', second: '#f4ead6', accent: '#2c3449', dots: '#f2e3c0', shoe: '#2a1d1a'},
+  gent: {skin: '#dcae8c', hair: '#1e1612', hairStyle: 'part', hat: 'fedora', hatCol: '#6b5240', hatBand: '#f2b234', outfit: 'suit', main: '#2f4f6a', second: '#f4ead6', accent: '#f2b234', pants: '#2c3449', glasses: true, shoe: '#2a1d1a'},
+  tyke: {skin: '#f8e6d6', hair: '#3a2a22', hairStyle: 'kid', hat: 'cap', hatCol: '#c8432a', outfit: 'kid', main: '#3f9a8c', second: '#7a5a3a', accent: '#f2b234', scale: 0.64, headK: 1.12, shoe: '#3a2620'},
+  tinker: {skin: '#f4dcc6', hair: '#d8d4d0', hairStyle: 'part', hat: 'fedora', hatCol: '#4a4650', hatBand: '#c8432a', outfit: 'suit', main: '#5a6a4a', second: '#f4ead6', accent: '#c8432a', pants: '#3a4030', glasses: true, mustache: true, shoe: '#2a1d1a'},
+  parson: {skin: '#f2d4b8', hair: '#2a2024', hairStyle: 'slick', hat: 'fedora', hatCol: '#3a2a2a', hatBand: '#6a4a3a', outfit: 'suit', main: '#3a2a2a', second: '#f8f4ea', accent: '#f8f4ea', pants: '#2a2020', shoe: '#1a1618'},
+  cowpoke: {skin: '#e2b48e', hair: '#6a4a2a', hairStyle: 'part', hat: 'fedora', hatCol: '#a8743a', hatBand: '#2f4f6a', outfit: 'vest', main: '#5a7a8a', second: '#e8d8b8', accent: '#c8432a', pants: '#6b5240', mustache: true, wide: 1.1, shoe: '#5a3a22'},
+  officer: {skin: '#f0d0b2', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#2a4a5e', outfit: 'suit', main: '#2a4a5e', second: '#e8eaf0', accent: '#e0c060', pants: '#22384a', shoe: '#16161c'},
+  barkeep: {skin: '#f2d4b8', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'vest', main: '#2b2a33', second: '#f8f4ea', accent: '#b2391f', pants: '#3a3a48', mustache: true, shoe: '#1a1618'},
+  fixer: {skin: '#efcfb2', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#2a5f9a', outfit: 'overalls', main: '#f4ead6', second: '#2a5f9a', accent: '#f2b234', bigArms: true, wide: 1.12, shoe: '#3a2620'},
+  tycoon: {skin: '#f2d6bd', hair: '#4a4650', hairStyle: 'part', hat: 'fedora', hatCol: '#26242c', hatBand: '#4a4650', outfit: 'suit', main: '#7a7a86', second: '#f4ead6', accent: '#c8432a', pants: '#4a4a58', mustache: true, shoe: '#1a1618'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -60,23 +60,23 @@ export const LOOKS: Record<Who, Look> = {
  *  >2 = squarer jaw), sk = shear (head leans, asymmetry). body: lean = top shift (front view), belly = front bulge (side view).
  *  hat: tilt (rad, front view; + = clockwise on screen). */
 type Shape = {w: number; h: number; jaw: number; sq: number; sk: number; lean: number; tilt: number};
-export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now (h:w 0.95-1.0, sq 2.0-2.45, widest at the cheeks)
-  goldman:    {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.2, sk: 0.03, lean: 0.018, tilt: 0.1},       // dumpling, proud
-  woman:      {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0.18},  // round egg, pert cloche
-  man:        {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.45, sk: 0.02, lean: 0.0, tilt: -0.13},     // squarish ball, strong
-  grandma:    {w: 1.02, h: 0.96, jaw: 0.14, sq: 2.05, sk: -0.02, lean: 0.022, tilt: 0.0},    // soft pear
-  youngman:   {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.022, tilt: -0.2},     // ball, rakish boater
-  youngwoman: {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.0},     // round egg
-  shopper:    {w: 1.02, h: 0.98, jaw: 0.03, sq: 2.1, sk: 0.025, lean: 0.014, tilt: -0.16},   // round
-  shopper2:   {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.35, sk: -0.03, lean: -0.018, tilt: 0.14},  // squarish
-  kid:        {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: -0.22},      // round, cap askew
-  magee:      {w: 0.99, h: 1.0, jaw: -0.03, sq: 2.2, sk: -0.04, lean: 0.022, tilt: -0.08},   // ball, inventor
-  preacher:   {w: 0.98, h: 1.0, jaw: -0.05, sq: 2.3, sk: 0.02, lean: -0.011, tilt: 0.0},     // narrowest ball, stiff
-  rancher:    {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.03, lean: 0.018, tilt: 0.16},    // wide square jaw
-  cop:        {w: 1.03, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},         // square jaw, upright
-  bartender:  {w: 0.99, h: 1.0, jaw: -0.02, sq: 2.25, sk: -0.03, lean: -0.01, tilt: 0.0},     // ball, slick
-  mechanic:   {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.02, lean: 0.0, tilt: -0.1},      // wide square jaw
-  banker:     {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.35, sk: -0.02, lean: -0.02, tilt: 0.05},   // squarish, leans back
+export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls (h:w 0.95-1.0, sq 2.0-2.45, widest at the cheeks)
+  owner:      {w: 1.05, h: 0.97, jaw: 0.07, sq: 2.25, sk: 0.02, lean: 0.016, tilt: 0.12},
+  lady:       {w: 0.99, h: 0.99, jaw: -0.06, sq: 2.05, sk: -0.02, lean: -0.012, tilt: 0.14},
+  worker:     {w: 1.06, h: 0.96, jaw: 0.14, sq: 2.4, sk: 0.03, lean: 0.0, tilt: -0.1},
+  granny:     {w: 1.03, h: 0.95, jaw: 0.12, sq: 2.05, sk: -0.03, lean: 0.024, tilt: 0.0},
+  dandy:      {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.25, sk: 0.03, lean: -0.02, tilt: -0.18},
+  miss:       {w: 1.0, h: 0.98, jaw: -0.05, sq: 2.0, sk: 0.02, lean: 0.016, tilt: 0.0},
+  shopgal:    {w: 1.01, h: 0.98, jaw: 0.04, sq: 2.1, sk: 0.02, lean: 0.012, tilt: -0.14},
+  gent:       {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.3, sk: -0.02, lean: -0.016, tilt: 0.12},
+  tyke:       {w: 1.03, h: 0.97, jaw: 0.03, sq: 2.0, sk: -0.03, lean: 0.0, tilt: 0.2},
+  tinker:     {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.2, sk: -0.03, lean: 0.024, tilt: -0.06},
+  parson:     {w: 0.97, h: 1.0, jaw: -0.04, sq: 2.3, sk: 0.03, lean: -0.012, tilt: 0.0},
+  cowpoke:    {w: 1.06, h: 0.96, jaw: 0.12, sq: 2.4, sk: 0.02, lean: 0.016, tilt: 0.14},
+  officer:    {w: 1.04, h: 0.97, jaw: 0.08, sq: 2.3, sk: 0.01, lean: 0.0, tilt: 0.04},
+  barkeep:    {w: 0.99, h: 1.0, jaw: -0.02, sq: 2.25, sk: -0.03, lean: -0.01, tilt: 0.0},
+  fixer:      {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.02, lean: 0.0, tilt: -0.1},
+  tycoon:     {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.35, sk: -0.02, lean: -0.02, tilt: 0.05},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

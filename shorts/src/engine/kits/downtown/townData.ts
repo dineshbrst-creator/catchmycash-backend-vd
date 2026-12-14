@@ -1,4 +1,4 @@
-// 1930s downtown block layout (pure data, no three/React) -> used by town.tsx (render), stage.ts (background life) and the checkers.
+// 1930s downtown block layout (CatchMyCash edition: generic shop names) (pure data, no three/React) -> used by town.tsx (render), stage.ts (background life) and the checkers.
 // Street cross-section (z): near facades 4.12 | near sidewalk 4.25-8.3 | parking 8.3-10.6 (cars z 9.45) | lane E 11.7 | lane W 14.4 |
 // far parking (cars z 16.95) | far curb 18.15 | far sidewalk 18.3-22 | far facades 22.  x: block runs -42..42, cross streets, end towers at |x| 52+.
 export type V3 = [number, number, number];
@@ -10,25 +10,25 @@ const U = (x0: number, x1: number, side: 1 | -1, floors: number, wall: string, t
 export const UNITS: Unit[] = [
   // near side (the grocery -4.1..4.1 is the hand-built set in Cart.tsx)
   U(4.1, 9.6, 1, 2, 'brickY', '#f2e3c0', 'HATS & DRY GOODS', '#27493f', '#f6e7b4', {awn: ['#2f6f53', '#f2e3c0'], disp: 1, door: 0.4}),
-  U(9.6, 14.4, 1, 3, 'brickD', '#e8d8b0', 'THE OKLAHOMA NEWS', '#241726', '#f2e3c0', {disp: 2, interior: true, blade: 'NEWS', door: -0.6}),
+  U(9.6, 14.4, 1, 3, 'brickD', '#e8d8b0', 'THE DAILY HERALD', '#241726', '#f2e3c0', {disp: 2, interior: true, blade: 'NEWS', door: -0.6}),
   U(14.4, 19.4, 1, 2, '#efe0c0', '#b2391f', 'DRUG STORE', '#b2391f', '#fbf3e0', {awn: ['#c8432a', '#fbf3e0'], disp: 3, blade: 'DRUGS'}),
-  U(19.4, 25.4, 1, 3, '#d8cdb4', '#8a8070', 'FIRST NATIONAL BANK', '#3a4a5a', '#f2e3c0', {disp: 4, tank: true}),
+  U(19.4, 25.4, 1, 3, '#d8cdb4', '#8a8070', 'CITIZENS BANK', '#3a4a5a', '#f2e3c0', {disp: 4, tank: true}),
   U(25.4, 30.4, 1, 2, 'brickR', '#f2e3c0', 'SHOES', '#2a5f9a', '#f6e7b4', {awn: ['#2a5f9a', '#f2e3c0'], disp: 5}),
   U(30.4, 36, 1, 1, '#3f8a86', '#f2e3c0', 'CAFE', '#f2992a', '#241726', {awn: ['#f2992a', '#fbf3e0'], disp: 6}),
-  U(36, 42, 1, 4, 'brickR', '#f2e3c0', 'HOTEL LEE', '#241726', '#e9b64a', {disp: 7, blade: 'HOTEL', tank: true}),
+  U(36, 42, 1, 4, 'brickR', '#f2e3c0', 'HOTEL GRAND', '#241726', '#e9b64a', {disp: 7, blade: 'HOTEL', tank: true}),
   U(-9.6, -4.1, 1, 2, '#e9b0a0', '#f8efe0', 'BAKERY', '#8a3a5a', '#fbf3e0', {awn: ['#d0607a', '#fbf3e0'], disp: 6, door: -0.5}),
   U(-14.6, -9.6, 1, 2, 'brickR', '#f2e3c0', 'HARDWARE', '#2e5a4a', '#f6e7b4', {awn: ['#2e5a4a', '#f2e3c0'], disp: 5, blade: 'TOOLS'}),
   U(-20, -14.6, 1, 1, '#a8d0b8', '#f8efe0', 'BARBER SHOP', '#b2391f', '#fbf3e0', {awn: ['#c8432a', '#fbf3e0'], disp: 3}),
   U(-25.4, -20, 1, 3, 'brickY', '#f2e3c0', 'FIVE & DIME', '#c8432a', '#f6e7b4', {awn: ['#c8432a', '#f6e7b4'], disp: 1, blade: '5¢ 10¢'}),
-  U(-31, -25.4, 1, 3, 'brickD', '#e8d8b0', 'RIALTO', '#5a3a5a', '#f2c23a', {disp: 4, blade: 'RIALTO', tank: true}),
+  U(-31, -25.4, 1, 3, 'brickD', '#e8d8b0', 'BIJOU', '#5a3a5a', '#f2c23a', {disp: 4, blade: 'BIJOU', tank: true}),
   U(-36, -31, 1, 2, '#efe0c0', '#2f6f73', 'TAILOR', '#2f6f73', '#fbf3e0', {awn: ['#2f6f73', '#fbf3e0'], disp: 2}),
-  U(-42, -36, 1, 4, 'brickR', '#f2e3c0', 'HOTEL KINGKADE', '#241726', '#e9b64a', {disp: 7, blade: 'HOTEL'}),
+  U(-42, -36, 1, 4, 'brickR', '#f2e3c0', 'HOTEL ROYAL', '#241726', '#e9b64a', {disp: 7, blade: 'HOTEL'}),
   // far side (facades face -z)
   U(-42, -35.5, -1, 3, 'brickD', '#e8d8b0', 'FURNITURE', '#5a3a2a', '#f2e3c0', {awn: ['#7a3b22', '#f2e3c0'], disp: 4}),
   U(-35.5, -30, -1, 2, '#e9b0a0', '#f8efe0', 'JEWELER', '#241726', '#e9b64a', {disp: 7, blade: 'WATCHES'}),
   U(-30, -24, -1, 2, 'brickR', '#f2e3c0', "MEN'S WEAR", '#27493f', '#f6e7b4', {awn: ['#27493f', '#f2e3c0'], disp: 1}),
   U(-24, -18.5, -1, 1, '#f2d27a', '#7a3b22', 'RADIO SHOP', '#7a3b22', '#fbf3e0', {awn: ['#b2391f', '#f6e7b4'], disp: 2}),
-  U(-18.5, -12, -1, 3, 'brickY', '#f2e3c0', 'DEPARTMENT STORE', '#b2391f', '#fbf3e0', {awn: ['#c8432a', '#fbf3e0'], disp: 3, blade: 'KERR\'S', tank: true}),
+  U(-18.5, -12, -1, 3, 'brickY', '#f2e3c0', 'DEPARTMENT STORE', '#b2391f', '#fbf3e0', {awn: ['#c8432a', '#fbf3e0'], disp: 3, blade: 'HALE\'S', tank: true}),
   U(-12, -6.5, -1, 2, '#3f8a86', '#f2e3c0', 'DINER', '#e8483a', '#fbf3e0', {awn: ['#e8483a', '#fbf3e0'], disp: 6}),
   U(-6.5, -1, -1, 2, 'brickR', '#f2e3c0', 'LAUNDRY', '#2a5f9a', '#fbf3e0', {awn: ['#5b8fb5', '#fbf3e0'], disp: 5}),
   U(-1, 5, -1, 3, 'brickD', '#e8d8b0', 'BOOKS', '#2e5a4a', '#f6e7b4', {awn: ['#2e5a4a', '#f2e3c0'], disp: 4}),

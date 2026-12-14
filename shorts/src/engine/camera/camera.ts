@@ -72,7 +72,7 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
 }
 
 // ---------------- subjects ----------------
-// 'goldman' etc = character (first of that look in the staging); 'cart:N' = N-th cart; 'hand:who' = right hand (+basket);
+// 'owner' etc = character (first of that look in the staging); 'cart:N' = N-th cart; 'hand:who' = right hand (+basket);
 // 'arms:who' = head + both hands; 'prop:name' = named set prop; 'pos:x,y,z,r' = literal point.
 export const propBox = (k: string, arg: string): [V3, V3] => { const [p, r] = k === 'prop' ? PROPS[arg] : [arg.split(',').slice(0, 3).map(Number) as V3, +arg.split(',')[3]];
   return [p, typeof r === 'number' ? [r, r, r] : r]; };

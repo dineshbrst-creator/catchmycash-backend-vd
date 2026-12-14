@@ -44,49 +44,49 @@ export function stage(f: number): Stage {
   switch (s.name) {
     case 'hook': {   // a bartender pockets a customer's coin
       const a = wf('hook', 'catch'), b = wf('hook', 'stealing') + 8;
-      P.push({who: 'youngman', p: [0.2, 0, bz], ...seq(lf, [[0, 'idle', 'neutral'], [wf('hook', 'stealing'), 'wink', 'smirk']])});
-      P.push({who: 'bartender', p: [-1.9, 0, bz], act: 'idle', expr: 'neutral'});
-      P.push({who: 'rancher', p: [1.5, 0, fz], act: 'idle', expr: 'happy', gaze: [0.2, 1.5, bz]});
-      P.push(seated('magee', 0), seated('man', 1));
+      P.push({who: 'dandy', p: [0.2, 0, bz], ...seq(lf, [[0, 'idle', 'neutral'], [wf('hook', 'stealing'), 'wink', 'smirk']])});
+      P.push({who: 'barkeep', p: [-1.9, 0, bz], act: 'idle', expr: 'neutral'});
+      P.push({who: 'cowpoke', p: [1.5, 0, fz], act: 'idle', expr: 'happy', gaze: [0.2, 1.5, bz]});
+      P.push(seated('tinker', 0), seated('worker', 1));
       if (lf < b) st.sal.coin = lf < a ? [1.25, 0.77, -6.2] : lin([1.25, 0.77, -6.2], [0.3, 0.62, -7.05], (lf - a) / (b - a));
       break; }
     case 'bar': {    // dusk, the saloon front on the busy street
       st.env = 'street';
-      P.push({who: 'goldman', p: [0.4, 0, 5.5], ...seq(lf, [[0, 'idle', 'happy'], [wf('bar', 'busiest'), 'present', 'proud']]), gaze: 'cam'});
-      P.push(walk('shopper2', [-9, 0, 6.7], [-1.6, 0, 6.7], lf, 140), walk('preacher', [8, 0, 7.2], [2.6, 0, 7.2], lf, 130));
-      P.push({who: 'youngwoman', p: [-6.2, 0, 5.2], act: 'idle', expr: 'happy', bg: true});
+      P.push({who: 'owner', p: [0.4, 0, 5.5], ...seq(lf, [[0, 'idle', 'happy'], [wf('bar', 'busiest'), 'present', 'proud']]), gaze: 'cam'});
+      P.push(walk('gent', [-9, 0, 6.7], [-1.6, 0, 6.7], lf, 140), walk('parson', [8, 0, 7.2], [2.6, 0, 7.2], lf, 130));
+      P.push({who: 'miss', p: [-6.2, 0, 5.2], act: 'idle', expr: 'happy', bg: true});
       break; }
     case 'short': {  // the till comes up short
-      P.push({who: 'goldman', p: [-2.2, 0, bz], ...seq(lf, [[0, 'think', 'worried'], [wf('short', 'short'), 'slump', 'sad']]), gaze: [-2.2, 0.8, -6.5]});
-      P.push({who: 'youngman', p: [0.3, 0, bz], act: 'idle', expr: 'happy'}, {who: 'bartender', p: [1.5, 0, bz], act: 'idle', expr: 'neutral'});
-      P.push({who: 'rancher', p: [2.6, 0, fz], act: 'talk', expr: 'happy', talk: true}, {who: 'shopper2', p: [0.9, 0, fz], act: 'idle', expr: 'happy'});
-      P.push(seated('magee', 0), seated('man', 1));
+      P.push({who: 'owner', p: [-2.2, 0, bz], ...seq(lf, [[0, 'think', 'worried'], [wf('short', 'short'), 'slump', 'sad']]), gaze: [-2.2, 0.8, -6.5]});
+      P.push({who: 'dandy', p: [0.3, 0, bz], act: 'idle', expr: 'happy'}, {who: 'barkeep', p: [1.5, 0, bz], act: 'idle', expr: 'neutral'});
+      P.push({who: 'cowpoke', p: [2.6, 0, fz], act: 'talk', expr: 'happy', talk: true}, {who: 'gent', p: [0.9, 0, fz], act: 'idle', expr: 'happy'});
+      P.push(seated('tinker', 0), seated('worker', 1));
       st.sal.cigar = true;
       break; }
     case 'shrug': {  // "Slow night, boss."
       const sh = wf('shrug', 'shrugged'), sl = wf('shrug', 'slow');
-      P.push({who: 'bartender', p: [1.5, 0, bz], ...seq(lf, [[0, 'idle', 'neutral'], [Math.max(0, sh - 8), 'shrug', 'fake']])});
-      P.push({who: 'youngman', p: [0.3, 0, bz], ...seq(lf, [[0, 'idle', 'neutral'], [sh, 'shrug', 'fake']]), talk: lf >= sl, gaze: [-2.2, 1.5, bz]});
-      P.push({who: 'goldman', p: [-2.2, 0, bz], act: 'cross', expr: 'angry', gaze: [0.3, 1.5, bz]});
-      P.push(seated('magee', 0));
+      P.push({who: 'barkeep', p: [1.5, 0, bz], ...seq(lf, [[0, 'idle', 'neutral'], [Math.max(0, sh - 8), 'shrug', 'fake']])});
+      P.push({who: 'dandy', p: [0.3, 0, bz], ...seq(lf, [[0, 'idle', 'neutral'], [sh, 'shrug', 'fake']]), talk: lf >= sl, gaze: [-2.2, 1.5, bz]});
+      P.push({who: 'owner', p: [-2.2, 0, bz], act: 'cross', expr: 'angry', gaze: [0.3, 1.5, bz]});
+      P.push(seated('tinker', 0));
       st.sal.cigar = true;
       break; }
     case 'ship': {   // on deck, golden hour at sea
       st.env = 'ship';
-      P.push({who: 'goldman', p: [-12.6, 0, 9.85], ...seq(lf, [[0, 'idle', 'happy'], [wf('ship', 'europe'), 'present', 'grin']]), gaze: [-20, 1.6, 10.5]});
+      P.push({who: 'owner', p: [-12.6, 0, 9.85], ...seq(lf, [[0, 'idle', 'happy'], [wf('ship', 'europe'), 'present', 'grin']]), gaze: [-20, 1.6, 10.5]});
       break; }
     case 'engine': { // the propeller-turn counter
       st.env = 'engine'; st.turns = tShot * 2;
       const sw = wf('engine', 'saw'), ct = wf('engine', 'counter');
-      P.push({who: 'man', p: [-13.0, 0, -12.2], act: 'idle', expr: 'tired', sweat: true});
-      const g = walk('goldman', [-10.1, 0, -10.2], [-10.7, 0, -12.5], lf, 40, false);
-      P.push({who: 'goldman', p: g.p, ...seq(lf, [[0, 'walk', 'neutral'], [40, 'idle', 'neutral'], [sw, 'idle', 'surprised'], [ct, 'point', 'shock'], [wf('engine', 'nobody'), 'think', 'smirk']]), gaze: [-11.65, 1.12, -13.6]});
+      P.push({who: 'worker', p: [-13.0, 0, -12.2], act: 'idle', expr: 'tired', sweat: true});
+      const g = walk('owner', [-10.1, 0, -10.2], [-10.7, 0, -12.5], lf, 40, false);
+      P.push({who: 'owner', p: g.p, ...seq(lf, [[0, 'walk', 'neutral'], [40, 'idle', 'neutral'], [sw, 'idle', 'surprised'], [ct, 'point', 'shock'], [wf('engine', 'nobody'), 'think', 'smirk']]), gaze: [-11.65, 1.12, -13.6]});
       break; }
     case 'idea': {   // "it can count a dime"
       st.env = 'engine'; st.turns = (SHOT_REAL.idea - SHOT_REAL.engine + tShot) * 2;
       const d = wf('idea', 'dime') - 4;
-      P.push({who: 'man', p: [-13.0, 0, -12.2], act: 'idle', expr: 'tired', sweat: true});
-      P.push({who: 'goldman', p: [-10.7, 0, -12.5], ...seq(lf, [[0, 'think', 'worried'], [wf('idea', 'he'), 'think', 'smirk'], [d, 'eureka', 'grin']]), gaze: lf < d ? [-11.65, 1.12, -13.6] : 'cam'});
+      P.push({who: 'worker', p: [-13.0, 0, -12.2], act: 'idle', expr: 'tired', sweat: true});
+      P.push({who: 'owner', p: [-10.7, 0, -12.5], ...seq(lf, [[0, 'think', 'worried'], [wf('idea', 'he'), 'think', 'smirk'], [d, 'eureka', 'grin']]), gaze: lf < d ? [-11.65, 1.12, -13.6] : 'cam'});
       if (lf >= d) st.bulb = {p: [-10.7, 1.78, -12.45], k: (lf - d) / 8};
       break; }
     case 'work': {   // failed, failed, worked
@@ -94,49 +94,49 @@ export function stage(f: number): Stage {
       const a = wf('work', 'failed'), b = wf('work', 'second'), c = wf('work', 'third'), w = wf('work', 'worked');
       st.work = lf < b ? {phase: 1, t: lf < a ? 0 : 0.4 + (lf - a) / 30} : lf < c ? {phase: 2, t: (lf - b) / 30} : {phase: 3, t: (lf - c) / 30};
       st.cash = cashAt(lf, [[w, 2, 25, 2]], {p: [12, 0.63, -11.9]});
-      P.push({who: 'goldman', p: [11.45, 0, -12.85], ...seq(lf, [[0, 'present', 'proud'], [a, 'slump', 'sad'], [b, 'cross', 'angry'], [c, 'think', 'worried'], [w, 'cheer', 'grin']])});
-      P.push({who: 'mechanic', p: [12.6, 0, -12.85], ...seq(lf, [[0, 'idle', 'happy'], [a + 3, 'shrug', 'worried'], [b + 3, 'tired', 'tired'], [c, 'idle', 'worried'], [w + 3, 'cheer', 'happy']]), sweat: lf >= b && lf < w});
+      P.push({who: 'owner', p: [11.45, 0, -12.85], ...seq(lf, [[0, 'present', 'proud'], [a, 'slump', 'sad'], [b, 'cross', 'angry'], [c, 'think', 'worried'], [w, 'cheer', 'grin']])});
+      P.push({who: 'fixer', p: [12.6, 0, -12.85], ...seq(lf, [[0, 'idle', 'happy'], [a + 3, 'shrug', 'worried'], [b + 3, 'tired', 'tired'], [c, 'idle', 'worried'], [w + 3, 'cheer', 'happy']]), sweat: lf >= b && lf < w});
       break; }
     case 'keys': {   // every sale, a key; every key, a number
       st.cash = cashAt(lf, [[wf('keys', 'sale'), 2, 25, 2], [wf('keys', 'key', 2), 1, 10, 1], [wf('keys', 'number'), 3, 50, 3]]);
-      P.push({who: 'youngman', p: [0.15, 0, bz], ...seq(lf, [[0, 'point', 'neutral'], [wf('keys', 'popping'), 'idle', 'worried']]), gaze: [0.6, 1.0, -6.5]});
-      P.push({who: 'rancher', p: [1.95, 0, -5.4], ...seq(lf, [[0, 'idle', 'neutral'], [wf('keys', 'number'), 'idle', 'surprised'], [wf('keys', 'customer'), 'point', 'happy']]), gaze: [0.6, 1.12, -6.45]});
-      P.push(seated('magee', 0));
+      P.push({who: 'dandy', p: [0.15, 0, bz], ...seq(lf, [[0, 'point', 'neutral'], [wf('keys', 'popping'), 'idle', 'worried']]), gaze: [0.6, 1.0, -6.5]});
+      P.push({who: 'cowpoke', p: [1.95, 0, -5.4], ...seq(lf, [[0, 'idle', 'neutral'], [wf('keys', 'number'), 'idle', 'surprised'], [wf('keys', 'customer'), 'point', 'happy']]), gaze: [0.6, 1.12, -6.45]});
+      P.push(seated('tinker', 0));
       break; }
     case 'laugh': {  // "A clock that watches us? Good luck, boss."
       st.cash = cashAt(lf, [], {amt: 50, tab: 3, tabK: 1});
       const c = wf('laugh', 'a');
-      P.push({who: 'youngman', p: [-0.05, 0, bz], ...seq(lf, [[0, 'bounce', 'grin'], [c, 'point', 'grin']]), talk: lf >= c, gaze: lf >= wf('laugh', 'good') ? [-2.2, 1.5, bz] : [0.6, 1.1, -6.5]});
-      P.push({who: 'bartender', p: [1.35, 0, bz], act: 'bounce', expr: 'happy', gaze: [-0.05, 1.5, bz]});
-      P.push({who: 'goldman', p: [-2.2, 0, bz], act: 'cross', expr: 'smug', gaze: [0, 1.5, bz]});
+      P.push({who: 'dandy', p: [-0.05, 0, bz], ...seq(lf, [[0, 'bounce', 'grin'], [c, 'point', 'grin']]), talk: lf >= c, gaze: lf >= wf('laugh', 'good') ? [-2.2, 1.5, bz] : [0.6, 1.1, -6.5]});
+      P.push({who: 'barkeep', p: [1.35, 0, bz], act: 'bounce', expr: 'happy', gaze: [-0.05, 1.5, bz]});
+      P.push({who: 'owner', p: [-2.2, 0, bz], act: 'cross', expr: 'smug', gaze: [0, 1.5, bz]});
       break; }
     case 'matched': { // the money matched, x3
       const n1 = wf('matched', 'next'), n2 = wf('matched', 'next', 2);
       st.cash = cashAt(lf, [], {amt: 50, tab: 3, tabK: 1}); st.sal.cal = lf < n1 ? 1 : lf < n2 ? 2 : 3;
-      P.push({who: 'goldman', p: [-0.25, 0, bz], ...seq(lf, [[0, 'think', 'neutral'], [wf('matched', 'matched'), 'present', 'happy'], [n1, 'proud', 'proud'], [n2, 'cheer', 'grin']]), gaze: [0.6, 1.1, -6.5]});
+      P.push({who: 'owner', p: [-0.25, 0, bz], ...seq(lf, [[0, 'think', 'neutral'], [wf('matched', 'matched'), 'present', 'happy'], [n1, 'proud', 'proud'], [n2, 'cheer', 'grin']]), gaze: [0.6, 1.1, -6.5]});
       st.sal.cigar = true;
       break; }
     case 'name': {   // Ritty's Incorruptible Cashier
       st.cash = cashAt(lf, [], {amt: 50, tab: 3, tabK: 1});
-      P.push({who: 'goldman', p: [-0.25, 0, bz], act: 'proud', expr: 'proud', gaze: 'cam'});
+      P.push({who: 'owner', p: [-0.25, 0, bz], act: 'proud', expr: 'proud', gaze: 'cam'});
       break; }
     case 'sold': {   // too much for one man: sold in 1881
       const sd = wf('sold', 'sold');
-      P.push({who: 'goldman', p: [-0.55, 0, -3.4], ...seq(lf, [[0, 'tired', 'tired'], [sd - 3, 'present', 'sad']]), sweat: lf < sd});
-      P.push({who: 'shopper2', p: [0.65, 0, -3.3], ...seq(lf, [[0, 'idle', 'neutral'], [sd + 6, 'proud', 'happy']])});
+      P.push({who: 'owner', p: [-0.55, 0, -3.4], ...seq(lf, [[0, 'tired', 'tired'], [sd - 3, 'present', 'sad']]), sweat: lf < sd});
+      P.push({who: 'gent', p: [0.65, 0, -3.3], ...seq(lf, [[0, 'idle', 'neutral'], [sd + 6, 'proud', 'happy']])});
       st.sal.papers = lf < sd ? [-0.3, 0.72, -3.15] : lin([-0.3, 0.72, -3.15], [0.42, 0.72, -3.05], (lf - sd) / 12);
       break; }
     case 'ncr': {    // three years later: the National Cash Register Company
       st.env = 'ncr';
-      P.push({who: 'banker', p: [0.3, 0, 5.6], ...seq(lf, [[0, 'idle', 'neutral'], [wf('ncr', 'renamed'), 'proud', 'smug']]), gaze: lf >= wf('ncr', 'renamed') ? 'cam' : [0, 3.6, 4.25]});
-      P.push(walk('shopper', [-8, 0, 6.8], [-2.2, 0, 6.8], lf, 150), walk('cop', [7.5, 0, 7.1], [3.2, 0, 7.1], lf, 140));
+      P.push({who: 'tycoon', p: [0.3, 0, 5.6], ...seq(lf, [[0, 'idle', 'neutral'], [wf('ncr', 'renamed'), 'proud', 'smug']]), gaze: lf >= wf('ncr', 'renamed') ? 'cam' : [0, 3.6, 4.25]});
+      P.push(walk('shopgal', [-8, 0, 6.8], [-2.2, 0, 6.8], lf, 150), walk('officer', [7.5, 0, 7.1], [3.2, 0, 7.1], lf, 140));
       break; }
     case 'ending': { // nobody was shrugging anymore
       st.cash = cashAt(lf, [[wf('ending', 'went'), 2, 25, 2]], {amt: 50, tab: 3, tabK: 1});
       const an = wf('ending', 'anymore');
-      P.push({who: 'youngman', p: [-0.05, 0, bz], act: 'idle', expr: 'worried'}, {who: 'bartender', p: [1.35, 0, bz], act: 'idle', expr: 'worried'});
-      P.push({who: 'goldman', p: [-2.2, 0, bz], ...seq(lf, [[0, 'cross', 'smug'], [an - 4, 'wink', 'smug']]), gaze: lf >= wf('ending', 'where') ? 'cam' : [0.6, 1.5, bz]});
-      P.push(seated('magee', 0), seated('man', 1));
+      P.push({who: 'dandy', p: [-0.05, 0, bz], act: 'idle', expr: 'worried'}, {who: 'barkeep', p: [1.35, 0, bz], act: 'idle', expr: 'worried'});
+      P.push({who: 'owner', p: [-2.2, 0, bz], ...seq(lf, [[0, 'cross', 'smug'], [an - 4, 'wink', 'smug']]), gaze: lf >= wf('ending', 'where') ? 'cam' : [0.6, 1.5, bz]});
+      P.push(seated('tinker', 0), seated('worker', 1));
       break; }
   }
   autoGaze(P, st.meters);

@@ -8,8 +8,8 @@ import {useSaloonMats, Saloon, Front, Workshop, EngineRoom, Ship, Cashier, type 
 import type {Stage} from './stage';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
 // 1879: rename signs the town kit painted for the 1930s (runs before the town atlas is painted on first render)
-const RENAME: Record<string, string> = {'RADIO SHOP': 'TELEGRAPH', 'RIALTO': 'OPERA HOUSE', 'GARAGE': 'LIVERY', 'GAS': 'HORSES', 'THE OKLAHOMA NEWS': 'DAYTON DAILY NEWS',
-  'HOTEL KINGKADE': 'PHILLIPS HOUSE', 'HOTEL LEE': 'BECKEL HOUSE', 'RECORDS': 'PIANOS', "KERR'S": "ELDER'S", 'DINER': 'OYSTER BAR', 'INSURANCE': 'FIRE INSURANCE'};
+const RENAME: Record<string, string> = {'RADIO SHOP': 'TELEGRAPH', 'BIJOU': 'OPERA HOUSE', 'GARAGE': 'LIVERY', 'GAS': 'HORSES', 'THE DAILY HERALD': 'DAYTON DAILY NEWS',
+  'HOTEL ROYAL': 'PHILLIPS HOUSE', 'HOTEL GRAND': 'BECKEL HOUSE', 'RECORDS': 'PIANOS', "HALE'S": "ELDER'S", 'DINER': 'OYSTER BAR', 'INSURANCE': 'FIRE INSURANCE'};
 for (const u of UNITS) { if (RENAME[u.sign]) u.sign = RENAME[u.sign]; if (u.blade && RENAME[u.blade]) u.blade = RENAME[u.blade]; }
 export const useSetData = () => useSaloonMats();
 type P = {d: SaloonMats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
