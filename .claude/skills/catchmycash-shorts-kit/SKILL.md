@@ -1,6 +1,6 @@
 ---
 name: catchmycash-shorts-kit
-description: CatchMyCash edition of the animated-shorts studio. Make viral-style 2D-character / 3D-world animated story shorts (YouTube Shorts, TikTok, Reels) with Claude, Three.js and Remotion. Use when someone wants to plan, script, build, check, render or improve an animated short, or add new characters, sets or props to this library — story formula, 16 edition characters, market / downtown / saloon / steamship / workshop sets, camera rules, agent team, logic/framing checkers, cloud render script and a version workflow.
+description: CatchMyCash edition of the animated-shorts studio. Make viral-style 2D-character / 3D-world animated story shorts (YouTube Shorts, TikTok, Reels) with Claude, Three.js and Remotion. Use when someone wants to plan, script, build, check, render or improve an animated short, or add new characters, sets or props to this library — story formula, 16 edition characters, market / downtown / saloon / steamship / workshop / steam-train + railway-station sets, camera rules, agent team, logic/framing checkers, cloud render script and a version workflow.
 ---
 
 # CatchMyCash Shorts Kit (edition 1)
@@ -22,7 +22,7 @@ and extended: new characters and objects go INTO the library (see the "Make your
 | `references/06_CHECKS.md` | Logic + framing checklists and hard gates | Before every render |
 | `references/07_BASIC_LIGHT.md` / `08_PREMIUM_LIGHT.md` | Light rules; premium light Lite / Full and the measure → compare → prompt method | Lighting, making it look premium |
 | `library/characters/` | 16 edition characters (JSON + table + `cast_sheet.png`) and how to make new ones | Casting, new characters |
-| `library/environments/` | Market, downtown street, saloon kit, steamship, workshop, props, palette, how to build new sets | Building the set, new objects |
+| `library/environments/` | Market, downtown street, saloon kit, steamship, workshop, steam train + station (rail kit), props, palette, how to build new sets | Building the set, new objects |
 | `code/` | The working studio — read `code/CODE_README.md` | Building / rendering a video |
 
 ## How to work with the user
