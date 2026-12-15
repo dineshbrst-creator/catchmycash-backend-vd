@@ -30,15 +30,17 @@ const V = (a: number[], b: number[], k = 1): [number, number, number] => [a[0] +
 
 /** snow thrown up while the belly slides (seeded per emission frame: every render process draws the same puffs) + the touchdown burst */
 function sprayList(f: number) {
-  const out: number[][] = [], LIFE = 36;
+  // v2: thinner and lower (v1 built a 3 m-puff wall that hid the jet from every farm camera): the plume trails behind the
+  // belly and rises; little goes sideways toward the lenses (+z)
+  const out: number[][] = [], LIFE = 30;
   for (let te = f - LIFE; te <= f; te++) {
     const t = te / 30, v = slideV(t); if (v < 4) continue;
-    const j = farmA(t), age = (f - te) / 30, rnd = R(te * 97 + 13), n = Math.abs(t - FARMJ.tTD) < 0.1 ? 10 : 4;
+    const j = farmA(t), age = (f - te) / 30, rnd = R(te * 97 + 13), n = Math.abs(t - FARMJ.tTD) < 0.1 ? 8 : 3;
     for (let k = 0; k < n; k++) {
-      const side = rnd() > 0.5 ? 1 : -1, src = jetWorld(j, [-1.5 + rnd() * 4, 0.6, side * (0.8 + rnd() * 2.6)]);
-      const vel = [-0.35 * v + (rnd() - 0.5) * 3, 3 + rnd() * 5, side * (3 + rnd() * 7)];
+      const side = rnd() > 0.5 ? 1 : -1, src = jetWorld(j, [-0.5 + rnd() * 4, 0.5, side * (0.6 + rnd() * 2.2)]);
+      const vel = [-0.3 * v + (rnd() - 0.5) * 3, 2.5 + rnd() * 4, side * (side > 0 ? 1 + rnd() * 2 : 2 + rnd() * 4)];
       const p = V(src, vel, age); p[1] = Math.max(0.15, p[1] - 4.9 * age * age);
-      out.push([p[0], p[1], p[2], (0.35 + 1.7 * age) * (0.7 + 0.6 * rnd()), Math.floor(age / LIFE * 30 * 3), 0.8]);
+      out.push([p[0], p[1], p[2], (0.3 + 1.15 * age) * (0.7 + 0.6 * rnd()), Math.floor(age / LIFE * 30 * 3), 0.8]);
     }
   }
   return out;

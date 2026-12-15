@@ -13,6 +13,11 @@ Reference implementation: `code/src/engine/check/` (check_logic.ts, check_framin
 ## Framing (warnings)
 - Subject off-centre, too small/too big, feet cut, no headroom, face under the caption, signs unreadable.
 
+## Review after the render (the gates cannot see these)
+- Contact sheets every 0.5 s + motion report (`sheet.py`), one frame per take (`shotsheet.py`).
+- Look for: empty frames mid-move, a subject hidden by particles, a washed-out frame, crude geometry filling the screen.
+- Put numbers on each weak moment with `moments.py` and measure the next version at the **same** moments.
+
 ## Rule
 No render while a hard gate fails. A waiver only with a written reason you (the human) accepted.
 Measured example: version 2 of our first video had 7,906 framing errors on 1,511 frames; version 3 had 0.

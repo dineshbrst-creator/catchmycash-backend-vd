@@ -53,10 +53,12 @@ function paintChute() {
   g.fillStyle = 'rgba(0,0,0,.12)'; for (let i = 0; i < 16; i++) g.fillRect(i * 32, 0, 2, 64); return tex(c);
 }
 /** museum floor: large polished tiles with a soft sheen */
-function paintFloor() {
-  const [c, g] = canvas(512, 512), rnd = R(9); g.fillStyle = '#9aa0a8'; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? '255,255,255' : '60,64,72'},${0.03 + rnd() * 0.04})`; g.fillRect(rnd() * 512, rnd() * 512, 3, 3); }
-  g.strokeStyle = 'rgba(60,64,74,.5)'; g.lineWidth = 3; g.strokeRect(1, 1, 510, 510); return tex(c, true);
+function paintFloor() {   // v2: one 4 m tile per repeat (v1 stretched one tile over the whole hall: a flat, glaring pale floor)
+  const [c, g] = canvas(512, 512), rnd = R(9); g.fillStyle = '#7a776f'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? '235,230,220' : '40,40,44'},${0.03 + rnd() * 0.05})`; g.fillRect(rnd() * 512, rnd() * 512, 2 + rnd() * 4, 2 + rnd() * 4); }
+  g.strokeStyle = 'rgba(36,36,40,.6)'; g.lineWidth = 5; g.strokeRect(0, 0, 512, 512);
+  g.strokeStyle = 'rgba(230,225,215,.18)'; g.lineWidth = 2; g.strokeRect(5, 5, 502, 502);
+  const t = tex(c, true); t.repeat.set(16, 12.5); return t;   // 4 m tiles on the 64 x 50 m floor
 }
 const FONT = '"Archivo Black", Impact, sans-serif';
 /** the museum plaque (original text) */
@@ -104,7 +106,7 @@ const pineList = (pts: [number, number, number, number][]) => { const g: number[
 export const useWorldMats = () => useMemo(() => {
   const T = (f: () => THREE.Texture, color: string, extra: THREE.MeshToonMaterialParameters = {}) => hasDoc ? toon({map: f(), ...extra}) : toon({color, ...extra});
   return {
-    snow: T(paintSnow, '#e6eaf0', {vertexColors: true}), road: T(paintRoad, '#c9ccd0'), floor: T(paintFloor, '#9aa0a8', {}, ), plaque: T(paintPlaque, '#1f2a36'), banner: T(paintBanner, '#26364a'),
+    snow: T(paintSnow, '#e6eaf0', {vertexColors: true}), road: T(paintRoad, '#c9ccd0'), floor: T(paintFloor, '#7a776f', {}, ), plaque: T(paintPlaque, '#1f2a36'), banner: T(paintBanner, '#26364a'),
     chute: hasDoc ? toon({map: paintChute(), side: THREE.DoubleSide}) : toon({color: '#e8762e', side: THREE.DoubleSide}),
     post: toon({color: '#4a3e34'}), wire: toon({color: '#55565c'}), barn: toon({color: '#9c3b30'}), barnD: toon({color: '#5e2420'}), trimW: toon({color: '#efeae0'}),
     house: toon({color: '#e4ded2'}), roofSnow: toon({color: '#f1f3f6'}), roofD: toon({color: '#5a4a44'}), win: toon({color: '#33435a'}), silo: toon({color: '#9aa4ae'}, 0.4),
@@ -201,7 +203,7 @@ export const MuseumSet: React.FC<{m: WM}> = ({m}) => {
   const {w, d, h, back} = MUS, front = back + d;
   const posts: [number, number][] = []; for (let x = -8; x <= 6; x += 2.8) posts.push([x, 4.8], [x, -4.8]); for (const z of [-2, 2]) posts.push([-8, z], [6.0, z]);
   return (<group>
-    <mesh geometry={GEO.plane} material={m.floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, back + d / 2]} scale={[w, d, 1]} receiveShadow />
+    <mesh geometry={GEO.plane} material={m.floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, back + (d + 16) / 2]} scale={[w, d + 16, 1]} receiveShadow />   {/* v2: runs 16 m past the open front, under the camera */}
     <M m={m.wall} p={[0, h / 2, back]} s={[w, h, 0.4]} sh={false} />
     {[-1, 1].map((s) => <M key={s} m={m.wall} p={[s * w / 2, h / 2, back + d / 2]} s={[0.4, h, d]} sh={false} />)}
     <M m={m.ceil} p={[0, h, back + d / 2]} s={[w, 0.3, d]} sh={false} />

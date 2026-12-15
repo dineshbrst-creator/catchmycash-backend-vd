@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.19 (first real short: widecreators/01 "The jet that landed itself", voice + sound).
+> - **Last updated:** 2026-12-15, session 1, entry C1.20 (widecreators/01 "The jet that landed itself" **v2**: the 10 weak moments of v1 fixed).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -62,7 +62,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
-| **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v1 rendered** (C1.19): 58.8 s, 28 shots, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; **waiting for the owner's verdict** |
+| **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -107,7 +107,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     │   ├── objects/                  new standalone objects: <group>/<subgroup>/<name>/ (empty so far)
     │   ├── library/                  registry.ts, wardrobe.ts, channels.ts, lineup.ts
     │   ├── look/                     light, sky, grade, procedural canvas textures (draw.ts)
-    │   └── tools/                    sheet.py (contact sheets + motion report), timeline.py (voice -> timeline)
+    │   └── tools/                    sheet.py (contact sheets + motion report), shotsheet.py (a frame per take), moments.py
+    │                                 (same-moment numbers), timeline.py (voice -> timeline), mix.py (sound mix + mux)
     ├── src/channels/                 one folder per REAL channel (v2)
     │   ├── README.md, index.ts       index.ts lists the profiles (new_channel.ts edits it between markers)
     │   ├── _new/                     template for a new channel (profile, BRIEF, assets/, videos/00_cast)
@@ -139,13 +140,14 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    `npm run new-channel -- <handle> --area himachal --name "…" --url <link>`. Its MAIN environment will be `env.himachal`
    (built in C1.14); until then the Himachal demo lives in `src/videos/04_himachal_showcase` on the `himachal` preset (D26).
 6. **Other channels.** The owner said "I have also many other channels": add each with `npm run new-channel`.
-7. **Verdict on the first real short** `widecreators/01_jet_landed_itself` v1 (C1.19). The question asked: *"Does v1 hold you to the end?"*
+7. **Verdict on the first real short** `widecreators/01_jet_landed_itself` **v2** (C1.20; v1 of C1.19 is kept). The question
+   asked: *"Does v2 hold you to the end?"*
 8. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15. It is stored only as this environment's network secret (D41);
    the owner should rotate it in ElevenLabs and update the secret in the environment settings.
 
 ## A5. Next steps (suggested order)
 
-1. **Owner's verdict on `widecreators/01_jet_landed_itself` v1** (C1.19). Likely follow-ups, only if asked:
+1. **Owner's verdict on `widecreators/01_jet_landed_itself` v2** (C1.20). Likely follow-ups, only if asked:
    - a 1080×1920 render (`… Video lite 4`) for upload;
    - polish the crude bits (B15.7);
    - a hook test with 2–3 opening variants;
@@ -185,15 +187,16 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
 | `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
-| `widecreators/01_jet_landed_itself` (v1) | 0 | 7 (OFFC: fast jets slightly off centre for 1–2 frames; FEET / HEADROOM / EDGE on a few character frames) |
+| `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 
 All 12 counts above were re-run after the fighter jet (C1.15), which changed two shared engine files (`camera/camera.ts`,
 `check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8). Re-run again after C1.16 (jet v1.1,
 registry): all 11 older videos unchanged. C1.17 and C1.18 changed only files in the jet video folder (no engine file), so
 only that video was re-checked. C1.19 changed the shared jet object (v1.2, additive): all 15 videos were re-run, and the
-counts above are unchanged (75, 18, 22, 2, 0 × 11).
+counts above are unchanged (75, 18, 22, 2, 0 × 11). C1.20 changed only files in the 01 video folder and added two
+stand-alone engine tools (`shotsheet.py`, `moments.py`; no video imports them), so only 01 was re-checked.
 
-`npm run catalog`: **PASS** (after C1.19): 30 assets, 4 channels, 0 errors, 11 warnings:
+`npm run catalog`: **PASS** (after C1.20): 30 assets, 4 channels, 0 errors, 11 warnings:
 - 7 assets have no preview yet;
 - 4 channel briefs are drafts.
 (No planned MAIN asset left: `obj.fighter-jet` is ready 1.2.)
@@ -301,6 +304,9 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D44 | `obj.fighter-jet` **v1.2** adds `canopyOff`, `seat: false` and `JetCanopy` / `JET_CANOPY`, with unchanged defaults | The ejection story needs a jettisoned canopy and an empty cockpit. Additive: all 15 videos re-gated with unchanged counts. |
 | D45 | The 01 base zone **imports** the 90 demo's `airfield.tsx` (mounted with an offset); `sky.tsx` is a **copy** of the 90 `backdrop.tsx` plus a winter palette and a high-altitude dome | Reuse without touching the 90 demo. Promote both to `engine/kits/airbase` / an engine sky module when a third video needs them (D29). |
 | D35 | The afterburner point light is **always mounted** (intensity 0 when off; `burnLight` 0 on the parked hangar jet) | Adding/removing a light recompiles every toon shader (a stall and a possible pop). 26 is the measured limit before the ignite shot washes orange (90 did). |
+| D46 | A render's weak moments are fixed **before the owner sees it, as a new version**: v1 is kept (render name, git history, HANDOFF numbers) and v2 is delivered | The owner's bar is "really stunning" and "never delete a version". The v1 review found 10 weak moments, 3 of them empty or washed-out frames. |
+| D47 | Two subjects **more than ~20 m apart** get a **hard cut** (an extra take `<shot>_b` whose first key is at a literal time), never an in-take camera travel | A travelling aim between far subjects frames empty sky (v1: 7.0 s and 26.1 s, `moments.py` detail 1.0 and 0.6). A take start is a hard cut and the camera smoothing never crosses it. Written into the skill's `references/03_CAMERA_GRAMMAR.md` section 5. |
+| D48 | The review helpers become engine tools: `tools/shotsheet.py` (one frame per take) and `tools/moments.py` (detail / contrast / brightness above the captions at given seconds) | "Numbers instead of opinions, before/after from the same moment": every video can now be compared this way. Stand-alone scripts, imported by no video, so no gate counts can change. |
 
 ---
 
@@ -891,7 +897,7 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 
 - **v1.2 (C1.19, D44):** `canopyOff`, `seat: false` (no seat, no pilot), `JetCanopy` + `JET_CANOPY` for a jettisoned canopy. Additive; the README has the usage.
 
-## B15. Video `widecreators/01_jet_landed_itself` ("The jet that landed itself"), v1 (C1.19)
+## B15. Video `widecreators/01_jet_landed_itself` ("The jet that landed itself"), v1 (C1.19) and v2 (C1.20)
 
 1. **Story (fact-checked with several sources):**
    - 2 Feb 1970, Montana. In a training dogfight, a fighter jet (an F-106; **not named in the video**) entered a flat spin.
@@ -957,6 +963,42 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
    | 47.6 | gary | "safe": a full-frame close-up of the simple block pilot figure | 14.7 / 56.3 / 192.9 |
    | 48.8 | rescue | "on snowmobiles": both subjects are a few pixels tall | 3.2 / 31.5 / 218.4 |
    | 52.3 | museum | "in a museum": hazy white floor, banner cut, the jet small | 6.0 / 68.6 / 175.8 |
+10. **v2 (C1.20): what changed** (only files in the video folder; the voice, timeline, sound and story timing are unchanged):
+    - 4 hard cuts added inside lines as extra takes (D47): `dogfight_b` 7.19 s (on "Two"), `eject_b` 17.0 s, `radio_b`
+      25.91 s (on "Gary,"), `land_b` 31.3 s. 28 lines → 32 camera takes, 1.84 s each on average.
+    - `where`: a low WS from behind-left (az 65, el 9): the lone jet in the empty field, the farmhouse behind (v1: the intake).
+    - `eject_b`: FS from below (el −14) with the jet in the lower third (`sy −0.28`), so the canopy and the seat rise through
+      blue sky; then a 0.45 s dolly to `['prop:jet', 'prop:seat']`, which keeps both in frame as they separate.
+    - `twist`, `radio_b`: frame `['prop:chute', 'prop:gary']`, so Gary is never cut off under the canopy.
+    - `land`: the touchdown tripod ends at 31.3 s; `land_b` is a side tripod (MS, az −20) that the jet slides past right to
+      left, the spray trailing away from the lens; `damage`: MCU from the front quarter (az −25).
+    - Spray (`set.tsx`): life 36 → 30 frames, 4 → 3 puffs a frame (10 → 8 at touchdown), size growth 1.7 → 1.15 m/s,
+      sideways speed toward the cameras (+z) 3–10 → 1–3 m/s.
+    - `fuel`: az 100 → 40, out of the engine wash stream.
+    - `gary`: the second key frames `pt:-0.6,1.9,-5996,2.9` (Gary + the collapsing canopy) instead of an FS of the figure.
+    - `rescue`: the sleds start 17–19 m away (was 30–34) and stop 5–6 m from Gary; a fixed frame (`pt` r 2.6, az 80) along their
+      path, so they drive in from the first frame.
+    - Museum: the floor texture repeats as 4 m tiles (it was one 512 px tile stretched over the hall), darker warm grey, and runs
+      16 m past the open front under the camera; visitors 2 m nearer the rope; camera az −30 → −10 (the banner is whole).
+11. **v2 render** `out/jet_landed_itself_v2.mp4`: 1764 frames, 0 glitch frames, 6 min 30 s in 4 processes, 22.0 MB; mix
+    −14.0 LUFS, true peak −1.4 dBFS (same cues). 47 motion notes (25 CUT, 22 POP, 0 FREEZE). Shot sheet
+    `shorts/jet_landed_itself_sheet_v2.jpg` (one frame per take, 32 takes). Gates hard 0, warnings 8.
+    v1 → v2 at the same moments (`moments.py`: detail / contrast / brightness of the picture above the captions):
+    | Time (s) | Shot | v1 | v2 | Reading |
+    |---|---|---|---|---|
+    | 1.2 | hook (unchanged, control) | 3.6 / 34.4 / 197.3 | 3.6 / 34.4 / 197.3 | identical: the measure is stable |
+    | 7.0 | dogfight | 1.0 / 28.5 / 193.9 | 1.9 / 29.9 / 191.4 | the jet in frame instead of empty sky |
+    | 26.1 | radio | 0.6 / 31.0 / 181.3 | 7.1 / 39.1 / 170.5 | Gary under the canopy instead of empty sky |
+    | 32.0 | land | 1.4 / 31.5 / 206.2 | 3.9 / 34.8 / 199.8 | the sliding jet visible instead of hidden by spray |
+    | 31.6 · 32.6 · 33.0 | land / damage | 2.5 · 2.8 · 2.4 | 2.9 · 3.3 · 3.3 | detail up at all three |
+    | 44.0 | fuel | 3.9 / 34.8 / 205.6 | 7.3 / 59.1 / 176.2 | no longer washed out: contrast +70 %, brightness −14 % |
+    | 48.8 | rescue | 3.2 / 31.5 / 218.4 | 3.8 / 37.6 / 213.8 | sleds + Gary readable |
+    | 4.3 | where | 3.0 / 34.0 / 172.6 | 2.3 / 35.7 / 206.0 | lower **by design**: a wide of the empty snow field |
+    | 17.6 | eject | 2.0 / 25.0 / 144.0 | 0.9 / 25.3 / 150.4 | lower **by design**: open sky above the jet for the rising seat |
+    | 47.6 | gary | 14.7 / 56.3 / 192.9 | 7.9 / 37.3 / 212.3 | lower **by design**: the full-frame block figure is gone |
+    | 52.3 | museum | 6.0 / 68.6 / 175.8 | 5.2 / 66.7 / 167.6 | darker floor (brightness −5 %), the banner whole |
+    The measure finds empty and washed-out frames; it does not judge composition, so the 4 "by design" rows are checked by eye
+    in the sheets.
 
 ## B10. Errors met and how they were fixed (all phases)
 
@@ -1016,6 +1058,12 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | 01 jet short | Winter ridges read as grey vertical curtains | Ridges ×0.5 high, conifer patches blobby and speckled (sky.tsx) |
 | 01 jet short | Empty-cockpit MCU framed the intake, not the cockpit | Point subject `pt:-3.3,1.25,0,1.1`, MS from above-front |
 | 01 jet short | First voice take 71.5 s (2.6 words/s) | ElevenLabs speed 1.06 → 1.2: 58.3 s, 3.24 words/s |
+| 01 v1 review | Empty sky for 0.3–0.6 s at 7.0 s and 26.1 s | An in-take camera travel between subjects 80+ m apart → hard cuts as extra takes (D47) |
+| 01 v1 review | The landing jet hidden behind its own spray (31.6–33.0 s); a washed-out frame at 44.0 s | The tripod sat behind the slide path and the fuel camera sat in the wash stream → a side tripod, thinner spray, fuel camera az 40 |
+| 01 v2 | High 'where' (el 58) = an all-white frame; a behind-and-above view of the tub was unreadable | A low WS from behind-left (az 65, el 9) |
+| 01 v2 | OCCL ×22 'prop:jet behind jet fuselage' with the camera behind the jet at az 115 | The prop box centre sits on the +z side (centres are placed on the usual camera side) → az 65 |
+| 01 v2 | The ejection seat framed alone at FS filled the frame (head cut) | Framed with its parent: `['prop:jet', 'prop:seat']` |
+| 01 v2 | Museum floor glared white; a blue strip past the floor edge at the frame bottom | One 512 px tile stretched over 64 × 34 m → 4 m tiles, darker grey, floor 16 m longer |
 | Jet v3 | Clouds looked 1.2× too tall | Texture has 19.0 px/deg up vs 22.8 across → clouds drawn ×0.83 vertically |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
@@ -1067,6 +1115,8 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | 12-15 | 01 gates | hard 508 (first run) → 34 → 2 → 0; warnings 7. All 15 videos after jet v1.2: unchanged (75 / 18 / 22 / 2 / 0 ×11) |
 | 12-15 | 01 v1 render | 1764 frames, 0 glitch, 6 min 44 s (4 processes), 22.0 MB; 44 motion notes (27 CUT, 17 POP) |
 | 12-15 | 01 v1 weak moments (detail / contrast / brightness, top 60 %) | 7.0 s 1.0/28.5/193.9 · 26.1 s 0.6/31.0/181.3 · 31.6 s 2.5/35.1/204.4 · 32.0 s 1.4/31.5/206.2 · 32.6 s 2.8/34.3/203.8 · 33.0 s 2.4/34.4/205.1 · 44.0 s 3.9/34.8/205.6 · 17.6 s 2.0/25.0/144.0 · 4.3 s 3.0/34.0/172.6 · 47.6 s 14.7/56.3/192.9 · 48.8 s 3.2/31.5/218.4 · 52.3 s 6.0/68.6/175.8 |
+| 12-15 | 01 v2 render | 1764 frames, 0 glitch, 6 min 30 s (4 processes), 22.0 MB; 47 motion notes (25 CUT, 22 POP, 0 FREEZE); gates hard 0, warnings 8; 32 takes |
+| 12-15 | 01 v1 → v2, same moments (detail / contrast / brightness, top 60 %) | 1.2 s 3.6/34.4/197.3 → same · 7.0 s 1.0/28.5/193.9 → 1.9/29.9/191.4 · 26.1 s 0.6/31.0/181.3 → 7.1/39.1/170.5 · 31.6 s 2.5 → 2.9 · 32.0 s 1.4/31.5/206.2 → 3.9/34.8/199.8 · 32.6 s 2.8 → 3.3 · 33.0 s 2.4 → 3.3 · 44.0 s 3.9/34.8/205.6 → 7.3/59.1/176.2 · 48.8 s 3.2/31.5/218.4 → 3.8/37.6/213.8 · by design: 4.3 s 3.0 → 2.3, 17.6 s 2.0 → 0.9, 47.6 s 14.7 → 7.9, 52.3 s 6.0 → 5.2 |
 | 12-15 | ElevenLabs credits | 11,366 used before C1.19 → 13,378 after (2,012 used in C1.19: 2 voice takes, 13 SFX, the music bed; limit 40,000, starter tier) |
 
 ---
@@ -1249,6 +1299,27 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 - **Commits:** this entry's commit "widecreators 01: The jet that landed itself v1 (ElevenLabs voice, SFX, music, mix tool, jet v1.2)".
 - **Decisions:** D40–D45.
 - **Asked the owner / open:** "Does v1 hold you to the end?" Also rotate the ElevenLabs key; A4.1–A4.6 are still open.
+
+### C1.20 · 12-15 · (same request as C1.19: "…make sure hooks… psychological formula… visual should be strong…")
+- **Asked:** nothing new. Before sending v1, its review found weak moments, so they were fixed first as v2 (D46).
+- **Done:**
+  - **Review of v1:** 118 contact-sheet thumbnails, the motion report and a new one-frame-per-shot sheet → 10 weak moments,
+    each with numbers (B15.9). v1 was committed and pushed first (`1ecbeb6`).
+  - **Fixes, video folder only** (B15.10): 4 hard cuts as extra takes (D47); new framings for where, eject, twist, radio,
+    land, damage, fuel, gary, rescue and museum; thinner snow spray; nearer snowmobiles; museum floor in 4 m tiles.
+  - **Checks:** 4 rounds of test stills (25, 17, 7 and 4 frames) before the full render; gates after each change.
+  - **Engine tools (additive):** `tools/shotsheet.py` and `tools/moments.py` (D48).
+  - **Skill:** camera lessons in `references/03_CAMERA_GRAMMAR.md` §5, a review step in `references/06_CHECKS.md`, `SKILL.md`
+    step 7; `PSYCH.md` notes the 4 extra cuts; `VERSION` v2.
+- **Result / numbers:**
+  - gates hard 0 / warnings 8 (v1: 7);
+  - render 1764 frames, 0 glitch frames, 6 min 30 s, 22.0 MB; mix −14.0 LUFS, true peak −1.4 dBFS;
+  - same moments, v1 → v2 (B15.11): empty frames gone (26.1 s detail 0.6 → 7.1, 32.0 s 1.4 → 3.9, 7.0 s 1.0 → 1.9),
+    washed-out frame gone (44.0 s contrast 34.8 → 59.1, brightness 205.6 → 176.2); the unchanged hook reads identical (control).
+- **Commits:** this entry's commit "widecreators 01 v2: fix the 10 weak moments of v1 (hard cuts, landing, ejection, fuel,
+  museum) + review tools".
+- **Decisions:** D46–D48.
+- **Asked the owner / open:** "Does v2 hold you to the end?" (A4.7). Rotate the ElevenLabs key (A4.8); A4.1–A4.6 still open.
 
 ---
 

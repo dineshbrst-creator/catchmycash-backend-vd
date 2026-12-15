@@ -104,6 +104,15 @@ then the camera keeps creeping in.
   Move length 0.6-1.0 s, ease with the velocity peak at about 40 %.
 * Never hold still: creep or drift the camera all the time, at roughly 10-40 % of the frame per second.
 * Edits in the reference are 3-6 frame dissolves. We still use hard cuts and whip-cuts (see the remaining issues).
+* Travel inside a take only between subjects a few metres apart. Between subjects **more than ~20 m apart** (two jets, a jet
+  and a parachute) the travelling aim passes through empty space: cut instead, with an extra take `<shot>_b` whose first key
+  is at a literal time (`{name: 'radio_b', keys: [K(25.91, …)]}`). A take start is a hard cut, and the camera smoothing never
+  crosses it. Measured in `widecreators/01` v1: 0.3–0.6 s of empty sky at 7.0 s and 26.1 s (`moments.py` detail 1.0 and 0.6,
+  against 3 or more for a full picture).
+* Keep the lens out of particle streams (engine wash, snow spray), and a `pan` tripod beside a slide path, never behind it:
+  01 v1 was washed out at 44.0 s and hid the landing jet behind its own spray at 31.6–33.0 s.
+* A small prop framed alone (a 1 m seat) fills the frame at FS. Frame it together with its parent (`['prop:jet', 'prop:seat']`)
+  or with a `pt:` radius, so a low-poly detail never fills the screen.
 
 ## 6. Applied to the parking-meter short (v4 takes)
 * Before (v3): 42 setups, **41 hard cuts**, ASL **1.53 s**.

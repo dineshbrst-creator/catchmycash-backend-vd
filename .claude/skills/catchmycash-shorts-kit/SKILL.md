@@ -52,7 +52,8 @@ Version 1 is frozen in `catchmycash-shorts-kit-v1` (do not edit it).
    - On their own computer: `render.command`, the fastest option; it lists channel videos too.
    - In the cloud sandbox: `scripts/cloud_render.sh <channel>/<NN_name> out/<channel>_<NN_name>_v1.mp4 Preview lite 4`.
    - NEVER run plain `remotion render --concurrency>1` in a sandbox without a GPU: it garbles about 1 frame in 5.
-7. Watch the WHOLE preview with `src/engine/tools/sheet.py` (contact sheets every 0.5 s), fix it, and keep every version (v1, v2, …).
+7. Watch the WHOLE preview with `src/engine/tools/sheet.py` (contact sheets every 0.5 s) and `shotsheet.py` (one frame per take),
+   fix it, and keep every version (v1, v2, …). Compare versions at the same moments with `moments.py` (numbers, not opinions).
 8. The user is the final judge. Compare versions with numbers instead of opinions, and show before/after from the same moment.
 
 ## Channels and assets: the commands (run in `shorts/`)

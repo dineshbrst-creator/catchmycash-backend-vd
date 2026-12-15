@@ -105,7 +105,8 @@ const slideV = (t: number) => { const {tTD, xTD, slide} = FARMJ, q = (t - tTD) /
 export {slideV};
 
 // ---------------- mountain (local to Z.mtn): the canopy drifts down into the clearing, Gary lands at tLand and waves; two sleds arrive
-export const MTN = {tLand: 47.55, gary: [-2, 0, 4] as V3, sled: [[-30, 0, 9], [-34, 0, 13.5]] as V3[], stop: [[-8.5, 0, 6.2], [-10.5, 0, 9.5]] as V3[]};
+// v2: the sleds start nearer (v1: 28 m away, so the two-subject frame was 30 m wide and everyone a few pixels tall)
+export const MTN = {tLand: 47.55, gary: [-2, 0, 4] as V3, sled: [[-17, 0, 7.5], [-19, 0, 9.5]] as V3[], stop: [[-6.6, 0, 5.4], [-8.2, 0, 6.4]] as V3[]};
 // ---------------- base: the 90 airfield's parked jet position (+ Z.base)
 export const BASEJ: V3 = add(Z.base, [2, 0, 4]);
 export const MUSJ: V3 = Z.museum;
@@ -141,10 +142,10 @@ export function stage(f: number): Stage {
   } else if (zone === 'museum') {
     jet = {...base(), p: MUSJ, gear: 1, ab: 0, lights: false, pilot: {look: 0, wave: 0, on: false}};
     const ck: V3 = jetWorld(jet, JET.cockpit), M = Z.museum;
-    P.push({who: 'dandy', p: add(M, [-5.4, 0, 8.0]), ...seq(lf, [[0, 'point', 'happy'], [30, 'present', 'grin']]), gaze: ck});
-    P.push({who: 'tyke', p: add(M, [-3.9, 0, 8.6]), act: 'bounce', expr: 'happy', gaze: ck});
-    P.push({who: 'miss', p: add(M, [2.4, 0, 8.4]), act: 'idle', expr: 'happy', gaze: ck, bg: true});
-    P.push({who: 'gent', p: add(M, [6.4, 0, 7.2]), act: 'think', expr: 'neutral', gaze: ck, bg: true});
+    P.push({who: 'dandy', p: add(M, [-5.2, 0, 6.0]), ...seq(lf, [[0, 'point', 'happy'], [30, 'present', 'grin']]), gaze: ck});
+    P.push({who: 'tyke', p: add(M, [-3.7, 0, 6.4]), act: 'bounce', expr: 'happy', gaze: ck});
+    P.push({who: 'miss', p: add(M, [1.7, 0, 6.5]), act: 'idle', expr: 'happy', gaze: ck, bg: true});
+    P.push({who: 'gent', p: add(M, [6.0, 0, 5.9]), act: 'think', expr: 'neutral', gaze: ck, bg: true});
   } else {   // base: nine years later, Gary in the same jet, canopy open, ladder on; he looks at us and waves
     jet = {...base(), p: BASEJ, gear: 1, ab: 0.08, canopy: 1, ladder: true, lights: true,
       pilot: {look: 0.75 * sm((t - S.nine - 0.4) / 0.5), wave: s.name === 'back' ? sm((lf - 4) / 10) : 0, on: true}};

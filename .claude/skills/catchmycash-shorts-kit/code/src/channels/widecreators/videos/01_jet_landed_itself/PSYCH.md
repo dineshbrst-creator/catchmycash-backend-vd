@@ -28,7 +28,7 @@ on average).
 
 Craft rules from `references/02_STORY_FORMULA.md` that are applied:
 - 1–3 word captions with hard swaps;
-- a scene change about every 2.1 s;
+- a scene change about every 2.1 s (v2: 4 more hard cuts inside lines, 32 camera setups, 1.8 s each on average);
 - a shake and flash on the 3 impacts (eject, touchdown, engine stop);
 - music bed 10–15 dB under the voice;
 - −14 LUFS master.

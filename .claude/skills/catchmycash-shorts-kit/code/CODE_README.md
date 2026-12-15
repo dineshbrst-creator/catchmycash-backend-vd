@@ -68,6 +68,6 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/core/* | clock (shots/words → frames), staging (paths, cars, seats, auto-gaze) |
 | src/engine/camera/* | framing solver + continuous camera "takes" |
 | src/engine/check/* | logic checker, framing checker, hard gates |
-| src/engine/tools/* | timeline.py (voice words → timeline), mix.py (voice + music bed + SFX cues → −14 LUFS mix, muxed onto the silent render), sheet.py (contact sheets), align.py, sbs.py |
+| src/engine/tools/* | timeline.py (voice words → timeline), mix.py (voice + music bed + SFX cues → −14 LUFS mix, muxed onto the silent render), sheet.py (contact sheets), shotsheet.py (one frame per take), moments.py (detail / contrast / brightness at fixed moments, for version comparisons), align.py, sbs.py |
 
 Light tiers: see `../references/08_PREMIUM_LIGHT.md`.

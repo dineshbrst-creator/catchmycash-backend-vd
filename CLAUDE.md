@@ -78,6 +78,8 @@ npm run new-channel -- <id> --area plain|himachal|global --name "Name" --url <li
 npm run new-video -- <channel> 01_my_story
 bash scripts/cloud_render.sh <video id> out/<name>_v1.mp4 Preview lite 4     # 0 glitch frames expected
 python3 src/engine/tools/sheet.py out/<name>.mp4 out/<name>_review 0.5      # contact sheets + motion report
+python3 src/engine/tools/shotsheet.py out/<name>.mp4 src/<…>/videos/<id> <sheet>.jpg   # one frame per take
+python3 src/engine/tools/moments.py out/<name>.mp4 7.0 26.1               # same-moment numbers (v1 vs v2)
 bash scripts/sync_skill.sh                   # refresh the skill's code/ snapshot
 bash scripts/install_kit.sh <other-project> [--personal] [--with-v1]
 ```
@@ -120,7 +122,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 ## Open items (details in HANDOFF.md)
 1. The owner to confirm the 4 channel briefs (topic, language, audience).
 2. Master prompt Step 9 for the Ritty short: waiting for ~20 reference frames.
-3. Owner's verdict on the **first real short** `widecreators/01_jet_landed_itself` v1 ("The jet that landed itself": ElevenLabs
+3. Owner's verdict on the **first real short** `widecreators/01_jet_landed_itself` **v2** (v1 kept) ("The jet that landed itself": ElevenLabs
    voice, SFX, music; `PSYCH.md` beat sheet), and on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`), the Himachal
    kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
    `widecreators/90_fighter_jet_showcase` v4).

@@ -54,7 +54,7 @@ Details and previews: [`../../global/CATALOG.md`](../../global/CATALOG.md). Chan
 ## Videos (3)
 
 - `widecreators/00_cast` (v1)
-- `widecreators/01_jet_landed_itself` (v1)
+- `widecreators/01_jet_landed_itself` (v2)
 - `widecreators/90_fighter_jet_showcase` (v4)
 
 Make one: `npm run new-video -- widecreators 01_my_story` → `VIDEO=widecreators/01_my_story npm run gates` → `bash scripts/cloud_render.sh widecreators/01_my_story out/widecreators_01_my_story_v1.mp4 Preview lite 4`
