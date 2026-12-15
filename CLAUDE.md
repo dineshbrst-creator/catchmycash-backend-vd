@@ -16,6 +16,18 @@ Despite the repo name (`catchmycash-backend-vd`), this repository has **no backe
 
 **Read `HANDOFF.md` first.** It has the full context, the decisions and why, what's open, and the next steps.
 
+## Keeping the history (every progress conversation)
+`HANDOFF.md` is the project's **living history**. Before ending any conversation that made progress (and before the context
+runs out on a long one), update it as part of the same commit:
+1. **Part C (session log):** append a new entry with the template at the bottom of the file. Number entries C<session>.<n>.
+   Include the owner's request, what was done, the numbers (gates, catalogue, renders, measurements), commits, and open
+   questions. **Never edit or delete earlier entries**; correct them in a new entry.
+2. **Part A (current state):** rewrite status, open items (A4), next steps (A5) and check results (A6) so they are true now.
+   Decisions (A9) are append-only: add D22, D23…
+3. **Part B (reference):** add new facts (assets, videos, measurements, errors and fixes). Mark replaced facts *(superseded)*;
+   don't delete them.
+4. Bump "Last updated" at the top of HANDOFF.md, then commit and push it with the work.
+
 ## Where things are
 | Path | What |
 |---|---|

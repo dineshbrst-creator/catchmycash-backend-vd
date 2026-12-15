@@ -1,181 +1,141 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
-Last updated: 2026-12-15. The latest commit is `3f698bd` on branch `claude/determined-fermi-sv7xkc`, which is also the GitHub
-default branch. Read this file first, then `CLAUDE.md`, then the skill (`.claude/skills/catchmycash-shorts-kit/SKILL.md`).
+> **Living document.** It holds the current state of the project and its full history.
+> - **Last updated:** 2026-12-15, end of session 1, entry C1.12.
+> - **Latest work commit:** see `git log -1`.
+> - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
+
+## How to use and update this file (every session)
+
+| Part | What it holds | How to update it |
+|---|---|---|
+| **A. Current state** | Goal, status, map, open items, next steps, check results, commands, gotchas, decisions | **Rewrite in place** so it is always true *now*. Decisions (A9) are **append-only**: add D21, D22…; if one is reversed, add a new decision that says so and keep the old one. |
+| **B. Reference** | Detailed facts: the owner's rules, the master prompt, every asset, every video, every measurement, every error and fix | **Add** new sections or rows as work happens. Never delete history: mark replaced facts *(superseded by …)*. |
+| **C. Session log** | One entry per progress conversation, oldest first | **Append only.** At the end of each conversation (or before the context runs out), add an entry with the template at the bottom. Never edit or delete earlier entries; correct them in a later entry. |
+
+Steps at the end of each progress conversation:
+1. Append to Part C.
+2. Refresh Part A: status, open items, next steps, check results.
+3. Add any new Part B detail.
+4. Bump "Last updated" at the top.
+5. Commit together with the work.
+
+`CLAUDE.md` repeats this rule.
 
 ---
 
-## 1. Project goal
+# PART A: CURRENT STATE
+
+## A1. Project goal
 
 The repository `dineshbrst-creator/catchmycash-backend-vd` holds **no backend code**, despite its name. It is the home of the
-**CatchMyCash animated-shorts studio**: a Claude Code skill plus a working code project. The owner wants three things:
+**CatchMyCash animated-shorts studio**: a Claude Code skill plus a working code project.
 
+The owner wants three things:
 1. **Viral-style animated story shorts** for YouTube Shorts, Instagram Reels and TikTok. They use flat 2D characters in a 3D
-   toon world, built with Three.js, @react-three/fiber and Remotion, and are written, checked and rendered by Claude.
+   toon world (Three.js, @react-three/fiber, Remotion 4, TypeScript), and are written, checked and rendered by Claude.
 2. **One kit that runs per channel.** The owner has many area-specific channels:
    - plains (Chandigarh / Tricity): the cast as currently drawn;
    - mountains (Himachal): the cast wears the Himachali (Kullu) topi;
    - global channels: the same kind of characters, plus new objects such as a fighter jet.
 
-   Each region will get its own environment: a Chandigarh set and a Himachal set, both still to be built.
-3. **A growing, categorised library** of the owner's own characters and objects:
-   - It must install into any Claude Code account.
-   - It should eventually hold "tons of objects".
-   - The owner may later **sell** assets from it.
+   Each region gets its own environment: a Chandigarh set and a Himachal set, both still to be built.
+3. **A growing, categorised library** of the owner's own characters and objects. It must install into any Claude Code account,
+   should eventually hold "tons of objects", and assets may later be **sold**.
 
-The first video is the story of James Ritty's cash register (`02_ritty_register`). It was made with the owner's pasted
-"VERSION 6 — MASTER PROMPT v2 (premium light)" workflow (section 8).
+The first video is the James Ritty cash register story (`02_ritty_register`). It was made with the owner's pasted
+"VERSION 6 — MASTER PROMPT v2 (premium light)" producer workflow (B2).
 
----
-
-## 2. Status at a glance
+## A2. Status at a glance
 
 | Area | State |
 |---|---|
-| Skill v1 (complete main skill, before channels) | **Done and frozen** in `.claude/skills/catchmycash-shorts-kit-v1/` |
+| Skill v1 (complete main skill, before channels) | **Done and frozen** in `.claude/skills/catchmycash-shorts-kit-v1/` (commit `10ca476` state) |
 | Skill v2 (channel based) | **Done**: `.claude/skills/catchmycash-shorts-kit/` |
-| 4 channels (moneymetershow, aroundtricity, widecreators, fourthalphaprofile) | **Folders done; briefs are DRAFTS** (Instagram can't be read from the sandbox) |
-| Ritty cash register short | **v1 rendered**; v2…v6 wait for the owner's reference frames (master prompt Step 9) |
-| Rail kit (steam train + station) | **v2 done** (real 4-4-0 proportions) |
+| 4 channels (moneymetershow, aroundtricity, widecreators, fourthalphaprofile) | **Folders + main-cast previews done; briefs are DRAFTS** (Instagram can't be read from the sandbox) |
+| Ritty cash register short | **v1 rendered** (56.5 s, 0 glitch frames); v2…v6 wait for the owner's reference frames (master prompt Step 9) |
+| Rail kit (steam train + Maple Creek station) | **v2 done** (real 4-4-0 proportions, ±5 %) |
+| Saloon kit (saloon, NCR front, workshop, steamship, engine room, Incorruptible Cashier) | **Done** (built for v1) |
+| Edition 1 (own restyled cast + signs) | **Done** |
 | Himachal wardrobe (Kullu topi) | **Done** |
-| Asset registry, catalogue, install and scaffold scripts | **Done** |
-| Chandigarh set, Himachal set, fighter jet | **Planned** (registered, not built) |
+| Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
+| `env.chandigarh`, `env.himachal`, `obj.fighter-jet` | **Planned** (registered, not built) |
 | Voice-over / music | **None yet**: captions use estimated word timings |
+| HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
----
-
-## 3. Repository map
+## A3. Repository map
 
 ```
 /                                     repo root
-├── HANDOFF.md                        this file
-├── CLAUDE.md                         project rules + quick facts for every Claude session
+├── HANDOFF.md                        this file (living history)
+├── CLAUDE.md                         project rules + quick facts, loaded by Claude Code every session
 ├── .gitignore                        node_modules/ out/ .env .env.* .DS_Store
 ├── .claude/skills/
 │   ├── catchmycash-shorts-kit/       SKILL v2 (channel based): the one to use
-│   │   ├── SKILL.md, VERSION
-│   │   ├── channels/INDEX.md         all channels (generated)
+│   │   ├── SKILL.md, VERSION         VERSION = 2.0
+│   │   ├── channels/INDEX.md         all channels (generated by npm run catalog)
 │   │   ├── channels/<id>/README.md   one channel: brief, MAIN kit, global extras, videos (generated)
-│   │   ├── channels/<id>/main/cast.jpg  main-cast preview in the channel's wardrobe
+│   │   ├── channels/<id>/main/cast.jpg  main-cast preview in the channel's wardrobe (540×960)
 │   │   ├── global/                   GLOBAL library: CATALOG.md (generated), CHANNELS.md, ASSET_STANDARD.md, README.md,
-│   │   │                             characters/ (cards + cast_sheet.png), environments/ENVIRONMENTS.md, previews/
-│   │   ├── references/01..08_*.md    workflow, story formula, camera grammar, shapes, agent team, checks, light
+│   │   │                             characters/ (CHARACTERS.md, characters.json, cast_sheet.png),
+│   │   │                             environments/ENVIRONMENTS.md, previews/ (cast_plain, cast_himachal, obj_steam-train, env_rail-station)
+│   │   ├── references/01..08_*.md    workflow, story formula, camera grammar, shapes, agent team, checks, basic + premium light
 │   │   └── code/                     SNAPSHOT of shorts/ (made by scripts/sync_skill.sh; never edit by hand)
-│   └── catchmycash-shorts-kit-v1/    SKILL v1, FROZEN copy of the skill at commit 10ca476 (never edit)
+│   └── catchmycash-shorts-kit-v1/    SKILL v1, FROZEN (VERSION file says so; uses library/ instead of global/); never edit
 └── shorts/                           the WORKING project (edit here)
     ├── CODE_README.md                how the code works, commands, file table
-    ├── package.json                  scripts: gates, catalog, new-channel, new-video, still, preview, studio…
+    ├── package.json                  scripts: studio, still, still:full, preview, preview:full, gates, catalog, new-channel, new-video
     ├── remotion.config.ts            @story alias -> the VIDEO folder; REMOTION_LOOK=full swaps chars/ for chars_full/
     ├── render.command                Mac double-click render (lists example + channel videos)
     ├── scripts/                      cloud_render.sh, catalog.ts, gates.ts, video_dir.ts, new_channel.ts, new_video.ts,
     │                                 sync_skill.sh, install_kit.sh, estimate_timeline.py
+    ├── src/Root.tsx, src/index.ts    compositions "Video" (1080×1920) and "Preview" (540×960), 30 fps
     ├── src/engine/                   GLOBAL library + engine
-    │   ├── chars/, chars_full/       16 characters (LOOKS, SHAPES, hats incl. topi), rig, faces (lite / full look)
-    │   ├── camera/                   camera solver (HAT_TOP / HAT_W per hat), takes API
+    │   ├── chars/, chars_full/       16 characters (LOOKS, SHAPES, hats incl. topi), rig, faces (Lite / Full look)
+    │   ├── camera/                   camera solver (HAT_TOP / HAT_W per hat), takes API (K)
     │   ├── check/                    gates: LOGIC, FLOOR, CAMIN, CAMFACE, CROP, OCCL, FGBLOCK
-    │   ├── kits/                     grocery (market), downtown (street, cars), saloon (saloon, NCR front, workshop,
-    │   │                             steamship, engine room, Cashier prop), rail (train + station)
+    │   ├── core/                     clock, staging helpers
+    │   ├── kits/grocery/             market interior + front, cart
+    │   ├── kits/downtown/            street block (28 shops), cars, meters, street clock
+    │   ├── kits/saloon/              saloon, street + NCR front, workshop, steamship deck, engine room, Cashier prop
+    │   ├── kits/rail/                steam train, tender, coaches, smoke/steam, track, Maple Creek station
     │   ├── objects/                  new standalone objects: <group>/<subgroup>/<name>/ (empty so far)
-    │   ├── library/                  registry.ts (every asset), wardrobe.ts (styles), channels.ts (profile type +
-    │   │                             presets), lineup.ts (cast line-ups)
-    │   ├── look/                     light, sky, procedural textures (draw.ts)
+    │   ├── library/                  registry.ts, wardrobe.ts, channels.ts, lineup.ts
+    │   ├── look/                     light, sky, grade, procedural canvas textures (draw.ts)
     │   └── tools/                    sheet.py (contact sheets + motion report), timeline.py (voice -> timeline)
     ├── src/channels/                 one folder per REAL channel (v2)
-    │   ├── index.ts                  list of channel profiles (new_channel.ts edits it)
-    │   ├── _new/                     template for a new channel
-    │   └── <id>/                     profile.ts (MAIN kit + wardrobe), BRIEF.md, assets/, videos/00_cast/
-    ├── src/videos/                   example / showcase videos (global):
-    │                                 _template, 00_cast_sheet, 00_cast_himachal, 01_example, 02_ritty_register, 03_rail_showcase
-    ├── v1_contact_sheet.jpg, rail_showcase_sheet.jpg, rail_showcase_sheet_v2.jpg, rail_before_after_v1_v2.jpg
-    └── out/                          renders (gitignored, NOT pushed: see section 10)
+    │   ├── README.md, index.ts       index.ts lists the profiles (new_channel.ts edits it between markers)
+    │   ├── _new/                     template for a new channel (profile, BRIEF, assets/, videos/00_cast)
+    │   └── <id>/                     profile.ts, BRIEF.md, assets/{objects,environments,characters}/, videos/00_cast/
+    ├── src/videos/                   global example videos: _template, 00_cast_sheet, 00_cast_himachal, 01_example,
+    │                                 02_ritty_register, 03_rail_showcase
+    ├── v1_contact_sheet.jpg          Ritty v1 contact sheet (committed)
+    ├── rail_showcase_sheet.jpg, rail_showcase_sheet_v2.jpg, rail_before_after_v1_v2.jpg   (committed)
+    └── out/                          renders (gitignored, NOT pushed: see A8)
 ```
 
----
+## A4. Waiting on the owner (asked, no answer yet)
 
-## 4. What's done, in order
-
-| # | When | Commit | What |
-|---|---|---|---|
-| 1 | 12-14 | — | "check my catchmycash project": the repo was empty (created that day, public). Owner told to keep secrets out of a public repo. |
-| 2 | 12-14 | `f0875ff` | Installed the uploaded `animated-shorts-kit.zip` as a **project** skill (read it first: no network calls, no hidden instructions). Added `.gitignore`. The first push failed with 403; it worked after the owner reconnected GitHub. |
-| 3 | 12-14 | `ceae1f3` | **Ritty short v1** built with the master prompt (story, fact-check, script, plan). Copied the kit code to `shorts/`, video `02_ritty_register`. Added the saloon kit: saloon, street front, NCR front, workshop, steamship deck + engine room, and the **Incorruptible Cashier** prop. |
-| 4 | 12-14 | `d59f081` | **`scripts/cloud_render.sh`**: glitch-free rendering in the sandbox (section 7, decision D3). v1 re-rendered: 1,695 frames, **0 glitches**, about 8 min on 4 cores. |
-| 5 | 12-14 | `e4c4b13` | **Edition 1**: the owner's own restyled version. 16 characters with new ids, colours, accessories and head shapes. Market and town signs and ads rewritten. Skill renamed `catchmycash-shorts-kit`. Added the `00_cast_sheet` video and "make your own" docs. |
-| 6 | 12-14 | `5ff7168` | **Rail kit v1**: 4-4-0 steam loco + tender (lettered CATCHMYCASH) + coaches, "Maple Creek" countryside station, smoke and steam; demo `03_rail_showcase` (10.5 s, 315 frames, 0 glitches). |
-| 7 | 12-14 | `1cfef3c` | **Rail kit v2**: rebuilt to real 1870s 4-4-0 proportions (section 6), thin wheel fenders instead of giant half-discs, smokebox door, cab windows, pipes, arch-bar trucks, rails with head/web/foot, textures at 2×. The demo switched to day light. v1 kept in git history and in `out/`. |
-| 8 | 12-15 | `10ca476` | **Asset library + channels (first form)**: Kullu topi hat, `wardrobe.ts` (plain, himachal), `channels.ts` (plain, himachal, global), `registry.ts`, `catalog.ts`, `sync_skill.sh`, `install_kit.sh`, `00_cast_himachal`, and library docs (README, CHANNELS, ASSET_STANDARD, CATALOG, previews). |
-| 9 | 12-15 | `3f698bd` | **Skill v1 frozen + skill v2 (channel based)**: per-channel folders for 4 channels, each with a `00_cast` preview video. Skill `channels/` pages and `library/` renamed to `global/`. Also `new-channel` / `new-video`, `VIDEO=<channel>/<video>`, the lineup helper, channel checks in the catalogue, and `install_kit.sh --with-v1`. |
-
-### Latest check results (all at `3f698bd`)
-
-| Video (`VIDEO=`) | Hard failures | Warnings |
-|---|---|---|
-| `moneymetershow/00_cast`, `aroundtricity/00_cast`, `widecreators/00_cast`, `fourthalphaprofile/00_cast` | 0 | 0 |
-| `00_cast_sheet`, `00_cast_himachal`, `01_example` | 0 | 0 |
-| `02_ritty_register` | 0 | 75 (80 before the edition; mostly background faces slightly cut at the frame edge) |
-| `03_rail_showcase` | 0 | 18 |
-
-`npm run catalog`: **PASS**: 30 assets, 4 channels, 0 errors, 13 warnings:
-- 7 assets have no preview yet: market, downtown, saloon, workshop, steamship, cash-register, car.
-- 2 main assets are still planned: `env.chandigarh` for aroundtricity, `obj.fighter-jet` for widecreators.
-- 4 channel briefs are drafts.
-
-A fresh install with `install_kit.sh --with-v1` was tested: a new Himachal-area test channel and its first video passed the
-gates and rendered with topis.
-
-### Rendered and measured
-
-**Ritty v1** (`out/02_ritty_register_lite_preview_v1.mp4`, 56.5 s):
-- Motion report: 18 cuts, 23 pops, 0 freezes.
-- Known v1 issues:
-  - The hook wide shot is too far, so the pocketed coin isn't readable.
-  - "The bar was full" looks half empty.
-  - Ritty and Patterson are too small in "money matched" and NCR, and the calendar flip isn't visible.
-  - Timings are estimated (no voice).
-  - Location changes are hard cuts, not dissolves.
-  - The town still looks 1930s.
-  - The dial's bottom numbers are crowded.
-
-**Rail v2** (`out/03_rail_showcase_lite_preview_v2.mp4`): 315 frames, 0 glitches, 5 motion notes (1 small steam pop). The
-train is about 41 m long with 3 coaches, so the last coach runs past the end of the platform, as at a real small station.
-
----
-
-## 5. In progress / waiting on the owner
-
-1. **Channel briefs (asked, no answer yet).** The last question to the owner was: *"What is each channel about, in one line
-   each (topic, language, audience)?"* Instagram is blocked from the cloud sandbox (`getaddrinfo ENOTFOUND www.instagram.com`),
-   so topics are guesses from the names:
-   - **moneymetershow**: money / personal-finance stories (guess). Main cast: gent, tycoon, owner, worker, miss, lady. Sets:
-     market, downtown. Objects: cash-register, car.
-   - **aroundtricity**: local stories from Chandigarh, Mohali and Panchkula (guess; "Tricity" is the usual name for the three
-     cities). Area preset: plain. Main cast: owner, lady, worker, granny, dandy, miss, officer, tyke. Sets: chandigarh
-     (planned), downtown, market. Objects: car.
-   - **widecreators**: topic unknown. Placeholder main kit: dandy, miss, gent, tinker, shopgal, tyke; sets downtown, workshop,
-     rail-station; objects steam-train, car, fighter-jet (planned).
-   - **fourthalphaprofile**: topic unknown. Default main kit: owner, lady, worker, granny, dandy, miss; sets downtown, market;
-     object car.
-
+1. **Channel briefs.** The question asked was *"What is each channel about, in one line each (topic, language, audience)?"*
+   Instagram is blocked from the cloud sandbox, so the topics are guesses from the names (details in B9.4).
    When the owner answers:
    1. Update `shorts/src/channels/<id>/profile.ts` and `BRIEF.md`, and set `status: 'confirmed'`.
    2. Run `npm run catalog`.
    3. Re-render `main/cast.jpg` if the main cast changed.
    4. Run `bash scripts/sync_skill.sh`, then commit.
-2. **Master prompt Step 9 (open since v1).** The owner was asked for ~20 frames (or 3–5 videos) of the channel the Ritty short
-   should look like. None sent yet.
-3. **Repo visibility (asked, no answer).** The repo is **public**, so the paid starter kit's engine and all assets are visible
-   to anyone. If assets will be sold, the repo should be private. Making it private is the owner's decision (GitHub settings).
-   Don't do it unasked.
-4. **Default branch (offered, no answer).** GitHub made `claude/determined-fermi-sv7xkc` the default branch because it was the
-   first push. Creating a `main` branch was offered.
-5. **Himachal channel.** The owner has a Himachal channel but hasn't named it. Create it with
+2. **Master prompt Step 9 (open since Ritty v1).** About 20 frames (or 3–5 videos) of the channel the Ritty short should look
+   like. None sent yet.
+3. **Repo visibility.** The repo is **public**, so the starter kit's engine and every asset are visible to anyone. If assets
+   will be sold, the repo should be private. This is the owner's call (GitHub settings); don't change it unasked.
+4. **Default branch.** GitHub made `claude/determined-fermi-sv7xkc` the default branch because it was the first push. Creating
+   a `main` branch was offered on 12-14.
+5. **Himachal channel name.** The owner has a Himachal channel but hasn't named it. Create it with
    `npm run new-channel -- <handle> --area himachal --name "…" --url <link>`.
+6. **Other channels.** The owner said "I have also many other channels": add each with `npm run new-channel`.
 
----
+## A5. Next steps (suggested order)
 
-## 6. Next steps (suggested order)
-
-1. Fill in the four channel briefs from the owner's answer (section 5.1).
+1. Fill in the four channel briefs from the owner's answer (A4.1).
 2. **Build `env.chandigarh`**, the main set for aroundtricity and the plains preset. It is registered as planned at
    `kits/chandigarh/`: modernist sector blocks, roundabouts, wide tree-lined roads, a market plaza. Follow
    `global/ASSET_STANDARD.md`:
@@ -186,131 +146,41 @@ train is about 41 m long with 3 coaches, so the last coach runs past the end of 
    - `npm run catalog` PASS;
    - `sync_skill.sh`.
 3. **Build `env.himachal`**: hill town with slate-roof wooden houses, terraced fields, deodar trees, a mountain road, a temple
-   and snow peaks (registered as planned at `kits/himachal/`).
-4. **Build `obj.fighter-jet`**, an original design (registered as planned at `objects/vehicles/air/fighter-jet/`): folding gear,
-   afterburner, optional missiles, a cockpit with a pilot. Model it from real dimensions × 0.68, like the train.
-5. Render previews for the 7 assets that have none, so channel pages and the catalogue show them.
+   and snow peaks (registered at `kits/himachal/`).
+4. **Build `obj.fighter-jet`**, an original design (registered at `objects/vehicles/air/fighter-jet/`): folding gear,
+   afterburner, optional missiles, a cockpit with a pilot. Model it from real dimensions × 0.68, like the train, and give it
+   no real liveries or markings.
+5. Render previews for the 7 assets that have none: market, downtown, saloon, workshop, steamship, cash-register, car.
 6. Ritty short v2…v6 once reference frames arrive:
-   1. Measure brightness, shadow area, saturation, contrast, line thickness and character shapes for theirs and ours, in one table.
+   1. Measure theirs and ours (brightness, shadow area, saturation, contrast, line thickness, character shapes) in one table.
    2. Fix the biggest difference, keeping every version.
-   3. Also fix the known v1 issues (section 4), add a voice-over (`src/engine/tools/timeline.py` builds the timeline from a
-      real voice), and use dissolves at location changes.
+   3. Also fix the known v1 issues (B4.8), add a voice-over (`src/engine/tools/timeline.py` builds the timeline from a real
+      voice), and use dissolves at location changes.
 7. First real video per channel: `npm run new-video -- <channel> 01_<story>`, following the skill's channel-first workflow.
 8. Selling preparation:
    - Get the starter-kit author's permission for `kit-derived` assets, or replace them with original ones.
    - Decide repo visibility.
-   - A pack = registry entries + their folders + previews.
+   - Package a pack = registry entries + their folders + previews.
+9. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
----
+## A6. Latest check results (session 1 end)
 
-## 7. Key decisions and why
-
-| # | Decision | Why |
+| Video (`VIDEO=`) | Hard failures | Warnings |
 |---|---|---|
-| D1 | Skill installed **in the project** (`.claude/skills/`), not in `~/.claude/skills` | The owner asked for "this project only". `install_kit.sh --personal` exists for an account-wide install. |
-| D2 | **Work in `shorts/`**; the skill's `code/` is a snapshot made by `scripts/sync_skill.sh` | The skill folder stays complete on its own (portable, installable elsewhere) while day-to-day work happens in a normal project folder. |
-| D3 | **Render in the cloud sandbox, always**, with `scripts/cloud_render.sh` (parallel processes at `--concurrency=1` each, joined with ffmpeg, then a glitch count) | Owner's choice ("cloud sandbox always"). In headless Chromium with SwiftShader, `--concurrency>1` in one process garbles about 1 frame in 5. Measured on frames 0–59: c1 = 0 bad, c2 = 4, c3 = 6, angle c3 = 4, 3 processes × c1 = 0. |
-| D4 | **Lite** light by default | Owner chose "soft" in master prompt Step 4. Full stays available (`REMOTION_LOOK=full`). |
-| D5 | Story = **James Ritty's cash register** | Picked from 5 ideas for the brand fit (CatchMyCash). Fact-checked: Dayton saloon; 1878 steamship propeller counter; patent 4 Nov 1879; sold 1881 to Jacob Eckert; NCR under John H. Patterson from 1884. The unconfirmed "$1,000 sale" claim was left out. Bartender lines are dramatized. |
-| D6 | **Edition 1**: new ids + restyles, and the honest licensing caveat | The owner wanted "my modified version… to avoid the copyright claim" without losing quality. Two old ids were real inventors' surnames, so all ids became generic roles. The owner was told plainly that cosmetic changes don't change licensing, which is why every asset carries `origin: 'original' \| 'kit-derived'`. |
-| D7 | Interior furniture **scaled to 1.4 m characters** (bar 0.72 m, tables 0.58 m, Cashier at scale 0.75) | The 1.15 m bar hid the faces (OCCL failures). |
-| D8 | Rail kit modelled from **real dimensions × 0.68** and checked against a real 1870s 4-4-0 | v1 looked like a toy because the proportions were off: track width +64 %, boiler +35 %, body width +34 %, coach length −32 %. v2 is within ±5 % on every part. |
-| D9 | Rail demo in **day** light, not golden hour | Measured on the train shots: +13–15 % contrast and +20–33 % sharpness, and the owner asked for "crisp" and "clear". |
-| D10 | **Wardrobe styles override `Look` fields once per video** (`applyStyle`); a second, different style throws | Character textures are painted once and cached, so a style must be applied before anything draws, and only one per render. |
-| D11 | Every new hat needs **camera sizes** (`HAT_TOP` / `HAT_W` in `camera/camera.ts`); unknown hats fall back to the tallest | The first Himachal render was black: the missing `topi` entry gave NaN framing. |
-| D12 | **Registry = single source of truth** (`src/engine/library/registry.ts`); `npm run catalog` must PASS | The owner wants everything categorised, reusable and sellable. The catalogue fails on unregistered folders, missing files or exports, and unknown ids. |
-| D13 | Skill **v1 frozen as a separate skill** (`catchmycash-shorts-kit-v1`, "use only when asked"); v2 keeps the main name | The owner asked to keep the complete main skill as version 1. A different name and a "use only when asked" description stop both skills from triggering on the same request. |
-| D14 | Channels hold a **profile that lists MAIN asset ids**, not copies of asset code; everything else is GLOBAL | The owner wants per-channel MAIN kits plus a global pool "not necessarily required". Copying code per channel would split fixes. A channel-only asset lives in `src/channels/<id>/assets/` until a second channel needs it, then moves to the global library. |
-| D15 | Skill `library/` renamed **`global/`**; added a skill-level `channels/` | Matches the owner's mental model: "main" per channel, "global" for the rest. |
-| D16 | Channel ids = **channel handles** (`aroundtricity`…); video ids `VIDEO=<channel>/<NN_name>` | Unambiguous, and they map straight to the Instagram handle and folder. Example videos keep plain ids (`02_ritty_register`). |
-| D17 | Every video's **`stage.ts` imports `./channel` first** (as well as `set.tsx`) | The gates read `stage.ts`, not `set.tsx`, so without this the gates checked plain hats while the render drew topis. |
-| D18 | Scaffolding (`new_channel.ts`, `new_video.ts`, `gates.ts`) written in **Node/TypeScript**, not sed or bash | Works on Mac, Windows and Linux. The owner may install the kit in other accounts and on other machines. |
-| D19 | Channel briefs written as **marked drafts** instead of blocking | Instagram is blocked in the sandbox. The structure works now, and the owner confirms the content later. |
-| D20 | No outward changes without asking (repo visibility, default branch, PRs) | Those are the owner's decisions. Both questions were asked and are still open. |
+| `moneymetershow/00_cast`, `aroundtricity/00_cast`, `widecreators/00_cast`, `fourthalphaprofile/00_cast` | 0 | 0 |
+| `00_cast_sheet`, `00_cast_himachal`, `01_example` | 0 | 0 |
+| `02_ritty_register` | 0 | 75 (80 before the edition; mostly background faces slightly cut at the frame edge) |
+| `03_rail_showcase` | 0 | 18 |
 
----
+`npm run catalog`: **PASS**: 30 assets, 4 channels, 0 errors, 13 warnings:
+- 7 assets have no preview yet;
+- 2 main assets are still planned: `env.chandigarh` (aroundtricity), `obj.fighter-jet` (widecreators);
+- 4 channel briefs are drafts.
 
-## 8. Complete context of the conversation
+The fresh install with `install_kit.sh --with-v1` was tested: a new Himachal-area test channel (`testhills`) and its first video
+passed the gates and rendered with topis. The test copy was only in the scratchpad and was not committed.
 
-### 8.1 The master prompt (pasted by the owner, being followed for the Ritty short)
-
-"VERSION 6 — MASTER PROMPT v2 (premium light)": Claude acts as the owner's animated-shorts producer.
-1. Welcome.
-2. Language: **English**.
-3. Skill installed? (Yes, read SKILL.md, 01_WORKFLOW, 02_STORY_FORMULA, 08_PREMIUM_LIGHT.)
-4. Light: Lite or Full → **Lite ("soft")**.
-5. Story ("anything" → 5 ideas offered → **"the cash register one"**). Fact-check it and check whether someone already made
-   it: no animated Ritty short was found, but TikTok and YouTube couldn't be searched from here.
-6. Script, 45–65 s with the hook formula → owner said **"fime"** (fine).
-7. Plan: reuse the kit, cast, sets, shot list, build steps, time estimate → owner said **"ok"**.
-8. Build v1, run the checks, ask where to render → **"cloud sandbox always"**. Watch the whole preview (contact sheets every ~0.5 s).
-9. **"Don't ask, measure"**: get ~20 reference frames, measure theirs and ours with code in one table, and fix the column
-   that is most off. **← open, waiting for frames.**
-10. Repeat render → measure → fix up to v6. When a problem won't go away, find the cause first.
-
-**Rules (still in force):**
-- short answers;
-- one question at a time;
-- never delete a version;
-- numbers instead of opinions;
-- before/after always from the same moment;
-- the owner is the final judge.
-
-### 8.2 The Ritty script (v1, approved)
-
-The full text with `[shot]` markers is in `shorts/src/videos/02_ritty_register/script.txt`: 15 beats, about 200 words, 56.5 s.
-- **Beats:** hook, bar, short, shrug, ship, engine, idea, work, keys, laugh, matched, name, sold, ncr, ending.
-- **Hook:** "He built a machine just to catch his own bartenders stealing from him."
-- **Ending:** "…where nobody was shrugging anymore."
-- **Cast:**
-  - Ritty = `owner`;
-  - brother John = `fixer`;
-  - bartenders = `dandy` + `barkeep`;
-  - customers = `cowpoke`, `miss` and others;
-  - ship engineer = `worker`;
-  - Jacob Eckert = `gent`;
-  - John Patterson = `tycoon`.
-- **Sources used:** Wikipedia (James Ritty; Cash register), National Inventors Hall of Fame, invent.org, American Heritage,
-  Retail Brew, History-Computer.
-
-### 8.3 Everything the owner asked, in order
-
-1. "check my catchmycash project". The repo was empty, which the owner was told.
-2. "Install this skill for this project only… we can use this repo for this project as well". Done (D1).
-3. "I reconnected GitHub, push it now". Pushed.
-4. The master prompt, then the answers "english", "soft", "anything", "the cash register one", "fime", "ok",
-   "cloud sandbox always". Ritty v1 was built and rendered (section 4).
-5. "Modify a little the existing skill characters and objects so I can use them freely as my modified version… don't affect
-   the quality… push the skill and code so I can reuse them… I will ask for new characters/objects later." Edition 1 (D6).
-6. "Create new objects like a train… it should be really stunning by design." Rail kit v1.
-7. "Why is the train not close to the real one… make it more accurate and crisp… without impacting any other components."
-   Rail kit v2 (D8, D9). The other videos' check results are unchanged.
-8. Area-specific channels:
-   - plain/Chandigarh with the cast as now;
-   - Himachal with the Himachali cap;
-   - one environment per area, to be generated later;
-   - a global channel with new objects like a fighter plane;
-   - everything categorised and reusable in any Claude Code account, possibly sold.
-
-   Result: the library, wardrobe, channels, registry and catalogue (commit `10ca476`).
-9. "Copy the complete skill and keep it as version 1, create version 2 (channel based)… main per channel, the rest global
-   but not necessarily required". The owner gave 4 example channels: instagram.com/moneymetershow, /aroundtricity,
-   /widecreators, /fourthalphaprofile, and has many more. Result: skill v1 frozen and v2 built (commit `3f698bd`).
-10. "Write a HANDOFF.md… update CLAUDE.md with the project information… commit and push both". This file.
-
-### 8.4 Other context
-
-- The owner also has a "CatchMyCash Home Page Redesign" artifact in their claude.ai account. It is unrelated to this repo so far.
-- Assets fall into two groups:
-  - **Original (yours outright):** the saloon kit (saloon, NCR front, workshop, steamship deck + engine room), the
-    Incorruptible Cashier, the rail kit (train + Maple Creek station), the Himachal topi style, and the planned Chandigarh,
-    Himachal and fighter-jet assets.
-  - **Kit-derived (came from a purchased starter kit with no license file):** the 16 characters (restyled), the market,
-    downtown and car. Selling them needs the kit author's permission.
-
----
-
-## 9. How to run things (from `shorts/`)
+## A7. Commands (from `shorts/`)
 
 ```bash
 npm install                                            # once (Node 22 works)
@@ -323,27 +193,29 @@ bash scripts/cloud_render.sh aroundtricity/00_cast out/x_v1.mp4 Preview lite 4  
 python3 src/engine/tools/sheet.py <video.mp4> <outdir> 0.5                         # contact sheets + motion report
 bash scripts/sync_skill.sh                             # copy shorts/ into the skill's code/ and re-run the catalogue
 bash scripts/install_kit.sh <other-project> [--personal] [--with-v1]               # install the kit elsewhere
+npm run studio                                         # live editor (on a computer with a screen)
 ```
 
 Stills (cloud):
 
 ```bash
 VIDEO=<id> npx remotion bundle src/index.ts --out-dir /tmp/b
-npx remotion still /tmp/b Preview out/x.png --frame=30 --browser-executable=/opt/pw-browsers/chromium --gl=swangle
+npx remotion still /tmp/b Preview out/x.png --frame=30 --browser-executable=/opt/pw-browsers/chromium --gl=swangle --timeout=300000
 ```
 
----
+A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundle time: make one bundle per video.
 
-## 10. Gotchas
+## A8. Gotchas
 
-- **`out/` is not pushed.** The renders exist only in the cloud container that made them and are lost when it is reclaimed:
+- **`out/` is not pushed.** These renders exist only in the cloud container that made them and are lost when it is reclaimed:
   - `02_ritty_register_lite_preview_v1.mp4`
-  - `03_rail_showcase_lite_preview_v1.mp4` and `_v2.mp4`
-  - `cast_*.png` and review sheets
+  - `03_rail_showcase_lite_preview_v1.mp4` and `03_rail_showcase_lite_preview_v2.mp4`
+  - `cast_*.png`
+  - review sheets
 
-  Committed contact sheets live in `shorts/*.jpg`, and previews in the skill.
+  The committed contact sheets live in `shorts/*.jpg`, and the previews in the skill.
 - **Never** plain `remotion render --concurrency>1` in the sandbox (D3).
-- `SHOT_START` is in **frames**; `SHOT_REAL` is in **seconds**. Mixing them up made every shot use the same take once.
+- `SHOT_START` is in **frames**; `SHOT_REAL` is in **seconds**. Mixing them up once made every shot use the same take.
 - The FGBLOCK gate misfires on far extras near the camera plane: move the extra or change the camera angle.
 - Characters are 1.4 m tall and stand at y = 0 (FLOOR gate). Furniture must suit that height (D7).
 - A new hat or garment must be drawn in **both** `chars/charparts.ts` and `chars_full/charparts.ts`, and needs camera sizes (D11).
@@ -352,7 +224,626 @@ npx remotion still /tmp/b Preview out/x.png --frame=30 --browser-executable=/opt
 - `tsc` shows existing JSX/R3F typing errors in the engine. Remotion bundles without type-checking, so ignore them.
 - `sync_skill.sh` only adds and overwrites files in `code/`. If you delete or rename a file in `shorts/`, delete it from the
   skill's `code/` too.
-- The cloud environment has a stop hook that asks for untracked files to be committed and pushed (`out/` is ignored, so renders
-  are fine).
-- Instagram (and most non-allowlisted hosts) can't be reached from the sandbox.
-- The repo is **public** (section 5.3).
+- A props box placed inside another solid fails OCCL. That's why the parked train is left out of `SOLIDS` in `03`.
+- Long objects in 9:16 need a 3/4 camera angle: a side-on view of the full 41 m train pushes the camera about 60 m out.
+- The cloud environment has a **stop hook** that asks for untracked files to be committed and pushed (`out/` is ignored, so
+  renders are fine).
+- Instagram (and most hosts that aren't on the allowlist) can't be reached from the sandbox: `getaddrinfo ENOTFOUND`.
+- The repo is **public** (A4.3). Never commit secrets or personal details.
+
+## A9. Key decisions and why (append-only: add D21, D22…)
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | Skill installed **in the project** (`.claude/skills/`), not in `~/.claude/skills` | The owner asked for "this project only". `install_kit.sh --personal` exists for an account-wide install. |
+| D2 | **Work in `shorts/`**; the skill's `code/` is a snapshot made by `scripts/sync_skill.sh` | The skill folder stays complete on its own (portable, installable elsewhere) while day-to-day work happens in a normal project folder. |
+| D3 | **Render in the cloud sandbox, always**, with `scripts/cloud_render.sh` (parallel processes at `--concurrency=1` each, joined with ffmpeg, then a glitch count) | Owner's choice ("cloud sandbox always"). In headless Chromium with SwiftShader, `--concurrency>1` in one process garbles about 1 frame in 5. Measured on frames 0–59: c1 = 0 bad, c2 = 4, c3 = 6, angle c3 = 4, 3 processes × c1 = 0. |
+| D4 | **Lite** light by default | Owner chose "soft" in master prompt Step 4. Full stays available (`REMOTION_LOOK=full`). |
+| D5 | Story = **James Ritty's cash register** | Picked from 5 ideas for the brand fit (CatchMyCash). Fact-checked (B4.1). The unconfirmed "$1,000 sale" claim was left out. Bartender lines are dramatized. |
+| D6 | **Edition 1**: new ids + restyles, and the honest licensing caveat | The owner wanted "my modified version… to avoid the copyright claim" without losing quality. Two old ids were real inventors' surnames (Goldman, Magee), so all ids became generic roles. The owner was told plainly that cosmetic changes don't change licensing, which is why every asset carries `origin: 'original' \| 'kit-derived'`. |
+| D7 | Interior furniture **scaled to 1.4 m characters** (bar 0.72 m, tables 0.58 m, Cashier at scale 0.75) | The 1.15 m bar hid the faces (OCCL failures). |
+| D8 | Rail kit modelled from **real dimensions × 0.68** and checked against a real 1870s 4-4-0 | v1 looked like a toy because the proportions were off (B7.3). v2 is within ±5 % on every part. |
+| D9 | Rail demo in **day** light, not golden hour | Measured on the train shots: +13–15 % contrast and +20–33 % sharpness, and the owner asked for "crisp" and "clear". |
+| D10 | **Wardrobe styles override `Look` fields once per video** (`applyStyle`); a second, different style throws | Character textures are painted once and cached, so a style must be applied before anything draws, and only one per render. |
+| D11 | Every new hat needs **camera sizes** (`HAT_TOP` / `HAT_W` in `camera/camera.ts`); unknown hats fall back to the tallest | The first Himachal render was black: the missing `topi` entry gave NaN framing. |
+| D12 | **Registry = single source of truth** (`src/engine/library/registry.ts`); `npm run catalog` must PASS | The owner wants everything categorised, reusable and sellable. The catalogue fails on unregistered folders, missing files or exports, and unknown ids. |
+| D13 | Skill **v1 frozen as a separate skill** (`catchmycash-shorts-kit-v1`, "use only when asked"); v2 keeps the main name | The owner asked to keep the complete main skill as version 1. A different name and a "use only when asked" description stop both skills from triggering on the same request. |
+| D14 | Channels hold a **profile that lists MAIN asset ids**, not copies of asset code; everything else is GLOBAL | The owner wants per-channel MAIN kits plus a global pool "not necessarily required". Copying code per channel would split fixes. A channel-only asset lives in `src/channels/<id>/assets/` until a second channel needs it, then moves to the global library. |
+| D15 | Skill `library/` renamed **`global/`**; added a skill-level `channels/` | Matches the owner's mental model: "main" per channel, "global" for the rest. |
+| D16 | Channel ids = **channel handles** (`aroundtricity`…); video ids `VIDEO=<channel>/<NN_name>` | Unambiguous, and they map straight to the Instagram handle and folder. Example videos keep plain ids (`02_ritty_register`). |
+| D17 | Every channel video's **`stage.ts` imports `./channel` first** (as well as `set.tsx`) | The gates read `stage.ts`, not `set.tsx`, so without this the gates checked plain hats while the render drew topis. |
+| D18 | Scaffolding (`new_channel.ts`, `new_video.ts`, `gates.ts`) written in **Node/TypeScript**, not sed or bash | Works on Mac, Windows and Linux. The owner may install the kit in other accounts and on other machines. |
+| D19 | Channel briefs written as **marked drafts** instead of blocking | Instagram is blocked in the sandbox. The structure works now, and the owner confirms the content later. |
+| D20 | No outward changes without asking (repo visibility, default branch, PRs) | Those are the owner's decisions. Both questions were asked and are still open. |
+| D21 | **HANDOFF.md is a living document**: Part A rewritten each session, Part B added to, Part C append-only | Asked on 12-15: "make it like that so we can continue writing the history on it after each progress conversation". |
+
+---
+
+# PART B: REFERENCE (detailed facts; add, never delete)
+
+## B1. The owner and the working agreement
+
+- **The owner:** runs several Instagram / YouTube channels, some area-specific (Chandigarh / Tricity plains, Himachal mountains)
+  and some global. Wants a reusable, sellable library of their own animated characters and objects.
+- **Language:** English for everything (chosen in master prompt Step 2). Code, file names and voice-over scripts are in English.
+- **Light:** Lite ("soft"). **Render:** in the cloud sandbox, always.
+- **Rules from the master prompt (still in force):**
+  - short answers;
+  - one question at a time;
+  - never delete a version;
+  - numbers instead of opinions;
+  - before/after always from the same moment;
+  - the owner is the final judge.
+- **Quality expectations, in the owner's words:**
+  - "really stunning by design" (new objects);
+  - "more accurate and crisp… more clear without impacting any other components" (the train);
+  - "small changes so it doesn't affect the quality" (edition).
+- **Honesty points already raised with the owner:**
+  - Cosmetic changes don't change the licensing of the starter kit.
+  - The repo is public.
+  - Cloud rendering is slower than a computer with a GPU.
+  - Topics for the channels are guesses until confirmed.
+- **The owner also has:**
+  - a "CatchMyCash Home Page Redesign" artifact in their claude.ai account (unrelated to this repo so far);
+  - one other GitHub repo, `test`, that is unrelated.
+
+## B2. The master prompt (owner-pasted "VERSION 6 — MASTER PROMPT v2 (premium light)")
+
+Claude acts as the owner's animated-shorts producer and builds the short step by step: story, script, plan, version 1, then up
+to version 6 with one measured improvement at a time. What each step asks, and the owner's answer:
+
+| Step | What it asks for | Owner's answer / where we are |
+|---|---|---|
+| 1 Welcome | Short welcome: "your v1 will be rough, that's the point" | Done |
+| 2 Language | One question: which language | **"english"** |
+| 3 The skill | Is animated-shorts-kit v2 installed? If yes, read SKILL.md, 01_WORKFLOW, 02_STORY_FORMULA, 08_PREMIUM_LIGHT | Already installed and read |
+| 4 The light | ① Lite (soft, clean premium light) or ② Full (city shadows, sun-following face shading, brush outlines, rich sunsets) | **"soft"** = Lite |
+| 5 The story | What is the video about? If no idea, give 5 ideas in the story formula. Fact-check; check if someone already made it | **"anything"** → 5 ideas (B4.2) → **"the cash register one"** |
+| 6 The script | 45–65 s with the hook formula; wait for OK | **"fime"** (= fine) |
+| 7 The plan | Reuse the kit: cast, sets (reused / new), shot list, build steps, time estimate; wait for OK | **"ok"** |
+| 8 Version 1 | Build in code/, run the checks, ask where to render, render the chosen light, watch the whole preview | **"cloud sandbox always"**; v1 rendered |
+| 9 Don't ask, measure | Ask for ~20 frames / 3–5 videos of the target channel. Measure brightness, shadow area, saturation, contrast, line thickness and character shapes for theirs and ours in one table; fix the column most off, using 08_PREMIUM_LIGHT prompts | **OPEN: waiting for frames** |
+| 10 Up to v6 | Render → measure → fix the biggest difference → keep the version. When a problem won't go away, find the cause first | Not started |
+
+## B3. The original starter kit (uploaded 12-14)
+
+- **The upload:** `animated-shorts-kit.zip` (skill "animated-shorts-kit", version 2 with premium light). It held SKILL.md,
+  `references/01..08`, a character library (20 characters described; the code implemented 13), environment docs (grocery
+  store, 1930s downtown, cars, parking meters, props) and the Remotion + Three.js code with `render.command`.
+- **Safety check:** done before installing. No network calls, no hidden instructions, and `render.command` only runs
+  `npm install` and Remotion.
+- **Install:** at `.claude/skills/animated-shorts-kit/` (project only), commit `f0875ff`. The first push failed with 403; it
+  succeeded after the owner reconnected GitHub.
+- **Edition rename:** in edition 1 (`e4c4b13`) the skill was renamed with `git mv` to `catchmycash-shorts-kit`. One skill was
+  kept instead of two competing ones; the original stays in git history.
+- **License:** the kit came with **no license file**, so any asset derived from it is marked `kit-derived` (see B8.3).
+
+## B4. Video `02_ritty_register` ("Ritty's Incorruptible Cashier"), v1
+
+### B4.1 Facts (fact-checked 12-14)
+- James Ritty ran a saloon in Dayton, Ohio, and suspected his bartenders of pocketing money.
+- On an 1878 steamboat trip to Europe he saw a device that counted the propeller's turns. That gave him the idea.
+- He built it with his brother John. The third design worked: a key for each amount, and no cash drawer yet.
+- The patent was granted on **4 November 1879** as "Ritty's Incorruptible Cashier".
+- In **1881** he sold the business to **Jacob Eckert**. In **1884** **John H. Patterson** took control and renamed it the
+  **National Cash Register Company (NCR)**.
+- **Unconfirmed, so left out:** the claim that he sold for $1,000.
+- **Already made?** No animated Ritty short was found, but TikTok and YouTube can't be searched from here, so the owner should check.
+- **Dramatized:** the bartenders' lines and the exact scenes. The facts are unchanged.
+- **Sources:** Wikipedia (James Ritty; Cash register), National Inventors Hall of Fame (invent.org), invent.org blog
+  "Who invented the cash register", American Heritage "The machine that kept them honest", Retail Brew (2022-05-20),
+  History-Computer biography.
+
+### B4.2 The 5 story ideas offered (Step 5)
+1. **The cash register (James Ritty, 1879)**: chosen.
+2. Self-service grocery (Clarence Saunders, 1916).
+3. Sliced bread (Otto Rohwedder, 1928).
+4. The fixed price tag (John Wanamaker, 1860s).
+5. The three-way traffic signal (Garrett Morgan, 1923).
+
+These were not fact-checked, since they weren't chosen. They are possible future stories.
+
+### B4.3 The approved script (`shorts/src/videos/02_ritty_register/script.txt`, 15 beats, about 200 words, 56.47 s)
+
+```
+[hook] He built a machine just to catch his own bartenders stealing from him.
+[bar] James Ritty ran the busiest saloon in Dayton, Ohio.
+[short] Every night, the bar was full. Every night, the money came up short.
+[shrug] His bartenders just shrugged. "Slow night, boss."
+[ship] So Ritty got on a steamship to Europe.
+[engine] And deep in the engine room, he saw it: a little counter, clicking off every single turn of the propeller. Nobody could cheat it.
+[idea] If it can count a propeller, he thought, it can count a dime.
+[work] Back home, he and his brother John got to work. The first machine failed. Then the second. The third one worked.
+[keys] Every sale, a key. Every key, a number, popping up where every customer could see it.
+[laugh] The bartenders laughed. "A clock that watches us? Good luck, boss."
+[matched] That night, the money matched. And the next night. And the next.
+[name] He called it Ritty's Incorruptible Cashier.
+[sold] But a saloon and a factory were too much for one man. In 1881, he sold the whole business.
+[ncr] Three years later, a man named John Patterson renamed it the National Cash Register Company.
+[ending] And Ritty? He went back to his saloon, where nobody was shrugging anymore.
+```
+
+There is no voice yet. `timeline.ts` was generated by `scripts/estimate_timeline.py`:
+- d = 0.085 + 0.031 × letters per word;
+- a pause of 0.22 s after full stops and 0.1 s after commas;
+- "1881" counts as 3 words;
+- about 3.6 words/s overall.
+
+### B4.4 Cast as built (edition ids)
+| Role | Character |
+|---|---|
+| James Ritty | `owner` (12 appearances in stage.ts) |
+| John Ritty (brother, mechanic) | `fixer` |
+| Bartenders | `dandy` + `barkeep` |
+| Saloon customers | `cowpoke`, `miss` and others |
+| Ship engineer | `worker` |
+| Jacob Eckert (buyer) | `gent` |
+| John Patterson (NCR) | `tycoon` |
+
+The approved plan used the kit's old ids: goldman, mechanic, youngman, a new bartender character, rancher, oldman, shopper2,
+man and banker. The plan added one new character (`bartender`). The build also added `mechanic` and `banker`, which the kit's
+docs listed but its code lacked. Edition 1 then renamed all ids (B5.1).
+
+### B4.5 Shot list (SHOT_REAL seconds / SHOT_START frames; from `takes.ts`)
+| Beat | Start (s) | Start (frame) | Camera / action |
+|---|---|---|---|
+| hook | 0.0 | 0 | Wide of the busy bar, fast push onto the bartender as he pockets the coin |
+| bar | 3.53 | 106 | Dusk street: the saloon front, push in on Ritty at the door |
+| short | 6.06 | 182 | The full room, then push to Ritty and the cigar box on "short" |
+| shrug | 9.68 | 290 | One bartender shrugs, arc to the other, who says the line |
+| ship | 12.13 | 364 | Golden hour at sea: wide of the steamship deck, push to Ritty at the rail |
+| engine | 14.15 | 424 | Engine room: Ritty walks in, push onto the counter on "counter", creep on "nobody could cheat it" |
+| idea | 20.56 | 617 | Close on Ritty thinking; the bulb pops on "dime" |
+| work | 23.82 | 715 | The brothers at the work table; the machine fails, smokes, works; pull back on "worked" |
+| keys | 29.70 | 891 | Macro on the Cashier: key, dial, tab; pull back to the customer watching |
+| laugh | 34.19 | 1026 | The bartenders laugh at the machine, push onto "boss" |
+| matched | 37.71 | 1131 | Ritty and the Cashier; the calendar flips each night; push on the third |
+| name | 41.24 | 1237 | Push in on the nameplate |
+| sold | 43.21 | 1296 | Tired Ritty, pan to the buyer as the papers change hands |
+| ncr | 48.35 | 1450 | The big NCR sign, pull back to Patterson in front of it |
+| ending | 52.63 | 1579 | The bartenders stand stiff; travel to Ritty, push on "anymore" |
+
+End: 56.47 s (1,695 frames at 30 fps).
+
+### B4.6 Sets, props, light
+- **Sets:** all from the saloon kit (B6), plus the downtown street with no cars, turned into 1879 Dayton.
+- **1879 sign renames** (`set.tsx` `RENAME`, applied to `UNITS` before the first render):
+
+  | Before | After |
+  |---|---|
+  | RADIO SHOP | TELEGRAPH |
+  | BIJOU | OPERA HOUSE |
+  | GARAGE | LIVERY |
+  | GAS | HORSES |
+  | THE DAILY HERALD | DAYTON DAILY NEWS |
+  | HOTEL ROYAL | PHILLIPS HOUSE |
+  | HOTEL GRAND | BECKEL HOUSE |
+  | RECORDS | PIANOS |
+  | HALE'S | ELDER'S |
+  | DINER | OYSTER BAR |
+  | INSURANCE | FIRE INSURANCE |
+- **Props in `takes.ts`:**
+  - cashier, dial, plate (`[0.6, 0.82, −6.35]`…), cigar;
+  - counter (`[−11.65, 1.12, −13.6]`, the engine-room counter), machine (`[12, 0.95, −11.9]`, the workshop);
+  - ncrsign, saloonsign.
+
+  The Cashier sits at `CASH_P = [0.6, 0.75, −6.5]`, scale 0.75. Wide shots use fov 50–56.
+- **Light** (`look.ts` TOD, by start of shot):
+
+  | From | Light |
+  |---|---|
+  | hook | day |
+  | bar | golden |
+  | short | day |
+  | ship | golden |
+  | engine | day |
+  | ncr | golden |
+  | ending | day |
+- **On screen:** the till comes up short, the engine counter reads 11807 revolutions, the nameplate reads "RITTY'S
+  INCORRUPTIBLE CASHIER", the 25¢ tab pops up, and the calendar shows DAY 1/2/3.
+
+### B4.7 v1 results
+- **Gates:** 0 hard failures; 80 warnings at build, 75 after edition 1.
+- **Render:** `cloud_render.sh`, 1,695 frames, **0 glitch frames**, about 8 min on 4 cores.
+- **Motion report** (`sheet.py`): 18 cuts, 23 pops, 0 freezes.
+- **Files:** `out/02_ritty_register_lite_preview_v1.mp4` (not pushed) and `shorts/v1_contact_sheet.jpg` (pushed).
+
+### B4.8 Known v1 issues (for v2+)
+- **Hook (0–2.5 s):** the wide is too far; the bartenders are tiny and the pocketed coin isn't readable.
+- **"The bar was full" (6–7.5 s):** the room looks half empty.
+- **"Money matched" (37.5–40 s) and NCR (48–50 s):** Ritty and Patterson are too small in frame, and the calendar flip isn't visible.
+- **Timing:** estimated, with no voice-over or music.
+- **Cuts:** location changes are hard cuts; the plan wanted short dissolves.
+- **Era:** the town still looks 1930s (cars removed, shops renamed; no horses in v1).
+- **Dial:** its bottom numbers are crowded.
+- **What reads well:** the engine-room counter, the workshop beats (falls apart / smokes / rings), the 25¢ tab and the nameplate.
+
+## B5. Edition 1 (commit `e4c4b13`): the owner's own restyled version
+
+### B5.1 Character id mapping (kit id → edition id)
+| Kit | Edition |
+|---|---|
+| goldman | owner |
+| woman | lady |
+| man | worker |
+| grandma | granny |
+| youngman | dandy |
+| youngwoman | miss |
+| shopper | shopgal |
+| shopper2 | gent |
+| kid | tyke |
+| magee | tinker |
+| preacher | parson |
+| rancher | cowpoke |
+| cop | officer |
+| bartender | barkeep |
+| mechanic | fixer |
+| banker | tycoon |
+
+That is 13 from the kit's code and 3 added in v1 (bartender, mechanic, banker).
+
+### B5.2 The 16 edition characters (current looks; source `global/characters/CHARACTERS.md`)
+| id | Role | Costume |
+|---|---|---|
+| owner | owner / inventor hero | charcoal fedora, round glasses, mustache, teal suit, apron, mustard tie |
+| lady | townswoman | plum cloche, wavy hair, blue dress with cream dots |
+| worker | strong worker / engineer | brown flat cap, cream shirt, olive overalls, big arms, mustache |
+| granny | grandma | white bun, glasses, teal dress with lace |
+| dandy | young man / bartender | cream boater with teal band, red vest, navy trousers |
+| miss | young woman | auburn bob, mustard dress with cream dots |
+| shopgal | tired shopper | teal cloche, brick-red dress with dots |
+| gent | gentleman / buyer | brown fedora, glasses, navy suit, mustard tie |
+| tyke | kid (scale ~0.64) | red cap, teal shirt, brown shorts |
+| tinker | old inventor | grey fedora, white hair, olive suit, glasses, mustache |
+| parson | stern parson | dark brown fedora, dark brown suit, white collar |
+| cowpoke | rancher | wide tan hat, blue-grey vest, brown trousers, mustache |
+| officer | police / conductor | slate-blue cap and uniform, gold buttons |
+| barkeep | bartender | slick hair, mustache, white shirt, black vest, red bow |
+| fixer | mechanic / brother | blue cap, blue overalls, cream shirt, big arms |
+| tycoon | banker | black fedora, grey suit, red tie, mustache |
+
+- **Shared style:** white ball head `#fdf9f6`, dot eyes, line mouth, thin dark stick limbs, ball hands, dark warm ink
+  `#241726` (heavier on the lower edge).
+- **Expressions (16):** neutral, happy, fake, sad, smirk, worried, surprised, closed, wink, angry, smug, tired, proud, rage,
+  grin, shock.
+- **Actions:** idle, walk, talk, push, point, cross, flex, shrug, slump, bounce, cheer, tired, tiredWalk, wink, lookSide,
+  think, present, proud, eureka, pull, wave.
+- **Head shapes** were changed slightly per character: w/h, jaw, squareness.
+
+### B5.3 Objects and signs changed
+- **Market:**
+  - "MARKET · FRESH · FAIR · FRIENDLY", deep-teal front (green `#28505e`, greenD `#1f3f4a`, sign bg `#24404e`).
+  - The A-frame board "Oklahoma City 1937" became "MAIN STREET · EST. 1921".
+  - Ads rewritten: COFFEE DARK ROAST 20¢ LB, HOT BREAD EVERY MORNING, CASH ONLY / NO CREDIT TODAY, ICE COLD POP 5¢,
+    OATS · BEANS / RICE · SALT, TEA BLACK & GREEN.
+- **Town:** shops that named real businesses became generic: THE DAILY HERALD, CITIZENS BANK, HOTEL GRAND, HOTEL ROYAL, BIJOU
+  (sign + blade), blade HALE'S.
+- **Docs:** `CHARACTERS.md` and `ENVIRONMENTS.md` each got a "Make your own" section.
+- **New:** the `00_cast_sheet` video (4×4 grid; camera `K(R.intro, ['owner','officer','fixer','tycoon'], 'FS', 0, 16, 44, {push: 1.0})`).
+
+## B6. Saloon kit (`kits/saloon/saloon.tsx`, solids `saloonData.ts`), original, built for Ritty v1
+
+- **Exports:**
+  - `useSaloonMats`, `Chair`, `Saloon`, `Workshop` (`WorkS {phase, t}`), `EngineRoom` (turns, bulb), `Ship`;
+  - `Cashier` (`CashP {p, ry, sc, key, k, amt, tab, tabK, ring}`);
+  - `SaloonS {chairs, cigar, cash, cal, coin, bulb, papers}`;
+  - `Front` (with an `ncr` variant).
+- **Saloon interior** (x −4..4, z −10..4):
+  - wood floor, wallpaper, pressed-tin ceiling, green pendant lamps;
+  - back bar with mirror and bottles, "RITTY'S" sign;
+  - long bar, top 0.725 m at z −6.5 (bartenders behind at z −7.3, customers in front at z −5.55);
+  - brass foot rail, round tables at 0.58 m with chairs;
+  - night windows, wall clock, DAYTON plaque, calendar.
+- **Street front** (z 4.12): brick facade, bat-wing doors, lanterns, "RITTY'S SALOON". The **NCR variant** is a stone showroom
+  with a big company sign.
+- **Workshop** (group at `[12, 0, −12]`): pegboard, bench, work table, prototype states (falls apart / smokes / works).
+- **Engine room** (group at `[−12, 0, −12]`): riveted walls, a turning propeller shaft, boiler glow, pipes, gauges, and a
+  **revolution counter** (needle + live digit drums; its texture is redrawn when the count changes).
+- **Steamship deck** (x −11, z 12, rendered instead of the town): deck, rails, deckhouse, funnel with smoke, lifeboat, sea and
+  golden sky.
+- **The Incorruptible Cashier:**
+  - wooden cabinet, 5 brass keys that press;
+  - a big customer dial with a needle;
+  - pop-up tabs (5¢ 10¢ 25¢ 50¢ $1), a bell that rings, a nameplate on the cabinet front.
+- **Solids:** `saloonSolids()` returns boxes `[x0,x1,y0,y1,z0,z1,name]`; the bar is y 0..0.75, the back wall is separate.
+
+## B7. Rail kit (`kits/rail/rail.tsx`, solids `railData.ts`), original
+
+### B7.1 v1 (commit `5ff7168`)
+- **Loco:** a cartoon "American" 4-4-0. Tall flared stack with live smoke that trails behind as it moves; box headlamp with
+  "7" plates; brass bell that swings, domes, bands and whistle; red spoked drivers with live side and main rods (they turn at
+  the right speed and stop with the train); red cowcatcher; cab with gold-lined "7" panels and round windows.
+- **Tender** lettered **CATCHMYCASH**; any number of clerestory coaches with lit arched windows, passenger silhouettes, end
+  platforms with brass rails, and red tail lamps on the last one.
+- **Lettering** can change per video: name, number and station.
+- **Station "Maple Creek":**
+  - two platforms with a scalloped canopy, hanging clock, benches, flowers, gas lamps, luggage cart, milk churns;
+  - a depot with a ticket window and lantern;
+  - a water tower, semaphore signal, telegraph poles, red barn, windmill, about 90 trees, hills, and a painted sky with mountains.
+- **Demo** `03_rail_showcase`: 10.5 s, 315 frames, 0 glitches, golden light.
+- **Known v1 issues:** steam puffs popped in around 5.7–6.0 s, and new shots must keep the camera on the platform side.
+
+### B7.2 v2 (commit `1cfef3c`): "why is the train not close to the real one… more accurate and crisp"
+- **Rebuilt to a real 1870s American 4-4-0 × 0.68:**
+  - drivers r 0.52 at x 2.65 and 4.2;
+  - boiler r 0.42 at y 1.48; smokebox r 0.47;
+  - `RAIL = {y −0.3, z 3.0, ground −0.7, gauge 0.49}`;
+  - `LOCO = {smoke [1.05, 3.12], len 6.2, tender [6.45, 10.45]}`;
+  - `COACH_L 10.2`, `COACH0 10.9`, `COACH_GAP 0.5`, helpers `coachX(i)`, `trainLength(n)`;
+  - the train is about 41 m with 3 coaches.
+- **Bug fixed:** the splashers were giant red half-discs (centred at running-board height). They are now thin curved fenders
+  (`FENDER` / `fenderFace` / `fenderRim`).
+- **Added:**
+  - the smokebox door with its "7" plate, shown with a torus ring at x 0.488 (it was hidden behind a cylinder cap);
+  - cab side windows, steam pipes, reach rod, fire glow;
+  - arch-bar trucks;
+  - rails with head, web and foot, tie plates, and 1.8 m ties every 0.42 m.
+- **Crisper:** textures at 2× (wheel 512 px, coach sides 2048×300 with 14 windows), anisotropy 8. Steam puffs grow from 0.15,
+  so there are no pops.
+- **Station layout constant** `PLAT`: near platform x −22..22, z 4.45..10.5, with the canopy moved to x 12. Canopy posts had
+  blocked shots before.
+- **Kept:** v1 is in git history, `out/03_rail_showcase_lite_preview_v1.mp4`, and the scratchpad backup `rail_v1.tsx`.
+
+### B7.3 Proportions vs a real 4-4-0 (error, v1 → v2)
+| Part | v1 | v2 |
+|---|---|---|
+| Track width (gauge) | +64 % | 0 % |
+| Boiler diameter | +35 % | +1 % |
+| Body width | +34 % | +4 % |
+| Coach length | −32 % | −1 % |
+| Tender length | −28 % | −4 % |
+| Driver spacing | −23 % | −1 % |
+| Driver diameter | +6 % | +1 % |
+| Stack height | +7 % | 0 % |
+
+### B7.4 Demo `03_rail_showcase` (VERSION v2)
+- **Shots** (frames / seconds):
+
+  | Shot | Start (frame / s) | What happens |
+  |---|---|---|
+  | arrive | 0 / 0 | From the platform: the train rolls in behind waving passengers |
+  | wheels | 108 / 3.6 | The red drivers and rods roll into frame and stop, with cylinder steam |
+  | loco | 180 / 6.0 | Low hero shot of the engine, push to the headlamp and stack |
+  | coach | 249 / 8.3 | The conductor calls them aboard, pull back to the whole station |
+- **Stage:**
+  - train: stops at X_STOP −6 by frame 168; arrives from 40 m away; 3 coaches;
+  - door at X_STOP + 11.2;
+  - people: gent (4.6, 0, 0.9), shopgal (13.4, 0, 10.1), tyke (0.4, 0, 5.6), owner (3.6, 0, 7.2);
+  - the wheels shot uses `'pt:-2.6,1.05,3.5,0.95','MCU',0,4,40`.
+- **Props:**
+  - loco `[[-2.9,1.2,3],[3.3,1.6,1]]`;
+  - front `[[-5.7,1.3,3],[0.85,1.3,0.95]]`;
+  - coach;
+  - consist `[[4.25,1.2,3],[10.85,1.5,1]]`.
+- **Light:** `[[0, 'day']]`. Day measured +13–15 % contrast and +20–33 % sharpness vs golden.
+- **v2 results:**
+  - gates: 0 hard failures, 18 warnings;
+  - render: 315 frames, 0 glitch frames;
+  - motion report: 5 notes, including 1 small pop.
+- **Images (committed):** `shorts/rail_showcase_sheet.jpg` (v1), `rail_showcase_sheet_v2.jpg`, `rail_before_after_v1_v2.jpg`.
+
+## B8. Library layer (commit `10ca476`)
+
+### B8.1 Wardrobe (`src/engine/library/wardrobe.ts`)
+- `StyleDef {id, name, region, origin, version, note, looks: Partial<Record<Who|'*', Partial<Look>>>}`.
+- `applyStyle(id)` mutates `LOOKS` once per video and throws if a different second style is applied. `currentStyle()` returns
+  the active style.
+- **`plain`:** no overrides (kit-derived cast).
+- **`himachal`** (original):
+  - everyone wears a **Kullu topi** (hat kind `'topi'`), each character with its own variant;
+  - wool `#cfc8bc` grey / `#ece6da` cream / `#5a5560` / `#3a3a44` charcoal;
+  - bands green `#2f6f4a`, maroon `#8a1f3a`, navy `#2a4a7a`;
+  - diamond patterns: P1 red/yellow/green/cream, P2 yellow/cream/red/blue, P3 green/yellow/pink/cream.
+- **The topi drawing:**
+  - lives in `hatTex()` in both charparts files (lite `celBand`, full `dynBand`), in a branch before `'cap'`;
+  - a round, flat-top wool cap with a woven band and a row of bright diamonds (`hatPat`, 4 colours), ink outline and a top ellipse.
+- **Camera hat sizes:** `HAT_TOP = {fedora 0.34, boater 0.3, cloche 0.33, cap 0.29, topi 0.27}` and
+  `HAT_W = {fedora 1.4, boater 1.32, cloche 1.2, cap 1.15, topi 1.05}`, with `?? 0.34` / `?? 1.4` fallbacks.
+
+### B8.2 Registry (`src/engine/library/registry.ts`)
+- **Asset fields:** `{id, type, category, name, desc, file, exports, tags, region, era, channels, status, origin, version, preview, size?}`.
+- **Id format:** `^(char|style|env|obj)\.[a-z0-9-]+$`.
+- **Status values:** `ready | beta | planned`.
+- **Origin values:** `original | kit-derived`.
+
+### B8.3 The 30 assets
+| Type | Assets |
+|---|---|
+| Characters (16, kit-derived) | `char.owner` … `char.tycoon`; preview `cast_plain.jpg` |
+| Styles (2) | `style.plain` (kit-derived), `style.himachal` (original) |
+| Environments (8) | `env.market`, `env.downtown` (kit-derived); `env.saloon`, `env.workshop`, `env.steamship`, `env.rail-station` v2.0 (original); `env.chandigarh`, `env.himachal` (**planned**, original) |
+| Objects (4) | `obj.steam-train` v2.0, `obj.cash-register` (original); `obj.car` (kit-derived); `obj.fighter-jet` (**planned**, original) |
+
+**Original = the owner's outright:** the saloon kit, the Cashier, the rail kit, the himachal style, and the planned
+Chandigarh, Himachal and fighter-jet assets.
+
+**Kit-derived:** the 16 characters, the market, downtown and car. **Selling them needs the starter-kit author's permission.**
+
+### B8.4 Catalogue and scripts
+- **`scripts/catalog.ts` (`npm run catalog`) fails when:**
+  - an id repeats;
+  - a ready asset's file, export (regex check) or preview is missing;
+  - a folder under `kits/`, `objects/` or `channels/<id>/assets/` that holds code is not registered;
+  - a channel names an unknown asset or style;
+  - a channel folder is missing from `index.ts`;
+  - a channel video doesn't call its own `applyChannel`.
+
+  It writes `global/CATALOG.md`, `channels/INDEX.md` and `channels/<id>/README.md` into the skill. It finds the skill either as
+  `../..` (inside the skill's `code/`) or as `../../.claude/skills/catchmycash-shorts-kit`.
+- **`scripts/sync_skill.sh`:** tars `shorts/` (minus node_modules, out, jpg, mp4) into the skill's `code/`, then runs the catalogue.
+- **`scripts/install_kit.sh <target> [--personal] [--with-v1]`:** copies the skill to `<target>/.claude/skills/` and the code to
+  `<target>/shorts`. `--personal` also installs to `~/.claude/skills`; `--with-v1` also copies the frozen v1 skill.
+
+## B9. Channels, version 2 (commit `3f698bd`)
+
+### B9.1 Profile type (`src/engine/library/channels.ts`)
+- **`ChannelProfile` fields:** `{id, kind: 'channel'|'preset', name, handle, urls, platforms, topic, audience, region, language,
+  area: 'plain'|'himachal'|'global', style, main: {characters, environments, objects}, status: 'draft'|'confirmed', note}`.
+- **Main lists:** hold registry ids; `'*'` means all of that type.
+- **Helpers:**
+  - `applyChannel(id)` applies the style and returns the profile;
+  - `mainCast(id, all)` returns the main characters;
+  - `isMain(id, assetId)` says whether an asset is MAIN or a global extra;
+  - `CHANNELS` = presets + real profiles from `src/channels/index.ts`.
+
+### B9.2 Area presets
+| Preset | For | Wardrobe | Home environments |
+|---|---|---|---|
+| `plain` | Chandigarh / Tricity / plains | `plain` | env.chandigarh (planned), downtown, market |
+| `himachal` | Himachal / mountains | `himachal` (Kullu topi) | env.himachal (planned) |
+| `global` | worldwide | `plain` | all |
+
+### B9.3 Channel folder (`src/channels/<id>/`, made from `_new` by `npm run new-channel`)
+- `profile.ts`, `BRIEF.md`, `assets/{objects,environments,characters}/` (channel-only assets) and `videos/`.
+- **`videos/00_cast`:** the main cast lined up by `library/lineup.ts` `castLineup()` (rows of 4, 1.07 m apart, rows 1 m deep,
+  odd rows shifted, the kid always in front) in front of the market. It reuses `00_cast_sheet`'s set, look, solids and
+  timeline; the camera frames the corners of the line-up.
+- **Video ids:** `VIDEO=<channel>/<NN_name>` resolves to `src/channels/<channel>/videos/<NN_name>`. This is handled by
+  `remotion.config.ts`, `scripts/video_dir.ts`, `scripts/gates.ts` and `render.command`.
+- **`npm run new-video -- <channel> <NN_name>`:** copies `src/videos/_template`, rewrites `'../../'` to `'../../../../'`, and
+  points `channel.ts` at the channel. It refuses to overwrite an existing version.
+
+### B9.4 The 4 channels (all DRAFT; topics guessed from the names)
+| Channel | Link | Area | Topic (guess) | MAIN characters | MAIN sets | MAIN objects |
+|---|---|---|---|---|---|---|
+| moneymetershow ("Money Meter Show") | instagram.com/moneymetershow | global | money / personal-finance stories | gent, tycoon, owner, worker, miss, lady | market, downtown | cash-register, car |
+| aroundtricity ("Around Tricity") | instagram.com/aroundtricity | plain | local stories from Chandigarh, Mohali, Panchkula | owner, lady, worker, granny, dandy, miss, officer, tyke | chandigarh (planned), downtown, market | car |
+| widecreators ("Wide Creators") | instagram.com/widecreators | global | unknown | dandy, miss, gent, tinker, shopgal, tyke | downtown, workshop, rail-station | steam-train, car, fighter-jet (planned) |
+| fourthalphaprofile ("Fourth Alpha") | instagram.com/fourthalphaprofile | global | unknown | owner, lady, worker, granny, dandy, miss | downtown, market | car |
+
+Previews: `.claude/skills/catchmycash-shorts-kit/channels/<id>/main/cast.jpg`, rendered from `VIDEO=<id>/00_cast`, frame 30,
+then resized to 540×960.
+
+### B9.5 Skill v1 vs v2
+| | v1 (`catchmycash-shorts-kit-v1`, frozen) | v2 (`catchmycash-shorts-kit`) |
+|---|---|---|
+| Library folder | `library/` | `global/` + `channels/` |
+| Channels | plain / himachal / global profiles in `channels.ts` | real channel folders + area presets |
+| Workflow | story first | **channel first** (SKILL.md step 0) |
+| Video location | `src/videos/` | `src/channels/<id>/videos/` (examples stay in `src/videos/`) |
+
+## B10. Errors met and how they were fixed (all phases)
+
+| Phase | Problem | Cause → fix |
+|---|---|---|
+| Install | Push 403 | The GitHub app wasn't connected → the owner reconnected GitHub |
+| Ritty v1 | Faces hidden behind the bar (OCCL) | 1.15 m bar vs 1.4 m characters → bar 0.72, tables 0.58, Cashier scale 0.75 |
+| Ritty v1 | Camera inside town buildings (CAMIN) | Interiors too small → engine room and workshop moved to z −12; wide shots at fov 50–56 |
+| Ritty v1 | Customer blocking close-ups (FGBLOCK) | → moved the cowpoke in "keys", removed him from "ending", az −18 for the first keys close-up |
+| Ritty v1 | Nameplate hidden behind the keys | → moved it to the cabinet front; "CENTS" on the dial moved to y 96 |
+| Ritty v1 | About 1 in 5 frames garbled in the first full render | `--concurrency>1` in one SwiftShader Chromium → `cloud_render.sh` (D3) |
+| Ritty v1 | Render script arithmetic broke | It read "56.50" (seconds) instead of the frame count → awk field `$4` |
+| Cast sheet | v1 showed a brick wall | `pt` radius too big; the camera went behind a building → 4×4 grid + character subjects |
+| Any | `tsc` errors | Existing JSX/R3F typing in the engine → ignored (Remotion doesn't type-check) |
+| Rail v1 | Every time used the 'coach' shot | SHOT_START given in seconds → frames (0, 108, 180, 249) |
+| Rail v1 | Smoke too big | → drag physics, smaller puffs |
+| Rail v1/v2 | Steam pops | → puffs grow from 0.15 |
+| Rail v1 | Wheel splashers looked like giant half-discs | Centred at running-board height → thin fenders in v2 |
+| Rail v1 | OCCL failures | Props sit inside the train's solid → the parked train was removed from `SOLIDS` in 03 |
+| Rail v1 | Canopy posts blocked shots | → canopy moved to x 12 (`PLAT`) |
+| Rail v1 | FGBLOCK artefacts | → moved extras; wheels shot at az 0 |
+| Rail v2 | Smokebox door invisible | Hidden behind the ring cylinder's cap → torus ring |
+| Library | Himachal cast rendered black | `HAT_TOP` / `HAT_W` lacked `topi` → NaN framing → added entries + fallbacks (D11) |
+| Channels | Gates checked plain hats on Himachal videos | Gates read `stage.ts`, which didn't import the channel → `import './channel'` in stage.ts (D17) |
+| Channels | Instagram unreadable | Host not on the sandbox allowlist (`ENOTFOUND`) → briefs as drafts (D19) |
+
+## B11. Numbers log (every measurement so far)
+
+| Date | What | Number |
+|---|---|---|
+| 12-14 | Render concurrency test, frames 0–59 (bad frames) | c1 0 · c2 4 · c3 6 · angle c3 4 · 3 processes × c1 0 |
+| 12-14 | Ritty v1 render | 1,695 frames, 0 glitch, about 8 min on 4 cores |
+| 12-14 | Ritty v1 motion report | 18 cuts · 23 pops · 0 freezes |
+| 12-14 | Ritty gates | hard 0; warnings 80 (v1) → 75 (after edition) |
+| 12-14 | Rail v1 render | 315 frames, 0 glitch |
+| 12-14 | Rail v1 → v2 proportion errors | see B7.3 |
+| 12-14 | Day vs golden on train shots | contrast +13–15 %, sharpness +20–33 % |
+| 12-14 | Rail v2 render | 315 frames, 0 glitch; motion 5 notes, 1 pop; gates hard 0, warnings 18 |
+| 12-15 | Catalogue (library) | 30 assets, 0 errors, 7 warnings |
+| 12-15 | Catalogue (channels v2) | 30 assets, 4 channels, 0 errors, 13 warnings |
+| 12-15 | Gates, all 9 videos | hard 0 everywhere; warnings 75 (02), 18 (03), 0 elsewhere |
+
+---
+
+# PART C: SESSION LOG (append-only, oldest first)
+
+## Session 1: 2026-12-14 → 2026-12-15 (one long cloud session, branch `claude/determined-fermi-sv7xkc`, two context compactions)
+
+### C1.1 · 12-14 · "check my catchmycash project"
+- **Found:** the repo was empty (created that day, public, no commits). The only other reachable repo is `test` (inactive).
+  There's also the "CatchMyCash Home Page Redesign" artifact.
+- **Told the owner:** keep secrets and `.env` files out of a public repo; consider making it private.
+- **Offered:** push existing code, scaffold a backend, or review the artifact.
+
+### C1.2 · 12-14 · "Install this skill for this project only… we can use this repo" + "I reconnected GitHub, push it now"
+- **Done:** read and checked the zip, installed it to `.claude/skills/animated-shorts-kit/`, added `.gitignore`, commit `f0875ff`.
+- **Result:** the first push failed with 403; it worked after the reconnect. The branch became the GitHub default.
+- **Asked (no answer):** create a `main` branch? Make the repo private?
+
+### C1.3 · 12-14 · Master prompt pasted → Steps 1–7
+- **Answers:** "english", Lite ("soft"), "anything" → 5 ideas → "the cash register one".
+- **Done:** fact-checked (B4.1), script v1 (B4.3; answer "fime"), plan with cast / sets / shot list / build steps / estimate
+  (answer "ok").
+
+### C1.4 · 12-14 · Step 8: build v1, commit `ceae1f3`
+- **Done:** copied the kit code to `shorts/`, built `02_ritty_register` (15 beats, 56 s), the saloon kit (B6) and the Cashier,
+  and added the 3 characters. Gates: 0 hard failures, 80 warnings. Sent 15 stills.
+- **Asked:** where to render → owner: **"cloud sandbox always"**.
+
+### C1.5 · 12-14 · v1 render, commit `d59f081`
+- **Found:** the first full render garbled about 1 in 5 frames. Measured the cause (B11) and wrote `cloud_render.sh`.
+- **Result:** clean render, 1,695 frames, 0 glitches. Watched the whole video with contact sheets; issues listed in B4.8.
+- **Asked:** Step 9, send ~20 reference frames → **still open**.
+- **Note:** a stop hook asked to commit untracked files, so the script was committed.
+
+### C1.6 · 12-14 · "modify a little the skill characters and objects… my modified version… don't affect quality… push… reuse in other projects", commit `e4c4b13`
+- **Done:** edition 1 (B5): new ids, restyles, signs, the saloon kit in the library, the skill renamed `catchmycash-shorts-kit`,
+  the `00_cast_sheet` video, "make your own" docs. Tested a standalone copy.
+- **Told the owner:** cosmetic changes don't change licensing; the repo is public.
+
+### C1.7 · 12-14 · "create new objects like train… really stunning by design", commit `5ff7168`
+- **Done:** rail kit v1 + `03_rail_showcase` (B7.1). 315 frames, 0 glitches. Sent the video + contact sheet.
+- **Context compaction #1** happened during this step.
+
+### C1.8 · 12-14 · "why is the train not close to the real one… more accurate and crisp… without impacting other components", commit `1cfef3c`
+- **Done:** rail kit v2 (B7.2–B7.4). Before/after from the same 4 moments; day light. Gates for the other videos unchanged.
+- **Asked:** is v2 closer? (No explicit answer; the owner moved on to channels.)
+
+### C1.9 · 12-15 · Area channels (plain / Chandigarh, Himachal topi, global + fighter jet), "everything characterised… reuse in any Claude Code account… sell", commit `10ca476`
+- **Done:** topi hat + camera sizes, `wardrobe.ts`, `channels.ts` (first form), `registry.ts`, `catalog.ts`, `sync_skill.sh`,
+  `install_kit.sh`, `00_cast_himachal`, library docs. Tested a fresh install.
+- **Bug fixed:** black Himachal render (D11).
+- **Context compaction #2** happened during this step.
+- **Asked:** make the repo private? (no answer)
+
+### C1.10 · 12-15 · "Copy the complete skill and keep it as version 1… version 2 channel based… main per channel, the rest global"; channels moneymetershow, aroundtricity, widecreators, fourthalphaprofile; commit `3f698bd`
+- **Done:** froze v1; built v2 (B9): channel folders, presets, `00_cast` previews, `new-channel` / `new-video`, channel-aware
+  gates and renders, skill `channels/` pages, `library/` → `global/`.
+- **Tested:** a fresh install with a test Himachal channel; all 9 videos' gates pass.
+- **Blocked:** Instagram unreachable, so the briefs are drafts.
+- **Asked:** "What is each channel about, in one line each (topic, language, audience)?" → **open**.
+
+### C1.11 · 12-15 · "Write a HANDOFF.md… update CLAUDE.md… commit and push both", commit `95bc16b`
+- **Done:** wrote HANDOFF.md (358 lines) and created CLAUDE.md (there was none before).
+
+### C1.12 · 12-15 · "do we have only 358 lines of context… add more… make it so we can continue writing the history after each progress conversation"
+- **Done:** restructured HANDOFF.md into Part A (current state, rewritten each session), Part B (detailed reference: owner
+  rules, master prompt, starter kit, Ritty facts / script / shots / signs / light, edition mapping, saloon and rail details,
+  library, channels, errors, numbers) and Part C (this append-only log + template).
+- **CLAUDE.md:** added the rule to update HANDOFF.md at the end of every progress conversation.
+- **Open questions carried over:** A4.1–A4.6.
+
+---
+
+### Template for the next entry (copy below the last entry; keep the numbering going: C2.1, C2.2… for session 2)
+
+```markdown
+## Session N: YYYY-MM-DD (branch `…`)
+
+### CN.M · YYYY-MM-DD · "<owner's request, quoted or close paraphrase>"
+- **Done:** <what was built / changed, with file paths>
+- **Result / numbers:** <gates (hard / warnings per video), catalogue result, render frames + glitch count, measurements>
+- **Commits:** `<hash>` <title>
+- **Decisions:** D<n> added to A9 (if any)
+- **Asked the owner / open:** <questions left open, or "none">
+```
