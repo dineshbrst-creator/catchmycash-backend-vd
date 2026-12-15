@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.17 (jet demo v3: crisp, real sky and background).
+> - **Last updated:** 2026-12-15, session 1, entry C1.18 (jet demo v4: natural colours, real crisp grass).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -61,7 +61,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
 | Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
-| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v3 (C1.17: crisp golden sky + lit hill ridges, less background blur), 0 glitches; **waiting for the owner's verdict on v3** |
+| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | Voice-over / music | **None yet**: captions use estimated word timings |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -148,8 +148,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 3. **Owner's verdict on the Himachal kit** (C1.14). Possible follow-ups, only if asked: a winter/snow variant, vehicles
    (taxi, bus, bike), terraced fields and a mountain road with hairpins, a lake or a Mall-road square; move the demo into the
    Himachal channel once it exists.
-4. **Owner's verdict on the fighter jet v3** (C1.17). If still not right: (a) the grass from the air is the softest part left
-   (climb shots, whole-frame sharpness 44–95); (b) more or fewer clouds / a visible sun disc; (c) a sound/music bed; (d) promote
+4. **Owner's verdict on the fighter jet v4** (C1.18). If still not right: (a) the blue zenith is still strong in the fly-by up-shot
+   (rendered (56, 122, 228)) because the grade boosts blue; (b) more or fewer clouds / a visible sun disc; (c) a sound/music bed; (d) promote
    `backdrop.tsx` into an engine sky/hills module if another video wants it. Other follow-ups, only if asked: more liveries (camouflage, display team), engine smoke, a landing (gear down, flare, touchdown smoke), a formation of several jets, and promoting the
    demo's airbase set (`airfield.tsx`) to a registered kit `env.airbase` once a second video needs it (D29).
 5. Render previews for the 7 assets that have none: market, downtown, saloon, workshop, steamship, cash-register, car.
@@ -175,14 +175,14 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `03_rail_showcase` | 0 | 18 |
 | `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
 | `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
-| `widecreators/90_fighter_jet_showcase` (v3) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
+| `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 
 All 12 counts above were re-run after the fighter jet (C1.15), which changed two shared engine files (`camera/camera.ts`,
 `check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8). Re-run again after C1.16 (jet v1.1,
-registry): all 11 older videos unchanged. C1.17 changed only files in the jet video folder (no engine file), so only that
-video was re-checked.
+registry): all 11 older videos unchanged. C1.17 and C1.18 changed only files in the jet video folder (no engine file), so
+only that video was re-checked.
 
-`npm run catalog`: **PASS** (after C1.17): 30 assets, 4 channels, 0 errors, 11 warnings:
+`npm run catalog`: **PASS** (after C1.18): 30 assets, 4 channels, 0 errors, 11 warnings:
 - 7 assets have no preview yet;
 - 4 channel briefs are drafts.
 (No planned MAIN asset left: `obj.fighter-jet` is ready 1.1.)
@@ -281,6 +281,8 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D34 | The take-off is **one continuous flight path** (`flight(f)` in `stage.ts`) shared by every shot from brake release to the climb | Cuts between shots then match in position and speed (the jet never jumps), and wing-tip trails can be built from past poses (`jetAt(f − k·1.4)`). |
 | D36 | Jet demo v3: sky and hills are a **procedural backdrop centred on the camera** (`backdrop.tsx`): an 8192 × 2048 sky dome cut at 108° from the zenith + 3 rings of hill ridges with baked sun light | Owner: "sky and background looks very poor… more crisp and real". Centring on the camera removes the near-hill parallax seen in v2's climb (a hill 50 m away); cutting the sphere spends the texture's pixels above the horizon (19 px/deg vertically vs 9.5 before); baked Lambert light from the rig's sun direction gives backlit and front-lit slopes like a real golden hour. |
 | D37 | Background blur for **this video only**: `set.tsx` sets `LOOK_DOF.cInfScale = 0.15` (engine default 0.47) | The owner asked for a crisp background. `Video.tsx` reads the value every frame and only this video's bundle imports `set.tsx`, so no engine file changes and the other 11 videos keep 0.47. |
+| D38 | Jet demo v4 is **natural daylight** (`TOD [[0, 'day']]`); D32's golden hour is kept in v2/v3 and as the `golden` palette in `backdrop.tsx` | Owner: "sky and cloud should be in natural color". Blue sky, white clouds with blue-grey shade, green hills; the grade saturates blue and green hard (sky input (58, 114, 191) rendered (10, 109, 255)), so the sky and grass inputs are deliberately greyish. |
+| D39 | Per-video look overrides live in the video's `set.tsx`: day haze pushed to near 70 / far 420 m (`LOOK_FOG.day`), and a 0.86/0.85/0.80 multiply on this video's jet paint materials | The engine's street haze (16–120 m) veiled the jet and hangar 20–40 m away; under the blue sky fill the grey jet read lavender. No engine or object file changes; only this bundle imports `set.tsx`. |
 | D35 | The afterburner point light is **always mounted** (intensity 0 when off; `burnLight` 0 on the parked hangar jet) | Adding/removing a light recompiles every toon shader (a stall and a possible pop). 26 is the measured limit before the ignite shot washes orange (90 did). |
 
 ---
@@ -858,6 +860,18 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 - `set.tsx`: `LOOK_DOF.cInfScale = 0.15` (D37).
 - Render `out/fighter_jet_showcase_v3.mp4` (not committed); contact sheet `shorts/fighter_jet_showcase_sheet_v3.jpg`.
 
+### B14.3 Demo v4 (C1.18, after "make the grass more real and crisp too and also sky and cloud should be in natural color")
+- `look.ts`: `TOD [[0, 'day']]` (D38).
+- `backdrop.tsx`: `useBackdrop(tod)` picks a palette (`PAL.golden` = v3 values; `PAL.day`) and the sun direction of that rig
+  (day sunOff [8, 8.2, 7.8], ~36° up). Day sky stops (elevation°: colour) 90 `#6e8cba` · 60 `#7895c0` · 38 `#8aa4c8` ·
+  22 `#a4b9d4` · 11 `#bccbdf` · 4 `#d2dcea` · 0 `#e2e8f0`; clouds white `#ffffff`/`#f6f8fb`, mid `#dfe5ee`, shade `#a7b4c8`;
+  hills far `#7d90b4`, mid `#4a6a5c`, near `#3a6432`; horizon haze `#d9e5f1`.
+- Grass (`airfield.tsx`): `paintGrassV4` detail tile 16 m (1024 px, ≈ 16 mm/px; 700 clumps, 70k blades, clover, daisies and
+  buttercups, bare specks; seamless) × `buildGrassField` vertex colours (4 × 1.5 m grid: 6 m mowing stripes ±12 % along the
+  runway, lush / dry patches 20–120 m, fine ±6 % noise). Anisotropy 16.
+- `set.tsx`: day haze near 70 / far 420 m and the jet paint multiply (D39); background blur 0.15 (D37) unchanged.
+- Render `out/fighter_jet_showcase_v4.mp4` (not committed); contact sheet `shorts/fighter_jet_showcase_sheet_v4.jpg`.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -906,6 +920,9 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | Jet v3 | First procedural clouds: big purple blobs with bright "polka dot" highlights; cirrus looked like speed lines near the zenith | Clouds smaller and flatter, one silhouette + body gradient + soft highlights (no per-puff spots); cirrus fewer, softer, below 39° |
 | Jet v3 | Hill tops were a fence of spikes with vertical stripes | Sharp `1-|sin|` octaves up to f 97 → smooth sines f 2–28; gully stripes f 233 → f 41 at 5 %; tree canopy only on the crest |
 | Jet v3 | A light wedge at the zenith in up-shots | The wide sun glow reached the sphere pole (pinched UVs) → glow squashed ×0.45 vertically |
+| Jet v4 | First day sky and grass came out electric blue and neon lime (zenith (10, 109, 255), grass (99, 150, 26)) | The grade's blue/green boost → greyer inputs (sky `#6e8cba` at the zenith, grass base `#7a8a62`) → zenith (53, 124, 241), grass (126, 146, 72) |
+| Jet v4 | Milky veil on the jet and the buildings in day light | Day haze 16–120 m → 70–420 m for this video (D39) |
+| Jet v4 | The jet read lavender-white from above | Paint multiply 0.86/0.85/0.80 in this video (D39) |
 | Jet v3 | Clouds looked 1.2× too tall | Texture has 19.0 px/deg up vs 22.8 across → clouds drawn ×0.83 vertically |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
@@ -946,6 +963,10 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | 12-15 | Jet demo v3 gates / render | hard 0, warnings 2; 402 frames, 0 glitch; motion 5 planned cuts + the same 1.1 % POP at 5.03 s |
 | 12-15 | Jet v2 → v3, same frames, whole frame (sharpness / contrast / saturation %) | f10 165/28.2/44.9 → 205/32.6/42.7 · f70 436/44.8/41.0 → 409/45.2/40.1 · f175 108/49.2/43.7 → 146/45.8/46.2 · f215 97/47.1/42.9 → 149/45.0/45.4 · f285 156/39.3/51.4 → 220/41.7/54.0 · f330 33/24.7/59.3 → 44/28.7/59.8 · f395 71/27.0/36.2 → 95/30.6/52.9 |
 | 12-15 | Jet v2 → v3, top 40 % of the frame (sky + hills) | f10 6/22.9 → 27/30.4 · f70 539/32.5 → 421/36.5 · f175 175/27.4 → 185/23.1 · f215 155/29.5 → 191/24.7 · f285 1/15.4 → 1/16.0 (clear blue sky) · f330 2/22.5 → 8/27.5 · f395 17/21.6 → 21/28.0 |
+| 12-15 | Jet demo v4 gates / render | hard 0, warnings 2; 402 frames, 0 glitch; motion 5 planned cuts + the same 1.1 % POP at 5.03 s |
+| 12-15 | Jet v3 → v4, grass from the air (bottom 25 % of the frame: sharpness / saturation % / mean RGB) | f330 19 / 85.8 / (140, 139, 20) → 119 / 49.6 / (127, 145, 73) · f395 15 / 84.5 / (141, 140, 22) → 42 / 49.1 / (126, 144, 74) |
+| 12-15 | Jet v3 → v4, sky (top 25 %: saturation % / mean RGB) | f10 43.4 / (208, 137, 118) → 32.3 / (143, 168, 208) · f175 47.2 / (209, 130, 111) → 33.8 / (140, 165, 207) · f330 44.9 / (208, 140, 115) → 27.9 / (151, 172, 208) · f285 (zenith) 76.3 / (42, 59, 180) → 75.4 / (56, 122, 228) |
+| 12-15 | Jet v3 → v4, whole-frame sharpness | f10 205 → 196 · f175 146 → 174 · f215 149 → 183 · f285 220 → 294 · f330 44 → 78 · f395 95 → 114 (up at 5 of 6) |
 | 12-15 | Reading | whole-frame sharpness up at 6 of 7 frames (+24 % to +54 %), down 6 % at f70 (canopy close-up); sky/hills sharpness up at 5 of 7, contrast up at 5 of 7 |
 
 ---
@@ -1087,6 +1108,17 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 - **Commits:** this entry's commit "Jet showcase v3: crisp procedural golden sky + lit hill ridges".
 - **Decisions:** D36, D37.
 - **Asked the owner / open:** does v3's sky and background look real enough? A4.1–A4.6 still open.
+
+### C1.18 · 12-15 · "make the grass more real and crisp too and also sky and cloud should be in natural color"
+- **Done:** jet demo v4 (VERSION v4; v1–v3 kept): natural daylight (D38) with a day palette in `backdrop.tsx` (blue sky, white
+  clouds, green / blue-haze hills); new grass = seamless 16 m detail texture × 6 m mowing stripes and meadow patches in vertex
+  colours; this video's haze pushed back and jet paint neutralised (D39). Three rounds of stills (B10).
+- **Result / numbers:** gates hard 0 / warnings 2; render 402 frames, 0 glitches; 5 planned cuts. Grass from the air: sharpness
+  19 → 119 and 15 → 42, saturation 86 → 50 %, colour yellow (140, 139, 20) → green (127, 145, 73). Sky: peach (208, 137, 118) →
+  blue (143, 168, 208). Whole-frame sharpness up at 5 of 6 frames (B11). Catalogue PASS.
+- **Commits:** this entry's commit "Jet showcase v4: natural daylight sky and clouds, real mown grass".
+- **Decisions:** D38, D39.
+- **Asked the owner / open:** are v4's colours and grass right? A4.1–A4.6 still open.
 
 ---
 

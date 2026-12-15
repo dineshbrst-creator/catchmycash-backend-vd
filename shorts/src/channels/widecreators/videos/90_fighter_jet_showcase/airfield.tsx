@@ -31,7 +31,45 @@ function paintConcrete() {
   g.strokeStyle = 'rgba(70,64,80,.55)'; g.lineWidth = 4; g.strokeRect(2, 2, 508, 508);
   return tex(c, true);
 }
-/** mown grass: two greens in stripes + specks. 1 tile = 20 m */
+/** v4 grass DETAIL (1 tile = 16 m, 1024 px ≈ 16 mm/px), tileable: clumps 0.2-1 m (what still reads from the air), ~70k blades, clover, daisies, bare specks.
+ *  Mowing stripes and the big colour patches come from the vertex colours of GrassField (they multiply this map). */
+function paintGrassV4() {
+  const N = 1024, [c, g] = canvas(N, N), rnd = R(19); g.fillStyle = '#7a8a62'; g.fillRect(0, 0, N, N);
+  const wrap = (x: number, y: number, r: number, draw: (x: number, y: number) => void) => {   // repeat near the edges so the tile is seamless
+    for (const dx of [0, N, -N]) for (const dy of [0, N, -N]) { const X = x + dx, Y = y + dy; if (X > -r && X < N + r && Y > -r && Y < N + r) draw(X, Y); }
+  };
+  const tones = ['92,108,72', '106,120,82', '130,140,96', '76,92,62', '146,148,104', '112,126,84'];
+  for (let i = 0; i < 700; i++) { const x = rnd() * N, y = rnd() * N, r = 14 + rnd() * 56, t = tones[Math.floor(rnd() * tones.length)], a = 0.3 + rnd() * 0.35;
+    wrap(x, y, r, (X, Y) => { const rg = g.createRadialGradient(X, Y, 0, X, Y, r); rg.addColorStop(0, `rgba(${t},${a})`); rg.addColorStop(1, `rgba(${t},0)`); g.fillStyle = rg; g.fillRect(X - r, Y - r, 2 * r, 2 * r); }); }
+  for (let i = 0; i < 70000; i++) {                                         // blades seen from above: short strokes, light tips / dark roots
+    const x = rnd() * N, y = rnd() * N, l = 3 + rnd() * 7, an = rnd() * Math.PI * 2, lt = rnd();
+    const col = lt > 0.55 ? `rgba(${150 + rnd() * 30 | 0},${166 + rnd() * 24 | 0},${120 + rnd() * 24 | 0},${0.35 + rnd() * 0.4})` : `rgba(${56 + rnd() * 18 | 0},${72 + rnd() * 20 | 0},${48 + rnd() * 14 | 0},${0.3 + rnd() * 0.35})`;
+    wrap(x, y, 12, (X, Y) => { g.strokeStyle = col; g.lineWidth = 1 + (rnd() > 0.8 ? 1 : 0); g.beginPath(); g.moveTo(X, Y); g.lineTo(X + Math.cos(an) * l, Y + Math.sin(an) * l); g.stroke(); });
+  }
+  for (let i = 0; i < 60; i++) { const x = rnd() * N, y = rnd() * N; wrap(x, y, 30, (X, Y) => { for (let k = 0; k < 14; k++) { g.fillStyle = 'rgba(70,120,50,.55)'; g.beginPath(); g.arc(X + (rnd() - 0.5) * 40, Y + (rnd() - 0.5) * 40, 2.5 + rnd() * 2, 0, 7); g.fill(); } }); }   // clover
+  for (let i = 0; i < 260; i++) { const x = rnd() * N, y = rnd() * N, yl = rnd() > 0.7; wrap(x, y, 4, (X, Y) => { g.fillStyle = yl ? 'rgba(250,220,80,.85)' : 'rgba(255,255,250,.9)'; g.beginPath(); g.arc(X, Y, 1.6, 0, 7); g.fill(); }); }   // daisies / buttercups
+  for (let i = 0; i < 40; i++) { const x = rnd() * N, y = rnd() * N, r = 4 + rnd() * 10; wrap(x, y, r, (X, Y) => { g.fillStyle = 'rgba(140,120,80,.35)'; g.beginPath(); g.ellipse(X, Y, r, r * 0.6, rnd() * 3, 0, 7); g.fill(); }); }   // bare specks
+  const t = tex(c, true); t.anisotropy = 16; return t;
+}
+/** v4 grass macro: one vertex every 4 m (x) / 1.5 m (z) over the whole field. Colours = 6 m mowing stripes along the runway
+ *  (light / dark by mowing direction), 20-120 m patches of lusher, drier and yellower grass, darker near the field edges. */
+function buildGrassField(x0: number, x1: number, z0: number, z1: number, y: number, tile: number) {
+  const nx = Math.round((x1 - x0) / 4), nz = Math.round((z1 - z0) / 1.5), g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz).rotateX(-Math.PI / 2);
+  const pos = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute, col: number[] = [], cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const r = R(53), waves = Array.from({length: 9}, (_, i) => ({kx: (r() - 0.5) * 0.08 / (1 + i * 0.4), kz: (r() - 0.5) * 0.08 / (1 + i * 0.4), p: r() * 7, a: 1 / (1 + i * 0.5)}));
+  const noise = (x: number, z: number, o: number) => { let s = 0, n = 0; for (const w of waves) { s += w.a * Math.sin(w.kx * x + w.kz * z + w.p + o); n += w.a; } return s / n; };
+  const lush = new THREE.Color('#b4c49e'), dry = new THREE.Color('#dcd4aa'), base = new THREE.Color('#ffffff'), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + cx, z = pos.getZ(i) + cz; uv.setXY(i, x / tile, z / tile);
+    const band = z / 6, f = band - Math.floor(band), stripe = (Math.floor(band) % 2 === 0 ? 1 : -1) * Math.min(1, Math.min(f, 1 - f) * 8);   // soft-edged 6 m stripes
+    const n1 = noise(x, z, 0), n2 = noise(x * 2.3, z * 2.3, 3.1);
+    c.copy(base).lerp(lush, Math.max(0, n1) * 0.35).lerp(dry, Math.max(0, n2 - 0.25) * 0.6);
+    c.multiplyScalar(1 + 0.12 * stripe + 0.06 * noise(x * 5, z * 5, 1.7));
+    col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.translate(cx, y, cz); return g;
+}
+/** v2 mown grass (unused since v4): two greens in stripes + specks. 1 tile = 20 m */
 function paintGrass() {   // v2: 1024 px (≈ 5 cm/px), mower stripes 2.5 m, darker damp patches + tufts, so air-to-ground shots keep detail
   const N = 1024, [c, g] = canvas(N, N), rnd = R(11); g.fillStyle = '#76a248'; g.fillRect(0, 0, N, N);
   g.fillStyle = 'rgba(128,178,84,.55)'; for (let x = 0; x < N; x += 256) g.fillRect(x, 0, 128, N);
@@ -100,7 +138,7 @@ export const useAirfieldMats = () => useMemo(() => {
   const T = (f: () => THREE.Texture, color: string, extra: THREE.MeshToonMaterialParameters = {}) => hasDoc ? toon({map: f(), ...extra}) : toon({color, ...extra});
   const nf = <M extends THREE.Material>(m: M) => { m.fog = false; return m; };
   return {
-    concrete: nf(T(paintConcrete, '#c4c2bb')), grass: nf(T(paintGrass, '#7aa64a')), asphalt: nf(T(() => drawAsphalt('#4e505c'), '#4e505c')),
+    concrete: nf(T(paintConcrete, '#c4c2bb')), grass: nf(T(paintGrassV4, '#6f9a44', {vertexColors: true})), asphalt: nf(T(() => drawAsphalt('#4e505c'), '#4e505c')),
     paint: nf(toon({color: '#f4f2ea'})), yellow: nf(toon({color: '#f2c230'})), number: nf(hasDoc ? toon({map: paintNumber('27'), transparent: true, alphaTest: 0.4}) : toon({color: '#f4f2ea'})),
     fields: nf(toon({vertexColors: true})), hedge: nf(toon({color: '#4f7a3a'})),
     farHill: nf(new THREE.MeshBasicMaterial({vertexColors: true})),
@@ -211,8 +249,8 @@ const Trees: React.FC<{m: AirfieldMats}> = ({m}) => {
 
 export const Airfield: React.FC<{m: AirfieldMats; f: number; tod: Tod; cam: THREE.Vector3; parked?: V3 | null}> = ({m, f, tod, cam, parked}) => {
   const k = tod === 'golden' ? 'golden' : 'day';
-  const bd = useBackdrop();   // v3: crisp golden sky + lit hill ridges (backdrop.tsx); v2's paintDome / hillGeo / haze ring stay below, unused
-  const fields = useMemo(() => buildFields(), []);
+  const bd = useBackdrop(tod);   // v3: crisp golden sky + lit hill ridges (backdrop.tsx); v2's paintDome / hillGeo / haze ring stay below, unused
+  const fields = useMemo(() => buildFields(), []), grassG = useMemo(() => buildGrassField(-730, 360, -130, 112, -0.03, 16), []);
   const A = AF.apron, W = AF.rwy, dashes = useMemo(() => { const o: number[] = []; for (let x = W.thr - 40; x > W.x0 + 20; x -= 36) o.push(x); return o; }, []);
   useMemo(() => { const t = (m.asphalt as THREE.MeshToonMaterial).map; if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } }, [m]);
   return (
@@ -221,7 +259,7 @@ export const Airfield: React.FC<{m: AirfieldMats; f: number; tod: Tod; cam: THRE
       {/* ground: farmland + hedges outside, mown grass on the field, apron + hangar floor, taxiway, runway */}
       <mesh geometry={fields} material={m.fields} receiveShadow />
       <M m={m.hedge} p={[0, -0.7, 0]} s={[2400, 0.2, 2400]} sh={false} />
-      <Flat m={m.grass} x0={-730} x1={360} z0={-130} z1={112} y={-0.03} tile={20} />
+      <mesh geometry={grassG} material={m.grass} receiveShadow />
       <Flat m={m.concrete} x0={A.x0} x1={A.x1} z0={AF.hangar.z0} z1={A.z1} y={0} tile={5} />
       <Flat m={m.asphalt} x0={AF.taxi.x0} x1={AF.taxi.x1} z0={A.z1} z1={W.z0} y={0} tile={6} />
       <Flat m={m.asphalt} x0={W.x0} x1={W.x1} z0={W.z0} z1={W.z1} y={0} tile={6} />

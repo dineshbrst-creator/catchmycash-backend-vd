@@ -4,16 +4,22 @@ import './channel';   // channel profile + wardrobe (keep first)
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../../../engine/look/look';
-import {lookToon as toon, LOOK_DOF} from '../../../../engine/look/look';
+import {lookToon as toon, LOOK_DOF, LOOK_FOG} from '../../../../engine/look/look';
 // v3 (owner: "sky and background… more crisp and real"): background blur for THIS video only, 0.47 -> 0.15 x the solver's cInf.
 // Video.tsx reads LOOK_DOF.cInfScale every frame and only this video imports this file, so other videos keep 0.47.
 LOOK_DOF.cInfScale = 0.15;
+// v4 natural day: the engine's day haze (near 16 / far 120 m, made for streets) put a milky veil on the jet and the hangar 20-40 m away.
+// An airfield is open country: push it back for THIS video only (read per frame by Video.tsx, like LOOK_DOF).
+(LOOK_FOG as any).day = {...(LOOK_FOG as any).day, near: 70, far: 420};
 import {useFighterJetMats, FighterJet, VapourTrail} from '../../../../engine/objects/vehicles/air/fighter-jet/fighterJet';
 import {jetWorld, JET} from '../../../../engine/objects/vehicles/air/fighter-jet/fighterJetData';
 import {useAirfieldMats, Airfield} from './airfield';
 import {HANGAR_JET, jetAt, tipTrail, type Stage} from './stage';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
-export const useSetData = () => ({a: useAirfieldMats(), j: useFighterJetMats({num: '07'}), j2: useFighterJetMats({num: '12'}),
+/** v4 day: under the blue sky fill and high sun the cool grey paint read lavender-white from above. A slight warm, darker
+ *  multiply on the paint materials of THIS video's jets brings it back to a neutral grey (object file untouched). */
+const dayPaint = <T extends Record<string, any>>(m: T) => { if (!m.__day) { for (const k of ['skin', 'top', 'side', 'under']) m[k]?.color?.multiply(new THREE.Color(0.86, 0.85, 0.8)); (m as any).__day = true; } return m; };
+export const useSetData = () => ({a: useAirfieldMats(), j: dayPaint(useFighterJetMats({num: '07'})), j2: dayPaint(useFighterJetMats({num: '12'})),
   dust: useMemo(() => [0.42, 0.26, 0.12].map((o) => toon({color: '#d8c2a6', transparent: true, opacity: o, depthWrite: false})), [])});
 type D = ReturnType<typeof useSetData>;
 type P = {d: D; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};

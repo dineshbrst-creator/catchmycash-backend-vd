@@ -12,29 +12,41 @@ import * as THREE from 'three';
 
 const hasDoc = typeof document !== 'undefined';
 const R = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
-/** golden sun direction of the engine rig (GOLDEN_C2 sunOff [12, 5, 4.5]) */
-const SUN = new THREE.Vector3(12, 5, 4.5).normalize();
 const TH = 0.6 * Math.PI;                       // sky sphere theta length (108 deg)
-const SUN_U = Math.atan2(SUN.z, -SUN.x) / (2 * Math.PI);                 // sphere u of the sun azimuth (x = -cos(2pi u), z = sin(2pi u))
-const SUN_V = Math.acos(SUN.y) / TH;                                     // canvas y fraction of the sun
-export const HORIZON = '#f7c9a0';               // haze colour where sky meets hills
+/** v4 palettes. 'golden' = the v3 look (values unchanged); 'day' = natural colours (owner: "sky and cloud should be in natural
+ *  color"): blue sky paling to the horizon, white clouds with blue-grey shade, green / blue-haze hills, neutral sunlight. */
+type Pal = {sun: [number, number, number]; sky: [number, string][]; glow: [string, string, string]; core: [string, string, string]; cirrus: (ts: number, a: number) => string;
+  lit: [string, string]; mid: [string, string]; shade: [string, string]; hiL: string; puffSh: string; base: string; sideSh: string; hz: string; horizon: string;
+  rings: [string, string][]; sunC: [number, number, number]};
+const PAL: Record<'golden' | 'day', Pal> = {
+  golden: {sun: [12, 5, 4.5], sky: [[0, '#33479e'], [60, '#5a5fb2'], [38, '#9a78b4'], [22, '#dc90a0'], [11, '#f6a67e'], [4, '#ffc58e'], [0, '#ffdcae'], [-4, '#f7c9a0'], [-18, '#eebc9c']],
+    glow: ['rgba(255,226,170,.75)', 'rgba(255,196,140,.32)', 'rgba(255,190,140,0)'], core: ['rgba(255,250,232,1)', 'rgba(255,240,205,.9)', 'rgba(255,220,170,0)'],
+    cirrus: (ts, a) => `rgba(255,${Math.round(196 + 30 * ts)},${Math.round(170 + 30 * ts)},${a * (0.6 + 0.6 * ts)})`,
+    lit: ['#fbd6c2', '#fff3de'], mid: ['#e2b0aa', '#fbcfae'], shade: ['#b096aa', '#d6a49e'], hiL: '255,244,226', puffSh: '150,110,150', base: '140,104,140', sideSh: 'rgba(120,96,140,.18)',
+    hz: '255,214,170', horizon: '#f7c9a0', rings: [['#5e6496', '#7478a6'], ['#405a5e', '#5c6f6c'], ['#34532f', '#55703f']], sunC: [1.0, 0.8, 0.58]},
+  day: {sun: [8, 8.2, 7.8], sky: [[0, '#6e8cba'], [60, '#7895c0'], [38, '#8aa4c8'], [22, '#a4b9d4'], [11, '#bccbdf'], [4, '#d2dcea'], [0, '#e2e8f0'], [-4, '#d8e4ef'], [-18, '#cfdbe8']],
+    glow: ['rgba(255,252,240,.45)', 'rgba(250,250,245,.16)', 'rgba(250,250,245,0)'], core: ['rgba(255,255,250,1)', 'rgba(255,253,240,.85)', 'rgba(255,250,235,0)'],
+    cirrus: (_ts, a) => `rgba(255,255,255,${a * 0.9})`,
+    lit: ['#f6f8fb', '#ffffff'], mid: ['#dfe5ee', '#eef1f5'], shade: ['#a7b4c8', '#b9c3d2'], hiL: '255,255,255', puffSh: '110,126,156', base: '96,110,140', sideSh: 'rgba(90,106,140,.14)',
+    hz: '222,233,244', horizon: '#d9e5f1', rings: [['#7d90b4', '#93a4c2'], ['#4a6a5c', '#5f7c68'], ['#3a6432', '#55803e']], sunC: [1.0, 0.97, 0.9]},
+};
 
 // ---------------- sky
 const elevY = (H: number, e: number) => ((90 - e) / 108) * H;          // canvas y of elevation e (deg)
-function paintSkyV3() {
+function paintSkyV3(P: Pal, SUN: THREE.Vector3) {
+  const SUN_U = Math.atan2(SUN.z, -SUN.x) / (2 * Math.PI), SUN_V = Math.acos(SUN.y) / TH;   // sphere u of the sun azimuth (x = -cos(2pi u), z = sin(2pi u)); canvas y fraction
   const W = 8192, H = 2048, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!, rnd = R(41);
   const sx = SUN_U * W, sy = SUN_V * H, hy = elevY(H, 0);
   // 1. gradient: deep blue zenith -> violet -> rose -> apricot -> bright horizon band -> haze below
   const gr = g.createLinearGradient(0, 0, 0, H);
-  ([[0, '#33479e'], [elevY(H, 60) / H, '#5a5fb2'], [elevY(H, 38) / H, '#9a78b4'], [elevY(H, 22) / H, '#dc90a0'], [elevY(H, 11) / H, '#f6a67e'],
-    [elevY(H, 4) / H, '#ffc58e'], [hy / H, '#ffdcae'], [elevY(H, -4) / H, HORIZON], [1, '#eebc9c']] as [number, string][]).forEach(([k, col]) => gr.addColorStop(k, col));
+  P.sky.forEach(([e, col], i) => gr.addColorStop(i === 0 ? 0 : Math.min(1, elevY(H, e) / H), col));
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
   // 2. sun glow (wraps around u = 0/1): wide warm bloom + tight bright core, both stronger toward the horizon
   for (const ox of [-W, 0, W]) {
     g.save(); g.translate(sx + ox, sy); g.scale(1, 0.45);                 // squashed: the glow hugs the horizon and never reaches the pole
-    let rg = g.createRadialGradient(0, 0, 0, 0, 0, W * 0.22); rg.addColorStop(0, 'rgba(255,226,170,.75)'); rg.addColorStop(0.35, 'rgba(255,196,140,.32)'); rg.addColorStop(1, 'rgba(255,190,140,0)');
+    let rg = g.createRadialGradient(0, 0, 0, 0, 0, W * 0.22); rg.addColorStop(0, P.glow[0]); rg.addColorStop(0.35, P.glow[1]); rg.addColorStop(1, P.glow[2]);
     g.fillStyle = rg; g.fillRect(-W * 0.22, -W * 0.22, W * 0.44, W * 0.44); g.restore();
-    rg = g.createRadialGradient(sx + ox, sy, 0, sx + ox, sy, 120); rg.addColorStop(0, 'rgba(255,250,232,1)'); rg.addColorStop(0.25, 'rgba(255,240,205,.9)'); rg.addColorStop(1, 'rgba(255,220,170,0)');
+    rg = g.createRadialGradient(sx + ox, sy, 0, sx + ox, sy, 120); rg.addColorStop(0, P.core[0]); rg.addColorStop(0.25, P.core[1]); rg.addColorStop(1, P.core[2]);
     g.fillStyle = rg; g.fillRect(sx + ox - 120, sy - 120, 240, 240);
   }
   // azimuth of a canvas x relative to the sun: 1 facing the sun, 0 opposite
@@ -43,7 +55,7 @@ function paintSkyV3() {
   g.save(); g.filter = 'blur(9px)';
   for (let i = 0; i < 34; i++) {
     const e = 17 + rnd() * 22, y = elevY(H, e), x = rnd() * W, len = 400 + rnd() * 1000, th = 6 + rnd() * 12, a = 0.06 + 0.14 * rnd();
-    const ts = toSun(x); g.fillStyle = `rgba(255,${Math.round(196 + 30 * ts)},${Math.round(170 + 30 * ts)},${a * (0.6 + 0.6 * ts)})`;
+    const ts = toSun(x); g.fillStyle = P.cirrus(ts, a);
     for (const ox of [-W, 0, W]) { g.beginPath(); g.ellipse(x + ox, y, len / 2, th, (rnd() - 0.5) * 0.06, 0, 7); g.fill(); }
   }
   g.restore();
@@ -52,7 +64,7 @@ function paintSkyV3() {
   const cloud = (x: number, e: number, s: number) => {
     const w = (220 + rnd() * 380) * s, h = w * (0.22 + 0.14 * rnd()), pad = 30, oc = document.createElement('canvas'); oc.width = Math.ceil(w + 2 * pad); oc.height = Math.ceil(h * 1.5 + 2 * pad);
     const q = oc.getContext('2d')!, by = pad + h * 1.3, ts = toSun(x), d = ((((sx - x) / W) % 1) + 1.5) % 1 - 0.5, dir = d > 0 ? 1 : -1;
-    const lit = mixC('#fbd6c2', '#fff3de', ts), mid = mixC('#e2b0aa', '#fbcfae', ts), shade = mixC('#b096aa', '#d6a49e', ts);
+    const lit = mixC(P.lit[0], P.lit[1], ts), mid = mixC(P.mid[0], P.mid[1], ts), shade = mixC(P.shade[0], P.shade[1], ts);
     const puffs: [number, number, number][] = [], n = 12 + Math.floor(rnd() * 8);
     for (let k = 0; k < n; k++) { const t = 0.04 + 0.92 * rnd(), env = Math.sin(Math.PI * t), r = h * (0.18 + 0.3 * env * (0.6 + 0.6 * rnd())); puffs.push([pad + t * w, by - r * (0.5 + 0.3 * rnd()) - h * 0.55 * env * rnd(), r]); }
     for (let k = 0; k < 10; k++) { const t = 0.15 + 0.7 * rnd(), env = Math.sin(Math.PI * t); puffs.push([pad + t * w, by - h * (0.12 + 0.12 * rnd()), h * (0.14 + 0.1 * env)]); }   // filled base
@@ -60,14 +72,14 @@ function paintSkyV3() {
     q.filter = 'blur(1.4px)'; q.fillStyle = mid; for (const [px, py, r] of puffs) { q.beginPath(); q.arc(px, py, r, 0, 7); q.fill(); }
     q.filter = 'none'; q.globalCompositeOperation = 'source-atop';
     const vg = q.createLinearGradient(0, by - h * 1.2, 0, by); vg.addColorStop(0, lit); vg.addColorStop(0.45, mid); vg.addColorStop(1, shade); q.fillStyle = vg; q.fillRect(0, 0, oc.width, oc.height);
-    const sg = q.createLinearGradient(dir > 0 ? oc.width : 0, 0, dir > 0 ? 0 : oc.width, 0); sg.addColorStop(0, 'rgba(255,236,206,.35)'); sg.addColorStop(1, 'rgba(120,96,140,.18)'); q.fillStyle = sg; q.fillRect(0, 0, oc.width, oc.height);
+    const sg = q.createLinearGradient(dir > 0 ? oc.width : 0, 0, dir > 0 ? 0 : oc.width, 0); sg.addColorStop(0, `rgba(${P.hiL},.35)`); sg.addColorStop(1, P.sideSh); q.fillStyle = sg; q.fillRect(0, 0, oc.width, oc.height);
     for (const [px, py, r] of puffs.filter((p) => p[1] < by - h * 0.3)) {
       const lx = px + dir * r * 0.35, ly = py - r * 0.4, rg = q.createRadialGradient(lx, ly, 0, lx, ly, r * 1.1);
-      rg.addColorStop(0, `rgba(255,244,226,${0.3 + 0.2 * ts})`); rg.addColorStop(0.7, 'rgba(255,230,200,.08)'); rg.addColorStop(1, 'rgba(255,230,200,0)'); q.fillStyle = rg; q.fillRect(lx - r * 1.2, ly - r * 1.2, r * 2.4, r * 2.4);
+      rg.addColorStop(0, `rgba(${P.hiL},${0.3 + 0.2 * ts})`); rg.addColorStop(0.7, `rgba(${P.hiL},.08)`); rg.addColorStop(1, `rgba(${P.hiL},0)`); q.fillStyle = rg; q.fillRect(lx - r * 1.2, ly - r * 1.2, r * 2.4, r * 2.4);
       const sh = q.createRadialGradient(px - dir * r * 0.3, py + r * 0.55, 0, px - dir * r * 0.3, py + r * 0.55, r * 0.8);   // soft shade under each puff = cauliflower relief
-      sh.addColorStop(0, 'rgba(150,110,150,.22)'); sh.addColorStop(1, 'rgba(150,110,150,0)'); q.fillStyle = sh; q.fillRect(px - r * 1.2, py - r * 0.4, r * 2, r * 2);
+      sh.addColorStop(0, `rgba(${P.puffSh},.22)`); sh.addColorStop(1, `rgba(${P.puffSh},0)`); q.fillStyle = sh; q.fillRect(px - r * 1.2, py - r * 0.4, r * 2, r * 2);
     }
-    const bg = q.createLinearGradient(0, by - h * 0.3, 0, by); bg.addColorStop(0, 'rgba(140,104,140,0)'); bg.addColorStop(1, 'rgba(140,104,140,.45)');
+    const bg = q.createLinearGradient(0, by - h * 0.3, 0, by); bg.addColorStop(0, `rgba(${P.base},0)`); bg.addColorStop(1, `rgba(${P.base},.45)`);
     q.fillStyle = bg; q.fillRect(0, by - h * 0.3, oc.width, h * 0.3);
     q.globalCompositeOperation = 'destination-out'; q.fillStyle = '#000'; q.fillRect(0, by, oc.width, oc.height);   // flat base
     const y = elevY(H, e), ky = (H / 108) / (W / 360); for (const ox of [-W, 0, W]) g.drawImage(oc, x + ox - oc.width / 2, y - by * ky, oc.width, oc.height * ky);
@@ -76,19 +88,19 @@ function paintSkyV3() {
   for (let i = 0; i < 70; i++) { const e = 2.5 + Math.pow(rnd(), 1.5) * 14; list.push([rnd() * W, e, 0.25 + (e / 16) * 0.5]); }   // nearer the horizon = farther = smaller
   list.sort((a, b) => a[1] - b[1]).forEach(([x, e, s]) => cloud(x, e, s));   // horizon (far) clouds first, higher (nearer) ones over them
   // 5. thin warm haze over the horizon so the far ridges melt into the sky
-  const hz = g.createLinearGradient(0, elevY(H, 6), 0, elevY(H, -3)); hz.addColorStop(0, 'rgba(255,214,170,0)'); hz.addColorStop(1, 'rgba(255,214,170,.55)');
+  const hz = g.createLinearGradient(0, elevY(H, 6), 0, elevY(H, -3)); hz.addColorStop(0, `rgba(${P.hz},0)`); hz.addColorStop(1, `rgba(${P.hz},.55)`);
   g.fillStyle = hz; g.fillRect(0, elevY(H, 6), W, elevY(H, -3) - elevY(H, 6));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
 }
 
 // ---------------- hills
-type Ring = {r0: number; r1: number; lo: number; hi: number; seed: number; low: string; high: string; haze: number; speck: number; trees: number};
+type Ring = {r0: number; r1: number; lo: number; hi: number; seed: number; haze: number; speck: number; trees: number};
 export const RINGS: Ring[] = [
-  {r0: 338, r1: 392, lo: 18, hi: 58, seed: 3, low: '#5e6496', high: '#7478a6', haze: 0.22, speck: 0.04, trees: 0},
-  {r0: 292, r1: 346, lo: 10, hi: 34, seed: 7, low: '#405a5e', high: '#5c6f6c', haze: 0.16, speck: 0.1, trees: 1.6},
-  {r0: 250, r1: 300, lo: 5, hi: 20, seed: 11, low: '#34532f', high: '#55703f', haze: 0.08, speck: 0.2, trees: 2.2},
+  {r0: 338, r1: 392, lo: 18, hi: 58, seed: 3, haze: 0.22, speck: 0.04, trees: 0},
+  {r0: 292, r1: 346, lo: 10, hi: 34, seed: 7, haze: 0.16, speck: 0.1, trees: 1.6},
+  {r0: 250, r1: 300, lo: 5, hi: 20, seed: 11, haze: 0.08, speck: 0.2, trees: 2.2},
 ];
-function ridgeGeo(G: Ring) {
+function ridgeGeo(G: Ring, ri: number, P: Pal, SUN: THREE.Vector3) {
   const N = 1440, M = 14, rnd = R(G.seed), pos: number[] = [], idx: number[] = [];
   const oct = [2, 3, 4, 6, 9, 13, 19, 28].map((f) => ({f, a: 1 / Math.pow(f, 1.25), p: rnd() * 7}));
   const ridge = (th: number) => { let s = 0, n = 0; for (const o of oct) { s += o.a * Math.sin(o.f * th + o.p); n += o.a; } return s / n; };
@@ -107,7 +119,7 @@ function ridgeGeo(G: Ring) {
   for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
   // bake light: Lambert from the golden sun + sky fill, tree speckle, aerial perspective (more in valleys)
-  const nrm = geo.attributes.normal as THREE.BufferAttribute, col: number[] = [], lo = new THREE.Color(G.low), hi = new THREE.Color(G.high), hz = new THREE.Color(HORIZON), sunC = new THREE.Color(1.0, 0.8, 0.58), c = new THREE.Color(), n = new THREE.Vector3();
+  const nrm = geo.attributes.normal as THREE.BufferAttribute, col: number[] = [], lo = new THREE.Color(P.rings[ri][0]), hi = new THREE.Color(P.rings[ri][1]), hz = new THREE.Color(P.horizon), sunC = new THREE.Color(...P.sunC), c = new THREE.Color(), n = new THREE.Vector3();
   const sr = R(G.seed * 13);
   for (let v = 0; v < nrm.count; v++) {
     n.fromBufferAttribute(nrm, v); n.negate(); if (n.y < 0) n.negate();   // faces wind inward; we want the outward/up normal
@@ -122,12 +134,16 @@ function ridgeGeo(G: Ring) {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return geo;
 }
 
-export const useBackdrop = () => useMemo(() => ({
-  sky: new THREE.MeshBasicMaterial({map: hasDoc ? paintSkyV3() : null, color: hasDoc ? '#ffffff' : '#9a78b4', side: THREE.BackSide, fog: false}),
-  skyGeo: new THREE.SphereGeometry(400, 128, 48, 0, Math.PI * 2, 0, TH),
-  hill: new THREE.MeshBasicMaterial({vertexColors: true, fog: false, side: THREE.DoubleSide}),
-  ridges: RINGS.map(ridgeGeo),
-}), []);
+/** `tod` 'golden' = v3 look, anything else = natural day palette (v4). The sun direction matches the engine rig's sunOff. */
+export const useBackdrop = (tod: string) => useMemo(() => {
+  const P = PAL[tod === 'golden' ? 'golden' : 'day'], SUN = new THREE.Vector3(...P.sun).normalize();
+  return {
+    sky: new THREE.MeshBasicMaterial({map: hasDoc ? paintSkyV3(P, SUN) : null, color: hasDoc ? '#ffffff' : P.sky[3][1], side: THREE.BackSide, fog: false}),
+    skyGeo: new THREE.SphereGeometry(400, 128, 48, 0, Math.PI * 2, 0, TH),
+    hill: new THREE.MeshBasicMaterial({vertexColors: true, fog: false, side: THREE.DoubleSide}),
+    ridges: RINGS.map((g, i) => ridgeGeo(g, i, P, SUN)),
+  };
+}, [tod]);
 
 /** sky + hill rings; `cam` = camera position (both follow it in x/z; the sky also in y) */
 export const Backdrop: React.FC<{b: ReturnType<typeof useBackdrop>; cam: THREE.Vector3}> = ({b, cam}) => (

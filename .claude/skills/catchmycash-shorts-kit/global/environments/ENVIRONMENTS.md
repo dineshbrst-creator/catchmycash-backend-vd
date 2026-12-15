@@ -68,7 +68,7 @@ Full details + real-vs-model table: `code/src/engine/kits/himachal/README.md`.
 - Camera tips: shoot people along the street (az 55–90); valley = `pt:-10,6,18,10` FS az 86 el 3; the terrain is not a solid.
 
 ## 7 · Objects: fighter jet "Kestrel" (`objects/vehicles/air/fighter-jet/fighterJet.tsx`, numbers + solids `fighterJetData.ts`), built for CatchMyCash
-Global object (MAIN in widecreators). Demo: `src/channels/widecreators/videos/90_fighter_jet_showcase` (v3: 13.4 s, golden hour, crisp procedural sky + lit hill ridges in `backdrop.tsx`), with a small original
+Global object (MAIN in widecreators). Demo: `src/channels/widecreators/videos/90_fighter_jet_showcase` (v4: 13.4 s, natural daylight, procedural sky + lit hill ridges in `backdrop.tsx` with day and golden palettes, mown grass with stripes), with a small original
 airbase set inside the video folder (`airfield.tsx`: apron, arched hangar, tower, runway, windsock, farmland, hills). Promote that set
 to `kits/airbase` when a second video needs it. Full props + real-vs-model table: `code/src/engine/objects/vehicles/air/fighter-jet/README.md`.
 - 10.3 × 6.6 × 3.3 m (real 15 × 9.6 × 4.9 m × 0.68); nose to −x; origin = ground under the main wheels.

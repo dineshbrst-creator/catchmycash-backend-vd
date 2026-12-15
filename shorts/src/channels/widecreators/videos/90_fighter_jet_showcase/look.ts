@@ -1,6 +1,6 @@
-// 90 light v2: golden hour (low warm sun, long shadows, peach sky) for the whole demo.
+// 90 light: v4 natural daylight for the whole demo (v2/v3: golden hour).
 import type {Tod} from '../../../../engine/look/look';
-export const TOD: [number, Tod][] = [[0, 'golden']];
+export const TOD: [number, Tod][] = [[0, 'day']];   // v4: natural daylight (owner: "natural color"); v2/v3 were [[0, 'golden']]
 export const INTERIOR = {shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
   lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]};
 /** night mood 0..1 (0 = none) */

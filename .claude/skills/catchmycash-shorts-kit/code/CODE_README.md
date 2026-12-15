@@ -33,7 +33,7 @@ Every real channel has `src/channels/<id>/` (profile.ts = MAIN kit + wardrobe, B
 | `03_rail_showcase` | rail kit demo: 10.5 s, steam train arrives at a countryside station (moving set piece, smoke, steam) |
 | `aroundtricity/90_chandigarh_showcase` | Chandigarh kit demo (channel video, `src/channels/aroundtricity/videos/`): 12 s, sector market plaza, chai cart, arcade, chowk + amaltas avenue |
 | `04_himachal_showcase` | Himachal kit demo (Himachal preset, Kullu topi cast): 12 s, hill bazaar, momo stall, river + footbridge, pagoda temple, snow peaks |
-| `widecreators/90_fighter_jet_showcase` | fighter jet demo (channel video), v3: 13.4 s golden hour (sky + hills in `backdrop.tsx`, background blur 0.15 for this video), pilot waves, canopy closes, afterburner light-up, one continuous take-off roll, low fly-by, banked climb with vapour trails; its small airbase set is `airfield.tsx` in the video folder |
+| `widecreators/90_fighter_jet_showcase` | fighter jet demo (channel video), v4: 13.4 s natural daylight (sky + hills in `backdrop.tsx`; grass, blur, haze and paint tuned in this folder only), pilot waves, canopy closes, afterburner light-up, one continuous take-off roll, low fly-by, banked climb with vapour trails; its small airbase set is `airfield.tsx` in the video folder |
 No voice yet? `scripts/estimate_timeline.py script.txt timeline.ts` estimates word timings from a [shot]-marked script (~3.6 words/s).
 
 ## Make your own video
