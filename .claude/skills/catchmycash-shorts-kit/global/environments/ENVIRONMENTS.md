@@ -43,6 +43,19 @@ Demo: `src/videos/03_rail_showcase` (10.5 s; v1 golden hour, v2 day = crisper). 
 - Camera tips: the parked train is not in `SOLIDS` (props sit inside it); frame it with `prop:` boxes at its stop position; keep the camera
   on the platform side (z > 4.5); long trains need a 3/4 angle in 9:16 (a side-on full train pushes the camera 60 m out).
 
+## 5 · Chandigarh kit — sector market, chowk + amaltas avenue (`kits/chandigarh/chandigarh.tsx`, solids `chandigarhData.ts`) — built for CatchMyCash
+MAIN kit of `aroundtricity` (plains). Demo: `src/channels/aroundtricity/videos/90_chandigarh_showcase` (12 s). Rendered **instead of** the town
+(own sky with Shivalik ridges, grass, trees). Full details + real-vs-model table: `code/src/engine/kits/chandigarh/README.md`.
+- **Market row** (`CHD`, `SHOPS`): 10 "SCO" bays × 5.92 m, three storeys of board-form concrete; upper floors in 3 styles (brise-soleil grid,
+  brick jali, painted with chhajjas + AC); arcade on piers (z −1.05) with turning ceiling fans and kota floor; lit shop interiors by kind;
+  invented shop signboards (MOTI SWEETS, CITY BOOK DEPOT, … `SHOPS`); roof tanks, mumties, a dish.
+- **Plaza** (people at y 0, x −32..34, z −3.4..9): fountain with jets, chai cart + striped umbrella + steaming kettle, planters with marigolds,
+  benches, lamps, bollards, bins, green `SECTOR nn` sign (`useChandigarhMats({sector})`), black-yellow kerbs.
+- **Streets**: market road z 9.15..15.15 (y −0.14, zebra at x ≈ 3), far footpath + hedge with bougainvillea; chowk at (46, 12.15) island r 5 with
+  marigold rings + original fin sculpture with a brass sun disc; amaltas avenue x 43..49; gulmohar verges; jacaranda park west; brick houses.
+- `<ChdTree m p kind='amaltas'|'gulmohar'|'jacaranda'|'neem' s v f />` reusable flowering trees (merged geometry, slight sway).
+- Camera tips: walk people between piers in the arcade (else OCCL); establishing from z ≈ 25, el ≈ 6; chowk people at r 2.5–3.3 on the island.
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

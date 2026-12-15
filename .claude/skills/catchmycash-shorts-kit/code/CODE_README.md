@@ -31,6 +31,7 @@ Every real channel has `src/channels/<id>/` (profile.ts = MAIN kit + wardrobe, B
 | `01_example` | tiny 5 s test |
 | `02_ritty_register` | full worked example: 56 s, 15 beats, 6 sets, every engine feature (script.txt, estimated timeline, staging, takes) |
 | `03_rail_showcase` | rail kit demo: 10.5 s, steam train arrives at a countryside station (moving set piece, smoke, steam) |
+| `aroundtricity/90_chandigarh_showcase` | Chandigarh kit demo (channel video, `src/channels/aroundtricity/videos/`): 12 s, sector market plaza, chai cart, arcade, chowk + amaltas avenue |
 No voice yet? `scripts/estimate_timeline.py script.txt timeline.ts` estimates word timings from a [shot]-marked script (~3.6 words/s).
 
 ## Make your own video
@@ -46,6 +47,7 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/kits/grocery/store.tsx | market interior + shop front + shopping cart + extras |
 | src/engine/kits/saloon/* | saloon + street/NCR fronts, workshop, steamship engine room + deck, the Cashier prop; saloonData.ts = checker solids |
 | src/engine/kits/rail/* | steam locomotive, tender, coaches, smoke/steam, track, countryside station + scenery; railData.ts = checker solids |
+| src/engine/kits/chandigarh/* | Chandigarh sector market (SCO row, arcade, shops), plaza, chai cart, road, chowk, amaltas/gulmohar/jacaranda trees, Shivalik sky; chandigarhData.ts = checker solids; README.md = layout + real-vs-model |
 | src/engine/kits/downtown/* | 1930s street block (28 shops), cars, parking meters, street clock |
 | src/engine/library/registry.ts | every asset with id/type/category/status/origin/channels (single source of truth; `npm run catalog`) |
 | src/engine/library/wardrobe.ts | channel clothing styles (plain, himachal topi); `applyStyle(id)` |

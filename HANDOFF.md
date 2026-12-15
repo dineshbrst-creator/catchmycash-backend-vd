@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, end of session 1, entry C1.12.
+> - **Last updated:** 2026-12-15, session 1, entry C1.13 (Chandigarh kit built).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -59,7 +59,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Edition 1 (own restyled cast + signs) | **Done** |
 | Himachal wardrobe (Kullu topi) | **Done** |
 | Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
-| `env.chandigarh`, `env.himachal`, `obj.fighter-jet` | **Planned** (registered, not built) |
+| Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
+| `env.himachal`, `obj.fighter-jet` | **Planned** (registered, not built) |
 | Voice-over / music | **None yet**: captions use estimated word timings |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -78,7 +79,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 │   │   ├── channels/<id>/main/cast.jpg  main-cast preview in the channel's wardrobe (540×960)
 │   │   ├── global/                   GLOBAL library: CATALOG.md (generated), CHANNELS.md, ASSET_STANDARD.md, README.md,
 │   │   │                             characters/ (CHARACTERS.md, characters.json, cast_sheet.png),
-│   │   │                             environments/ENVIRONMENTS.md, previews/ (cast_plain, cast_himachal, obj_steam-train, env_rail-station)
+│   │   │                             environments/ENVIRONMENTS.md, previews/ (cast_plain, cast_himachal, obj_steam-train, env_rail-station, env_chandigarh)
 │   │   ├── references/01..08_*.md    workflow, story formula, camera grammar, shapes, agent team, checks, basic + premium light
 │   │   └── code/                     SNAPSHOT of shorts/ (made by scripts/sync_skill.sh; never edit by hand)
 │   └── catchmycash-shorts-kit-v1/    SKILL v1, FROZEN (VERSION file says so; uses library/ instead of global/); never edit
@@ -99,6 +100,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     │   ├── kits/downtown/            street block (28 shops), cars, meters, street clock
     │   ├── kits/saloon/              saloon, street + NCR front, workshop, steamship deck, engine room, Cashier prop
     │   ├── kits/rail/                steam train, tender, coaches, smoke/steam, track, Maple Creek station
+    │   ├── kits/chandigarh/          sector market (SCO row, arcade, shops), plaza, chai cart, road, chowk, avenue trees, Shivalik sky
     │   ├── objects/                  new standalone objects: <group>/<subgroup>/<name>/ (empty so far)
     │   ├── library/                  registry.ts, wardrobe.ts, channels.ts, lineup.ts
     │   ├── look/                     light, sky, grade, procedural canvas textures (draw.ts)
@@ -107,6 +109,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     │   ├── README.md, index.ts       index.ts lists the profiles (new_channel.ts edits it between markers)
     │   ├── _new/                     template for a new channel (profile, BRIEF, assets/, videos/00_cast)
     │   └── <id>/                     profile.ts, BRIEF.md, assets/{objects,environments,characters}/, videos/00_cast/
+    │                                 (aroundtricity also has videos/90_chandigarh_showcase, the Chandigarh kit demo)
     ├── src/videos/                   global example videos: _template, 00_cast_sheet, 00_cast_himachal, 01_example,
     │                                 02_ritty_register, 03_rail_showcase
     ├── v1_contact_sheet.jpg          Ritty v1 contact sheet (committed)
@@ -136,15 +139,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 ## A5. Next steps (suggested order)
 
 1. Fill in the four channel briefs from the owner's answer (A4.1).
-2. **Build `env.chandigarh`**, the main set for aroundtricity and the plains preset. It is registered as planned at
-   `kits/chandigarh/`: modernist sector blocks, roundabouts, wide tree-lined roads, a market plaza. Follow
-   `global/ASSET_STANDARD.md`:
-   - a showcase video;
-   - gates with 0 hard failures;
-   - a cloud render with 0 glitches;
-   - a preview image;
-   - `npm run catalog` PASS;
-   - `sync_skill.sh`.
+2. **Owner's verdict on the Chandigarh kit** (C1.13). Likely follow-ups, only if asked: a golden-hour version of the demo,
+   moving traffic (original auto-rickshaw, scooter, car objects), more sector pieces (a lake promenade, a garden, a
+   residential street), and a first real aroundtricity story on this set.
 3. **Build `env.himachal`**: hill town with slate-roof wooden houses, terraced fields, deodar trees, a mountain road, a temple
    and snow peaks (registered at `kits/himachal/`).
 4. **Build `obj.fighter-jet`**, an original design (registered at `objects/vehicles/air/fighter-jet/`): folding gear,
@@ -163,7 +160,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Package a pack = registry entries + their folders + previews.
 9. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
-## A6. Latest check results (session 1 end)
+## A6. Latest check results (session 1, after C1.13)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
 |---|---|---|
@@ -171,10 +168,13 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `00_cast_sheet`, `00_cast_himachal`, `01_example` | 0 | 0 |
 | `02_ritty_register` | 0 | 75 (80 before the edition; mostly background faces slightly cut at the frame edge) |
 | `03_rail_showcase` | 0 | 18 |
+| `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
 
-`npm run catalog`: **PASS**: 30 assets, 4 channels, 0 errors, 13 warnings:
+All 10 counts above were re-run after the Chandigarh kit: the 9 older videos are unchanged (75, 18, 0 × 7).
+
+`npm run catalog`: **PASS**: 30 assets, 4 channels, 0 errors, 12 warnings:
 - 7 assets have no preview yet;
-- 2 main assets are still planned: `env.chandigarh` (aroundtricity), `obj.fighter-jet` (widecreators);
+- 1 main asset is still planned: `obj.fighter-jet` (widecreators);
 - 4 channel briefs are drafts.
 
 The fresh install with `install_kit.sh --with-v1` was tested: a new Himachal-area test channel (`testhills`) and its first video
@@ -256,6 +256,9 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D19 | Channel briefs written as **marked drafts** instead of blocking | Instagram is blocked in the sandbox. The structure works now, and the owner confirms the content later. |
 | D20 | No outward changes without asking (repo visibility, default branch, PRs) | Those are the owner's decisions. Both questions were asked and are still open. |
 | D21 | **HANDOFF.md is a living document**: Part A rewritten each session, Part B added to, Part C append-only | Asked on 12-15: "make it like that so we can continue writing the history on it after each progress conversation". |
+| D22 | Chandigarh kit = **the style of the planned city, not copies**: invented shop names, an original chowk sculpture, no real buildings or monuments, Latin text only | Owner rule "original designs only"; real landmarks and brands would be claims risks when selling. The sandbox has no Gurmukhi/Devanagari font. |
+| D23 | Kit demos for a channel's MAIN kit live **in that channel** as `90_<kit>_showcase` (`aroundtricity/90_chandigarh_showcase`) | The demo uses the channel's wardrobe and shows up on the channel page; 90+ keeps 01, 02… free for real stories. |
+| D24 | Kit textures are sized in **metres** (`UB` planar-UV boxes, `TP` tiled planes) | The first build stretched one jali tile over a 4.7 m bay (bricks ~1 m long). Brick = 0.23 m × 0.68 now. |
 
 ---
 
@@ -722,6 +725,28 @@ then resized to 540×960.
 | Workflow | story first | **channel first** (SKILL.md step 0) |
 | Video location | `src/videos/` | `src/channels/<id>/videos/` (examples stay in `src/videos/`) |
 
+## B12. Chandigarh kit (`kits/chandigarh/`), original, v1.0 (C1.13)
+
+Full doc: `shorts/src/engine/kits/chandigarh/README.md` (layout, real-vs-model table, camera tips, measurements).
+- **Files:** `chandigarh.tsx` (`CHD`, `SHOPS`, `useChandigarhMats({sector})`, `<Chandigarh m f tod />`, `<ChdTree />`,
+  exported `treeGeo` for measuring), `chandigarhData.ts` (`chandigarhSolids()`), `README.md`.
+- **Market row:** 10 SCO bays × 5.92 m (x −29.6..29.6), back z −12.5, glass z −3.4, piers z −1.05, upper facade z −1.0, roof 8.5,
+  parapet 9.2. Upper styles per bay `[0,2,1,0,2,0,1,2,0,1]` (brise-soleil / painted + chhajja / jali). Shutters half down on bays 3
+  and 8. Fans turn at 0.45 rad/frame.
+- **Shops (invented):** MOTI SWEETS, CITY BOOK DEPOT, NEW STYLE TAILORS, SUNRISE CHEMIST, CHAI & MORE, GOLDEN JEWELLERS, MOBILE ZONE,
+  FRESH BAKERS, TRICITY OPTICALS, JUICE CORNER; plates "SCO 41…50".
+- **Plaza:** x −32..34, z −3.4..9 (top y 0); fountain (−12, 4.6); chai cart (9, 3.6) with kettle (scale 0.8) and steam;
+  planters x ±22.5; sector sign "SECTOR 17" at (31.4, 7.6); lamps x −27, −15.5, 16.5, 28.
+- **Streets:** road z 9.15..15.15 at y −0.14; zebra at x 3.2; far footpath to z 17.5; hedge + bougainvillea at z 19;
+  chowk (46, 12.15) island r 5, marigold rings r 3.95 and 4.35, sculpture solid ±1.7 m; avenue x 43..49 with amaltas every 9 m;
+  direction sign "SECTOR 22 > / < SECTOR 16 / ^ LAKE ROAD".
+- **Trees at scale 1 (measured with `treeGeo`):** amaltas top 7.5 m, gulmohar 4.65 m (crown 7.5–8 m), jacaranda 6.5 m, neem 7.8 m.
+- **Demo** `aroundtricity/90_chandigarh_showcase` (VERSION v2, 12 s, 360 frames, no narration): `plaza` 0 s (wide from across
+  the road → lady + tyke walk), `chai` 3.2 s (worker as chaiwala, owner, dandy; push to the kettle), `arcade` 6.2 s (miss + granny
+  walk between piers, az −35), `chowk` 9.0 s (officer on the island az 26 → pull back down the amaltas avenue az 14).
+- **Renders (out/, not committed):** `90_chandigarh_showcase_lite_preview_v1.mp4` (camera passed through the sculpture at ~10 s),
+  `…_v2.mp4` (fixed). Preview: `global/previews/env_chandigarh.jpg` (the frame-0 wide).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -746,6 +771,13 @@ then resized to 540×960.
 | Library | Himachal cast rendered black | `HAT_TOP` / `HAT_W` lacked `topi` → NaN framing → added entries + fallbacks (D11) |
 | Channels | Gates checked plain hats on Himachal videos | Gates read `stage.ts`, which didn't import the channel → `import './channel'` in stage.ts (D17) |
 | Channels | Instagram unreadable | Host not on the sandbox allowlist (`ENOTFOUND`) → briefs as drafts (D19) |
+| Chandigarh | LOGIC + OCCL: chaiwala inside the cart | → stands at (7.4, 4.3), beside the stove end |
+| Chandigarh | OCCL: walker's face behind an arcade pier; then behind the other walker | → walk between piers (x −7.2 → −10), camera az −35 from the side they walk to; leader on the far line |
+| Chandigarh | OCCL on `prop:market` (centre inside the building) | → prop box on the facade plane (z −0.4) |
+| Chandigarh | Jali bricks ~1 m long; gaps looked cream | One tile per bay → `TP` planes tiled in metres (0.7 m); dark gaps painted instead of alpha (D24) |
+| Chandigarh | Establishing frame half grass | Camera across the road → tighter prop box, el 6, hedge + bougainvillea as a foreground layer |
+| Chandigarh | Huge steam blobs / marigold "pillows" in close-ups | Steam 0.025→0.13 m, kettle 0.8×; marigolds 0.14 m, 230 of them |
+| Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -762,6 +794,10 @@ then resized to 540×960.
 | 12-15 | Catalogue (library) | 30 assets, 0 errors, 7 warnings |
 | 12-15 | Catalogue (channels v2) | 30 assets, 4 channels, 0 errors, 13 warnings |
 | 12-15 | Gates, all 9 videos | hard 0 everywhere; warnings 75 (02), 18 (03), 0 elsewhere |
+| 12-15 | Chandigarh demo gates (first run → final) | hard 373 → 43 → 0; warnings 10 → 0 |
+| 12-15 | Chandigarh demo renders | v1 and v2: 360 frames, 0 glitch each, ~1 m 42 s on 4 processes; v2 motion: 3 notes = 3 planned cuts, no POP |
+| 12-15 | Chandigarh sharpness (Laplacian var) / contrast (luma std) | establishing 452 / 45.3 · chai 474 / 53.7 · avenue end 192 / 40.9 |
+| 12-15 | Catalogue after Chandigarh | 30 assets, 4 channels, 0 errors, 12 warnings; all 10 videos' gates unchanged |
 
 ---
 
@@ -832,6 +868,19 @@ then resized to 540×960.
   library, channels, errors, numbers) and Part C (this append-only log + template).
 - **CLAUDE.md:** added the rule to update HANDOFF.md at the end of every progress conversation.
 - **Open questions carried over:** A4.1–A4.6.
+
+### C1.13 · 12-15 · "build the Chandigarh environment for aroundtricity"
+- **Done:** `shorts/src/engine/kits/chandigarh/` (`chandigarh.tsx`, `chandigarhData.ts`, `README.md`; B12): SCO market row with
+  arcade, signboards, lit shops, roof clutter; plaza with fountain, chai cart, planters, benches, lamps, sector sign; market road
+  with zebra; chowk with sculpture and marigolds; amaltas avenue, gulmohar verges, jacaranda park, neem, brick houses; painted sky
+  with Shivalik ridges. Demo video `aroundtricity/90_chandigarh_showcase` (4 shots, 12 s). `env.chandigarh` in the registry:
+  planned → ready 1.0 with exports and preview. ENVIRONMENTS.md section 5, CODE_README, CLAUDE.md open items.
+- **Result / numbers:** demo gates hard 0 / warnings 0; renders v1 + v2 360 frames, 0 glitches; v2 motion report = 3 planned cuts;
+  catalogue PASS (30 assets, 0 errors, 12 warnings); the other 9 videos' gates unchanged (75, 18, 0 × 7). Real-vs-model table in the
+  kit README (building, road, chowk within range; kettle +24 %, tank +20 %, gulmohar −15 % on purpose).
+- **Commits:** see `git log` (this entry's commit: "Chandigarh kit v1.0 for aroundtricity").
+- **Decisions:** D22, D23, D24.
+- **Asked the owner / open:** is the Chandigarh look right (v2 video + stills sent)? A4.1–A4.6 still open.
 
 ---
 
