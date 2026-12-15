@@ -75,9 +75,9 @@ const objects: Asset[] = [
     file: 'kits/downtown/street.tsx', exports: ['Car'], tags: ['vehicle', 'animated'], region: 'any', era: '1930s', channels: ['global'],
     status: 'ready', origin: 'kit-derived', version: '1.0', preview: null},
   {id: 'obj.fighter-jet', type: 'object', category: 'vehicles/air', name: 'Fighter jet "Kestrel"', size: '10.3 x 6.6 x 3.3 m',
-    desc: 'original single-seat light multirole jet: folding gear + doors, afterburner (flame, halo, shock diamonds), opening bubble canopy with a waving pilot, missiles optional, ladder, lights, control surfaces; moving-prop camera helpers',
-    file: 'objects/vehicles/air/fighter-jet/fighterJet.tsx', exports: ['FighterJet', 'useFighterJetMats', 'JET', 'jetWorld', 'fighterJetSolids'], tags: ['vehicle', 'aircraft', 'animated'], region: 'any', era: 'modern', channels: ['global'],
-    status: 'ready', origin: 'original', version: '1.0', preview: 'obj_fighter-jet.jpg'},
+    desc: 'original single-seat light multirole jet: folding gear + doors, afterburner (flame, halo, shock diamonds, glow + ground light), wing-tip vapour trails, opening bubble canopy with a waving pilot, missiles optional, ladder, lights, control surfaces; moving-prop camera helpers',
+    file: 'objects/vehicles/air/fighter-jet/fighterJet.tsx', exports: ['FighterJet', 'useFighterJetMats', 'VapourTrail', 'JET', 'jetWorld', 'fighterJetSolids'], tags: ['vehicle', 'aircraft', 'animated'], region: 'any', era: 'modern', channels: ['global'],
+    status: 'ready', origin: 'original', version: '1.1', preview: 'obj_fighter-jet.jpg'},
 ];
 
 export const ASSETS: Asset[] = [...characters, ...styles, ...sets, ...objects];

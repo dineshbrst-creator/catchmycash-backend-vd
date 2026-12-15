@@ -68,18 +68,19 @@ Full details + real-vs-model table: `code/src/engine/kits/himachal/README.md`.
 - Camera tips: shoot people along the street (az 55–90); valley = `pt:-10,6,18,10` FS az 86 el 3; the terrain is not a solid.
 
 ## 7 · Objects: fighter jet "Kestrel" (`objects/vehicles/air/fighter-jet/fighterJet.tsx`, numbers + solids `fighterJetData.ts`), built for CatchMyCash
-Global object (MAIN in widecreators). Demo: `src/channels/widecreators/videos/90_fighter_jet_showcase` (12 s), with a small original
+Global object (MAIN in widecreators). Demo: `src/channels/widecreators/videos/90_fighter_jet_showcase` (v2: 13.4 s, golden hour), with a small original
 airbase set inside the video folder (`airfield.tsx`: apron, arched hangar, tower, runway, windsock, farmland, hills). Promote that set
 to `kits/airbase` when a second video needs it. Full props + real-vs-model table: `code/src/engine/objects/vehicles/air/fighter-jet/README.md`.
 - 10.3 × 6.6 × 3.3 m (real 15 × 9.6 × 4.9 m × 0.68); nose to −x; origin = ground under the main wheels.
 - Animated props:
   - `gear` (folds forward, doors follow);
-  - `ab` (nozzle glow, then afterburner flame + shock diamonds);
+  - `ab` (nozzle glow, then afterburner flame + shock diamonds, glow sprite and an orange ground light; `burnLight` 0 for a parked jet);
   - `canopy` (opens 48°);
   - `pilot {look, wave}`;
   - `ctl`, `flap`;
   - `roll_m` (wheel spin);
   - `missiles`, `ladder`, `lights`.
+- v1.1: `<VapourTrail m pts w o />` draws wing-tip trails through `jetWorld(pastPose, JET.tips[side])` points (newest first).
 - Poses: `jetWorld(pose, local)` for camera props; `fighterJetSolids(p, yaw, ladder)` for a parked jet. Moving jet = moving prop in `stage.props`.
 
 ## Palette (base, flat — not the premium light/grade)

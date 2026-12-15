@@ -1,4 +1,4 @@
-# obj.fighter-jet — the "Kestrel" (v1.0)
+# obj.fighter-jet — the "Kestrel" (v1.1)
 
 An **original** single-seat, single-engine light multirole jet (CatchMyCash design). No real aircraft is copied. The emblem
 (hexagon badge, kestrel-wing chevron), the fin flash, the side number and the name are invented. There are no national insignia,
@@ -26,7 +26,11 @@ const m = useFighterJetMats({num: '07'});            // side number / tail code
 | `missiles` | wing-tip + under-wing missiles (default on) |
 | `ladder` | yellow boarding ladder on the port side (parked only) |
 | `pilot {look, wave, on}` | head yaw (rad), raised waving arm 0…1 (needs an open canopy), pilot on/off |
+| `burnLight` | 0…1 scale of the orange afterburner point light on the ground and on nearby objects (default 1; use 0 for a second, parked jet) |
 | `lights` | red port / green starboard / white tail lights + belly beacon (default on) |
+
+**Vapour trails (v1.1):** `<VapourTrail m={m} pts={[...]} w={0.16} o={0.8} />` draws a tapered, fading tube through world points
+(newest first). Feed it `jetWorld(jetAt(f - k * 1.4), JET.tips[side])` for k = 0…25 to get wing-tip trails (see `tipTrail` in the demo's `stage.ts`).
 
 Helpers: `jetWorld(pose, localPoint)` gives a world point of a posed jet (for camera props and gazes), e.g. `JET.cockpit` and `JET.nozzle`.
 `fighterJetSolids(p, yaw 0|π, ladder)` gives the checker boxes of a **parked** jet. A moving jet is a story concern: keep the camera off its path.
@@ -63,6 +67,13 @@ Ground clearance at the take-off attitude: the ventral fins touch at about 10°,
 - **Particles:** the flame grows with `ab` (no pop). Ramp `ab` over 10 frames or more.
 - **Known limits:**
   - one livery (grey);
-  - no vapour trails or smoke;
+  - wing-tip vapour trails only (no engine smoke; the demo adds runway dust itself);
   - the pilot's face is hidden by the dark visor (by design);
   - the stowed main wheels can show slightly under the intakes in a close belly view.
+
+## Changes
+- **v1.1 (jet demo v2):**
+  - cooler, deeper counter-shading (`#b4c2d2` belly → `#68788e` spine) with 90 random panel-tone patches; skin gloss 1.0;
+  - a longer afterburner (5 shock diamonds), an additive glow sprite and an always-mounted orange point light (`burnLight`);
+  - `VapourTrail` component and `JET.tips` (local wing-tip points).
+- **v1.0:** first release.

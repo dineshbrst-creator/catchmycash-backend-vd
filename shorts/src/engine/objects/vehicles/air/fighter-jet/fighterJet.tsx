@@ -29,6 +29,7 @@ export type JetP = {
   ladder?: boolean;          // boarding ladder on the port side (parked only)
   pilot?: {look?: number; wave?: number; on?: boolean};  // head yaw (rad, + = to port), wave 0..1 (raised arm, needs an open canopy)
   lights?: boolean;          // navigation lights + beacon (default true)
+  burnLight?: number;        // v1.1: strength of the afterburner's orange light on the jet and the ground (default 1, 0 = none)
 };
 
 const hasDoc = typeof document !== 'undefined';
@@ -133,9 +134,11 @@ function paintSkin(num: string) {
   const W = 4096, H = 1024, [c, g] = canvas(W, H), rnd = R(7), X = (x: number) => (x - U[0]) / (U[1] - U[0]) * W;
   // v: bottom 0 -> port 0.25 -> top 0.5 -> starboard 0.75; canvas y = (1 - v) * H : top y 512, port y 768, starboard y 256
   const gr = g.createLinearGradient(0, 0, 0, H);
-  [[0, '#c9d1da'], [0.14, '#c3ccd6'], [0.3, '#a2aebc'], [0.42, '#8f9cab'], [0.5, '#8a97a6'], [0.58, '#8f9cab'], [0.7, '#a2aebc'], [0.86, '#c3ccd6'], [1, '#c9d1da']]
+  [[0, '#b4c2d2'], [0.14, '#aab8c8'], [0.28, '#8a98ac'], [0.4, '#74849a'], [0.5, '#68788e'], [0.6, '#74849a'], [0.72, '#8a98ac'], [0.86, '#aab8c8'], [1, '#b4c2d2']]
     .forEach(([o, col]) => gr.addColorStop(o as number, col as string));
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // v1.1: panel-to-panel tone variation (real jets are never one flat grey) + faint wear on the leading panels
+  for (let i = 0; i < 90; i++) { const x = rnd() * W, y = rnd() * H, w = 120 + rnd() * 420, h = 60 + rnd() * 200; g.fillStyle = rnd() > 0.5 ? `rgba(255,255,255,${0.03 + rnd() * 0.05})` : `rgba(30,34,48,${0.03 + rnd() * 0.05})`; g.fillRect(x, y, w, h); }
   // radome (slightly darker, soft joint)
   g.fillStyle = '#7f8a97'; g.fillRect(0, 0, X(-4.42), H); g.fillStyle = 'rgba(36,23,38,.55)'; g.fillRect(X(-4.42) - 2, 0, 4, H);
   // anti-glare panel on top in front of the canopy, pointed at the front
@@ -190,6 +193,12 @@ function paintFin(num: string) {
   g.fillStyle = '#2c3240'; g.font = `900 92px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`KS-${num}`, 470, 400);
   return tex(c);
 }
+/** soft radial glow (afterburner bloom sprite) */
+function paintGlow() {
+  const [c, g] = canvas(128, 128), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,.55)'); gr.addColorStop(0.6, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return tex(c);
+}
 /** smoked-gold canopy glass matcap */
 function paintGlass() {
   const [c, g] = canvas(256, 256), gr = g.createLinearGradient(0, 0, 0, 256);
@@ -203,9 +212,9 @@ function paintGlass() {
 export const useFighterJetMats = (opt: {num?: string} = {}) => useMemo(() => {
   const num = opt.num ?? '07';
   const add = (r: number, g: number, b: number, o: number) => new THREE.MeshBasicMaterial({color: new THREE.Color(r, g, b), transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false});
-  const skin = hasDoc ? toon({map: paintSkin(num)}, 0.8) : toon({color: '#a2aebc'}, 0.8);
+  const skin = hasDoc ? toon({map: paintSkin(num)}, 1.0) : toon({color: '#929eac'}, 1.0);
   return {
-    skin, top: toon({color: '#909dac'}, 0.8), side: toon({color: '#a7b2bf'}, 0.8), under: toon({color: '#c3ccd6'}, 0.6), dark: toon({color: '#3e4452'}),
+    skin, top: toon({color: '#6c7c90'}, 1.0), side: toon({color: '#8696aa'}, 1.0), under: toon({color: '#b4c2d2'}, 0.7), dark: toon({color: '#3e4452'}),
     inlet: toon({color: '#2a2a34'}), metal: toon({color: '#5a5660'}, 0.6), burnt: toon({color: '#6a5a58', side: THREE.DoubleSide}, 0.6), bronze: toon({color: '#9a7a4a'}, 0.8),
     bay: toon({color: '#d8d6cc'}), chrome: new THREE.MeshMatcapMaterial({matcap: drawMatcap('chrome')}),
     tyre: toon({color: '#2c2a30'}), hub: toon({color: '#e9e7e0'}),
@@ -223,7 +232,9 @@ export const useFighterJetMats = (opt: {num?: string} = {}) => useMemo(() => {
     white: new THREE.MeshBasicMaterial({color: new THREE.Color(2.2, 2.2, 2.0)}), lens: toon({color: '#5a3030'}),
     landing: new THREE.MeshBasicMaterial({color: new THREE.Color(2.6, 2.4, 1.9)}),
     // afterburner (additive, no depth write -> no ink)
-    flame: add(2.8, 1.45, 0.45, 0.85), halo: add(1.1, 0.55, 1.2, 0.3), coreM: add(3.0, 2.5, 1.7, 0.95), diamond: add(3.0, 2.3, 1.5, 0.85),
+    flame: add(3.0, 1.5, 0.45, 0.9), halo: add(1.3, 0.6, 1.3, 0.36), coreM: add(3.2, 2.7, 1.9, 1.0), diamond: add(3.2, 2.5, 1.6, 0.9),
+    burst: new THREE.SpriteMaterial({map: hasDoc ? paintGlow() : null, color: new THREE.Color(1.6, 0.8, 0.3), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false}),
+    trail: new THREE.MeshBasicMaterial({color: '#ffffff', vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide}),
     glow: new THREE.MeshBasicMaterial({color: new THREE.Color(2.6, 1.2, 0.4), toneMapped: false}), cold: toon({color: '#2a2630'}),
   };
 }, [opt.num]);
@@ -294,11 +305,12 @@ const Burner: React.FC<{m: JetMats; ab: number; f: number}> = ({m, ab, f}) => {
   const burn = smooth((ab - 0.3) / 0.7), fl = 1 + 0.05 * Math.sin(f * 1.9) + 0.035 * Math.sin(f * 4.3 + 1.1);
   return (<group position={[5.12, 0.02, 0]}>
     {burn > 0.01 && <>
-      <M g={G.flame} m={m.halo} s={[(0.9 + 2.6 * burn) * fl * 1.12, 1.15 * (0.6 + 0.4 * burn), 1.15 * (0.6 + 0.4 * burn)]} sh={false} />
-      <M g={G.flame} m={m.flame} s={[(0.7 + 2.3 * burn) * fl, 0.55 + 0.45 * burn, 0.55 + 0.45 * burn]} sh={false} />
-      <M g={G.core} m={m.coreM} s={[(0.4 + 1.2 * burn) / fl, 0.5 + 0.5 * burn, 0.5 + 0.5 * burn]} sh={false} />
-      {[0, 1, 2, 3].map((k) => { const sc = burn * (1 - k * 0.18) * (0.95 + 0.08 * Math.sin(f * 2.7 + k)); return sc < 0.02 ? null :
-        <M key={k} g={G.sph} m={m.diamond} p={[(0.32 + k * 0.42) * (0.6 + 0.4 * burn), 0, 0]} s={[0.1 * sc, 0.075 * sc, 0.075 * sc]} sh={false} />; })}
+      <M g={G.flame} m={m.halo} s={[(1.2 + 3.6 * burn) * fl * 1.12, 1.2 * (0.6 + 0.4 * burn), 1.2 * (0.6 + 0.4 * burn)]} sh={false} />
+      <M g={G.flame} m={m.flame} s={[(0.9 + 3.1 * burn) * fl, 0.58 + 0.45 * burn, 0.58 + 0.45 * burn]} sh={false} />
+      <M g={G.core} m={m.coreM} s={[(0.5 + 1.6 * burn) / fl, 0.55 + 0.5 * burn, 0.55 + 0.5 * burn]} sh={false} />
+      {[0, 1, 2, 3, 4].map((k) => { const sc = burn * (1 - k * 0.15) * (0.95 + 0.08 * Math.sin(f * 2.7 + k)); return sc < 0.02 ? null :
+        <M key={k} g={G.sph} m={m.diamond} p={[(0.36 + k * 0.5) * (0.6 + 0.4 * burn), 0, 0]} s={[0.12 * sc, 0.09 * sc, 0.09 * sc]} sh={false} />; })}
+      <sprite material={m.burst} position={[0.3, 0, 0]} scale={(0.7 + 1.1 * burn) * fl} />
     </>}
   </group>);
 };
@@ -365,6 +377,7 @@ export const FighterJet: React.FC<{m: JetMats; j: JetP}> = ({m, j}) => {
             <M g={G.burnRing} m={m.bronze} p={[0, 0.02, 0]} s={[1, 1.004, 1.004]} sh={false} />
             <M g={G.disc} m={ab > 0.05 ? m.glow : m.cold} p={[4.9, 0.02, 0]} r={[0, Math.PI / 2, 0]} s={0.215} sh={false} />
             <Burner m={m} ab={ab} f={j.f} />
+            <pointLight position={[6.0, 0.0, 0]} color="#ff9a48" intensity={(j.burnLight ?? 1) * 26 * smooth((ab - 0.3) / 0.7) * (1 + 0.06 * Math.sin(j.f * 1.9))} distance={18} decay={2} />
             {/* cockpit: tub, glareshield, HUD, seat, pilot, canopy */}
             <M m={m.tub} p={[-2.42, 0.39, 0]} s={[1.0, 0.14, 0.42]} sh={false} />{/* cockpit tub (its top is the cockpit floor line) */}
             <M m={m.dark} p={[-2.95, 0.5, 0]} s={[0.2, 0.06, 0.3]} />
@@ -407,4 +420,23 @@ export const FighterJet: React.FC<{m: JetMats; j: JetP}> = ({m, j}) => {
       </group>
     </group>
   );
+};
+
+/** v1.1: a vapour / smoke trail through world points (newest first, e.g. a wingtip over the last frames): a tapered tube that grows
+ *  in at the source and fades out at the tail (no pop). Build the points with jetWorld(pose(f - k), JET_TIPS[side]). */
+export const VapourTrail: React.FC<{m: JetMats; pts: V3[]; w?: number; o?: number}> = ({m, pts, w = 0.12, o = 0.7}) => {
+  const geo = useMemo(() => {
+    if (pts.length < 3) return null;
+    const N = pts.length, S = 8, pos: number[] = [], col: number[] = [], idx: number[] = [], up = new THREE.Vector3(0, 1, 0);
+    const P = pts.map((p) => new THREE.Vector3(...p));
+    for (let i = 0; i < N; i++) {
+      const t = i / (N - 1), d = P[Math.min(N - 1, i + 1)].clone().sub(P[Math.max(0, i - 1)]).normalize();
+      const a = new THREE.Vector3().crossVectors(d, up); if (a.lengthSq() < 1e-6) a.set(0, 0, 1); a.normalize(); const b = new THREE.Vector3().crossVectors(a, d).normalize();
+      const r = w * (0.25 + 2.2 * t), al = o * smooth(t / 0.12) * (1 - smooth((t - 0.45) / 0.55));
+      for (let k = 0; k < S; k++) { const th = (k / S) * Math.PI * 2, q = P[i].clone().addScaledVector(a, Math.cos(th) * r).addScaledVector(b, Math.sin(th) * r); pos.push(q.x, q.y, q.z); col.push(1, 1, 1, al); }
+    }
+    for (let i = 0; i < N - 1; i++) for (let k = 0; k < S; k++) { const a0 = i * S + k, a1 = i * S + (k + 1) % S; idx.push(a0, a0 + S, a1, a1, a0 + S, a1 + S); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex(idx); return g;
+  }, [pts, w, o]);
+  return geo ? <mesh geometry={geo} material={m.trail} frustumCulled={false} /> : null;
 };

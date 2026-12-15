@@ -33,7 +33,7 @@ Every real channel has `src/channels/<id>/` (profile.ts = MAIN kit + wardrobe, B
 | `03_rail_showcase` | rail kit demo: 10.5 s, steam train arrives at a countryside station (moving set piece, smoke, steam) |
 | `aroundtricity/90_chandigarh_showcase` | Chandigarh kit demo (channel video, `src/channels/aroundtricity/videos/`): 12 s, sector market plaza, chai cart, arcade, chowk + amaltas avenue |
 | `04_himachal_showcase` | Himachal kit demo (Himachal preset, Kullu topi cast): 12 s, hill bazaar, momo stall, river + footbridge, pagoda temple, snow peaks |
-| `widecreators/90_fighter_jet_showcase` | fighter jet demo (channel video): 12 s, pilot waves, canopy closes, afterburner take-off, gear retracts in a chase shot; its small airbase set is `airfield.tsx` in the video folder |
+| `widecreators/90_fighter_jet_showcase` | fighter jet demo (channel video), v2: 13.4 s golden hour, pilot waves, canopy closes, afterburner light-up, one continuous take-off roll, low fly-by, banked climb with vapour trails; its small airbase set is `airfield.tsx` in the video folder |
 No voice yet? `scripts/estimate_timeline.py script.txt timeline.ts` estimates word timings from a [shot]-marked script (~3.6 words/s).
 
 ## Make your own video
@@ -51,7 +51,7 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/kits/rail/* | steam locomotive, tender, coaches, smoke/steam, track, countryside station + scenery; railData.ts = checker solids |
 | src/engine/kits/chandigarh/* | Chandigarh sector market (SCO row, arcade, shops), plaza, chai cart, road, chowk, amaltas/gulmohar/jacaranda trees, Shivalik sky; chandigarhData.ts = checker solids; README.md = layout + real-vs-model |
 | src/engine/kits/himachal/* | Kullu-valley hill town: kath-kuni houses + guesthouses, shops, momo/apple stalls, prayer flags, river, footbridge, temple, deodars, 3D snow peaks (`himGround`); himachalData.ts = checker solids; README.md = layout + real-vs-model |
-| src/engine/objects/vehicles/air/fighter-jet/* | `obj.fighter-jet` "Kestrel": original light fighter (folding gear, afterburner, opening canopy + pilot, missiles, ladder, lights); fighterJetData.ts = sizes, `jetWorld`, solids; README.md = props + real-vs-model |
+| src/engine/objects/vehicles/air/fighter-jet/* | `obj.fighter-jet` "Kestrel": original light fighter, v1.1 (folding gear, afterburner + ground light, vapour trails, opening canopy + pilot, missiles, ladder, lights); fighterJetData.ts = sizes, `jetWorld`, solids; README.md = props + real-vs-model |
 | src/engine/kits/downtown/* | 1930s street block (28 shops), cars, parking meters, street clock |
 | src/engine/library/registry.ts | every asset with id/type/category/status/origin/channels (single source of truth; `npm run catalog`) |
 | src/engine/library/wardrobe.ts | channel clothing styles (plain, himachal topi); `applyStyle(id)` |

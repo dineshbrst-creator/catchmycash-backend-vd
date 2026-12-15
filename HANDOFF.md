@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.15 (fighter jet built).
+> - **Last updated:** 2026-12-15, session 1, entry C1.16 (fighter jet v1.1 + demo v2, "more real… wow").
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -61,7 +61,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
 | Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
-| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.0 done** (C1.15): demo `widecreators/90_fighter_jet_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
+| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v2 (golden hour, 13.4 s), 0 glitches; **waiting for the owner's verdict on v2** |
 | Voice-over / music | **None yet**: captions use estimated word timings |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -148,8 +148,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 3. **Owner's verdict on the Himachal kit** (C1.14). Possible follow-ups, only if asked: a winter/snow variant, vehicles
    (taxi, bus, bike), terraced fields and a mountain road with hairpins, a lake or a Mall-road square; move the demo into the
    Himachal channel once it exists.
-4. **Owner's verdict on the fighter jet** (C1.15). Possible follow-ups, only if asked: more liveries (camouflage, display
-   team), vapour/smoke trails, a landing (gear down, flare, touchdown smoke), a formation of several jets, and promoting the
+4. **Owner's verdict on the fighter jet v2** (C1.16). If v2 is still not "wow": first try (a) a crisper climb shot (the
+   engine's background blur softens the low air-to-ground frames, B11), (b) a cooler or brighter paint under the golden grade,
+   (c) a sound/music bed. Other follow-ups, only if asked: more liveries (camouflage, display team), engine smoke, a landing (gear down, flare, touchdown smoke), a formation of several jets, and promoting the
    demo's airbase set (`airfield.tsx`) to a registered kit `env.airbase` once a second video needs it (D29).
 5. Render previews for the 7 assets that have none: market, downtown, saloon, workshop, steamship, cash-register, car.
 6. Ritty short v2…v6 once reference frames arrive:
@@ -164,7 +165,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Package a pack = registry entries + their folders + previews.
 9. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
-## A6. Latest check results (session 1, after C1.15)
+## A6. Latest check results (session 1, after C1.16)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
 |---|---|---|
@@ -174,15 +175,16 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `03_rail_showcase` | 0 | 18 |
 | `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
 | `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
-| `widecreators/90_fighter_jet_showcase` | 0 | 1 (OFFC: subject box centre x −0.36 at one frame of the take-off pull-out) |
+| `widecreators/90_fighter_jet_showcase` (v2) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 
 All 12 counts above were re-run after the fighter jet (C1.15), which changed two shared engine files (`camera/camera.ts`,
-`check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8).
+`check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8). Re-run again after C1.16 (jet v1.1,
+registry): all 11 older videos unchanged.
 
-`npm run catalog`: **PASS** (after C1.15): 30 assets, 4 channels, 0 errors, 11 warnings:
+`npm run catalog`: **PASS** (after C1.16): 30 assets, 4 channels, 0 errors, 11 warnings:
 - 7 assets have no preview yet;
 - 4 channel briefs are drafts.
-(No planned MAIN asset left: `obj.fighter-jet` is ready 1.0.)
+(No planned MAIN asset left: `obj.fighter-jet` is ready 1.1.)
 
 The fresh install with `install_kit.sh --with-v1` was tested: a new Himachal-area test channel (`testhills`) and its first video
 passed the gates and rendered with topis. The test copy was only in the scratchpad and was not committed.
@@ -273,6 +275,10 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D29 | The jet demo's airbase lives **in the video folder** (`airfield.tsx` + `airfieldSolids()`), not as a registered kit | The task was the object; a kit needs its own README, preview and gate history. Promote it to `kits/airbase` (`env.airbase`) when a second video needs it. |
 | D30 | Jet pose maths + solids in a **React-free** `fighterJetData.ts` (`JET`, `jetWorld`, `jetMatrix`, `fighterJetSolids`) | `stage.ts` (read by the gates in Node) must compute camera props on the jet without importing the component. |
 | D31 | The jet's afterburner flame, halo and canopy glass are additive or transparent and **don't write depth** (no ink) | Ink outlines on glowing gas and glass looked like solid cones in tests; the canopy sill + rear bow carry the outline. |
+| D32 | Jet demo v2 is **golden hour** for the whole video (`TOD [[0, 'golden']]`) | Owner asked for "more eye catching… very pleasant… wow". Low warm sun gives long shadows, rim light on the jet and a peach/violet sky; measured saturation +8 to +21 points vs v1 at the same moments (B11). |
+| D33 | The jet demo's sky is a **sphere dome centred on the camera** (`paintDome`), not the kit's cylinder + cap | The fly-by and climb look steeply up; the cylinder stretched its clouds and showed the flat cap slab. Only this video's `airfield.tsx` changed; the shared sky code is untouched. |
+| D34 | The take-off is **one continuous flight path** (`flight(f)` in `stage.ts`) shared by every shot from brake release to the climb | Cuts between shots then match in position and speed (the jet never jumps), and wing-tip trails can be built from past poses (`jetAt(f − k·1.4)`). |
+| D35 | The afterburner point light is **always mounted** (intensity 0 when off; `burnLight` 0 on the parked hangar jet) | Adding/removing a light recompiles every toon shader (a stall and a possible pop). 26 is the measured limit before the ignite shot washes orange (90 did). |
 
 ---
 
@@ -813,6 +819,28 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
   - Contact sheet `shorts/fighter_jet_showcase_sheet_v1.jpg`.
   - Preview `global/previews/obj_fighter-jet.jpg` (opening frame).
 
+### B14.1 v1.1 jet + demo v2 (C1.16, after "more real… eye catching… very pleasant… wow")
+- **Jet v1.1** (`fighterJet.tsx`, `fighterJetData.ts`):
+  - paint: cooler, deeper counter-shading `#b4c2d2` (belly) → `#68788e` (spine), 90 random panel-tone patches, skin gloss 1.0;
+    `top #6c7c90`, `side #8696aa`, `under #b4c2d2` (a neutral grey read beige/pink under the golden grade);
+  - afterburner: longer flame / halo / core, **5** shock diamonds, additive glow sprite `(0.7 + 1.1·burn)·flicker`, colour
+    (1.6, 0.8, 0.3); always-mounted orange point light (intensity 26, distance 18), scaled by the new prop `burnLight`;
+  - `VapourTrail {m, pts (newest first), w, o}`: tapered 8-sided tube, alpha in over the first 12 %, out over the last 55 %;
+  - `JET.tips`: local wing-tip points (±3.42 m).
+- **Demo v2** (VERSION v2, 13.4 s, 402 frames; golden hour D32; one flight path D34). Shots (SHOT_REAL s / SHOT_START frames):
+  1. `apron` 0 / 0: jet FS az −58 push → cockpit MS az −50 pull-push; the pilot waves.
+  2. `canopy` 3.0 / 90: cockpit MCU az 30 el 14 as the canopy closes.
+  3. `ignite` 4.8 / 144: fixed camera on the tail (MS az 58, pan); afterburner lights up, orange ground light, camera kick 5.08 s.
+  4. `roll` 6.4 / 192: tail MS az 40 tracking → cockpit MS az 16 (brake release, dust wash behind the nozzle).
+  5. `flyby` 8.6 / 258: fixed camera low beside the runway (WS az −80 el −4, pan); lift-off, gear folds, closest pass 7.5 m at
+     9.5 s with a kick.
+  6. `climb` 10.6 / 318: chase FS az 34 → arc to az 62 el 12; bank 0.8 rad, wing-tip vapour trails.
+- **Set v2** (`airfield.tsx`): sky dome sphere (D33); hills tinted blue-green on top (`#678a7c`, `#769682`, `#5a7e72`) so they
+  read as land, not water, from the air; grass texture 1024 px with 2.5 m mower stripes, damp patches and tufts; `JetWash` dust
+  puffs (set.tsx) while `ab ≥ 0.6` and the jet is below 3 m.
+- Renders (not committed): `out/fighter_jet_showcase_v2.mp4` (final), `_v2a` (blue hills), `_v2b` (old grass), `_v1`.
+  Contact sheet `shorts/fighter_jet_showcase_sheet_v2.jpg`.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -853,6 +881,11 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | Jet | Hills looked mottled (premium toon noise on 100 m spheres) | → vertex-colour `MeshBasicMaterial` half-domes (hazy base, deeper top) |
 | Jet | Take-off shot: the camera stood on the far (starboard) side; the jet too small and far | az sign: rear-port quarter is az 0..90 (nose to −x) → tracking keys az 50 (tail MS) → az 24 (jet FS) |
 | Jet | Open canopy read as two wire loops; the cockpit tub stuck out of the hull | Glass opacity 0.5 → 0.62, front bow removed (rear bow only), tub 1.25 → 1.0 m long, 0.42 wide |
+| Jet v2 | CROP fail on `roll1` (f256, `prop:cockpit` centre out of frame): an MCU tracking shot lagged, camera 1.7 m from a missile | → MS az 16 el 8 with `track: 2` (PASS) |
+| Jet v2 | Ignite shot washed orange | Burner point light 90 → 26 and glow sprite 1.0 + 1.8·burn → 0.7 + 1.1·burn, colour (2.4, 1.2, 0.45) → (1.6, 0.8, 0.3) |
+| Jet v2 | Up-shots showed stretched clouds and a flat cap slab in the sky | Sky cylinder + cap → sphere dome around the camera (`paintDome`, D33) |
+| Jet v2 | From the climb, the blue hill domes read as a lake | Hill tops blue → blue-green |
+| Jet v2 | Grey jet read beige/pink under the golden grade | Paint cooled (B14.1) |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
 ## B11. Numbers log (every measurement so far)
@@ -884,6 +917,11 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | 12-15 | Jet sharpness (Laplacian var) / contrast (luma std) | apron wide 153 / 36.0 · pilot wave MS 539 / 51.2 · nozzle 201 / 37.0 · take-off 168 / 54.6 · climb chase 155 / 42.5 |
 | 12-15 | Jet vs reference (real × 0.68) | length +0.6 %, span +1.5 % (rails) / +4.7 % (tip missiles), height 0 %, wheels 0/+3 %, wheelbase +1 %, track −0.5 % |
 | 12-15 | Catalogue after the jet | 30 assets, 4 channels, 0 errors, 11 warnings; all 12 videos' gates: 11 older unchanged |
+| 12-15 | Jet demo v2 gates | hard 0; warnings 2 (OFFC climb0 f318, roll1 f256) |
+| 12-15 | Jet demo v2 render | 402 frames, 0 glitch (also `_v2a`, `_v2b`: 0 each); motion: 5 planned cuts + 1 POP 1.1 % at 5.03 s (afterburner light-up + camera kick) |
+| 12-15 | Jet v1 → v2, same story moments (sharpness Laplacian var / contrast luma std / saturation % / mean luma), from the mp4s | apron wide f10→f10: 153/36.0/24.1/193 → 165/28.2/44.9/163 · pilot wave f70→f70: 539/51.2/24.6/167 → 436/44.8/41.0/129 · nozzle f150→f175: 201/37.1/26.3/181 → 108/49.2/43.7/132 · take-off f200→f215: 168/54.6/35.1/132 → 97/47.1/42.9/139 · climb chase f300→f330: 154/42.5/47.2/159 → 33/24.7/59.3/148 · new fly-by f285: 156/39.3/51.4/113 |
+| 12-15 | Reading of the v1 → v2 numbers | saturation +8 to +21 points at every moment (golden hour); mean luma down 30–49 in the three bright shots (less washed out); sharpness lower in 4 of 5 (the engine's background blur on near grass and runway); contrast up on the nozzle (+12), down elsewhere (−6 to −18) |
+| 12-15 | Catalogue after jet v1.1 | 30 assets, 4 channels, 0 errors, 11 warnings; all 12 videos' gates: 11 older unchanged |
 
 ---
 
@@ -998,6 +1036,22 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 - **Commits:** this entry's commit "obj.fighter-jet v1.0: Kestrel jet + moving props + widecreators showcase".
 - **Decisions:** D28, D29, D30, D31.
 - **Asked the owner / open:** is the jet's look right (video + contact sheet sent)? A4.1–A4.6 still open.
+
+### C1.16 · 12-15 · "it should be more real and visual should be more eye catching and very pleasent and very real for user like a wow."
+- **Done:**
+  - Jet v1.1 (B14.1): cooler, deeper paint; longer afterburner with 5 shock diamonds, a glow sprite and an orange ground light
+    (`burnLight`); `VapourTrail` + `JET.tips`. Registry `obj.fighter-jet` 1.0 → 1.1 (exports + `VapourTrail`), README "Changes".
+  - Demo v2 (VERSION v2; v1 kept): golden hour (D32), sky dome (D33), one continuous flight path (D34) with 6 shots: apron, canopy,
+    ignite, roll, low fly-by, banked climb; dust wash, wing-tip trails, two camera kicks; set: blue-green hills, finer grass.
+  - Docs: ENVIRONMENTS.md section 7, CODE_README, CLAUDE.md; contact sheet `shorts/fighter_jet_showcase_sheet_v2.jpg`.
+- **Result / numbers:**
+  - Demo v2: gates hard 0 / warnings 2; render 402 frames, 0 glitches; motion 5 planned cuts + 1 small POP (light-up).
+  - v1 → v2 at the same moments (B11): saturation +8 to +21 points; mean luma −30 to −49 in the bright shots; sharpness and
+    contrast lower in 4 of 5 (background blur), nozzle contrast +12.
+  - Catalogue PASS (30 assets, 0 errors, 11 warnings); all 11 older videos' gates unchanged.
+- **Commits:** this entry's commit "obj.fighter-jet v1.1 + jet showcase v2: golden hour, fly-by, vapour trails".
+- **Decisions:** D32, D33, D34, D35.
+- **Asked the owner / open:** is v2 the "wow" look (video + sheet + numbers sent)? A4.1–A4.6 still open.
 
 ---
 

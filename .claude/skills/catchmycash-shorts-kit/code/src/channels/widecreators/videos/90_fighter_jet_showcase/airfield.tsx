@@ -30,10 +30,13 @@ function paintConcrete() {
   return tex(c, true);
 }
 /** mown grass: two greens in stripes + specks. 1 tile = 20 m */
-function paintGrass() {
-  const [c, g] = canvas(512, 512), rnd = R(11); g.fillStyle = '#7aa64a'; g.fillRect(0, 0, 512, 512);
-  g.fillStyle = 'rgba(120,170,80,.45)'; for (let x = 0; x < 512; x += 128) g.fillRect(x, 0, 64, 512);
-  for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? '160,200,110' : '60,100,50'},${0.15 + rnd() * 0.2})`; g.fillRect(rnd() * 512, rnd() * 512, 2, 3 + rnd() * 3); }
+function paintGrass() {   // v2: 1024 px (≈ 5 cm/px), mower stripes 2.5 m, darker damp patches + tufts, so air-to-ground shots keep detail
+  const N = 1024, [c, g] = canvas(N, N), rnd = R(11); g.fillStyle = '#76a248'; g.fillRect(0, 0, N, N);
+  g.fillStyle = 'rgba(128,178,84,.55)'; for (let x = 0; x < N; x += 256) g.fillRect(x, 0, 128, N);
+  for (let i = 0; i < 30; i++) { const x = rnd() * N, y = rnd() * N, r = 30 + rnd() * 90; for (const [dx, dy] of [[0, 0], [N, 0], [-N, 0], [0, N], [0, -N]]) {
+    const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r); gr.addColorStop(0, `rgba(${rnd() > 0.4 ? '70,110,48' : '150,170,80'},.32)`); gr.addColorStop(1, 'rgba(70,110,48,0)');
+    g.fillStyle = gr; g.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r); } }
+  for (let i = 0; i < 26000; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? '168,206,112' : '52,92,44'},${0.18 + rnd() * 0.25})`; g.fillRect(rnd() * N, rnd() * N, 2, 3 + rnd() * 4); }
   return tex(c, true);
 }
 /** corrugated metal (ribs run over the arch) */
@@ -70,6 +73,17 @@ function hillGeo(top: string, base: string) {
   const g = new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), p = g.attributes.position as THREE.BufferAttribute, col: number[] = [], a = new THREE.Color(base), b = new THREE.Color(top);
   for (let i = 0; i < p.count; i++) { const k = Math.pow(p.getY(i), 0.7), c = a.clone().lerp(b, k); col.push(c.r, c.g, c.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g;
+}
+/** v2 sky DOME (a sphere around the camera, so steep up-shots work): canvas y 0 = zenith, H/2 = horizon, below = horizon haze.
+ *  The kit's cylinder stops (horizon at 0.86) are remapped onto the upper half; clouds sit in a band 8-25 deg above the horizon. */
+function paintDome(SK: (typeof LOOK_SKY)['day']) {
+  const W = 4096, H = 1024, [c, g] = canvas(W, H), rnd = R(29), gr = g.createLinearGradient(0, 0, 0, H);
+  SK.stops.forEach(([k, col]) => gr.addColorStop(Math.min(1, k <= 0.86 ? (k / 0.86) * 0.5 : 0.5 + (k - 0.86) / 0.14 * 0.5), col));
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) { const x = rnd() * W, y = H * (0.36 + rnd() * 0.1), s = 0.5 + rnd() * 1.0; g.fillStyle = SK.cloud;
+    for (let k = 0; k < 6; k++) { g.beginPath(); g.ellipse(x + k * 34 * s, y - Math.sin((k / 5) * Math.PI) * 14 * s, 44 * s, 15 * s, 0, 0, 7); g.fill(); }
+    g.fillStyle = SK.cloudShade; g.beginPath(); g.ellipse(x + 85 * s, y + 9 * s, 120 * s, 6 * s, 0, 0, 7); g.fill(); }
+  return tex(c, true);
 }
 function paintSky(SK: (typeof LOOK_SKY)['day']) {
   const [c, g] = canvas(4096, 512), rnd = R(23), gr = g.createLinearGradient(0, 0, 0, 512);
@@ -195,21 +209,19 @@ const Trees: React.FC<{m: AirfieldMats}> = ({m}) => {
 
 export const Airfield: React.FC<{m: AirfieldMats; f: number; tod: Tod; cam: THREE.Vector3; parked?: V3 | null}> = ({m, f, tod, cam, parked}) => {
   const k = tod === 'golden' ? 'golden' : 'day';
-  const sky = useMemo(() => { if (!hasDoc) return null; m.sky[k] ??= paintSky(LOOK_SKY[k]); return m.sky[k]; }, [m, k]);
+  const sky = useMemo(() => { if (!hasDoc) return null; m.sky[k] ??= paintDome(LOOK_SKY[k]); return m.sky[k]; }, [m, k]);
   const skyM = useMemo(() => new THREE.MeshBasicMaterial({map: sky, side: THREE.BackSide, fog: false}), [sky]);
-  const capM = useMemo(() => new THREE.MeshBasicMaterial({color: LOOK_SKY[k].cap, side: THREE.DoubleSide, fog: false}), [k]);
-  const skyGeo = useMemo(() => new THREE.CylinderGeometry(400, 400, 420, 64, 1, true), []), capGeo = useMemo(() => new THREE.CircleGeometry(400, 64).rotateX(Math.PI / 2), []);
+  const skyGeo = useMemo(() => new THREE.SphereGeometry(400, 64, 32), []);
   const hills = useMemo(() => { const r = R(5), o: {p: V3; s: V3; c: number}[] = [];
     for (let i = 0; i < 26; i++) { const th = (i / 26) * Math.PI * 2 + r() * 0.2, rr = 300 + r() * 50; o.push({p: [Math.cos(th) * rr, -1, Math.sin(th) * rr], s: [70 + r() * 60, 16 + r() * 30, 50 + r() * 30], c: i % 3}); }
     return o; }, []);
-  const hillG = useMemo(() => [hillGeo('#6f8fa8', '#c8d8e6'), hillGeo('#7f9cb0', '#cddbe8'), hillGeo('#5f8298', '#c2d4e4')], []);
+  const hillG = useMemo(() => [hillGeo('#678a7c', '#c8d8e6'), hillGeo('#769682', '#cddbe8'), hillGeo('#5a7e72', '#c2d4e4')], []);
   const fields = useMemo(() => buildFields(), []), hazeG = useMemo(() => new THREE.CylinderGeometry(330, 330, 46, 64, 1, true), []);
   const A = AF.apron, W = AF.rwy, dashes = useMemo(() => { const o: number[] = []; for (let x = W.thr - 40; x > W.x0 + 20; x -= 36) o.push(x); return o; }, []);
   useMemo(() => { const t = (m.asphalt as THREE.MeshToonMaterial).map; if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } }, [m]);
   return (
     <group>
-      <mesh geometry={skyGeo} material={skyM} position={[cam.x, 150, cam.z]} />
-      <mesh geometry={capGeo} material={capM} position={[cam.x, 359, cam.z]} />
+      <mesh geometry={skyGeo} material={skyM} position={[cam.x, cam.y, cam.z]} />
       {hills.map((h, i) => <mesh key={i} geometry={hillG[h.c]} material={m.farHill} position={h.p} scale={h.s} />)}
       <mesh geometry={hazeG} material={m.haze} position={[cam.x, 18, cam.z]} />
       {/* ground: farmland + hedges outside, mown grass on the field, apron + hangar floor, taxiway, runway */}

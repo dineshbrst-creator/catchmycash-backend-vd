@@ -113,7 +113,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 1. The owner to confirm the 4 channel briefs (topic, language, audience).
 2. Master prompt Step 9 for the Ritty short: waiting for ~20 reference frames.
 3. Owner's verdict on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`), the Himachal
-   kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.0, demo
-   `widecreators/90_fighter_jet_showcase`).
+   kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
+   `widecreators/90_fighter_jet_showcase` v2).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

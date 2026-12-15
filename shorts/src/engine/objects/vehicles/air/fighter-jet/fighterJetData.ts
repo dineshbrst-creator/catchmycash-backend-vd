@@ -16,6 +16,7 @@ export const JET = {
   cockpit: [-3.28, 1.93, 0] as V3,    // local: pilot's helmet centre
   nozzle: [4.15, 1.27, 0] as V3,      // local: nozzle exit centre
   sill: 1.71,                   // cockpit sill height (ladder top)
+  tips: [[1.35, 1.23, 3.42], [1.35, 1.23, -3.42]] as V3[],   // v1.1: local wing-tip points (vapour trails), port / starboard
   maxPitch: 0.16,               // rad: largest nose-up on the ground before the ventral fins touch (~9 deg)
 };
 /** a jet's pose. p = world position of the local origin; yaw 0 = nose to -x; pitch + = nose up (about the main wheels); roll + = left (port, +z) wing down */
