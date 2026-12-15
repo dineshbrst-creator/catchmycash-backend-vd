@@ -1,0 +1,105 @@
+# CLAUDE.md: CatchMyCash animated shorts
+
+## What this project is
+Despite the repo name (`catchmycash-backend-vd`), this repository has **no backend**. It is the owner's **animated-shorts studio**:
+- viral-style story shorts for YouTube Shorts, Instagram Reels and TikTok;
+- flat 2D characters in a 3D toon world;
+- built with **Three.js + @react-three/fiber + Remotion 4 + TypeScript**.
+
+**The goal is one kit that runs per channel.**
+- The owner has many area-specific channels:
+  - plains (Chandigarh / Tricity): the cast as drawn;
+  - mountains (Himachal): the cast wears the Kullu topi;
+  - global: new objects such as a fighter jet.
+- The kit is a growing, categorised library of the owner's own characters and objects.
+- It must install into any Claude Code account, and assets may be sold later.
+
+**Read `HANDOFF.md` first.** It has the full context, the decisions and why, what's open, and the next steps.
+
+## Where things are
+| Path | What |
+|---|---|
+| `.claude/skills/catchmycash-shorts-kit/` | **Skill v2 (channel based): use this one.** `SKILL.md`, `channels/` (per-channel pages + main-cast previews), `global/` (catalogue, asset standard, characters, environments, previews), `references/`, `code/` |
+| `.claude/skills/catchmycash-shorts-kit-v1/` | Skill v1, a **frozen** copy (commit `10ca476`). Use it only when the owner asks for v1. **Never edit it.** |
+| `shorts/` | The **working code project**: edit here (`CODE_README.md` explains it) |
+| `shorts/src/engine/` | Engine + **GLOBAL library**: `chars/` + `chars_full/` (16 characters), `kits/` (market, downtown, saloon, rail), `objects/`, `library/` (registry, wardrobe, channels, lineup), `camera/`, `check/`, `look/`, `tools/` |
+| `shorts/src/channels/<id>/` | One folder per real channel: `profile.ts` (MAIN kit + wardrobe), `BRIEF.md`, `assets/` (channel-only), `videos/` |
+| `shorts/src/videos/` | Global example videos: `_template`, `00_cast_sheet`, `00_cast_himachal`, `01_example`, `02_ritty_register` (Ritty cash register short, v1), `03_rail_showcase` (rail kit v2) |
+
+Channels: `moneymetershow`, `aroundtricity`, `widecreators`, `fourthalphaprofile`. Their briefs are **DRAFTS** guessed from the
+names (Instagram is blocked in the cloud sandbox) until the owner confirms them.
+
+## Rules (from the owner)
+- **Owner's workflow rules:**
+  - Short answers, one question at a time.
+  - **Never delete a version.** New renders and versions get new names (`_v1`, `_v2`…), and each video folder has a `VERSION` file.
+  - **Numbers instead of opinions** when comparing versions; before/after always from the same moment.
+  - **The owner is the final judge.**
+- **Language:** English (code, file names and voice-over scripts in English).
+- **Channel first:** for any new video, ask which channel it is for, unless the owner already said. Then read
+  `channels/<id>/README.md` in the skill.
+  - Use the channel's MAIN kit first. Take GLOBAL assets only when the story needs them.
+  - Make the video with `npm run new-video -- <channel> <NN_name>`.
+- **Render in the cloud sandbox, always** (the owner's choice), and only with `shorts/scripts/cloud_render.sh`. **Never** run
+  `remotion render --concurrency>1` in one process: it garbles about 1 frame in 5 without a GPU.
+- **Quality bar:** "really stunning by design", accurate to real proportions (model real objects at real size × 0.68), and crisp.
+- **Don't break other components.** If a shared engine file changes, re-run the gates for **every** video and compare the counts.
+- **Before any render:** `VIDEO=<id> npm run gates` must show `hard=0`.
+- **Before any commit that touches assets or channels:** `npm run catalog` must PASS, then `bash scripts/sync_skill.sh`.
+- **New assets** follow `global/ASSET_STANDARD.md`:
+  - register them in `src/engine/library/registry.ts` with an honest `origin` (`original` | `kit-derived`);
+  - put global ones in `src/engine/objects/<group>/<subgroup>/<name>/` or `src/engine/kits/<name>/`, and channel-only ones in
+    `src/channels/<id>/assets/`;
+  - use original designs only: no third-party logos, brands, real liveries or downloaded models.
+- **Edit `shorts/`, never the skill's `code/` snapshot.** `sync_skill.sh` copies it over but doesn't delete files, so remove
+  renamed or deleted files from `code/` yourself.
+- **Ask first** before outward or irreversible changes: repo visibility (it is **public**), the default branch, pull requests.
+  Never commit secrets or personal details: the repo is public.
+
+## Commands (run in `shorts/`)
+```bash
+npm install
+VIDEO=02_ritty_register npm run gates        # example video ids are plain; channel videos are <channel>/<NN_name>
+VIDEO=aroundtricity/00_cast npm run gates
+npm run catalog                              # validate registry + channels, regenerate the skill's CATALOG / channel pages
+npm run new-channel -- <id> --area plain|himachal|global --name "Name" --url <link>
+npm run new-video -- <channel> 01_my_story
+bash scripts/cloud_render.sh <video id> out/<name>_v1.mp4 Preview lite 4     # 0 glitch frames expected
+python3 src/engine/tools/sheet.py out/<name>.mp4 out/<name>_review 0.5      # contact sheets + motion report
+bash scripts/sync_skill.sh                   # refresh the skill's code/ snapshot
+bash scripts/install_kit.sh <other-project> [--personal] [--with-v1]
+```
+Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`. Remotion compositions are `Preview`
+(540×960) and `Video` (1080×1920). `REMOTION_LOOK=full` switches to the Full light (the default is Lite).
+
+## Facts that save time
+- **Scale:**
+  - characters are 1.4 m tall (face centre ~1.09 m, chin 0.82 m) and stand at **y = 0**;
+  - bars and counters ≈ 0.72 m, tables ≈ 0.58 m, or faces get hidden;
+  - 1 unit = 1 m, y is up, the camera side is +z.
+- **Story files:**
+  - each video has `timeline.ts`, `stage.ts`, `takes.ts`, `set.tsx`, `look.ts`, `solids.ts`, `ENGINE`, `VERSION` and
+    `tsconfig.json`, plus `channel.ts` in every channel video and template copy;
+  - the older examples (`00_cast_sheet`, `01`, `02`, `03`) were made before channels, have no `channel.ts`, and use the plain cast;
+  - `SHOT_START` is in **frames**; `SHOT_REAL` is in **seconds**.
+- **Camera:**
+  - `K(at, subjects, size, az, el, fov, opts)`;
+  - subjects can be a character id, `prop:name`, `pt:x,y,z,r` or `arms:who`;
+  - the hard gates are LOGIC, FLOOR, CAMIN, CAMFACE, CROP, OCCL and FGBLOCK;
+  - FGBLOCK misfires on far extras near the camera plane: move the extra or change the angle.
+- **Wardrobe:**
+  - `channel.ts` calls `applyChannel('<id>')`, and **both** `stage.ts` and `set.tsx` import `./channel` first (the gates read
+    `stage.ts`);
+  - one style per video;
+  - a new hat must be drawn in both `chars/charparts.ts` and `chars_full/charparts.ts`, and needs `HAT_TOP` / `HAT_W` in
+    `camera/camera.ts` (a missing entry once rendered black frames).
+- **`tsc`** shows existing JSX/R3F typing errors in the engine. Ignore them: Remotion bundles without type-checking.
+- **`shorts/out/`** is gitignored. Renders exist only in the container that made them.
+- **Git:** all work so far is on `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
+
+## Open items (details in HANDOFF.md)
+1. The owner to confirm the 4 channel briefs (topic, language, audience).
+2. Master prompt Step 9 for the Ritty short: waiting for ~20 reference frames.
+3. Build `env.chandigarh`, `env.himachal` and `obj.fighter-jet` (registered as planned).
+4. Previews for 7 assets.
+5. Repo visibility and default branch decisions (owner's).
