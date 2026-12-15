@@ -30,6 +30,8 @@ export type JetP = {
   pilot?: {look?: number; wave?: number; on?: boolean};  // head yaw (rad, + = to port), wave 0..1 (raised arm, needs an open canopy)
   lights?: boolean;          // navigation lights + beacon (default true)
   burnLight?: number;        // v1.1: strength of the afterburner's orange light on the jet and the ground (default 1, 0 = none)
+  canopyOff?: boolean;       // v1.2: canopy jettisoned (not drawn; draw a flying one with JetCanopy)
+  seat?: boolean;            // v1.2: ejection seat in the cockpit (default true; false = ejected: no seat, no pilot)
 };
 
 const hasDoc = typeof document !== 'undefined';
@@ -382,16 +384,16 @@ export const FighterJet: React.FC<{m: JetMats; j: JetP}> = ({m, j}) => {
             <M m={m.tub} p={[-2.42, 0.39, 0]} s={[1.0, 0.14, 0.42]} sh={false} />{/* cockpit tub (its top is the cockpit floor line) */}
             <M m={m.dark} p={[-2.95, 0.5, 0]} s={[0.2, 0.06, 0.3]} />
             <mesh geometry={G.plane} material={m.hud} position={[-2.9, 0.6, 0]} rotation={[0, -Math.PI / 2, 0.35]} scale={[0.16, 0.12, 1]} />
-            <M m={m.seat} p={[-2.06, 0.62, 0]} s={[0.1, 0.24, 0.24]} />
-            <M m={m.seatY} p={[-2.12, 0.76, 0]} s={[0.04, 0.025, 0.12]} sh={false} />
-            {on && <Pilot m={m} look={pilot.look ?? 0} wave={(pilot.wave ?? 0) * can} f={j.f} />}
-            <group position={[CAN.hinge[0], CAN.hinge[1], 0]} rotation={[0, 0, -0.84 * can]}>
+            {(j.seat ?? true) && <M m={m.seat} p={[-2.06, 0.62, 0]} s={[0.1, 0.24, 0.24]} />}
+            {(j.seat ?? true) && <M m={m.seatY} p={[-2.12, 0.76, 0]} s={[0.04, 0.025, 0.12]} sh={false} />}
+            {on && (j.seat ?? true) && <Pilot m={m} look={pilot.look ?? 0} wave={(pilot.wave ?? 0) * can} f={j.f} />}
+            {!j.canopyOff && <group position={[CAN.hinge[0], CAN.hinge[1], 0]} rotation={[0, 0, -0.84 * can]}>
               <group position={[CAN.c[0] - CAN.hinge[0], CAN.c[1] - CAN.hinge[1], 0]}>
                 <mesh geometry={G.bubble} material={m.glass} scale={CAN.r} />
                 <mesh geometry={SILL} material={m.frame} castShadow />
                 <mesh geometry={BOW} material={m.frame} castShadow />
               </group>
-            </group>
+            </group>}
             {/* landing gear + doors + bays */}
             {gear > 0.02 && <>
               {[-1, 1].map((s) => <MainGear key={s} m={m} s={s} g={gear} a={roll} />)}
@@ -440,3 +442,12 @@ export const VapourTrail: React.FC<{m: JetMats; pts: V3[]; w?: number; o?: numbe
   }, [pts, w, o]);
   return geo ? <mesh geometry={geo} material={m.trail} frustumCulled={false} /> : null;
 };
+
+/** v1.2: the canopy alone (glass + sill + bow), its centre at the group origin, in the jet's body axes (nose to -x). For a jettisoned
+ *  canopy: place it at jetWorld(pose, JET_CANOPY) and tumble it; draw the jet with canopyOff. */
+export const JET_CANOPY: V3 = [CAN.c[0] - JET.mx, CAN.c[1] + JET.yc, 0];
+export const JetCanopy: React.FC<{m: JetMats}> = ({m}) => (<group>
+  <mesh geometry={G.bubble} material={m.glass} scale={CAN.r} />
+  <mesh geometry={SILL} material={m.frame} castShadow />
+  <mesh geometry={BOW} material={m.frame} castShadow />
+</group>);

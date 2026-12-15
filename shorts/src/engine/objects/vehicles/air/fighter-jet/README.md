@@ -1,4 +1,4 @@
-# obj.fighter-jet — the "Kestrel" (v1.1)
+# obj.fighter-jet — the "Kestrel" (v1.2)
 
 An **original** single-seat, single-engine light multirole jet (CatchMyCash design). No real aircraft is copied. The emblem
 (hexagon badge, kestrel-wing chevron), the fin flash, the side number and the name are invented. There are no national insignia,
@@ -77,3 +77,8 @@ Ground clearance at the take-off attitude: the ventral fins touch at about 10°,
   - a longer afterburner (5 shock diamonds), an additive glow sprite and an always-mounted orange point light (`burnLight`);
   - `VapourTrail` component and `JET.tips` (local wing-tip points).
 - **v1.0:** first release.
+- **v1.2 (widecreators/01_jet_landed_itself):** additive, defaults unchanged (other videos render the same).
+  - `canopyOff: true` stops drawing the canopy (it was jettisoned).
+  - `seat: false` removes the ejection seat, and the pilot with it (the jet is empty).
+  - `<JetCanopy m={m} />` draws the canopy alone for a flying, jettisoned canopy. Its centre is at the group origin, in the
+    jet's body axes; place it at `jetWorld(pose, JET_CANOPY)` and tumble it.

@@ -1,0 +1,13 @@
+[["idle", 6, "fighter jet engine idling on the ground, steady high turbine whine and low rumble, outdoors, cold wind"],
+ ["roar", 4, "two fighter jets roaring past in a dogfight, powerful afterburner roar flyby"],
+ ["spin", 5, "fighter jet spinning out of control, rushing wind, engine surging and sputtering, cockpit warning beeps"],
+ ["eject", 2, "ejection seat firing: sharp explosive bang followed by a rocket whoosh"],
+ ["chute", 2, "parachute canopy opening with a loud fabric snap and flutter in strong wind"],
+ ["away", 3, "a single jet flying away into the distance, roar fading out"],
+ ["squelch", 1, "short military radio squelch click with a burst of static"],
+ ["slide", 3, "heavy metal aircraft belly sliding and scraping across deep snow, crunching rumble, coming to a stop"],
+ ["spooldown", 3, "jet engine spooling down and shutting off, turbine whine fading to silence"],
+ ["sleds", 2, "two snowmobiles approaching across snow, engines buzzing"],
+ ["whoosh", 1, "fast cinematic whoosh transition"],
+ ["museum", 3, "quiet museum hall ambience, soft footsteps and distant murmuring voices, large room"],
+ ["wind", 6, "cold winter wind blowing over an open snowy field, gentle gusts"]]

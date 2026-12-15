@@ -107,13 +107,23 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
     `camera/camera.ts` (a missing entry once rendered black frames).
 - **`tsc`** shows existing JSX/R3F typing errors in the engine. Ignore them: Remotion bundles without type-checking.
 - **`shorts/out/`** is gitignored. Renders exist only in the container that made them.
+- **Voice + sound:**
+  - ElevenLabs is reached through the proxy: send header `xi-api-key: proxy-injected`. **Never write the key anywhere.**
+  - `/v1/text-to-speech/<voice>/with-timestamps` gives the alignment for `words.json`, then run `timeline.py`.
+  - `/v1/sound-generation` makes SFX; `/v1/music` makes the bed.
+  - Renders are silent; `python3 src/engine/tools/mix.py <cues.json> <mix.wav> --mux <silent.mp4> <final.mp4>` adds the sound
+    (−14 LUFS). Example: `widecreators/01_jet_landed_itself/audio/`.
+- **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
+  `widecreators/01_jet_landed_itself/world.tsx`).
 - **Git:** all work so far is on `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
 ## Open items (details in HANDOFF.md)
 1. The owner to confirm the 4 channel briefs (topic, language, audience).
 2. Master prompt Step 9 for the Ritty short: waiting for ~20 reference frames.
-3. Owner's verdict on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`), the Himachal
+3. Owner's verdict on the **first real short** `widecreators/01_jet_landed_itself` v1 ("The jet that landed itself": ElevenLabs
+   voice, SFX, music; `PSYCH.md` beat sheet), and on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`), the Himachal
    kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
    `widecreators/90_fighter_jet_showcase` v4).
+6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

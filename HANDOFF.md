@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.18 (jet demo v4: natural colours, real crisp grass).
+> - **Last updated:** 2026-12-15, session 1, entry C1.19 (first real short: widecreators/01 "The jet that landed itself", voice + sound).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -61,8 +61,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
 | Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
-| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
-| Voice-over / music | **None yet**: captions use estimated word timings |
+| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
+| **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v1 rendered** (C1.19): 58.8 s, 28 shots, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; **waiting for the owner's verdict** |
+| Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
 ## A3. Repository map
@@ -138,34 +139,42 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    `npm run new-channel -- <handle> --area himachal --name "…" --url <link>`. Its MAIN environment will be `env.himachal`
    (built in C1.14); until then the Himachal demo lives in `src/videos/04_himachal_showcase` on the `himachal` preset (D26).
 6. **Other channels.** The owner said "I have also many other channels": add each with `npm run new-channel`.
+7. **Verdict on the first real short** `widecreators/01_jet_landed_itself` v1 (C1.19). The question asked: *"Does v1 hold you to the end?"*
+8. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15. It is stored only as this environment's network secret (D41);
+   the owner should rotate it in ElevenLabs and update the secret in the environment settings.
 
 ## A5. Next steps (suggested order)
 
-1. Fill in the four channel briefs from the owner's answer (A4.1).
-2. **Owner's verdict on the Chandigarh kit** (C1.13). Likely follow-ups, only if asked: a golden-hour version of the demo,
+1. **Owner's verdict on `widecreators/01_jet_landed_itself` v1** (C1.19). Likely follow-ups, only if asked:
+   - a 1080×1920 render (`… Video lite 4`) for upload;
+   - polish the crude bits (B15.7);
+   - a hook test with 2–3 opening variants;
+   - promote `sky.tsx` (winter palette + high dome) and the zone pattern into the engine when a second video needs them.
+2. Fill in the four channel briefs from the owner's answer (A4.1).
+3. **Owner's verdict on the Chandigarh kit** (C1.13). Likely follow-ups, only if asked: a golden-hour version of the demo,
    moving traffic (original auto-rickshaw, scooter, car objects), more sector pieces (a lake promenade, a garden, a
    residential street), and a first real aroundtricity story on this set.
-3. **Owner's verdict on the Himachal kit** (C1.14). Possible follow-ups, only if asked: a winter/snow variant, vehicles
+4. **Owner's verdict on the Himachal kit** (C1.14). Possible follow-ups, only if asked: a winter/snow variant, vehicles
    (taxi, bus, bike), terraced fields and a mountain road with hairpins, a lake or a Mall-road square; move the demo into the
    Himachal channel once it exists.
-4. **Owner's verdict on the fighter jet v4** (C1.18). If still not right: (a) the blue zenith is still strong in the fly-by up-shot
+5. **Owner's verdict on the fighter jet v4** (C1.18). If still not right: (a) the blue zenith is still strong in the fly-by up-shot
    (rendered (56, 122, 228)) because the grade boosts blue; (b) more or fewer clouds / a visible sun disc; (c) a sound/music bed; (d) promote
    `backdrop.tsx` into an engine sky/hills module if another video wants it. Other follow-ups, only if asked: more liveries (camouflage, display team), engine smoke, a landing (gear down, flare, touchdown smoke), a formation of several jets, and promoting the
    demo's airbase set (`airfield.tsx`) to a registered kit `env.airbase` once a second video needs it (D29).
-5. Render previews for the 7 assets that have none: market, downtown, saloon, workshop, steamship, cash-register, car.
-6. Ritty short v2…v6 once reference frames arrive:
+6. Render previews for the 7 assets that have none: market, downtown, saloon, workshop, steamship, cash-register, car.
+7. Ritty short v2…v6 once reference frames arrive:
    1. Measure theirs and ours (brightness, shadow area, saturation, contrast, line thickness, character shapes) in one table.
    2. Fix the biggest difference, keeping every version.
    3. Also fix the known v1 issues (B4.8), add a voice-over (`src/engine/tools/timeline.py` builds the timeline from a real
       voice), and use dissolves at location changes.
-7. First real video per channel: `npm run new-video -- <channel> 01_<story>`, following the skill's channel-first workflow.
-8. Selling preparation:
+8. First real video per channel: `npm run new-video -- <channel> 01_<story>`, following the skill's channel-first workflow.
+9. Selling preparation:
    - Get the starter-kit author's permission for `kit-derived` assets, or replace them with original ones.
    - Decide repo visibility.
    - Package a pack = registry entries + their folders + previews.
-9. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
+10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
-## A6. Latest check results (session 1, after C1.16)
+## A6. Latest check results (session 1, after C1.19)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
 |---|---|---|
@@ -176,16 +185,18 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
 | `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
+| `widecreators/01_jet_landed_itself` (v1) | 0 | 7 (OFFC: fast jets slightly off centre for 1–2 frames; FEET / HEADROOM / EDGE on a few character frames) |
 
 All 12 counts above were re-run after the fighter jet (C1.15), which changed two shared engine files (`camera/camera.ts`,
 `check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8). Re-run again after C1.16 (jet v1.1,
 registry): all 11 older videos unchanged. C1.17 and C1.18 changed only files in the jet video folder (no engine file), so
-only that video was re-checked.
+only that video was re-checked. C1.19 changed the shared jet object (v1.2, additive): all 15 videos were re-run, and the
+counts above are unchanged (75, 18, 22, 2, 0 × 11).
 
-`npm run catalog`: **PASS** (after C1.18): 30 assets, 4 channels, 0 errors, 11 warnings:
+`npm run catalog`: **PASS** (after C1.19): 30 assets, 4 channels, 0 errors, 11 warnings:
 - 7 assets have no preview yet;
 - 4 channel briefs are drafts.
-(No planned MAIN asset left: `obj.fighter-jet` is ready 1.1.)
+(No planned MAIN asset left: `obj.fighter-jet` is ready 1.2.)
 
 The fresh install with `install_kit.sh --with-v1` was tested: a new Himachal-area test channel (`testhills`) and its first video
 passed the gates and rendered with topis. The test copy was only in the scratchpad and was not committed.
@@ -283,6 +294,12 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D37 | Background blur for **this video only**: `set.tsx` sets `LOOK_DOF.cInfScale = 0.15` (engine default 0.47) | The owner asked for a crisp background. `Video.tsx` reads the value every frame and only this video's bundle imports `set.tsx`, so no engine file changes and the other 11 videos keep 0.47. |
 | D38 | Jet demo v4 is **natural daylight** (`TOD [[0, 'day']]`); D32's golden hour is kept in v2/v3 and as the `golden` palette in `backdrop.tsx` | Owner: "sky and cloud should be in natural color". Blue sky, white clouds with blue-grey shade, green hills; the grade saturates blue and green hard (sky input (58, 114, 191) rendered (10, 109, 255)), so the sky and grass inputs are deliberately greyish. |
 | D39 | Per-video look overrides live in the video's `set.tsx`: day haze pushed to near 70 / far 420 m (`LOOK_FOG.day`), and a 0.86/0.85/0.80 multiply on this video's jet paint materials | The engine's street haze (16–120 m) veiled the jet and hangar 20–40 m away; under the blue sky fill the grey jet read lavender. No engine or object file changes; only this bundle imports `set.tsx`. |
+| D40 | Retention by a **named psychological formula per video**, kept in the video folder as `PSYCH.md` (beat → principle → why) | The owner asked for hooks and a structure "based on a top psychological formula". Writing it down makes each beat checkable and reusable. 01 uses result-first + curiosity gap, open loops (Zeigarnik), reward prediction error, humour release, a re-hook every ~10 s, rule of three, peak-end + callback + loop ending. |
+| D41 | Voice = **ElevenLabs** (`eleven_multilingual_v2`, `/with-timestamps`; the character alignment becomes `words.json`, then `timeline.py`). Voice "Brian" at speed 1.2. The **key lives only in the environment's network secrets** (header `xi-api-key`, sent as `proxy-injected`), never in a file, commit or log | Real word timings make captions and cuts land on words. The speed-1.06 take ran 71.5 s (2.6 words/s), too slow for a Short; at 1.2 it ran 58.3 s (3.24 words/s). The key was pasted in chat; the repo is public. |
+| D42 | **Sound is mixed outside Remotion** by `engine/tools/mix.py`: voice (+ radio band-pass ranges), music bed ducked by a sidechain, SFX cues, two-pass loudnorm to −14 LUFS / −1.5 dBTP, then muxed onto the joined silent render. `AUDIO` stays `null` | `cloud_render.sh` joins parts with `-c copy`, so per-part audio would click at the joins. One mix also gives one loudness measurement. |
+| D43 | A multi-location video uses **zones**: origins ≥ 6 km apart (beyond the 450 m far plane); `set.tsx` mounts only the current shot's zone; the air zone sits 300 m up | The 9 locations of 01 need different skies (winter, high altitude, indoors). Zones never see each other, and falling jets stay above the FLOOR / CAMIN gates (the first try failed 508 frames with the air zone at y 0). |
+| D44 | `obj.fighter-jet` **v1.2** adds `canopyOff`, `seat: false` and `JetCanopy` / `JET_CANOPY`, with unchanged defaults | The ejection story needs a jettisoned canopy and an empty cockpit. Additive: all 15 videos re-gated with unchanged counts. |
+| D45 | The 01 base zone **imports** the 90 demo's `airfield.tsx` (mounted with an offset); `sky.tsx` is a **copy** of the 90 `backdrop.tsx` plus a winter palette and a high-altitude dome | Reuse without touching the 90 demo. Promote both to `engine/kits/airbase` / an engine sky module when a third video needs them (D29). |
 | D35 | The afterburner point light is **always mounted** (intensity 0 when off; `burnLight` 0 on the parked hangar jet) | Adding/removing a light recompiles every toon shader (a stall and a possible pop). 26 is the measured limit before the ignite shot washes orange (90 did). |
 
 ---
@@ -872,6 +889,75 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 - `set.tsx`: day haze near 70 / far 420 m and the jet paint multiply (D39); background blur 0.15 (D37) unchanged.
 - Render `out/fighter_jet_showcase_v4.mp4` (not committed); contact sheet `shorts/fighter_jet_showcase_sheet_v4.jpg`.
 
+- **v1.2 (C1.19, D44):** `canopyOff`, `seat: false` (no seat, no pilot), `JetCanopy` + `JET_CANOPY` for a jettisoned canopy. Additive; the README has the usage.
+
+## B15. Video `widecreators/01_jet_landed_itself` ("The jet that landed itself"), v1 (C1.19)
+
+1. **Story (fact-checked with several sources):**
+   - 2 Feb 1970, Montana. In a training dogfight, a fighter jet (an F-106; **not named in the video**) entered a flat spin.
+   - 1st Lt. Gary Foust ejected at about 15,000 ft. The empty jet recovered and belly-landed in a snow-covered wheat field
+     with minor damage.
+   - The other pilot radioed something like "Gary, you'd better get back in it!" (the wording varies between sources).
+   - The engine ran **1 h 45 min** until the fuel ran out; the local sheriff was told to wait.
+   - Foust came down in the Bear Paw Mountains, and locals picked him up on snowmobiles.
+   - The jet was repaired and flew again. Foust flew the same jet again in 1979, and it has been in a museum since 1986.
+   - Myths avoided: it was not a "Cornfield Bomber" (a wheat field, an interceptor).
+2. **Script:** `script.txt`, 189 words, 28 `[shot]` markers. The beat sheet with the principles is `PSYCH.md` (D40).
+3. **Voice:** ElevenLabs "Brian" (`nPczCjzI2devNBz1zQrb`, premade), `eleven_multilingual_v2`.
+   - Settings: stability 0.4, similarity 0.8, style 0.4, speaker boost, speed 1.2.
+   - Takes kept in `audio/`: `voice_brian_v1.mp3` (speed 1.06, 71.5 s, unused) and `voice_brian_v2.mp3` (chosen).
+   - `voice.wav` is v2 loudnormed to −16 LUFS and padded to 58.80 s (the last word ends at 58.33 s).
+   - `words.json` comes from the character alignment; `timeline.ts` is generated by `timeline.py`.
+4. **Zones** (`world.tsx` `Z`, D43):
+   | Zone | Origin | Content | Shots |
+   |---|---|---|---|
+   | farm | (0, 0, 0) | Snow-over-stubble field (6 m tile), fences, gravel road z 38 with poles, farmstead (barn, house, silo) at (−95, −75), slide furrow, sheriff's car; sky = `sky.tsx` winter (ridges ×0.5, conifer patches) | 12 |
+   | air | (6000, 300, 0) | `HighDome`: full-sphere equirect 4096×2048, painted per pixel: sky; fields 4.5 km below, split into halves/quarters; roads, shelterbelts, woods, a creek; a cloud deck 2.3 km below with its shadows | 10 |
+   | mtn | (0, 0, −6000) | Snowy clearing (r 48 m), slopes up to ~170 m, 500 pines | 2 |
+   | museum | (−6000, 0, 0) | Hall 64×34×12 m, windows, "HALL OF FLIGHT" banner, stanchions, plaque "THE JET THAT LANDED ITSELF" | 2 |
+   | base | (0, 0, 6000) | The 90 airfield, imported with an offset (D45) | 2 |
+5. **Motion** (`stage.ts`; t = f/30, identity timeline):
+   - **Air:** one 120 Hz simulation from 5.0 to 28.0 s shared by every air shot.
+     - A circles (R 180 m, 0.5 rad/s, roll −1.05) and departs at 10.75 s into a 2.6 rad/s flat spin, falling at 18 m/s.
+     - The canopy goes at 17.05 s and the seat fires at 17.39 s (30 m/s). Gary leaves the seat at 18.2 s; the parachute
+       opens 18.3–18.8 s and he descends at 5 m/s.
+     - The spin stops 20.1–21.0 s; the jet dives, levels off at 21.9 s and accelerates to 70 m/s. B keeps circling.
+   - **'tries':** cockpit-locked. The jet's yaw is frozen and the dome turns by the spin angle instead.
+   - **Farm:** glide at 55 m/s, touchdown at 30.85 s (x 66), the slide ends at 33.25 s (x 0, y −0.74 = belly in the snow).
+     The engine idles (ab 0.12) until it fades out at 43.7–44.4 s.
+   - **Effects:** snow spray, engine wash, flurries.
+6. **Sound** (`audio/`, D42):
+   - 13 ElevenLabs SFX (`sfx_list.json`: idle, roar, spin, eject, chute, away, squelch, slide, spooldown, sleds, whoosh,
+     museum, wind).
+   - Eleven Music bed `music_v1.mp3`: 60 s, −19.9 LUFS. Its prompt: tense, then a light and comedic middle, then a warm end.
+   - `cues.json`: 26 SFX cues, a radio band-pass on the quote (25.86–27.62 s), the bed at −9 dB, ducked.
+   - Result: −14.0 LUFS, true peak −1.4 dBFS.
+7. **Known crude bits (v1):**
+   - The pilot figure outside the jet is simple geometry.
+   - The snowmobile riders are cast characters sitting side-on.
+   - The ground seen from altitude still reads a little like tiles.
+   - The 'wait' time-lapse is jump cuts only (no sun move).
+   - The sheriff's car is the engine's vintage `Car` (no light bar).
+   - The jet stands in for a delta-wing F-106 (D45-style reuse of the channel's MAIN object).
+8. **Render:** `out/jet_landed_itself_v1.mp4` (Preview 540×960 lite, voice + mix muxed):
+   1764 frames, 0 glitch frames, 6 min 44 s in 4 processes; 22.0 MB (silent 20.5 MB).
+   - Review: 118 thumbnails every 0.5 s, 44 motion notes (27 CUT, 17 POP, 0 FREEZE); shot sheet
+     `shorts/jet_landed_itself_sheet_v1.jpg` (one frame from the middle of each of the 28 shots).
+9. **v1 review: 10 weak moments** (to fix in v2). "Detail" = mean luma gradient of the picture above the captions (top 60 %);
+   an empty sky reads about 1, a full picture 3 or more.
+   | Time (s) | Shot | What is wrong | Detail / contrast / brightness |
+   |---|---|---|---|
+   | 7.0 | dogfight | the jet has left the frame before the cut to the wingman: empty sky | 1.0 / 28.5 / 193.9 |
+   | 26.1 | radio | "Gary,": empty sky (the parachute is not in the frame yet) | 0.6 / 31.0 / 181.3 |
+   | 31.6–32.0 | land | "farm field": the jet is hidden behind its own snow spray; only the farmhouse shows | 2.5 → 1.4 / 35.1 → 31.5 |
+   | 32.6–33.0 | damage | "Barely damaged": the jet is small and half hidden by the spray | 2.8 → 2.4 / 34.3 → 34.4 |
+   | 44.0 | fuel | "until it ran": the camera sits in the engine's snow wash, the picture is washed out | 3.9 / 34.8 / 205.6 |
+   | 17.6 | eject | "he ejects": the seat is a dot at the top edge; the moment does not read | 2.0 / 25.0 / 144.0 |
+   | 4.3 | where | "where was the pilot?": shows the air intake, not the empty cockpit | 3.0 / 34.0 / 172.6 |
+   | 47.6 | gary | "safe": a full-frame close-up of the simple block pilot figure | 14.7 / 56.3 / 192.9 |
+   | 48.8 | rescue | "on snowmobiles": both subjects are a few pixels tall | 3.2 / 31.5 / 218.4 |
+   | 52.3 | museum | "in a museum": hazy white floor, banner cut, the jet small | 6.0 / 68.6 / 175.8 |
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -923,6 +1009,13 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | Jet v4 | First day sky and grass came out electric blue and neon lime (zenith (10, 109, 255), grass (99, 150, 26)) | The grade's blue/green boost → greyer inputs (sky `#6e8cba` at the zenith, grass base `#7a8a62`) → zenith (53, 124, 241), grass (126, 146, 72) |
 | Jet v4 | Milky veil on the jet and the buildings in day light | Day haze 16–120 m → 70–420 m for this video (D39) |
 | Jet v4 | The jet read lavender-white from above | Paint multiply 0.86/0.85/0.80 in this video (D39) |
+| 01 jet short | 508 hard gate fails: cameras "under the floor" as the spinning jet fell below y 0 | Air zone raised to y 300 (D43) |
+| 01 jet short | Camera inside / face behind the sheriff's car | Officer moved off the car's line; camera on the field side |
+| 01 jet short | 3D cloud puffs hid the falling jet in 'eject' and read as balls | Removed; clouds only in the painted dome |
+| 01 jet short | Seat smoke puffs / a vapour-tube trail filled the frame from below | Removed; rocket flame only, a WS from below shows seat + jet |
+| 01 jet short | Winter ridges read as grey vertical curtains | Ridges ×0.5 high, conifer patches blobby and speckled (sky.tsx) |
+| 01 jet short | Empty-cockpit MCU framed the intake, not the cockpit | Point subject `pt:-3.3,1.25,0,1.1`, MS from above-front |
+| 01 jet short | First voice take 71.5 s (2.6 words/s) | ElevenLabs speed 1.06 → 1.2: 58.3 s, 3.24 words/s |
 | Jet v3 | Clouds looked 1.2× too tall | Texture has 19.0 px/deg up vs 22.8 across → clouds drawn ×0.83 vertically |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
@@ -968,6 +1061,13 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 | 12-15 | Jet v3 → v4, sky (top 25 %: saturation % / mean RGB) | f10 43.4 / (208, 137, 118) → 32.3 / (143, 168, 208) · f175 47.2 / (209, 130, 111) → 33.8 / (140, 165, 207) · f330 44.9 / (208, 140, 115) → 27.9 / (151, 172, 208) · f285 (zenith) 76.3 / (42, 59, 180) → 75.4 / (56, 122, 228) |
 | 12-15 | Jet v3 → v4, whole-frame sharpness | f10 205 → 196 · f175 146 → 174 · f215 149 → 183 · f285 220 → 294 · f330 44 → 78 · f395 95 → 114 (up at 5 of 6) |
 | 12-15 | Reading | whole-frame sharpness up at 6 of 7 frames (+24 % to +54 %), down 6 % at f70 (canopy close-up); sky/hills sharpness up at 5 of 7, contrast up at 5 of 7 |
+| 12-15 | 01 voice takes (ElevenLabs Brian) | speed 1.06: 71.5 s, 2.64 words/s · speed 1.2: 58.33 s, 3.24 words/s (chosen); 189 words, hook ends 3.3 s, first word at 0.00 s |
+| 12-15 | 01 timeline | 28 shots, 79 captions, 1764 frames (58.8 s), shot length 1.22–3.59 s, mean 2.1 s |
+| 12-15 | 01 sound | music 60.0 s at −19.9 LUFS; mix −14.0 LUFS integrated, true peak −1.4 dBFS, 28 inputs (voice ×2 paths, bed, 26 SFX cues) |
+| 12-15 | 01 gates | hard 508 (first run) → 34 → 2 → 0; warnings 7. All 15 videos after jet v1.2: unchanged (75 / 18 / 22 / 2 / 0 ×11) |
+| 12-15 | 01 v1 render | 1764 frames, 0 glitch, 6 min 44 s (4 processes), 22.0 MB; 44 motion notes (27 CUT, 17 POP) |
+| 12-15 | 01 v1 weak moments (detail / contrast / brightness, top 60 %) | 7.0 s 1.0/28.5/193.9 · 26.1 s 0.6/31.0/181.3 · 31.6 s 2.5/35.1/204.4 · 32.0 s 1.4/31.5/206.2 · 32.6 s 2.8/34.3/203.8 · 33.0 s 2.4/34.4/205.1 · 44.0 s 3.9/34.8/205.6 · 17.6 s 2.0/25.0/144.0 · 4.3 s 3.0/34.0/172.6 · 47.6 s 14.7/56.3/192.9 · 48.8 s 3.2/31.5/218.4 · 52.3 s 6.0/68.6/175.8 |
+| 12-15 | ElevenLabs credits | 11,366 used before C1.19 → 13,378 after (2,012 used in C1.19: 2 voice takes, 13 SFX, the music bed; limit 40,000, starter tier) |
 
 ---
 
@@ -1119,6 +1219,36 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
 - **Commits:** this entry's commit "Jet showcase v4: natural daylight sky and clouds, real mown grass".
 - **Decisions:** D38, D39.
 - **Asked the owner / open:** are v4's colours and grass right? A4.1–A4.6 still open.
+
+### C1.19 · 12-15 · "create an youtube short… best topic which user will definitely watch until end… dopamine… psychological formula… strong visuals… English… ElevenLabs voice"
+- **Asked:** the channel → **widecreators**. Topic research (retention studies, curiosity gap, loop endings).
+  - Recommended **"The jet that landed itself"** (1970); the backup was the one-wing F-15 landing. The owner said "create the video".
+- **Done:**
+  - **Environment:** the owner pasted an ElevenLabs key in chat. It was saved only as a network secret of a new personal cloud
+    environment, `catchmycash-backend-vd`; this session moved to it (D41). The owner should rotate the key (A4.8).
+  - **Story and script:** fact-checked the story (B15.1). Wrote `script.txt` (189 words, 28 shots) and `PSYCH.md`: 14 beats →
+    named principles (D40).
+  - **Voice:** two ElevenLabs takes (B15.3).
+  - **Engine:**
+    - new `engine/tools/mix.py` (D42);
+    - jet object v1.2 (D44);
+    - `scripts/sync_skill.sh` now skips `*.mp3` / `*.wav` (audio stays out of the skill snapshot).
+  - **Video `widecreators/01_jet_landed_itself` v1:**
+    - `world.tsx`: 5 zones, the parachute, pilot figure, ejection seat, snowmobile, snow effects;
+    - `sky.tsx`: the winter palette + the high-altitude dome;
+    - `stage.ts`: the air simulation, landing and people; `takes.ts`: 28 takes; `set.tsx`; `solids.ts`.
+  - **Sound:** 13 SFX + a 60 s music bed generated with ElevenLabs, mixed by `cues.json` (B15.6).
+  - **Review:** 8 rounds of stills to fix framing and looks (B10: under-floor cameras, the car, puffs, the trail, ridges, the
+    cockpit framing).
+- **Result / numbers:**
+  - gates hard 0 / warnings 7; all 15 videos re-gated after jet v1.2, counts unchanged;
+  - catalogue PASS (30 assets, 0 errors, 11 warnings);
+  - voice 58.33 s at 3.24 words/s; mix −14.0 LUFS, true peak −1.4 dBFS;
+  - render: 1764 frames, 0 glitch frames, 6 min 44 s (4 processes), 22.0 MB;
+  - review: 10 weak moments found (B15.9), to be fixed as v2.
+- **Commits:** this entry's commit "widecreators 01: The jet that landed itself v1 (ElevenLabs voice, SFX, music, mix tool, jet v1.2)".
+- **Decisions:** D40–D45.
+- **Asked the owner / open:** "Does v1 hold you to the end?" Also rotate the ElevenLabs key; A4.1–A4.6 are still open.
 
 ---
 

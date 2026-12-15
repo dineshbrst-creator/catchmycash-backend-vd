@@ -1,0 +1,16 @@
+[hook] This fighter jet landed itself in a snowy field... [empty] with nobody inside.
+[where] So where was the pilot?
+[dogfight] Montana, 1970. Two jets in a training dogfight, [plains] high over the snowy plains.
+[spin] Then one of them falls into a flat spin.
+[tries] Pilot Gary Foust tries everything. Nothing works.
+[eject] At fifteen thousand feet, he ejects.
+[twist] And then the impossible happens.
+[recover] The second he's out, the jet stops spinning... levels off... [alone] and flies away. Alone.
+[radio] The other pilot radios: "Gary, you'd better get back in it!"
+[glide] With no one at the controls, the jet glides down... [land] and belly-lands in a snowy farm field. [damage] Barely damaged.
+[rehook] But the strangest part? [engine] The engine was still running.
+[sheriff] The local sheriff called the air base: how do I shut it off? [answer] Their answer: don't. Just wait.
+[wait] So he waited. One hour and forty-five minutes... [fuel] until it ran out of fuel.
+[gary] And Gary? He parachuted into the mountains, safe. [rescue] Locals rescued him on snowmobiles.
+[repair] The jet was repaired and flew again. [museum] Today it rests in a museum.
+[favorite] But here's my favorite part. [nine] Nine years later, Gary flew that exact same jet again. [back] He finally got back in it.
