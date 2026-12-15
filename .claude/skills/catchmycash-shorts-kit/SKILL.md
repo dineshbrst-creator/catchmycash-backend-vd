@@ -82,4 +82,5 @@ After v1, use `08_PREMIUM_LIGHT.md`: measure against the reference, fix the bigg
 - Characters are about 1.4 m tall (face centre 1.1 m, chin 0.82 m).
 - Counters and bars should be about 0.72 m and tables about 0.58 m, or faces get hidden.
 - Interior sets need about 10 m of free space in front for wide shots (camera solver), or use a wider lens (fov 50–56) for groups.
+- Moving subjects (a jet, a train): return `props: {name: [centre, half-size]}` from `stage()`; `prop:name` then follows it frame by frame (tracking camera, or `pan: true` for a fixed camera). Keep the centre outside the solids. Example: `widecreators/90_fighter_jet_showcase`.
 - Real objects are modelled from real dimensions × 0.68.

@@ -15,7 +15,7 @@ import {stage, velocities} from '../core/staging';
 import {computePose, PersonP} from '../chars/rig';
 import {SK, LOOKS, CART_K} from '../chars/charparts';
 import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
-import type {Size, Setup, Move, Take} from './takes_api';
+import type {Size, Setup, Move, Take, Props} from './takes_api';
 export type {Size, Setup, Move, Take};
 export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T};
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -74,7 +74,9 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
 // ---------------- subjects ----------------
 // 'owner' etc = character (first of that look in the staging); 'cart:N' = N-th cart; 'hand:who' = right hand (+basket);
 // 'arms:who' = head + both hands; 'prop:name' = named set prop; 'pos:x,y,z,r' = literal point.
-export const propBox = (k: string, arg: string): [V3, V3] => { const [p, r] = k === 'prop' ? PROPS[arg] : [arg.split(',').slice(0, 3).map(Number) as V3, +arg.split(',')[3]];
+// moving props: a stage may return `props: {name: [centre, radius | half-size]}`; a name there overrides PROPS at that frame (a jet, a train)
+export const propBox = (k: string, arg: string, st?: unknown): [V3, V3] => { const dyn = k === 'prop' ? (st as {props?: Props} | undefined)?.props?.[arg] : undefined;
+  const [p, r] = dyn ?? (k === 'prop' ? PROPS[arg] : [arg.split(',').slice(0, 3).map(Number) as V3, +arg.split(',')[3]]);
   return [p, typeof r === 'number' ? [r, r, r] : r]; };
 type Sample = {pts: THREE.Vector3[]; anchor: THREE.Vector3; head?: CharPts; nChar: number};
 const cartBox = (c: {p: V3; ry?: number; sc?: number}) => { const r = c.ry ?? 0, o: THREE.Vector3[] = [], k = (c.sc ?? 1) * CART_K;
@@ -108,7 +110,7 @@ function sampleAt(sub: string[], size: Size, f: number, cam: THREE.Vector3): Sam
       for (const y of [0, 1.45]) for (const d of [-0.14, 0.14]) pts.push(V(c.p[0] + d, y, c.p[2]), V(c.p[0], y, c.p[2] + d));
       anchor.add(V(c.p[0], 1.0, c.p[2])); na++;
     } else if (k === 'cart') { const c = st.carts[+arg]; if (!c) continue; const b = cartBox(c); pts.push(...b); anchor.add(V(c.p[0], 0.55 * (c.sc ?? 1) * CART_K, c.p[2])); na++; }
-    else { const [p, h] = propBox(k, arg);
+    else { const [p, h] = propBox(k, arg, st);
       for (const d of [[h[0], 0, 0], [-h[0], 0, 0], [0, h[1], 0], [0, -h[1], 0], [0, 0, h[2]], [0, 0, -h[2]]]) pts.push(V(p[0] + d[0], p[1] + d[1], p[2] + d[2]));
       anchor.add(V(...p)); na++; }
   }

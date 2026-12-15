@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.14 (Himachal kit built).
+> - **Last updated:** 2026-12-15, session 1, entry C1.15 (fighter jet built).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -61,7 +61,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
 | Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
-| `obj.fighter-jet` | **Planned** (registered, not built) |
+| `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.0 done** (C1.15): demo `widecreators/90_fighter_jet_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
 | Voice-over / music | **None yet**: captions use estimated word timings |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -148,9 +148,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 3. **Owner's verdict on the Himachal kit** (C1.14). Possible follow-ups, only if asked: a winter/snow variant, vehicles
    (taxi, bus, bike), terraced fields and a mountain road with hairpins, a lake or a Mall-road square; move the demo into the
    Himachal channel once it exists.
-4. **Build `obj.fighter-jet`**, an original design (registered at `objects/vehicles/air/fighter-jet/`): folding gear,
-   afterburner, optional missiles, a cockpit with a pilot. Model it from real dimensions × 0.68, like the train, and give it
-   no real liveries or markings.
+4. **Owner's verdict on the fighter jet** (C1.15). Possible follow-ups, only if asked: more liveries (camouflage, display
+   team), vapour/smoke trails, a landing (gear down, flare, touchdown smoke), a formation of several jets, and promoting the
+   demo's airbase set (`airfield.tsx`) to a registered kit `env.airbase` once a second video needs it (D29).
 5. Render previews for the 7 assets that have none: market, downtown, saloon, workshop, steamship, cash-register, car.
 6. Ritty short v2…v6 once reference frames arrive:
    1. Measure theirs and ours (brightness, shadow area, saturation, contrast, line thickness, character shapes) in one table.
@@ -164,7 +164,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Package a pack = registry entries + their folders + previews.
 9. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
-## A6. Latest check results (session 1, after C1.13)
+## A6. Latest check results (session 1, after C1.15)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
 |---|---|---|
@@ -174,13 +174,15 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `03_rail_showcase` | 0 | 18 |
 | `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
 | `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
+| `widecreators/90_fighter_jet_showcase` | 0 | 1 (OFFC: subject box centre x −0.36 at one frame of the take-off pull-out) |
 
-All 11 counts above were re-run after the Himachal kit (C1.14): the 10 older videos are unchanged (75, 18, 0 × 8).
+All 12 counts above were re-run after the fighter jet (C1.15), which changed two shared engine files (`camera/camera.ts`,
+`check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8).
 
-`npm run catalog`: **PASS** (after C1.14): 30 assets, 4 channels, 0 errors, 12 warnings:
+`npm run catalog`: **PASS** (after C1.15): 30 assets, 4 channels, 0 errors, 11 warnings:
 - 7 assets have no preview yet;
-- 1 main asset is still planned: `obj.fighter-jet` (widecreators);
 - 4 channel briefs are drafts.
+(No planned MAIN asset left: `obj.fighter-jet` is ready 1.0.)
 
 The fresh install with `install_kit.sh --with-v1` was tested: a new Himachal-area test channel (`testhills`) and its first video
 passed the gates and rendered with topis. The test copy was only in the scratchpad and was not committed.
@@ -267,6 +269,10 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D25 | Himachal kit is **fog-free with baked aerial haze** (every material `fog = false`; distant terrain/forest/houses tinted toward `#b8cce4` by distance) | The engine fog (far 120 m) erased the peaks; fogging near objects but not the terrain made the street end look ghostly. One rule for the whole kit keeps near and far consistent. |
 | D26 | The Himachal demo is a **global example video on the `himachal` preset** (`src/videos/04_himachal_showcase`), not a channel video | The owner's Himachal channel has no name yet (A4.5); the preset gives the topi wardrobe. Move or copy it into the channel once it exists. |
 | D27 | Himachal ground = **one height function `himGround(x, z)`** shared by the terrain mesh, the mountain ring, forest, hill houses, deodars and the bridge | Everything sits on the ground without hand placement; the street terrace stays exactly y 0 for the FLOOR gate. |
+| D28 | **Moving props** in the engine: a stage may return `props: {name: [centre, half-size]}`, which overrides `PROPS[name]` frame by frame (`propBox(k, arg, st)` in `camera.ts` and `check_framing.ts`) | The camera had no way to follow a fast object (a 10 m jet at 40 m/s). Additive: a video without `props` behaves exactly as before (all 11 older videos' gate counts unchanged). |
+| D29 | The jet demo's airbase lives **in the video folder** (`airfield.tsx` + `airfieldSolids()`), not as a registered kit | The task was the object; a kit needs its own README, preview and gate history. Promote it to `kits/airbase` (`env.airbase`) when a second video needs it. |
+| D30 | Jet pose maths + solids in a **React-free** `fighterJetData.ts` (`JET`, `jetWorld`, `jetMatrix`, `fighterJetSolids`) | `stage.ts` (read by the gates in Node) must compute camera props on the jet without importing the component. |
+| D31 | The jet's afterburner flame, halo and canopy glass are additive or transparent and **don't write depth** (no ink) | Ink outlines on glowing gas and glass looked like solid cones in tests; the canopy sill + rear bow carry the outline. |
 
 ---
 
@@ -776,6 +782,37 @@ Full doc: `shorts/src/engine/kits/himachal/README.md` (layout, real-vs-model tab
   temple `pt:-47,4,-3.8,4.5` az 70). Render `out/04_himachal_showcase_lite_preview_v1.mp4` (not committed); contact sheet
   `shorts/himachal_showcase_sheet_v1.jpg`; preview `global/previews/env_himachal.jpg` (the valley frame).
 
+## B14. Fighter jet `obj.fighter-jet` "Kestrel" (`objects/vehicles/air/fighter-jet/`), original, v1.0 (C1.15)
+
+Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props, real-vs-model table, limits).
+- **Design:** an invented single-seat, single-engine light multirole jet.
+  - Hull: lofted superellipse hull with leading-edge root extensions and two side intakes.
+  - Flying surfaces: mid wing with flaperons, all-moving tailplanes, fin + rudder, ventral fins.
+  - Cockpit: one-piece bubble canopy hinged at the rear.
+  - Livery: counter-shaded greys; side number "07"; hexagon teal/orange kestrel-wing emblem; fin flash with a kestrel head and
+    "KS-07"; generic RESCUE stencil.
+  - No real aircraft, roundels or liveries.
+- **Size:** 10.26 × 6.63 (6.84 with tip missiles) × 3.33 m. That is real 15.0 × 9.6 × 4.9 m × 0.68, within ±5 % on every
+  measure in the README table.
+- **Animation inputs:** `gear` (forward fold + doors), `ab` (glow → flame, halo, core, 4 shock diamonds, deterministic flicker),
+  `canopy` (48°), `pilot {look, wave, on}`, `ctl {pitch, roll, yaw}`, `flap`, `roll_m`, `missiles`, `ladder`, `lights` (nav
+  lights + 36-frame beacon).
+- **Frames:** local origin = ground under the main wheels; body frame x −5.1 (nose) … 5.16 (nozzle).
+  `local = body + [−1.0, 1.25, 0]`. Helmet `JET.cockpit` (−3.28, 1.93, 0); nozzle `JET.nozzle` (4.15, 1.27, 0).
+- **Demo** `src/channels/widecreators/videos/90_fighter_jet_showcase` (VERSION v1, 12 s, 360 frames, widecreators wardrobe). Shots:
+  1. `apron` 0 s: jet FS az −56 → cockpit MS az −52; the pilot waves, the canopy is open, the tinker points and waves.
+  2. `canopy` 3.4 s: cockpit MCU az 28 el 16 as the canopy closes → tail MS az 62; the nozzle glows.
+  3. `takeoff` 5.8 s: tail MS az 50 tracking as the afterburner lights → jet FS az 24 riding beside it; brake release at x 70,
+     12 m/s², rotation from lf 78.
+  4. `climb` 9.4 s: air-to-air chase FS az 32 el −2; the gear folds over lf 14–48; bank −0.55.
+
+  Airbase set in the video folder (`airfield.tsx`, D29): concrete apron, arched hangar with a second Kestrel ("12"), tower,
+  floodlights, sheds, windsock, runway "27" with markings + edge lights, farmland patchwork, painted hills, a haze ring that
+  follows the camera; ground materials are fog-free.
+  - Render `out/fighter_jet_showcase_v1.mp4` (not committed).
+  - Contact sheet `shorts/fighter_jet_showcase_sheet_v1.jpg`.
+  - Preview `global/previews/obj_fighter-jet.jpg` (opening frame).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -812,6 +849,10 @@ Full doc: `shorts/src/engine/kits/himachal/README.md` (layout, real-vs-model tab
 | Himachal | Street end washed blue, terrain not | Fog on near objects only → whole kit fog-free + baked haze (D25) |
 | Himachal | Valley pull-back ended 98 m out in the far-bank forest; then camera inside the parson | `pt` radius too big for the shot (d ≈ 4.5 × r) → r 10 down the river; parson start moved off the solved camera spot |
 | Himachal | Flag pole in a camera path (CAMIN), OCCL on prop centres inside the temple | Middle flag string moved to x 2; temple `pt` in front of the roof box |
+| Jet | Far grass faded into a pale-blue "lake" band; a near hill looked like a floating island from the air | Engine fog on a 840 m ground plane → fog-free ground + farmland patchwork to ±1.2 km + painted hills + a camera-following haze ring |
+| Jet | Hills looked mottled (premium toon noise on 100 m spheres) | → vertex-colour `MeshBasicMaterial` half-domes (hazy base, deeper top) |
+| Jet | Take-off shot: the camera stood on the far (starboard) side; the jet too small and far | az sign: rear-port quarter is az 0..90 (nose to −x) → tracking keys az 50 (tail MS) → az 24 (jet FS) |
+| Jet | Open canopy read as two wire loops; the cockpit tub stuck out of the hull | Glass opacity 0.5 → 0.62, front bow removed (rear bow only), tub 1.25 → 1.0 m long, 0.42 wide |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
 ## B11. Numbers log (every measurement so far)
@@ -838,6 +879,11 @@ Full doc: `shorts/src/engine/kits/himachal/README.md` (layout, real-vs-model tab
 | 12-15 | Himachal sharpness / contrast | street wide 692 / 46.1 · momo 407 / 53.4 · valley 128 / 37.5 · temple 577 / 40.5 |
 | 12-15 | Himachal peaks | max 159 m model (r 342), mean ridge 118 m ≈ 25° above the street (real Kullu view ~15–20°) |
 | 12-15 | Catalogue after Himachal | 30 assets, 4 channels, 0 errors, 12 warnings; all 11 videos' gates: 10 older unchanged |
+| 12-15 | Jet demo gates | hard 0 from the first run; warnings 14 → 0 → 1 (OFFC, take-off pull-out) |
+| 12-15 | Jet demo render v1 | 360 frames, 0 glitch, ~2 min on 4 processes; motion: 3 notes = 3 planned cuts, no POP |
+| 12-15 | Jet sharpness (Laplacian var) / contrast (luma std) | apron wide 153 / 36.0 · pilot wave MS 539 / 51.2 · nozzle 201 / 37.0 · take-off 168 / 54.6 · climb chase 155 / 42.5 |
+| 12-15 | Jet vs reference (real × 0.68) | length +0.6 %, span +1.5 % (rails) / +4.7 % (tip missiles), height 0 %, wheels 0/+3 %, wheelbase +1 %, track −0.5 % |
+| 12-15 | Catalogue after the jet | 30 assets, 4 channels, 0 errors, 11 warnings; all 12 videos' gates: 11 older unchanged |
 
 ---
 
@@ -934,6 +980,24 @@ Full doc: `shorts/src/engine/kits/himachal/README.md` (layout, real-vs-model tab
 - **Commits:** this entry's commit "Himachal kit v1.0: Kullu-valley hill town + showcase video".
 - **Decisions:** D25, D26, D27.
 - **Asked the owner / open:** is the Himachal look right (video + stills sent)? Himachal channel name (A4.5). A4.1–A4.6 still open.
+
+### C1.15 · 12-15 · "now build the fighter jet for widecreators"
+- **Done:**
+  - `shorts/src/engine/objects/vehicles/air/fighter-jet/` (`fighterJet.tsx`, `fighterJetData.ts`, `README.md`; B14): the
+    original "Kestrel" jet. It has folding gear + doors, afterburner, an opening canopy with a pilot who looks and waves,
+    missiles, a ladder, lights and control surfaces.
+  - Engine, additive: moving props (D28).
+  - Demo `widecreators/90_fighter_jet_showcase` with its own airbase set (D29).
+  - `obj.fighter-jet`: planned → ready 1.0 with exports, size and preview.
+  - Docs: ENVIRONMENTS.md section 7, a SKILL.md note on moving props, CODE_README, CLAUDE.md.
+- **Result / numbers:**
+  - Demo: gates hard 0 / warnings 1; render v1 360 frames, 0 glitches; motion 3 planned cuts, no POP.
+  - Real-vs-model within ±5 % (B11).
+  - Catalogue PASS (30 assets, 0 errors, 11 warnings).
+  - All 11 older videos' gates unchanged.
+- **Commits:** this entry's commit "obj.fighter-jet v1.0: Kestrel jet + moving props + widecreators showcase".
+- **Decisions:** D28, D29, D30, D31.
+- **Asked the owner / open:** is the jet's look right (video + contact sheet sent)? A4.1–A4.6 still open.
 
 ---
 
