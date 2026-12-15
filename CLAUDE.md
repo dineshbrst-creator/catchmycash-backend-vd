@@ -34,9 +34,9 @@ runs out on a long one), update it as part of the same commit:
 | `.claude/skills/catchmycash-shorts-kit/` | **Skill v2 (channel based): use this one.** `SKILL.md`, `channels/` (per-channel pages + main-cast previews), `global/` (catalogue, asset standard, characters, environments, previews), `references/`, `code/` |
 | `.claude/skills/catchmycash-shorts-kit-v1/` | Skill v1, a **frozen** copy (commit `10ca476`). Use it only when the owner asks for v1. **Never edit it.** |
 | `shorts/` | The **working code project**: edit here (`CODE_README.md` explains it) |
-| `shorts/src/engine/` | Engine + **GLOBAL library**: `chars/` + `chars_full/` (16 characters), `kits/` (market, downtown, saloon, rail, chandigarh), `objects/`, `library/` (registry, wardrobe, channels, lineup), `camera/`, `check/`, `look/`, `tools/` |
+| `shorts/src/engine/` | Engine + **GLOBAL library**: `chars/` + `chars_full/` (16 characters), `kits/` (market, downtown, saloon, rail, chandigarh, himachal), `objects/`, `library/` (registry, wardrobe, channels, lineup), `camera/`, `check/`, `look/`, `tools/` |
 | `shorts/src/channels/<id>/` | One folder per real channel: `profile.ts` (MAIN kit + wardrobe), `BRIEF.md`, `assets/` (channel-only), `videos/` |
-| `shorts/src/videos/` | Global example videos: `_template`, `00_cast_sheet`, `00_cast_himachal`, `01_example`, `02_ritty_register` (Ritty cash register short, v1), `03_rail_showcase` (rail kit v2) |
+| `shorts/src/videos/` | Global example videos: `_template`, `00_cast_sheet`, `00_cast_himachal`, `01_example`, `02_ritty_register` (Ritty cash register short, v1), `03_rail_showcase` (rail kit v2), `04_himachal_showcase` (Himachal kit, `himachal` preset) |
 
 Channels: `moneymetershow`, `aroundtricity`, `widecreators`, `fourthalphaprofile`. Their briefs are **DRAFTS** guessed from the
 names (Instagram is blocked in the cloud sandbox) until the owner confirms them.
@@ -112,7 +112,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 ## Open items (details in HANDOFF.md)
 1. The owner to confirm the 4 channel briefs (topic, language, audience).
 2. Master prompt Step 9 for the Ritty short: waiting for ~20 reference frames.
-3. Owner's verdict on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`).
-   Build `env.himachal` and `obj.fighter-jet` (registered as planned).
+3. Owner's verdict on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`) and the Himachal
+   kit (`env.himachal` v1.0, demo `04_himachal_showcase`). Build `obj.fighter-jet` (registered as planned).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

@@ -58,9 +58,9 @@ const sets: Asset[] = [
   {id: 'env.chandigarh', type: 'environment', category: 'city', name: 'Chandigarh sector market + chowk', desc: 'SCO market row (board-form concrete, brise-soleil, brick jali, arcade, signboards, lit shops), plaza with fountain + chai cart, market road, roundabout with sculpture, amaltas avenue, gulmohar, jacaranda park, brick houses, Shivalik sky',
     file: 'kits/chandigarh/chandigarh.tsx', exports: ['Chandigarh', 'useChandigarhMats', 'ChdTree', 'CHD', 'SHOPS'], tags: ['exterior', 'city', 'india', 'market', 'roundabout', 'trees'], region: 'plains · Chandigarh', era: 'modern', channels: ['plain'],
     status: 'ready', origin: 'original', version: '1.0', preview: 'env_chandigarh.jpg', size: 'market row 59 × 11 m, plaza 66 × 12 m, chowk r 11 m'},
-  {id: 'env.himachal', type: 'environment', category: 'mountain', name: 'Himachal hill town', desc: 'planned: slate-roof wooden houses, terraced fields, deodar trees, mountain road, temple, snow peaks',
-    file: 'kits/himachal/', exports: [], tags: ['exterior', 'mountains', 'india'], region: 'mountains · Himachal', era: 'modern', channels: ['himachal'],
-    status: 'planned', origin: 'original', version: '0', preview: null},
+  {id: 'env.himachal', type: 'environment', category: 'mountain', name: 'Himachal hill town (Kullu valley)', desc: 'hill bazaar on a river terrace: kath-kuni houses (stone + deodar courses, slate roofs, carved balconies), guesthouses with tin roofs, shops, momo + apple stalls, prayer flags, parapet + milestone; glacial river, suspension footbridge, pagoda temple, deodars, orchards, hill houses, 3D snow peaks',
+    file: 'kits/himachal/himachal.tsx', exports: ['Himachal', 'useHimachalMats', 'Deodar', 'HIM', 'BLDS', 'himGround'], tags: ['exterior', 'mountains', 'india', 'market', 'river', 'temple', 'trees', 'snow'], region: 'mountains · Himachal', era: 'modern', channels: ['himachal'],
+    status: 'ready', origin: 'original', version: '1.0', preview: 'env_himachal.jpg', size: 'street 100 × 7.8 m, river 12 m, peaks ring r 105–345 m'},
 ];
 
 const objects: Asset[] = [

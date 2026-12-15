@@ -56,6 +56,17 @@ MAIN kit of `aroundtricity` (plains). Demo: `src/channels/aroundtricity/videos/9
 - `<ChdTree m p kind='amaltas'|'gulmohar'|'jacaranda'|'neem' s v f />` reusable flowering trees (merged geometry, slight sway).
 - Camera tips: walk people between piers in the arcade (else OCCL); establishing from z ≈ 25, el ≈ 6; chowk people at r 2.5–3.3 on the island.
 
+## 6 · Himachal kit — Kullu-valley hill town, river + footbridge, pagoda temple, 3D snow peaks (`kits/himachal/himachal.tsx`, solids `himachalData.ts`) — built for CatchMyCash
+MAIN environment of the `himachal` area (Kullu topi cast). Demo: `src/videos/04_himachal_showcase` (12 s). Rendered **instead of** the town.
+Full details + real-vs-model table: `code/src/engine/kits/himachal/README.md`.
+- **Bazaar** (`HIM`, `BLDS`): stone-slab street x −58..42, z −1.6..6.2 (people at y 0); 4 kath-kuni houses (stone + deodar courses, carved
+  balconies, slate gables) and 4 guesthouses (pastel render, steel balconies, coloured tin roofs, invented hotel names); lit shops.
+- **Street life**: momo stall with a steaming 3-tier steamer, apple stall, prayer flags across the street, parapet + milestone (`useHimachalMats({town, km})`).
+- **Valley**: retaining wall, glacial river with rapids + boulders, 27 m suspension footbridge with prayer flags, orchards, forest, hill houses.
+- **Temple** at (−47, −7): original 3-roof pagoda with bells, among hero deodars (`<Deodar m p h v f />` is reusable).
+- **Peaks**: 3D mountain ring from `himGround(x, z)` with snow, rock, forest and baked aerial haze; the whole kit is fog-free.
+- Camera tips: shoot people along the street (az 55–90); valley = `pt:-10,6,18,10` FS az 86 el 3; the terrain is not a solid.
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

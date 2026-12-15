@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.13 (Chandigarh kit built).
+> - **Last updated:** 2026-12-15, session 1, entry C1.14 (Himachal kit built).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -60,7 +60,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Himachal wardrobe (Kullu topi) | **Done** |
 | Asset registry, catalogue, install / sync / scaffold scripts | **Done** |
 | Chandigarh kit (`env.chandigarh`, aroundtricity MAIN) | **v1.0 done** (C1.13): demo `aroundtricity/90_chandigarh_showcase` v2, 0 glitches; **waiting for the owner's verdict** |
-| `env.himachal`, `obj.fighter-jet` | **Planned** (registered, not built) |
+| Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
+| `obj.fighter-jet` | **Planned** (registered, not built) |
 | Voice-over / music | **None yet**: captions use estimated word timings |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -101,6 +102,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     │   ├── kits/saloon/              saloon, street + NCR front, workshop, steamship deck, engine room, Cashier prop
     │   ├── kits/rail/                steam train, tender, coaches, smoke/steam, track, Maple Creek station
     │   ├── kits/chandigarh/          sector market (SCO row, arcade, shops), plaza, chai cart, road, chowk, avenue trees, Shivalik sky
+    │   ├── kits/himachal/            Kullu-valley hill bazaar, momo + apple stalls, river, footbridge, pagoda temple, deodars, 3D snow peaks
     │   ├── objects/                  new standalone objects: <group>/<subgroup>/<name>/ (empty so far)
     │   ├── library/                  registry.ts, wardrobe.ts, channels.ts, lineup.ts
     │   ├── look/                     light, sky, grade, procedural canvas textures (draw.ts)
@@ -111,7 +113,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     │   └── <id>/                     profile.ts, BRIEF.md, assets/{objects,environments,characters}/, videos/00_cast/
     │                                 (aroundtricity also has videos/90_chandigarh_showcase, the Chandigarh kit demo)
     ├── src/videos/                   global example videos: _template, 00_cast_sheet, 00_cast_himachal, 01_example,
-    │                                 02_ritty_register, 03_rail_showcase
+    │                                 02_ritty_register, 03_rail_showcase, 04_himachal_showcase (Himachal preset)
     ├── v1_contact_sheet.jpg          Ritty v1 contact sheet (committed)
     ├── rail_showcase_sheet.jpg, rail_showcase_sheet_v2.jpg, rail_before_after_v1_v2.jpg   (committed)
     └── out/                          renders (gitignored, NOT pushed: see A8)
@@ -133,7 +135,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 4. **Default branch.** GitHub made `claude/determined-fermi-sv7xkc` the default branch because it was the first push. Creating
    a `main` branch was offered on 12-14.
 5. **Himachal channel name.** The owner has a Himachal channel but hasn't named it. Create it with
-   `npm run new-channel -- <handle> --area himachal --name "…" --url <link>`.
+   `npm run new-channel -- <handle> --area himachal --name "…" --url <link>`. Its MAIN environment will be `env.himachal`
+   (built in C1.14); until then the Himachal demo lives in `src/videos/04_himachal_showcase` on the `himachal` preset (D26).
 6. **Other channels.** The owner said "I have also many other channels": add each with `npm run new-channel`.
 
 ## A5. Next steps (suggested order)
@@ -142,8 +145,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 2. **Owner's verdict on the Chandigarh kit** (C1.13). Likely follow-ups, only if asked: a golden-hour version of the demo,
    moving traffic (original auto-rickshaw, scooter, car objects), more sector pieces (a lake promenade, a garden, a
    residential street), and a first real aroundtricity story on this set.
-3. **Build `env.himachal`**: hill town with slate-roof wooden houses, terraced fields, deodar trees, a mountain road, a temple
-   and snow peaks (registered at `kits/himachal/`).
+3. **Owner's verdict on the Himachal kit** (C1.14). Possible follow-ups, only if asked: a winter/snow variant, vehicles
+   (taxi, bus, bike), terraced fields and a mountain road with hairpins, a lake or a Mall-road square; move the demo into the
+   Himachal channel once it exists.
 4. **Build `obj.fighter-jet`**, an original design (registered at `objects/vehicles/air/fighter-jet/`): folding gear,
    afterburner, optional missiles, a cockpit with a pilot. Model it from real dimensions × 0.68, like the train, and give it
    no real liveries or markings.
@@ -169,10 +173,11 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `02_ritty_register` | 0 | 75 (80 before the edition; mostly background faces slightly cut at the frame edge) |
 | `03_rail_showcase` | 0 | 18 |
 | `aroundtricity/90_chandigarh_showcase` | 0 | 0 |
+| `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
 
-All 10 counts above were re-run after the Chandigarh kit: the 9 older videos are unchanged (75, 18, 0 × 7).
+All 11 counts above were re-run after the Himachal kit (C1.14): the 10 older videos are unchanged (75, 18, 0 × 8).
 
-`npm run catalog`: **PASS**: 30 assets, 4 channels, 0 errors, 12 warnings:
+`npm run catalog`: **PASS** (after C1.14): 30 assets, 4 channels, 0 errors, 12 warnings:
 - 7 assets have no preview yet;
 - 1 main asset is still planned: `obj.fighter-jet` (widecreators);
 - 4 channel briefs are drafts.
@@ -259,6 +264,9 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D22 | Chandigarh kit = **the style of the planned city, not copies**: invented shop names, an original chowk sculpture, no real buildings or monuments, Latin text only | Owner rule "original designs only"; real landmarks and brands would be claims risks when selling. The sandbox has no Gurmukhi/Devanagari font. |
 | D23 | Kit demos for a channel's MAIN kit live **in that channel** as `90_<kit>_showcase` (`aroundtricity/90_chandigarh_showcase`) | The demo uses the channel's wardrobe and shows up on the channel page; 90+ keeps 01, 02… free for real stories. |
 | D24 | Kit textures are sized in **metres** (`UB` planar-UV boxes, `TP` tiled planes) | The first build stretched one jali tile over a 4.7 m bay (bricks ~1 m long). Brick = 0.23 m × 0.68 now. |
+| D25 | Himachal kit is **fog-free with baked aerial haze** (every material `fog = false`; distant terrain/forest/houses tinted toward `#b8cce4` by distance) | The engine fog (far 120 m) erased the peaks; fogging near objects but not the terrain made the street end look ghostly. One rule for the whole kit keeps near and far consistent. |
+| D26 | The Himachal demo is a **global example video on the `himachal` preset** (`src/videos/04_himachal_showcase`), not a channel video | The owner's Himachal channel has no name yet (A4.5); the preset gives the topi wardrobe. Move or copy it into the channel once it exists. |
+| D27 | Himachal ground = **one height function `himGround(x, z)`** shared by the terrain mesh, the mountain ring, forest, hill houses, deodars and the bridge | Everything sits on the ground without hand placement; the street terrace stays exactly y 0 for the FLOOR gate. |
 
 ---
 
@@ -747,6 +755,27 @@ Full doc: `shorts/src/engine/kits/chandigarh/README.md` (layout, real-vs-model t
 - **Renders (out/, not committed):** `90_chandigarh_showcase_lite_preview_v1.mp4` (camera passed through the sculpture at ~10 s),
   `…_v2.mp4` (fixed). Preview: `global/previews/env_chandigarh.jpg` (the frame-0 wide).
 
+## B13. Himachal kit (`kits/himachal/`), original, v1.0 (C1.14)
+
+Full doc: `shorts/src/engine/kits/himachal/README.md` (layout, real-vs-model table, camera tips, measurements).
+- **Files:** `himachal.tsx` (`HIM`, `BLDS`, `himGround`, `useHimachalMats({town, km})`, `<Himachal m f tod />`, `<Deodar />`),
+  `himachalData.ts` (`himachalSolids()`), `README.md`.
+- **Buildings (`BLDS`, invented names):** HIMALAYAN WOOLLENS (kath), TREK & RENT / HOTEL SNOW VIEW (blue tin), KULLU SHAWL HOUSE
+  (kath), PINE CAFE / APPLE VALLEY STAY (green tin), SILVER & STONES (kath), HILL BAKERY / HOTEL DEODAR (red tin), MOUNTAIN SPICES
+  (kath), SNOWLINE TREKS / RIVERSIDE INN (teal tin). x from −35 to 30.
+- **Layout:** street x −58..42, z −1.6..6.2; parapet z 6.2..6.75 with a gap at the bridge; river y −6.5, z 12..24; bridge x 15,
+  z 6.75 → 34; momo (−5.6, 3.3); apples (10.8, 3.6); milestone (−40, 5.55) "MANALI 2"; flags at x −21, 2, 25; temple (−47, −7).
+- **Terrain:** near grid 2 m cells inside r 152 + polar ring r 148..345 (60 × 280); flat colour per triangle (snow > ~74 m,
+  rock on steep faces, pebbles under −5.6 m, meadow < 24 m, forest above). Terrain under the street sits 0.45 m low (no z-fight).
+  Max peak 159 m (r 342), mean ridge 118 m; far slope 12.3 m at z 60; hill 15.9 m at z −40.
+- **Forest:** ~2,300 merged far trees (5-tier deodar cones 9–18 m; orchard blobs in rows on the far slope z 34..62), 21 hero
+  deodars (5 fixed + 16 in a band behind the roofs, 11–17 m), 50 hill houses with gable roofs, 80 river boulders, 14 cloud banks.
+- **Demo** `04_himachal_showcase` (VERSION v1, 12 s, 360 frames, Himachal preset): `street` 0 s (wide down the bazaar az 62 →
+  granny + tyke az 58), `momo` 3.4 s (dandy + vendor az 70 → steamer MCU), `river` 6.4 s (lady + officer along the parapet az 80 →
+  down the river `pt:-10,6,18,10` az 86 el 3: bridge, river, wall, bazaar, temple, peaks), `temple` 9.4 s (parson + tinker az 62 →
+  temple `pt:-47,4,-3.8,4.5` az 70). Render `out/04_himachal_showcase_lite_preview_v1.mp4` (not committed); contact sheet
+  `shorts/himachal_showcase_sheet_v1.jpg`; preview `global/previews/env_himachal.jpg` (the valley frame).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -777,6 +806,12 @@ Full doc: `shorts/src/engine/kits/chandigarh/README.md` (layout, real-vs-model t
 | Chandigarh | Jali bricks ~1 m long; gaps looked cream | One tile per bay → `TP` planes tiled in metres (0.7 m); dark gaps painted instead of alpha (D24) |
 | Chandigarh | Establishing frame half grass | Camera across the road → tighter prop box, el 6, hedge + bougainvillea as a foreground layer |
 | Chandigarh | Huge steam blobs / marigold "pillows" in close-ups | Steam 0.025→0.13 m, kettle 0.8×; marigolds 0.14 m, 230 of them |
+| Himachal | Grass showed through the street paving | Terrain at y 0 z-fought the paving top → terrain 0.45 m lower under the terrace |
+| Himachal | Opening wide from across the river with a giant cone tree in front | Far-forest trees right by the camera → forest kept out of z −22..34; street shots along the street (az 55–90) |
+| Himachal | MS shots with the parapet wall filling the frame | Camera over the parapet (street only 7.8 m deep) → shoot along the street |
+| Himachal | Street end washed blue, terrain not | Fog on near objects only → whole kit fog-free + baked haze (D25) |
+| Himachal | Valley pull-back ended 98 m out in the far-bank forest; then camera inside the parson | `pt` radius too big for the shot (d ≈ 4.5 × r) → r 10 down the river; parson start moved off the solved camera spot |
+| Himachal | Flag pole in a camera path (CAMIN), OCCL on prop centres inside the temple | Middle flag string moved to x 2; temple `pt` in front of the roof box |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
 ## B11. Numbers log (every measurement so far)
@@ -798,6 +833,11 @@ Full doc: `shorts/src/engine/kits/chandigarh/README.md` (layout, real-vs-model t
 | 12-15 | Chandigarh demo renders | v1 and v2: 360 frames, 0 glitch each, ~1 m 42 s on 4 processes; v2 motion: 3 notes = 3 planned cuts, no POP |
 | 12-15 | Chandigarh sharpness (Laplacian var) / contrast (luma std) | establishing 452 / 45.3 · chai 474 / 53.7 · avenue end 192 / 40.9 |
 | 12-15 | Catalogue after Chandigarh | 30 assets, 4 channels, 0 errors, 12 warnings; all 10 videos' gates unchanged |
+| 12-15 | Himachal demo gates (first run → final) | hard 119 → 27 → 19 → 12 → 0; warnings 22 (2 edge kinds) |
+| 12-15 | Himachal demo render v1 | 360 frames, 0 glitch; motion: 3 cuts + 1 POP (2.3 %, vendor pose change at 4.7 s) |
+| 12-15 | Himachal sharpness / contrast | street wide 692 / 46.1 · momo 407 / 53.4 · valley 128 / 37.5 · temple 577 / 40.5 |
+| 12-15 | Himachal peaks | max 159 m model (r 342), mean ridge 118 m ≈ 25° above the street (real Kullu view ~15–20°) |
+| 12-15 | Catalogue after Himachal | 30 assets, 4 channels, 0 errors, 12 warnings; all 11 videos' gates: 10 older unchanged |
 
 ---
 
@@ -881,6 +921,19 @@ Full doc: `shorts/src/engine/kits/chandigarh/README.md` (layout, real-vs-model t
 - **Commits:** see `git log` (this entry's commit: "Chandigarh kit v1.0 for aroundtricity").
 - **Decisions:** D22, D23, D24.
 - **Asked the owner / open:** is the Chandigarh look right (v2 video + stills sent)? A4.1–A4.6 still open.
+
+### C1.14 · 12-15 · "now build the Himachal environment like manali"
+- **Done:** `shorts/src/engine/kits/himachal/` (`himachal.tsx`, `himachalData.ts`, `README.md`; B13): Kullu-valley hill bazaar
+  with kath-kuni houses and tin-roof guesthouses, shops, momo and apple stalls, prayer flags, parapet + milestone; river with
+  rapids, suspension footbridge, pagoda temple, deodars, orchards, hill houses, 3D snow-peak ring, baked haze (fog-free kit).
+  Demo `src/videos/04_himachal_showcase` on the `himachal` preset (topi cast; D26). `env.himachal`: planned → ready 1.0 with
+  exports and preview. ENVIRONMENTS.md section 6, CODE_README, CLAUDE.md.
+- **Result / numbers:** demo gates hard 0 / warnings 22; render v1 360 frames, 0 glitches; motion 3 cuts + 1 explained POP;
+  catalogue PASS (30 assets, 0 errors, 12 warnings); the 10 older videos' gates unchanged. Real-vs-model table in the kit README
+  (buildings, street, parapet, bridge, temple in range; deodars −50 % and peaks steeper on purpose).
+- **Commits:** this entry's commit "Himachal kit v1.0: Kullu-valley hill town + showcase video".
+- **Decisions:** D25, D26, D27.
+- **Asked the owner / open:** is the Himachal look right (video + stills sent)? Himachal channel name (A4.5). A4.1–A4.6 still open.
 
 ---
 
