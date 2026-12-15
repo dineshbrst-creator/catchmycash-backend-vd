@@ -14,19 +14,28 @@ Fastest on your own computer; in a cloud sandbox use scripts/cloud_render.sh (be
 PROCESSES (each --concurrency=1), joins them and reports single-frame glitches (should be 0). Plain `--concurrency>1` in one
 headless Chromium garbles ~1 in 5 frames. A 56 s Preview takes ~8 min on 4 cores.
 
-## Videos in this edition
+## Version 2: channels
+Every real channel has `src/channels/<id>/` (profile.ts = MAIN kit + wardrobe, BRIEF.md, assets/, videos/). Everything in
+`src/engine` is the GLOBAL library: available to every channel, never required. See `src/channels/README.md`.
+- `npm run new-channel -- <id> --area plain|himachal|global --name "Name" --url <link>`
+- `npm run new-video -- <channel id> <NN_name>` → `VIDEO=<channel id>/<NN_name> npm run gates` → `scripts/cloud_render.sh <channel id>/<NN_name> out/x.mp4`
+- channels now: moneymetershow, aroundtricity, widecreators, fourthalphaprofile (each has `videos/00_cast` = main cast preview)
+- VIDEO ids: `NN_name` = `src/videos/NN_name` (examples) · `<channel>/<NN_name>` = `src/channels/<channel>/videos/<NN_name>`
+
+## Example videos (global)
 | id | what |
 |---|---|
 | `_template` | empty starting point |
-| `00_cast_sheet` | all 16 characters in front of the market -> `library/characters/cast_sheet.png` |
-| `00_cast_himachal` | same cast in the Himachal channel style (Kullu topi) -> `library/previews/cast_himachal.jpg` |
+| `00_cast_sheet` | all 16 characters in front of the market -> `global/characters/cast_sheet.png` |
+| `00_cast_himachal` | same cast in the Himachal channel style (Kullu topi) -> `global/previews/cast_himachal.jpg` |
 | `01_example` | tiny 5 s test |
 | `02_ritty_register` | full worked example: 56 s, 15 beats, 6 sets, every engine feature (script.txt, estimated timeline, staging, takes) |
 | `03_rail_showcase` | rail kit demo: 10.5 s, steam train arrives at a countryside station (moving set piece, smoke, steam) |
 No voice yet? `scripts/estimate_timeline.py script.txt timeline.ts` estimates word timings from a [shot]-marked script (~3.6 words/s).
 
 ## Make your own video
-Copy `src/videos/_template` (or `02_ritty_register`) to `src/videos/03_my_story`, then edit:
+For a channel: `npm run new-video -- <channel> 01_my_story` (copies `_template` and fixes the paths). Otherwise copy
+`src/videos/_template` (or `02_ritty_register`) to `src/videos/03_my_story`. Then edit:
 timeline.ts (words + shots; generated from your voice with `src/engine/tools/timeline.py`), stage.ts (who stands where),
 takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run render.command and pick it.
 
@@ -40,7 +49,10 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/kits/downtown/* | 1930s street block (28 shops), cars, parking meters, street clock |
 | src/engine/library/registry.ts | every asset with id/type/category/status/origin/channels (single source of truth; `npm run catalog`) |
 | src/engine/library/wardrobe.ts | channel clothing styles (plain, himachal topi); `applyStyle(id)` |
-| src/engine/library/channels.ts | channels (plain/Chandigarh, himachal, global); each video's `channel.ts` calls `applyChannel(id)` |
+| src/engine/library/channels.ts | channel profile type + area presets (plain/Chandigarh, himachal, global); each video's `channel.ts` calls `applyChannel(id)` |
+| src/engine/library/lineup.ts | stand any part of the cast in rows (channel cast previews) |
+| src/channels/ | the real channels (profile, brief, channel-only assets, videos); index.ts lists them |
+| scripts/new_channel.ts / new_video.ts / gates.ts / video_dir.ts | scaffold a channel / a channel video; run gates for any VIDEO id |
 | src/engine/objects/ | new standalone objects: `<group>/<subgroup>/<name>/` (e.g. vehicles/air/fighter-jet) |
 | scripts/catalog.ts / sync_skill.sh / install_kit.sh | validate + write CATALOG.md / copy code into the skill / install the kit in another project |
 | src/engine/look/draw.ts | procedural textures (brick, tiles, wallpaper, signs, labels, coins, clock…) |

@@ -1,4 +1,5 @@
 // TEMPLATE staging: who / what is where per frame (old frame = real frame for identity timelines).
+import './channel';   // channel wardrobe first (the gates read stage, not set)
 import {TOTAL, shotAt, W, type V3} from '../../engine/core/clock';
 import {autoGaze} from '../../engine/core/staging';
 import {PersonP, seq} from '../../engine/chars/rig';

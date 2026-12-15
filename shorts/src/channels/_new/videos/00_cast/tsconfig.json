@@ -1,0 +1,1 @@
+{"extends": "../../../../../tsconfig.json", "compilerOptions": {"paths": {"@story/*": ["./*"]}, "noEmit": true}, "include": ["../../../../engine/**/*", "../../../../channels/**/*", "../../../../videos/00_cast_sheet/*", "./**/*", "../../../../Root.tsx", "../../../../index.ts"]}

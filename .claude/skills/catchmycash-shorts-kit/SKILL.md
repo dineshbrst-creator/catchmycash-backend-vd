@@ -1,60 +1,85 @@
 ---
 name: catchmycash-shorts-kit
-description: CatchMyCash edition of the animated-shorts studio. Make viral-style 2D-character / 3D-world animated story shorts (YouTube Shorts, TikTok, Reels) with Claude, Three.js and Remotion. Use when someone wants to plan, script, build, check, render or improve an animated short, or add new characters, sets or props to this library — story formula, 16 edition characters, market / downtown / saloon / steamship / workshop / steam-train + railway-station sets, camera rules, agent team, logic/framing checkers, cloud render script and a version workflow.
+description: CatchMyCash shorts kit VERSION 2 (channel based). Make viral-style 2D-character / 3D-world animated story shorts (YouTube Shorts, Instagram Reels, TikTok) with Claude, Three.js and Remotion FOR A SPECIFIC CHANNEL (moneymetershow, aroundtricity, widecreators, fourthalphaprofile, or a new one). Each channel has its own folder with its brief and MAIN kit (characters, wardrobe such as the Himachali topi, sets, objects); everything else is a GLOBAL library available to every channel. Use when someone wants to plan, script, build, check, render or improve an animated short, add a channel, or add new characters, sets or objects. (Version 1, the frozen pre-channel skill, is catchmycash-shorts-kit-v1: use it only when asked.)
 ---
 
-# CatchMyCash Shorts Kit (edition 1)
+# CatchMyCash Shorts Kit — VERSION 2 (channel based)
 
 A reusable mini studio for animated story shorts: flat 2D characters in a 3D toon world, built with Three.js + Remotion.
-This edition is the CatchMyCash adaptation of a purchased starter kit: the characters are renamed and restyled (new ids, colours,
-accessories, head shapes), the market and town signs/ads are rewritten, and the saloon / steamship / workshop kit, the
-Incorruptible Cashier prop, a cast-sheet video and a glitch-free cloud render script are new. Everything is meant to be re-used
-and extended: new characters and objects go INTO the library (see the "Make your own" sections), not into one video.
+Version 2 organises everything **by channel**:
+
+- **`channels/<id>/`**: one folder per channel. It holds the brief and the **MAIN** kit, meaning the characters, sets and
+  objects that channel uses all the time, in its own wardrobe. It also has a main-cast preview and the channel's videos.
+- **`global/`**: everything else (16 characters, sets, objects, styles). Every channel can use it, but none of it is required.
+
+Version 1 is frozen in `catchmycash-shorts-kit-v1` (do not edit it).
 
 ## What is inside
 | Folder | What | Read it when |
 |---|---|---|
-| `references/01_WORKFLOW.md` | The 4-step method + versions, render, checks | Always first |
+| `channels/INDEX.md` | All channels: handle, area, wardrobe, topic, MAIN-kit size, videos, draft / confirmed | **Always first**: which channel? |
+| `channels/<id>/README.md` | One channel: brief, MAIN kit (with `main/cast.jpg`), global extras, videos, commands | Making anything for that channel |
+| `global/CATALOG.md` | Every asset (`char.*`, `style.*`, `env.*`, `obj.*`) with status, origin, preview, and the channels that have it as MAIN | "What do we have?" |
+| `global/CHANNELS.md` | Channels, area presets (plain, himachal, global), wardrobe styles; how to add a channel or a style | New channel / new style |
+| `global/ASSET_STANDARD.md` | Folder layout (global vs channel-only), build rules, quality gate, selling rules | Before building ANY new asset |
+| `global/characters/`, `global/environments/` | Character cards + cast sheet; sets, props, palette, how to build new sets | Casting, building sets / objects |
+| `references/01_WORKFLOW.md` | The 4-step method + versions, render, checks | Always |
 | `references/02_STORY_FORMULA.md` | Hook, story arc, details, ending, captions, sound | Writing the script |
-| `references/03_CAMERA_GRAMMAR.md` | Measured camera rules (push-ins, travel instead of cutting, framing) | Planning shots |
+| `references/03_CAMERA_GRAMMAR.md` | Measured camera rules | Planning shots |
 | `references/04_SHAPE_GUIDE.md` | Character shapes, proportions, line weight | Building/editing characters |
-| `references/05_AGENT_TEAM.md` | Ready prompts for the agent team, the director and the judge | Improving a version |
+| `references/05_AGENT_TEAM.md` | Prompts for the agent team, the director and the judge | Improving a version |
 | `references/06_CHECKS.md` | Logic + framing checklists and hard gates | Before every render |
-| `references/07_BASIC_LIGHT.md` / `08_PREMIUM_LIGHT.md` | Light rules; premium light Lite / Full and the measure → compare → prompt method | Lighting, making it look premium |
-| `library/characters/` | 16 edition characters (JSON + table + `cast_sheet.png`) and how to make new ones | Casting, new characters |
-| `library/environments/` | Market, downtown street, saloon kit, steamship, workshop, steam train + station (rail kit), props, palette, how to build new sets | Building the set, new objects |
-| `library/README.md` | The asset library: every character / style / environment / object has an id (`char.*`, `style.*`, `env.*`, `obj.*`) | Finding or adding any asset |
-| `library/CATALOG.md` | Generated list of all assets with status (ready / beta / planned), origin, channels, preview | "What do we have?" |
-| `library/CHANNELS.md` | Channels (plain = Chandigarh, himachal = Himachali topi, global) and wardrobe styles | Starting a video for a channel |
-| `library/ASSET_STANDARD.md` | Folder layout, build rules, quality gate, selling/sharing rules for new assets | Before building ANY new asset |
-| `code/` | The working studio — read `code/CODE_README.md` | Building / rendering a video |
+| `references/07_BASIC_LIGHT.md` / `08_PREMIUM_LIGHT.md` | Light rules; premium light Lite / Full; measure → compare → prompt | Lighting |
+| `code/` | The working studio: read `code/CODE_README.md` | Building / rendering |
 
 ## How to work with the user
-1. Ask what the story is (or help pick one). Fact-check it with web search, and check nobody has already made the same short.
-2. Write the script with `02_STORY_FORMULA.md` (45–65 s, one-sentence hook, no year/"once upon a time" opening).
-3. Plan shots with `03_CAMERA_GRAMMAR.md`. Reuse the library first: cast from `library/characters`, build sets from `library/environments`.
-   Only build something new when the story really needs it — then build it in the same style AND add it to the library.
-4. Build with `code/` (see `code/CODE_README.md`): copy `code/` to a project folder (e.g. `shorts/`), copy `src/videos/_template`
-   (or `02_ritty_register` as a full worked example) to `src/videos/NN_name`, edit timeline/stage/takes/set/look/solids.
-5. Run the gates (`06_CHECKS.md`) with code, not by eye. No render while a hard gate fails.
-6. Render where the user wants: their computer (`render.command`, fastest) or the cloud sandbox with
-   `scripts/cloud_render.sh` (NEVER plain `remotion render --concurrency>1` in a GPU-less sandbox: it garbles ~1 in 5 frames).
-7. Watch the WHOLE preview (`src/engine/tools/sheet.py`, contact sheets every 0.5 s), fix, keep every version (v1, v2, …).
-8. The user is the final judge. Numbers instead of opinions when comparing versions; before/after from the same moment.
+0. **Channel first.** Ask which channel the video is for, unless the user already said, then read `channels/<id>/README.md`.
+   - Follow its brief: language, tone, topic, audience.
+   - Cast from its MAIN characters, with the wardrobe applied automatically.
+   - Build from its MAIN sets and objects. Take a GLOBAL extra only when the story needs it.
+   - If the brief is **DRAFT**, confirm the lines that matter for this video with the user. Ask one question at a time.
+   - New channel: `npm run new-channel` (below). Then fill its brief together with the user.
+1. Pick the story, or help pick one. Fact-check it with web search, and check nobody has already made the same short.
+2. Write the script with `02_STORY_FORMULA.md`: 45–65 s, a one-sentence hook, no year or "once upon a time" opening.
+3. Plan shots with `03_CAMERA_GRAMMAR.md`. Build something new only when the story really needs it.
+   - Build it in the same style and register it (`ASSET_STANDARD.md`).
+   - If only this channel will use it, it goes in that channel's `assets/`; otherwise it goes in the global library.
+4. Build in `code/` (copy it to the project as `shorts/`, or use `scripts/install_kit.sh`):
+   - Run `npm run new-video -- <channel> <NN_name>`; the video lands in `src/channels/<channel>/videos/<NN_name>`.
+   - Edit timeline, stage, takes, set, look and solids. Keep `import './channel'` first in `stage.ts` and `set.tsx`.
+5. Run the gates with code, not by eye: `VIDEO=<channel>/<NN_name> npm run gates` (`06_CHECKS.md`). Never render while a hard gate fails.
+6. Render where the user wants:
+   - On their own computer: `render.command`, the fastest option; it lists channel videos too.
+   - In the cloud sandbox: `scripts/cloud_render.sh <channel>/<NN_name> out/<channel>_<NN_name>_v1.mp4 Preview lite 4`.
+   - NEVER run plain `remotion render --concurrency>1` in a sandbox without a GPU: it garbles about 1 frame in 5.
+7. Watch the WHOLE preview with `src/engine/tools/sheet.py` (contact sheets every 0.5 s), fix it, and keep every version (v1, v2, …).
+8. The user is the final judge. Compare versions with numbers instead of opinions, and show before/after from the same moment.
 
-## Channels, library and new assets
-- Every video picks a channel in `src/videos/NN_name/channel.ts` (`applyChannel('plain' | 'himachal' | 'global')`), imported first in
-  `set.tsx`. The channel applies its wardrobe style (e.g. Himachal = everyone wears a Kullu topi) and lists its environments/objects.
-- The registry (`code/src/engine/library/registry.ts`) is the single source of truth. New object → `src/engine/objects/<group>/<subgroup>/<name>/`
-  (`<name>.tsx`, `<name>Data.ts`, `README.md`); new environment → `src/engine/kits/<name>/`; new look → a style in `library/wardrobe.ts`.
-  Register it, add a preview to `library/previews/`, then run `npm run catalog` (must PASS) and `bash scripts/sync_skill.sh`.
-- Install the whole kit into another project / Claude Code account: `bash shorts/scripts/install_kit.sh <target-project> [--personal]`.
-- Selling: only `origin: 'original'` assets are fully yours; `kit-derived` ones come from the starter kit — get its author's permission first.
+## Channels and assets: the commands (run in `shorts/`)
+| Task | Command |
+|---|---|
+| New channel | `npm run new-channel -- <id> --area plain\|himachal\|global --name "Name" --url <link> [--region "text"]` |
+| Main-cast preview | `VIDEO=<id>/00_cast npm run gates`, then a still saved to the skill as `channels/<id>/main/cast.jpg` (540×960) |
+| New video | `npm run new-video -- <channel> <NN_name>` |
+| Change a channel's MAIN kit | edit `src/channels/<id>/profile.ts` (`main`); update `BRIEF.md`; set `status: 'confirmed'` once the owner agrees |
+| New global asset | `src/engine/objects/<group>/<subgroup>/<name>/` or `src/engine/kits/<name>/`, registered in `src/engine/library/registry.ts` |
+| New channel-only asset | `src/channels/<id>/assets/...`, registered the same way |
+| New wardrobe style | `src/engine/library/wardrobe.ts` (see `global/CHANNELS.md`) |
+| Check everything | `npm run catalog` (must PASS; regenerates `global/CATALOG.md` and `channels/`), then `npm run gates` for every video |
+| Update this skill | `bash scripts/sync_skill.sh` |
+| Install in another project / account | `bash scripts/install_kit.sh <project> [--personal]` |
+
+Selling: only `origin: 'original'` assets are fully yours. `kit-derived` ones come from the starter kit, so get its author's permission first.
 
 ## Light
-Two tiers: **Lite** (premium light + colour, default) and **Full** (Lite + sun-following face shading + brush line weight; set
-`REMOTION_LOOK=full`). After v1, use `08_PREMIUM_LIGHT.md`: measure against the reference, fix the biggest difference, measure again.
+Two tiers:
+- **Lite**: premium light and colour (the default).
+- **Full**: Lite plus face shading that follows the sun and brush line weight. Turn it on with `REMOTION_LOOK=full`.
+
+After v1, use `08_PREMIUM_LIGHT.md`: measure against the reference, fix the biggest difference, then measure again.
 
 ## Scale facts (measured, save time)
-Characters are ~1.4 m tall (face centre 1.1 m, chin 0.82 m): counters/bars ≈ 0.72 m, tables ≈ 0.58 m, or faces get hidden.
-Interior sets need ~10 m of free space in front for wide shots (camera solver), or use a wider lens (fov 50–56) for groups.
+- Characters are about 1.4 m tall (face centre 1.1 m, chin 0.82 m).
+- Counters and bars should be about 0.72 m and tables about 0.58 m, or faces get hidden.
+- Interior sets need about 10 m of free space in front for wide shots (camera solver), or use a wider lens (fov 50–56) for groups.
+- Real objects are modelled from real dimensions × 0.68.

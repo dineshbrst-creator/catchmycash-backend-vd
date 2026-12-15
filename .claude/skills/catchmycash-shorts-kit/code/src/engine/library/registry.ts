@@ -1,5 +1,5 @@
 // LIBRARY · REGISTRY: the one catalogue of every reusable asset in the kit. Every new character, wardrobe style, environment
-// or object gets an entry here (scripts/catalog.ts checks the file + exports exist and writes library/CATALOG.md).
+// or object gets an entry here (scripts/catalog.ts checks the file + exports exist and writes the skill's global/CATALOG.md + channels/).
 // id scheme: <type>.<name>  e.g. char.owner, style.himachal, env.rail-station, obj.steam-train, obj.fighter-jet
 // origin: 'original' = made for CatchMyCash (yours outright) · 'kit-derived' = restyled from the starter kit (check its terms before selling)
 import {STYLES} from './wardrobe';
@@ -12,7 +12,7 @@ export type Asset = {
   file: string; exports: string[];
   tags: string[]; region: string; era: string; channels: string[];
   status: 'ready' | 'beta' | 'planned'; origin: 'original' | 'kit-derived'; version: string;
-  /** preview image in the skill's library/previews/ (null = not rendered yet) */
+  /** preview image in the skill's global/previews/ (null = not rendered yet) */
   preview: string | null;
   /** size in metres at kit scale (characters are 1.4 m tall) */
   size?: string;

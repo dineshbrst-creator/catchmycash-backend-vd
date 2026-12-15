@@ -1,0 +1,130 @@
+[
+  {
+    "id": "owner",
+    "role": "Owner / inventor hero",
+    "age": "adult man",
+    "costume": "charcoal fedora, round glasses, mustache, teal suit, apron, mustard tie",
+    "shape": "broad dumpling ball head, proud",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['owner'], SHAPES['owner'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "lady",
+    "role": "Shopper / townswoman",
+    "age": "adult woman",
+    "costume": "plum cloche, wavy hair, blue dress with cream dots",
+    "shape": "round egg head, pert hat",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['lady'], SHAPES['lady'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "worker",
+    "role": "Strong worker / engineer",
+    "age": "adult man",
+    "costume": "brown flat cap, cream shirt, olive overalls, big arms, mustache",
+    "shape": "squarish wide ball head",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['worker'], SHAPES['worker'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "granny",
+    "role": "Grandma",
+    "age": "elderly woman",
+    "costume": "white bun, glasses, teal dress with lace",
+    "shape": "soft pear, a bit smaller",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['granny'], SHAPES['granny'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "dandy",
+    "role": "Young man / bartender",
+    "age": "young man",
+    "costume": "cream boater with teal band, red vest, navy trousers",
+    "shape": "ball head, rakish boater",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['dandy'], SHAPES['dandy'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "miss",
+    "role": "Young woman",
+    "age": "young woman",
+    "costume": "auburn bob, mustard dress with cream dots",
+    "shape": "round egg",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['miss'], SHAPES['miss'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "shopgal",
+    "role": "Tired shopper",
+    "age": "adult woman",
+    "costume": "teal cloche, brick-red dress with dots",
+    "shape": "round",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['shopgal'], SHAPES['shopgal'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "gent",
+    "role": "Gentleman / buyer",
+    "age": "adult man",
+    "costume": "brown fedora, glasses, navy suit, mustard tie",
+    "shape": "squarish",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['gent'], SHAPES['gent'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "tyke",
+    "role": "Kid",
+    "age": "child",
+    "costume": "red cap, teal shirt, brown shorts",
+    "shape": "round, big head, small body",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['tyke'], SHAPES['tyke'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "tinker",
+    "role": "Old inventor / regular",
+    "age": "elderly man",
+    "costume": "grey fedora, white hair, olive suit, glasses, mustache",
+    "shape": "ball head, slight forward lean",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['tinker'], SHAPES['tinker'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "parson",
+    "role": "Stern parson",
+    "age": "adult man",
+    "costume": "dark brown fedora, dark brown suit, white collar",
+    "shape": "narrow, stiff",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['parson'], SHAPES['parson'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "cowpoke",
+    "role": "Rancher / saloon regular",
+    "age": "adult man",
+    "costume": "wide tan hat, blue-grey vest, brown trousers, mustache",
+    "shape": "wide square jaw",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['cowpoke'], SHAPES['cowpoke'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "officer",
+    "role": "Police officer",
+    "age": "adult man",
+    "costume": "slate-blue cap and uniform, gold buttons",
+    "shape": "square jaw, upright",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['officer'], SHAPES['officer'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "barkeep",
+    "role": "Bartender",
+    "age": "adult man",
+    "costume": "slick hair, mustache, white shirt, black vest, red bow",
+    "shape": "ball, slick",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['barkeep'], SHAPES['barkeep'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "fixer",
+    "role": "Mechanic / brother",
+    "age": "adult man",
+    "costume": "blue cap, blue overalls, cream shirt, big arms",
+    "shape": "wide square jaw",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['fixer'], SHAPES['fixer'] (same entry in chars_full/ for the Full light)"
+  },
+  {
+    "id": "tycoon",
+    "role": "Banker / tycoon",
+    "age": "adult man",
+    "costume": "black fedora, grey suit, red tie, mustache",
+    "shape": "squarish, leans back",
+    "code": "code/src/engine/chars/charparts.ts → LOOKS['tycoon'], SHAPES['tycoon'] (same entry in chars_full/ for the Full light)"
+  }
+]

@@ -1,0 +1,15 @@
+[hook] He built a machine just to catch his own bartenders stealing from him.
+[bar] James Ritty ran the busiest saloon in Dayton, Ohio.
+[short] Every night, the bar was full. Every night, the money came up short.
+[shrug] His bartenders just shrugged. "Slow night, boss."
+[ship] So Ritty got on a steamship to Europe.
+[engine] And deep in the engine room, he saw it: a little counter, clicking off every single turn of the propeller. Nobody could cheat it.
+[idea] If it can count a propeller, he thought, it can count a dime.
+[work] Back home, he and his brother John got to work. The first machine failed. Then the second. The third one worked.
+[keys] Every sale, a key. Every key, a number, popping up where every customer could see it.
+[laugh] The bartenders laughed. "A clock that watches us? Good luck, boss."
+[matched] That night, the money matched. And the next night. And the next.
+[name] He called it Ritty's Incorruptible Cashier.
+[sold] But a saloon and a factory were too much for one man. In 1881, he sold the whole business.
+[ncr] Three years later, a man named John Patterson renamed it the National Cash Register Company.
+[ending] And Ritty? He went back to his saloon, where nobody was shrugging anymore.
