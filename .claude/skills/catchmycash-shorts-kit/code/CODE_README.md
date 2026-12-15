@@ -19,6 +19,7 @@ headless Chromium garbles ~1 in 5 frames. A 56 s Preview takes ~8 min on 4 cores
 |---|---|
 | `_template` | empty starting point |
 | `00_cast_sheet` | all 16 characters in front of the market -> `library/characters/cast_sheet.png` |
+| `00_cast_himachal` | same cast in the Himachal channel style (Kullu topi) -> `library/previews/cast_himachal.jpg` |
 | `01_example` | tiny 5 s test |
 | `02_ritty_register` | full worked example: 56 s, 15 beats, 6 sets, every engine feature (script.txt, estimated timeline, staging, takes) |
 | `03_rail_showcase` | rail kit demo: 10.5 s, steam train arrives at a countryside station (moving set piece, smoke, steam) |
@@ -37,6 +38,11 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/kits/saloon/* | saloon + street/NCR fronts, workshop, steamship engine room + deck, the Cashier prop; saloonData.ts = checker solids |
 | src/engine/kits/rail/* | steam locomotive, tender, coaches, smoke/steam, track, countryside station + scenery; railData.ts = checker solids |
 | src/engine/kits/downtown/* | 1930s street block (28 shops), cars, parking meters, street clock |
+| src/engine/library/registry.ts | every asset with id/type/category/status/origin/channels (single source of truth; `npm run catalog`) |
+| src/engine/library/wardrobe.ts | channel clothing styles (plain, himachal topi); `applyStyle(id)` |
+| src/engine/library/channels.ts | channels (plain/Chandigarh, himachal, global); each video's `channel.ts` calls `applyChannel(id)` |
+| src/engine/objects/ | new standalone objects: `<group>/<subgroup>/<name>/` (e.g. vehicles/air/fighter-jet) |
+| scripts/catalog.ts / sync_skill.sh / install_kit.sh | validate + write CATALOG.md / copy code into the skill / install the kit in another project |
 | src/engine/look/draw.ts | procedural textures (brick, tiles, wallpaper, signs, labels, coins, clock…) |
 | src/engine/look/look.ts, premium.ts, ink.ts | Premium light + colour (Lite): sun shadows over the whole frame, grade, sunsets, AO (off on faces), outlines |
 | src/engine/chars_full/* | Full light: sun-following ball face shading, brush line weight, wedge brows, black glasses (swapped in when REMOTION_LOOK=full) |

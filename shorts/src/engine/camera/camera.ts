@@ -21,8 +21,8 @@ export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T}
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UPW = V(0, 1, 0);
 
-const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29};
-const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15};
+const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, topi: 0.27};   // unknown hats fall back to the tallest (0.34)
+const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, topi: 1.05};
 export type CharPts = {head: THREE.Vector3; top: THREE.Vector3; chin: THREE.Vector3; cheekL: THREE.Vector3; cheekR: THREE.Vector3; eyes: THREE.Vector3; mouth: THREE.Vector3;
   shoulders: THREE.Vector3; hips: THREE.Vector3; feet: THREE.Vector3; footL: THREE.Vector3; footR: THREE.Vector3; handL: THREE.Vector3; handR: THREE.Vector3; basket?: THREE.Vector3; rx: number};
 /** same view / facing logic as Character in rig.tsx */
@@ -51,7 +51,7 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
   const head = add(neck, rot(0, SK.HC * hk, ha)), rx = SK.RX * hk, ry = SK.RY * hk;
   const hp = (x: number, y: number) => add(head, rot(x, y, ha));
   const hat = L.hat, hairTop = L.hairStyle === 'bun' ? ry + 0.09 * hk : ry + 0.02;
-  const topL = hat ? Math.max(hairTop, HAT_TOP[hat] * hk + p.hat) : hairTop, wHalf = rx * Math.max(1.08, hat ? HAT_W[hat] : 1);
+  const topL = hat ? Math.max(hairTop, (HAT_TOP[hat] ?? 0.34) * hk + p.hat) : hairTop, wHalf = rx * Math.max(1.08, hat ? (HAT_W[hat] ?? 1.4) : 1);
   const turn = side ? 1.15 : p.turn;
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX];
   const arm = (a: number[], s: number, x: number, st: number) => {

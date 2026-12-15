@@ -28,10 +28,10 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 export type Who = 'owner' | 'lady' | 'worker' | 'granny' | 'dandy' | 'miss' | 'shopgal' | 'gent' | 'tyke' | 'tinker' | 'parson' | 'cowpoke' | 'officer' | 'barkeep' | 'fixer' | 'tycoon';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'topi';   // topi = Himachali (Kullu) cap, WARDROBE 'himachal'
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
 export type Look = {
-  skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
+  skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string; hatPat?: string[];
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
   glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
 };
@@ -637,6 +637,23 @@ export function hatTex(who: Who, view: View): PartTex | null {
       const fx = sd ? -rx * 0.45 : rx * 0.62; // flower
       for (let i = 0; i < 5; i++) { const a = i * 1.2566; g.beginPath(); g.arc(fx + Math.cos(a) * 0.022, by - 0.04 + Math.sin(a) * 0.022, 0.019, 0, 7); fillInk(g, '#f2e3c0', 0.005); }
       g.beginPath(); g.arc(fx, by - 0.04, 0.014, 0, 7); fillInk(g, '#f2b234', 0.005);
+    } else if (L.hat === 'topi') {
+      // WARDROBE himachal: Kullu topi - round, flat-topped wool cap with a woven front band of bright diamonds (hatCol = wool, hatBand = band,
+      // hatPat = 4 pattern colours). No brim; it sits low and level on the head.
+      const P = L.hatPat ?? ['#d8342c', '#f2b234', '#2f8a4a', '#f4ead6'], w0 = rx * 0.97, w1 = rx * 0.9, y0 = by + 0.045, y1 = by - 0.112, bt = y0 - 0.088;
+      const C = () => { g.moveTo(-w0, y0 - 0.012); g.lineTo(-w1, y1); g.quadraticCurveTo(0, y1 - 0.03, w1, y1); g.lineTo(w0, y0 - 0.012); g.quadraticCurveTo(0, y0 + 0.028, -w0, y0 - 0.012); g.closePath(); };
+      inkUnder(g, C, 0.6);
+      g.beginPath(); C(); g.fillStyle = col; g.fill(); dynBand(g, C, 0.04, 0.02, '#c8bccf');
+      g.save(); g.beginPath(); C(); g.clip();
+      g.fillStyle = band; g.beginPath(); g.moveTo(-w0 * 1.1, bt); g.quadraticCurveTo(0, bt + 0.02, w0 * 1.1, bt); g.lineTo(w0 * 1.1, y0 + 0.05); g.lineTo(-w0 * 1.1, y0 + 0.05); g.closePath(); g.fill();
+      g.lineWidth = 0.007; g.strokeStyle = P[1]; g.beginPath(); g.moveTo(-w0 * 1.1, bt + 0.004); g.quadraticCurveTo(0, bt + 0.024, w0 * 1.1, bt + 0.004); g.stroke();
+      const n = sd ? 5 : 7, dw = (2 * w0) / n, dh = 0.026;
+      for (let i = 0; i < n; i++) { const cx = -w0 + dw * (i + 0.5) + sd * rx * 0.12, cy = bt + 0.045 + 0.012 * (1 - ((cx / w0) ** 2));
+        g.beginPath(); g.moveTo(cx, cy - dh); g.lineTo(cx + dw * 0.4, cy); g.lineTo(cx, cy + dh); g.lineTo(cx - dw * 0.4, cy); g.closePath(); g.fillStyle = P[i % 2 ? 2 : 0]; g.fill();
+        g.beginPath(); g.moveTo(cx, cy - dh * 0.45); g.lineTo(cx + dw * 0.18, cy); g.lineTo(cx, cy + dh * 0.45); g.lineTo(cx - dw * 0.18, cy); g.closePath(); g.fillStyle = P[i % 2 ? 1 : 3]; g.fill(); }
+      g.restore();
+      g.beginPath(); C(); inkS(g);
+      g.beginPath(); ell(g, 0, y1 - 0.012, w1, 0.02); fillInk(g, col, 0.006);
     } else if (L.hat === 'cap') {
       // crown puffs forward over a pointed peak (side) / a shield-shaped peak (front)
       const C = sd ? () => { g.moveTo(-rx * 1.06, by + 0.02); g.bezierCurveTo(-rx * 1.2, by - 0.2, rx * 1.0, by - 0.23, rx * 1.22, by - 0.01); g.quadraticCurveTo(0, by + 0.05, -rx * 1.06, by + 0.02); g.closePath(); }

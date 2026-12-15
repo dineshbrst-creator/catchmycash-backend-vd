@@ -1,4 +1,5 @@
 // TEMPLATE set: pick kits (engine/kits/*) + story props. Rendered before (SetBefore) and after (SetAfter) the characters.
+import './channel';   // channel profile + wardrobe (keep first)
 import React from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';

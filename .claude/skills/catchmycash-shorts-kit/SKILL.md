@@ -23,6 +23,10 @@ and extended: new characters and objects go INTO the library (see the "Make your
 | `references/07_BASIC_LIGHT.md` / `08_PREMIUM_LIGHT.md` | Light rules; premium light Lite / Full and the measure → compare → prompt method | Lighting, making it look premium |
 | `library/characters/` | 16 edition characters (JSON + table + `cast_sheet.png`) and how to make new ones | Casting, new characters |
 | `library/environments/` | Market, downtown street, saloon kit, steamship, workshop, steam train + station (rail kit), props, palette, how to build new sets | Building the set, new objects |
+| `library/README.md` | The asset library: every character / style / environment / object has an id (`char.*`, `style.*`, `env.*`, `obj.*`) | Finding or adding any asset |
+| `library/CATALOG.md` | Generated list of all assets with status (ready / beta / planned), origin, channels, preview | "What do we have?" |
+| `library/CHANNELS.md` | Channels (plain = Chandigarh, himachal = Himachali topi, global) and wardrobe styles | Starting a video for a channel |
+| `library/ASSET_STANDARD.md` | Folder layout, build rules, quality gate, selling/sharing rules for new assets | Before building ANY new asset |
 | `code/` | The working studio — read `code/CODE_README.md` | Building / rendering a video |
 
 ## How to work with the user
@@ -37,6 +41,15 @@ and extended: new characters and objects go INTO the library (see the "Make your
    `scripts/cloud_render.sh` (NEVER plain `remotion render --concurrency>1` in a GPU-less sandbox: it garbles ~1 in 5 frames).
 7. Watch the WHOLE preview (`src/engine/tools/sheet.py`, contact sheets every 0.5 s), fix, keep every version (v1, v2, …).
 8. The user is the final judge. Numbers instead of opinions when comparing versions; before/after from the same moment.
+
+## Channels, library and new assets
+- Every video picks a channel in `src/videos/NN_name/channel.ts` (`applyChannel('plain' | 'himachal' | 'global')`), imported first in
+  `set.tsx`. The channel applies its wardrobe style (e.g. Himachal = everyone wears a Kullu topi) and lists its environments/objects.
+- The registry (`code/src/engine/library/registry.ts`) is the single source of truth. New object → `src/engine/objects/<group>/<subgroup>/<name>/`
+  (`<name>.tsx`, `<name>Data.ts`, `README.md`); new environment → `src/engine/kits/<name>/`; new look → a style in `library/wardrobe.ts`.
+  Register it, add a preview to `library/previews/`, then run `npm run catalog` (must PASS) and `bash scripts/sync_skill.sh`.
+- Install the whole kit into another project / Claude Code account: `bash shorts/scripts/install_kit.sh <target-project> [--personal]`.
+- Selling: only `origin: 'original'` assets are fully yours; `kit-derived` ones come from the starter kit — get its author's permission first.
 
 ## Light
 Two tiers: **Lite** (premium light + colour, default) and **Full** (Lite + sun-following face shading + brush line weight; set
