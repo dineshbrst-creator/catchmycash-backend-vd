@@ -2,11 +2,13 @@
 // video needs it). Invented names only. Scale: real x 0.68.
 //   apron (concrete, 5 m panels): x -50..50, z -14..18 · arched hangar x -7..11, z -30..-14 (door 12 x 5 m facing +z)
 //   runway 18 m wide: z 27..45 (centre 36), x -700..330, threshold at x 312 (jets take off toward -x) · taxiway x 38..50, z 18..27
-//   tower (30, -26) · windsock (-28, 22) · hills ring r 240..330 (fog off, baked haze) · sky cylinder follows the camera
+//   tower (30, -26) · windsock (-28, 22) · v3: sky dome + hill ridges come from backdrop.tsx (both follow the camera);
+//   paintDome / paintSky / hillGeo / paintHaze below are the v2 versions, kept for reference and unused
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {lookToon as toon, LOOK_SKY, type Tod} from '../../../../engine/look/look';
 import {drawAsphalt, drawPlaque, INK} from '../../../../engine/look/draw';
+import {Backdrop, useBackdrop} from './backdrop';
 type V3 = [number, number, number];
 type Box = [number, number, number, number, number, number, string];
 
@@ -209,21 +211,13 @@ const Trees: React.FC<{m: AirfieldMats}> = ({m}) => {
 
 export const Airfield: React.FC<{m: AirfieldMats; f: number; tod: Tod; cam: THREE.Vector3; parked?: V3 | null}> = ({m, f, tod, cam, parked}) => {
   const k = tod === 'golden' ? 'golden' : 'day';
-  const sky = useMemo(() => { if (!hasDoc) return null; m.sky[k] ??= paintDome(LOOK_SKY[k]); return m.sky[k]; }, [m, k]);
-  const skyM = useMemo(() => new THREE.MeshBasicMaterial({map: sky, side: THREE.BackSide, fog: false}), [sky]);
-  const skyGeo = useMemo(() => new THREE.SphereGeometry(400, 64, 32), []);
-  const hills = useMemo(() => { const r = R(5), o: {p: V3; s: V3; c: number}[] = [];
-    for (let i = 0; i < 26; i++) { const th = (i / 26) * Math.PI * 2 + r() * 0.2, rr = 300 + r() * 50; o.push({p: [Math.cos(th) * rr, -1, Math.sin(th) * rr], s: [70 + r() * 60, 16 + r() * 30, 50 + r() * 30], c: i % 3}); }
-    return o; }, []);
-  const hillG = useMemo(() => [hillGeo('#678a7c', '#c8d8e6'), hillGeo('#769682', '#cddbe8'), hillGeo('#5a7e72', '#c2d4e4')], []);
-  const fields = useMemo(() => buildFields(), []), hazeG = useMemo(() => new THREE.CylinderGeometry(330, 330, 46, 64, 1, true), []);
+  const bd = useBackdrop();   // v3: crisp golden sky + lit hill ridges (backdrop.tsx); v2's paintDome / hillGeo / haze ring stay below, unused
+  const fields = useMemo(() => buildFields(), []);
   const A = AF.apron, W = AF.rwy, dashes = useMemo(() => { const o: number[] = []; for (let x = W.thr - 40; x > W.x0 + 20; x -= 36) o.push(x); return o; }, []);
   useMemo(() => { const t = (m.asphalt as THREE.MeshToonMaterial).map; if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } }, [m]);
   return (
     <group>
-      <mesh geometry={skyGeo} material={skyM} position={[cam.x, cam.y, cam.z]} />
-      {hills.map((h, i) => <mesh key={i} geometry={hillG[h.c]} material={m.farHill} position={h.p} scale={h.s} />)}
-      <mesh geometry={hazeG} material={m.haze} position={[cam.x, 18, cam.z]} />
+      <Backdrop b={bd} cam={cam} />
       {/* ground: farmland + hedges outside, mown grass on the field, apron + hangar floor, taxiway, runway */}
       <mesh geometry={fields} material={m.fields} receiveShadow />
       <M m={m.hedge} p={[0, -0.7, 0]} s={[2400, 0.2, 2400]} sh={false} />

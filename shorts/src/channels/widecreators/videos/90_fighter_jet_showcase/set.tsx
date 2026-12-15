@@ -4,7 +4,10 @@ import './channel';   // channel profile + wardrobe (keep first)
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../../../engine/look/look';
-import {lookToon as toon} from '../../../../engine/look/look';
+import {lookToon as toon, LOOK_DOF} from '../../../../engine/look/look';
+// v3 (owner: "sky and background… more crisp and real"): background blur for THIS video only, 0.47 -> 0.15 x the solver's cInf.
+// Video.tsx reads LOOK_DOF.cInfScale every frame and only this video imports this file, so other videos keep 0.47.
+LOOK_DOF.cInfScale = 0.15;
 import {useFighterJetMats, FighterJet, VapourTrail} from '../../../../engine/objects/vehicles/air/fighter-jet/fighterJet';
 import {jetWorld, JET} from '../../../../engine/objects/vehicles/air/fighter-jet/fighterJetData';
 import {useAirfieldMats, Airfield} from './airfield';
