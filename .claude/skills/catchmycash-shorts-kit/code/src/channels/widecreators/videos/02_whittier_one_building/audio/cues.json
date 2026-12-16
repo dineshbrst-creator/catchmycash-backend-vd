@@ -51,8 +51,8 @@
   },
   {
    "file": "sfx_pop.mp3",
-   "at": 3.49,
-   "gain": -18
+   "at": 3.44,
+   "gain": -16
   },
   {
    "file": "sfx_tick.mp3",
@@ -175,11 +175,6 @@
    "gain": -18
   },
   {
-   "file": "sfx_whoosh.mp3",
-   "at": 32.26,
-   "gain": -13
-  },
-  {
    "file": "sfx_slam.mp3",
    "at": 33.18,
    "gain": -14
@@ -200,14 +195,14 @@
    "gain": -15
   },
   {
-   "file": "sfx_whoosh.mp3",
-   "at": 37.45,
-   "gain": -13
-  },
-  {
    "file": "sfx_slam.mp3",
    "at": 37.48,
    "gain": -9
+  },
+  {
+   "file": "sfx_whoosh.mp3",
+   "at": 37.65,
+   "gain": -14
   },
   {
    "file": "sfx_tick.mp3",

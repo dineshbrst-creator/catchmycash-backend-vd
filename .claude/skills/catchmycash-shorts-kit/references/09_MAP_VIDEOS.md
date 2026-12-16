@@ -23,8 +23,15 @@ The format: one continuous satellite camera, glowing regions, pins, word caption
    Studio, renders 1080×1920 at 30 fps with attribution and 3D tracking data, and sends the zip (`ges/README.md`).
 7. **Preview before the footage:** `cloud_render.sh` renders the overlays on a STAND-IN map (Natural Earth 1:10m). It is
    for timing only.
-8. **With the footage:** put the frames in `public/ges/<dir>/` and set `MAP.ges`. Set `fovV` from `tracking.json`
-   `fovVertical`, re-trace every `EST`, then render `Video`.
+8. **With the footage** (done for Whittier in C2.6):
+   - put the frames in `public/ges/<dir>/` (gitignored) and set `MAP.ges`;
+   - `VIDEO=<id> npx tsx scripts/map_track.ts <export>.jsx` writes `ges/track.json` (Earth Studio's camera per frame), and
+     `map.ts` sets `ges.track` to it: the overlays then use Earth Studio's exact camera and lens (its globe is a sphere of
+     radius 6,371,010 m; the lens was 20.0° vertical);
+   - re-trace every `EST`: `python3 src/engine/tools/map_trace_sheet.py <id> out.jpg <frame> --grid --all` draws the
+     overlays on a frame, and `npx tsx scripts/map_trace.ts <frame> x,y` turns a pixel into [lon, lat];
+   - if a place is out of the footage, a `retime` segment can hold a frame and push in (zoom ≤ 1.3) instead of re-rendering;
+   - then gates and render `Video`.
 9. **Sound:** `npx tsx scripts/map_cues.ts` places the SFX from the overlay and camera timings → `cues.json` → `mix.py`.
 
 ## Rules learned (C2.5)

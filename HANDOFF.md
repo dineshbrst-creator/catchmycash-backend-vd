@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.5 (first map video `widecreators/02_whittier_one_building` v2 on a stand-in map + the map engine; waiting for the owner's Google Earth Studio export).
+> - **Last updated:** 2026-12-16, session 2, entry C2.6 (`widecreators/02_whittier_one_building` **v3 on the real Google Earth Studio footage**, 1080×1920; waiting for the owner's verdict).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -63,7 +63,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
-| **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v2 preview rendered on a STAND-IN map** (C2.5): 60.1 s, 35 overlays, 31 camera keys, ElevenLabs voice + 8 SFX + music, −14.0 LUFS, 0 glitch frames; the Google Earth Studio project `ges/whittier_one_building_v2.esp` is ready; **waiting for the owner's Earth Studio export** |
+| **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -153,6 +153,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 10. **Google Earth Studio export for `widecreators/02_whittier_one_building`** (C2.5). The steps are in the video's
     `ges/README.md`: import the `.esp`, render 1080×1920 at 30 fps with attribution and 3D tracking data, then send the zip.
     Also asked: the owner's verdict on the v2 preview (timing, graphics, voice).
+    **C2.6: received** (Drive link, 2.1 GB) and used for v3. Now asked: *"Does v3 hold you to the end?"* If the Buckner
+    push-in (31–38 s, a held frame zoomed 1.3×) is not good enough, the fix is a short Earth Studio re-render of that
+    segment only (A5.11).
 
 ## A5. Next steps (suggested order)
 
@@ -183,14 +186,16 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Get the starter-kit author's permission for `kit-derived` assets, or replace them with original ones.
    - Decide repo visibility.
    - Package a pack = registry entries + their folders + previews.
-11. **Map video with real footage** (C2.5): when the Earth Studio zip arrives:
-    - frames → `shorts/public/ges/whittier_v2/`, set `MAP.ges`, and set `fovV` from `tracking.json`;
-    - re-trace the 9 `EST` coordinates on the frames;
-    - gates, then render `Video` (1080×1920) and mix as `_v3`.
-    If the `.esp` import fails, compare it with a small project exported by the owner and fix `src/engine/map/esp.ts`.
+11. **Map video `widecreators/02_whittier_one_building` v3** (C2.6): waiting for the owner's verdict. Possible follow-ups,
+    only if asked:
+    - re-shoot the Buckner beat (29.7–38 s) for real: fix `BUCKNER_V2` → `BUCKNER` in the keys, write a segment-only
+      `.esp`, have the owner render just those ~250 frames, and splice them in (no engine support for spliced segments yet);
+    - fix `esp.ts` to nest `cameraRotationGroup` inside `cameraGroup` and write the lens (20°) the way Earth Studio re-saves
+      it (both work as they are);
+    - plan the next map video with **fovV 20** from the start (the 35° plan cost re-framing; see B17.10).
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
-## A6. Latest check results (session 1, after C1.19)
+## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
 |---|---|---|
@@ -202,6 +207,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `04_himachal_showcase` | 0 | 22 (edge: worker face in the steamer close-up, parson in the temple wide) |
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
+| `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
+
+C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
+unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
 
 All 12 counts above were re-run after the fighter jet (C1.15), which changed two shared engine files (`camera/camera.ts`,
 `check/check_framing.ts`, D28): the 11 older videos are unchanged (75, 18, 22, 0 × 8). Re-run again after C1.16 (jet v1.1,
@@ -326,6 +335,8 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D51 | **One camera model drives three things**: the overlays, the stand-in map and the Google Earth Studio project (sampled every 2 frames, 903 keys) | Overlays then land where Earth Studio puts the ground; dense keys make Earth Studio follow our easing exactly. Remaining unknown: Earth Studio's FOV, which is calibrated from `tracking.json` `fovVertical` after the export. |
 | D52 | Before the footage exists, the video is rendered on a **stand-in map** (Natural Earth 1:10m, public domain) marked "STAND-IN", and the owner judges timing and graphics on it | The owner sees the whole video (voice, music, graphics) before spending time in Earth Studio; the footage pass then changes only the background and the `EST` coordinates. |
 | D53 | Map overlay times come from **spoken words** (`w('word')`), and SFX cues are placed automatically from the overlay and camera timings (`scripts/map_cues.ts`) | A new voice take re-times graphics and sound together; no hand-placed cue list to drift. |
+| D54 | With footage, the overlays use **Earth Studio's own camera for every frame** (`ges/track.json`, from its After Effects export via `scripts/map_track.ts`), not our keys | Earth Studio interpolates between our keys its own way (up to ~0.0007° off at 24 s), its globe is a sphere of radius 6,371,010 m (20 km from WGS84), and its lens was 20°, not 35°. Using its camera removes all three errors at once: pins land where its ground is. |
+| D55 | A place the rendered path misses is fixed by a **`retime` segment** (hold a frame that shows it, push in ≤ 1.3×, dissolve back) before asking the owner to re-render | A re-render costs the owner time and a 2 GB upload; a short hold with graphics reads as intended. The owner can still ask for the real shot (A5.11). |
 
 ---
 
@@ -1051,6 +1062,7 @@ attribution is mandatory; online entertainment/education video needs no permissi
    and marimba, curious → playful). `cues.json` has 52 cues from `map_cues.ts`; the bed is at −10 dB, ducked.
 5. **Camera:** 31 look-at keys, from all of Alaska (2,600 km) down to the tower (453 m minimum altitude). Tilted shots look
    south from over the water (mountains behind the tower). Vertical FOV is assumed 35° until `tracking.json` arrives.
+   *(superseded C2.6: Earth Studio's lens is 20.0°, see 10.)*
 6. **Overlays (35):** the tower in red (3×), the town in blue, the Buckner Building in purple; a 270 counter and a 196
    counter; an 8-of-10 people grid; inside chips (police, post office, store, laundromat, city office); a school tunnel
    with a walker; 8 titles; the 1960 year; the tunnel route with a car and a train; tags; a night tint; the CLOSED sign;
@@ -1073,6 +1085,42 @@ attribution is mandatory; online entertainment/education video needs no permissi
    - the ALASKA label no longer collides with a title;
    - the hand-drawn Passage Canal polygon is replaced by a pin + anchor;
    - the empty moments are filled.
+
+10. **v3 on the real footage (C2.6):**
+   - **Footage:** 1,805 JPEG frames `whittier_one_building_v2_0000…1804.jpeg`, 1080×1920, about 2.1 GB zipped (2,118,582,940
+     bytes), in `shorts/public/ges/whittier_v2/` (gitignored; only in the container that downloaded it). The zip also
+     holds the AE script `whittier_one_building_v2.jsx` (no `tracking.json` in this Earth Studio version), the re-saved
+     `.esp` and `ImagerySources.txt` ("Landsat / Copernicus, Data SIO, NOAA, U.S. Navy, NGA, GEBCO, IBCAO, Airbus, Maxar
+     Technologies, CNES / Airbus"). The Google Earth logo is burned in at the bottom of every frame.
+   - **Earth Studio's camera** (`ges/track.json`, 1,805 rows [x, y, z, rx, ry, rz], 125 KB): positions in Earth-centred
+     metres on a **sphere of radius 6,371,010 m**; rotations in After Effects order world = Rx·Ry·Rz (camera x right,
+     y down, z forward), which matches our keyed camera to 0.14° on average; zoom 5,444.43 px for 1,920 px = **20.0°
+     vertical**.
+   - **The re-saved `.esp`** nests `cameraRotationGroup` inside `cameraGroup` with `cameraTargetEffect` and
+     `cameraLensGroup`; ours had it at scene level and still imported.
+   - **The imagery at Whittier is flat** (no 3D buildings; the facades are baked into the photo), so places are traced
+     at ground level.
+   - **Traced places:** the tower outline (10 points, frame 90); the school [-148.68629, 60.77164] (frame 690); the Buckner
+     Building [-148.6751, 60.7746] (Wikipedia / Alaska DEC, on the building in frame 930) + an 11-point outline; the
+     Whittier tunnel portal [-148.7335, 60.7771] (frame 1440, the white portal at the end of the staging lanes); the road
+     sign point [-148.7112, 60.7762] (frame 1650); the harbour pin [-148.64, 60.786] in Passage Canal.
+   - **What the 35° → 20° lens changed:** 6 anchors fell off screen (the town label at 3.5 s, the harbour at 26.5 s,
+     Buckner at 30.8 s, the portal pin at 44.6 s, the CLOSED sign at 53.6 s). The tunnel (4.05 km) is wider than the
+     13.6 km-high frame (2.7 km), so the route now runs off the left edge.
+   - **Buckner:** the v2 keys dived onto a guess 200 m west of the building, which is on screen only 28.0–31.0 s. v3 holds
+     frame 930 from 31.2 s, pushes in 1.0 → 1.3× while the building glides to (540, 1150), and dissolves back over
+     37.9–38.25 s (`retime`, D55).
+   - **Changes in the overlays:** region fill 0.58 → 0.3 over real imagery; the town ring became a label; the harbour pin
+     and anchor moved into the canal; the CLOSED sign moved to the tunnel road and ends before "STUCK"; the school-tunnel
+     label sits above the school.
+   - **v3 render** `out/whittier_one_building_v3.mp4` (+ `_v3_silent.mp4`, `_v3_mix.wav`, `_v3_540.mp4` review copy):
+     `Video` 1080×1920, 1,804 frames, 0 glitch frames, 3 min 8 s in 4 processes, 126 MB; mix −14.0 LUFS, true peak
+     −1.5 dBFS, 51 SFX cues (`cues_v3.json`; v2's kept as `cues_v2.json`). Motion report: 3 POP (chips), 0 CUT, 0 FREEZE.
+   - **Same moments v2 → v3** (both at 540×960; detail / contrast / brightness of the top 60 %): 3.0 s 4.3/19.6/83.3 →
+     16.1/41.0/98.4 · 10.0 s 4.5/26.6/75.4 → 14.6/42.3/78.3 · 31.0 s 2.5/15.7/64.7 → 7.1/24.6/47.5 · 37.5 s
+     2.5/17.8/120.2 → 16.3/49.1/100.6 · 43.5 s 4.7/29.6/112.8 → 17.3/57.9/146.9 · 57.5 s 2.3/20.5/76.7 → 8.0/25.9/48.0.
+   - **New tools:** `scripts/map_track.ts` (AE script → `track.json`), `scripts/map_trace.ts` (anchors on a frame; pixel →
+     [lon, lat]; `@lon,lat` → pixel), `src/engine/tools/map_trace_sheet.py` (overlay outlines drawn on frames, `--grid`).
 
 ## B10. Errors met and how they were fixed (all phases)
 
@@ -1141,6 +1189,11 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Jet v3 | Clouds looked 1.2× too tall | Texture has 19.0 px/deg up vs 22.8 across → clouds drawn ×0.83 vertically |
 | Chandigarh | v1: camera flew through the sculpture fins at ~10 s; gates silent | Sculpture solid ±1.1 m was smaller than the fins' reach → ±1.7 m (gate then FAILED CAMIN ×4) → officer az 26, avenue az 14 (east side) |
 
+| Whittier v3 | Overlays 20 km off when projected with WGS84 | Earth Studio's globe is a sphere (6,371,010 m) → `trackPose` + sphere Earth model in `geo.ts` |
+| Whittier v3 | 6 anchors off screen on the real footage | Earth Studio's lens is 20°, not 35° → re-placed anchors, label instead of the town ring |
+| Whittier v3 | The Buckner close-up showed the rail yard | The v2 key used a guess 200 m off → `retime` hold + push-in on frame 930 (D55) |
+| Whittier v3 | `sync_skill.sh` copied the 2 GB footage into the skill's `code/public/` | Deleted the copy; the script now excludes `public/ges`, and `.gitignore` lists the skill path too |
+
 ## B11. Numbers log (every measurement so far)
 
 | Date | What | Number |
@@ -1193,6 +1246,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-15 | 01 v1 → v2, same moments (detail / contrast / brightness, top 60 %) | 1.2 s 3.6/34.4/197.3 → same · 7.0 s 1.0/28.5/193.9 → 1.9/29.9/191.4 · 26.1 s 0.6/31.0/181.3 → 7.1/39.1/170.5 · 31.6 s 2.5 → 2.9 · 32.0 s 1.4/31.5/206.2 → 3.9/34.8/199.8 · 32.6 s 2.8 → 3.3 · 33.0 s 2.4 → 3.3 · 44.0 s 3.9/34.8/205.6 → 7.3/59.1/176.2 · 48.8 s 3.2/31.5/218.4 → 3.8/37.6/213.8 · by design: 4.3 s 3.0 → 2.3, 17.6 s 2.0 → 0.9, 47.6 s 14.7 → 7.9, 52.3 s 6.0 → 5.2 |
 | 12-15 | ElevenLabs credits | 11,366 used before C1.19 → 13,378 after (2,012 used in C1.19: 2 voice takes, 13 SFX, the music bed; limit 40,000, starter tier) |
 
+| 12-16 | Whittier footage (Earth Studio) | 1,805 frames 1080×1920 JPEG, zip 2,118,582,940 bytes; lens 20.0° vertical; globe radius 6,371,010 m; rotation match 0.14° |
+| 12-16 | Whittier v3 render | 1,804 frames `Video`, 0 glitch, 3 min 8 s (4 processes), 126 MB; −14.0 LUFS, peak −1.5 dBFS; 3 POP, 0 CUT, 0 FREEZE; gates hard 0 / warnings 1 |
+| 12-16 | Whittier v2 → v3, same moments (detail, 540×960) | 3.0 s 4.3 → 16.1 · 10.0 s 4.5 → 14.6 · 31.0 s 2.5 → 7.1 · 37.5 s 2.5 → 16.3 · 43.5 s 4.7 → 17.3 · 57.5 s 2.3 → 8.0 |
 ---
 
 # PART C: SESSION LOG (append-only, oldest first)
@@ -1471,6 +1527,29 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Asked the owner / open:**
   - the Earth Studio export (A4.10, steps in `ges/README.md`);
   - a verdict on the v2 preview.
+
+### C2.6 · 2026-12-16 · "https://drive.google.com/file/d/…/view" (the Earth Studio footage, shared from another Drive account)
+- **Asked first:** two network hosts for Google Drive downloads (owner-approved environment change).
+- **Done:**
+  - downloaded the 2.1 GB zip; frames → `shorts/public/ges/whittier_v2/` (gitignored: public repo, imagery licence);
+  - measured Earth Studio's camera from its After Effects export: lens 20.0°, globe radius 6,371,010 m, rotation order
+    Rx·Ry·Rz (B17.10);
+  - **engine** (`src/engine/map/`): `trackPose`, `unproject`, `viewAt` / `viewProjector` and `retime` in `geo.ts` /
+    `spec.ts`; `MapVideo.tsx` draws the footage frame (with push-in and dissolve) and lighter fills; `check.ts` gates
+    against the tracked camera; `map_cues.ts` drops whooshes inside a held segment; new `map_track.ts`, `map_trace.ts`,
+    `map_trace_sheet.py`; `sync_skill.sh` skips `public/ges`;
+  - **video** `widecreators/02_whittier_one_building` **v3**: `ges/track.json`, places traced on the frames (8 `EST`
+    replaced; 1 left, off screen), overlays re-placed for the 20° lens, Buckner `retime`; `ges/README.md` updated; skill
+    reference `09_MAP_VIDEOS.md` updated.
+  - Before/after stills from Remotion (20 moments) checked by eye; the fixes are in B17.10.
+- **Result / numbers:**
+  - map gates hard 0 / warnings 1; all 13 other videos unchanged (75, 18, 22, 2, 8, 0 × 8);
+  - catalogue PASS (30 / 4 / 0 errors / 11 warnings);
+  - v3: 1,804 frames 1080×1920, 0 glitch frames, −14.0 LUFS; same moments v2 → v3 detail ×2.8 to ×6.5 (B11).
+- **Commits:** this entry's commit "widecreators 02: Whittier v3 on Earth Studio footage (tracked camera, traced places)".
+- **Decisions:** D54, D55.
+- **Asked the owner / open:** *"Does v3 hold you to the end?"* (A4.10); still open: briefs, ElevenLabs key rotation,
+  verdicts on earlier videos.
 
 ---
 

@@ -3,3 +3,5 @@ out/
 .env
 .env.*
 .DS_Store
+shorts/public/ges/
+.claude/skills/catchmycash-shorts-kit/code/public/ges/

@@ -1,6 +1,6 @@
 // MAP ENGINE: what a map video's `map.ts` describes. Times are in seconds of the voice (timeline.ts WORDS), and places
 // are [lon, lat]. Screen sizes are in pixels of the 1080×1920 master (the Preview composition scales everything by 0.5).
-import type {CamKey, LonLat} from './geo';
+import type {CamKey, LonLat, Track} from './geo';
 import type {IconName} from './icons';
 
 export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange';
@@ -22,10 +22,19 @@ export type Item = Span & (
   | {k: 'icon'; name: IconName; at: LonLat; size?: number; dx?: number; dy?: number}
 );
 
+// Re-timing the Earth Studio footage without re-rendering it (needs ges.track): from `from` to `to` (s), show source frames
+// frames[0] → frames[1] (eased out, so a moving shot settles), then hold; meanwhile push in digitally from zoom[0] to zoom[1]
+// while the ground point `focus` glides to screen pixel `dst`. The overlays follow the same frame and push. The last `fade`
+// seconds cross-dissolve back into the normal footage. Keep zoom ≤ 1.3: it enlarges the frame's pixels.
+export type Retime = {from: number; to: number; frames: [number, number]; settle: number; zoom?: [number, number]; focus?: LonLat;
+  dst?: [number, number]; fade?: number};
+
 export type MapSpec = {
   fovV: number;                       // vertical field of view of the camera (deg); must match Earth Studio's
   keys: CamKey[];                     // the camera path (also written to the Earth Studio project)
   items: Item[];
-  ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'};   // Earth Studio frames: public/<dir>/<prefix><NNN>.<ext>
+  // Earth Studio frames public/<dir>/<prefix><NNNN>.<ext>, and its 3D-tracking camera (scripts/map_track.ts): with a track
+  // the overlays use Earth Studio's camera for every frame instead of the keys
+  ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'; track?: Track; retime?: Retime[]};
   title: string;                      // the Earth Studio project name
 };

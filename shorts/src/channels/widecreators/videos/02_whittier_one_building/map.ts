@@ -1,32 +1,37 @@
 // "The town that lives in one building" (Whittier, Alaska): camera path + overlays. Every time comes from a word of the
 // real voice (timeline.ts), so a new voice take re-times the whole video. Places are [lon, lat]; see facts.md.
-// Coordinates marked EST are estimates for the stand-in preview: they are re-traced on the Google Earth frames.
-import {aim, wordAt, offset, type CamKey, type LonLat} from '../../../../engine/map/geo';
+// v3: places are TRACED on the Earth Studio frames (scripts/map_trace.ts: the pixel on a named frame -> [lon, lat]); the
+// frame each one comes from is noted. One estimate is left (the far tunnel portal, off screen in every frame).
+import {aim, wordAt, offset, type CamKey, type LonLat, type Track} from '../../../../engine/map/geo';
+import TRACK from './ges/track.json';   // Earth Studio's camera for every frame (scripts/map_track.ts)
 import type {Item, MapSpec} from '../../../../engine/map/spec';
 import {WORDS, SHOT_REAL as B, END_REAL} from './timeline';
 
 const w = wordAt(WORDS);
 
 // ---- places ----
-const TOWER: LonLat = [-148.6861, 60.77225];                 // Begich Towers (Wikipedia / aroundus)
+const TOWER: LonLat = [-148.6861, 60.77225];                 // Begich Towers (Wikipedia); on the building in frame 90
 const TOWN: LonLat = [-148.6800, 60.7745];
-const SCHOOL: LonLat = offset(TOWER, 160, 170);              // EST: the school, joined to the tower by a tunnel
-const BUCKNER: LonLat = [-148.6790, 60.7752];                // EST: the Buckner Building
-const PORTAL_W: LonLat = [-148.7125, 60.7738];               // EST: tunnel portal, Whittier side
-const PORTAL_E: LonLat = [-148.7850, 60.7858];               // EST: tunnel portal, Bear Valley side (4.1 km)
 const HARBOR: LonLat = [-148.56, 60.80];                     // Passage Canal
-const rect = (c: LonLat, len: number, wid: number, bearing: number): LonLat[] => {
-  const a = offset(c, bearing, len / 2), b = offset(c, bearing + 180, len / 2);
-  return [offset(a, bearing + 90, wid / 2), offset(a, bearing - 90, wid / 2), offset(b, bearing - 90, wid / 2), offset(b, bearing + 90, wid / 2)];
-};
-const TOWER_RING = rect(TOWER, 95, 34, 62);                  // EST footprint: three joined towers in a row
-const BUCKNER_RING = rect(BUCKNER, 150, 46, 70);             // EST footprint
-const TOWN_RING: LonLat[] = [[-148.7020, 60.7712], [-148.6905, 60.7700], [-148.6720, 60.7716], [-148.6590, 60.7745], [-148.6600, 60.7772],
-  [-148.6760, 60.7778], [-148.6930, 60.7768], [-148.7050, 60.7745]];   // EST: the built-up strip between the mountains and the shore
-// (C2.5 v1: the hand-drawn Passage Canal outline did not match the coast; the harbour is now a pin + anchor at the town)
-const CANAL: LonLat[] = [[-148.705, 60.7775], [-148.64, 60.786], [-148.55, 60.799], [-148.46, 60.812], [-148.38, 60.826], [-148.37, 60.842],
-  [-148.46, 60.829], [-148.55, 60.815], [-148.64, 60.801], [-148.70, 60.7905]];   // EST: Passage Canal, the fjord
-const TUNNEL: LonLat[] = [PORTAL_W, [-148.735, 60.7765], [-148.760, 60.7815], PORTAL_E];
+// The v2 camera keys aimed at these first guesses; they stay so the keys still describe the rendered footage.
+const SCHOOL_V2: LonLat = offset(TOWER, 160, 170), BUCKNER_V2: LonLat = [-148.6790, 60.7752];
+// traced (v3)
+const TOWER_RING: LonLat[] = [[-148.686382, 60.772509], [-148.685830, 60.772509], [-148.685122, 60.772440], [-148.684878, 60.772371],
+  [-148.684942, 60.772126], [-148.685341, 60.772019], [-148.685650, 60.772026], [-148.686022, 60.772101], [-148.686357, 60.772101],
+  [-148.686575, 60.772264]];                                 // frame 90 (3.0 s, 760 m, straight down): roofs + the facades the photo shows
+const TOWER_C: LonLat = [-148.6857, 60.77227];               // its middle
+const TOWER_S: LonLat = [-148.68606, 60.77199];              // its south side (frame 690)
+const SCHOOL: LonLat = [-148.68629, 60.77164];               // Whittier School, the dark roof just south (frame 690)
+const BUCKNER: LonLat = [-148.6751, 60.7746];                // Buckner Building (Wikipedia, Alaska DEC); on the building in frame 930
+const BUCKNER_RING: LonLat[] = [[-148.674410, 60.775412], [-148.673712, 60.774947], [-148.673735, 60.774526], [-148.674335, 60.774636],
+  [-148.674822, 60.774343], [-148.674972, 60.774123], [-148.675572, 60.773903], [-148.676360, 60.774050], [-148.676360, 60.774196],
+  [-148.675647, 60.774764], [-148.674860, 60.775185]];       // frame 930 (31.0 s, 2.2 km)
+const TOWN_LABEL: LonLat = [-148.6800, 60.7750];             // the middle of town (frames 112-184)
+const HARBOR_PIN: LonLat = [-148.64, 60.786];                // Passage Canal, the ice-free port (on screen 26.1-28.8 s)
+const PORTAL_W: LonLat = [-148.7335, 60.7771];               // tunnel portal, Whittier side: the white portal at the end of the staging lanes (frame 1440)
+const PORTAL_E: LonLat = offset(PORTAL_W, 262, 4050);        // EST: Bear Valley portal, 4.05 km on (off screen in every frame)
+const ROAD_SIGN: LonLat = [-148.7112, 60.7762];              // the only road to the tunnel, along the shore (frame 1650)
+const TUNNEL: LonLat[] = [PORTAL_W, offset(PORTAL_W, 262, 2000), PORTAL_E];
 
 // ---- camera (look-at keys; heading 0 = north up) ----
 const keys: CamKey[] = [
@@ -48,9 +53,9 @@ const keys: CamKey[] = [
   aim(w('hidden') - 0.05, [-148.60, 60.797], 34000, 0, 0),
   aim(w('perfect') + 0.4, offset(TOWN, 70, 1100), 13000, 0, 0),
   aim(B.buckner - 0.05, offset(TOWN, 70, 900), 11000, 0, 0),
-  aim(w('buckner') + 0.2, BUCKNER, 900, 0, 0),
-  aim(w('city', B.buckner) + 0.2, BUCKNER, 820, 185, 32),
-  aim(B.left - 0.05, BUCKNER, 700, 200, 40),
+  aim(w('buckner') + 0.2, BUCKNER_V2, 900, 0, 0),
+  aim(w('city', B.buckner) + 0.2, BUCKNER_V2, 820, 185, 32),
+  aim(B.left - 0.05, BUCKNER_V2, 700, 200, 40),
   aim(w('1960') + 0.6, TOWER, 1000, 0, 0),
   aim(B.tunnel - 0.05, TOWER, 900, 0, 0),
   aim(w('road') + 0.2, [-148.7485, 60.7795], 14200, 0, 0),                            // the tunnel under the mountain
@@ -70,30 +75,30 @@ const items: Item[] = [
   {k: 'pin', at: TOWER, from: 1.0, to: B.where + 0.1},
   {k: 'title', from: 1.45, to: B.where, y: 300, lines: [{t: 'A WHOLE TOWN', c: 'white'}, {t: 'IN ONE', c: 'gold'}, {t: 'BUILDING', c: 'red'}]},
   // where
-  {k: 'region', ring: TOWN_RING, color: 'blue', from: w('whittier') - 0.25, to: B.tower + 0.3, label: 'Whittier, Alaska', labelAt: offset(TOWN, 0, 380)},
+  {k: 'label', at: TOWN_LABEL, text: 'Whittier, Alaska', from: w('whittier') + 0.05, to: B.tower + 0.3},
   {k: 'counter', a: 0, b: 270, suffix: 'people', from: w('270') - 0.1, to: B.tower + 0.2, y: 330, run: 0.8},
   // tower
   {k: 'people', n: 10, hi: 8, from: w('eight') - 0.1, to: w('fourteenstory') - 0.05, y: 300, caption: '8 out of 10'},
-  {k: 'region', ring: TOWER_RING, color: 'red', from: w('tower', B.tower) - 0.1, to: B.school + 1.0, dim: 0.4, label: 'Begich Towers', labelAt: offset(TOWER, 0, -10)},
+  {k: 'region', ring: TOWER_RING, color: 'red', from: w('tower', B.tower) - 0.1, to: B.school + 1.0, dim: 0.4, label: 'Begich Towers', labelAt: TOWER_C},
   {k: 'tag', text: '14 floors', from: w('fourteenstory'), to: B.inside, y: 520},
   // inside
   {k: 'chips', at: TOWER, from: w('police') - 0.15, to: B.school - 0.05, dy: -560, icons: ['police', 'mail', 'cart', 'washer', 'cityhall'],
     labels: ['Police', 'Post office', 'Store', 'Laundromat', 'City office'],
     times: [w('police'), w('post'), w('grocery'), w('laundromat'), w('city')].map((x) => x - 0.12)},
   // school
-  {k: 'route', path: [TOWER, offset(TOWER, 160, 90), SCHOOL], color: 'gold', dash: true, width: 12, from: w('underground') - 0.2, to: B.why + 0.3,
-    label: 'Underground tunnel', labelAt: offset(TOWER, 200, 110), movers: [{icon: 'person', from: w('kids'), to: w('outside') + 0.3}]},
+  {k: 'route', path: [TOWER_S, SCHOOL], color: 'gold', dash: true, width: 16, from: w('underground') - 0.2, to: B.why + 0.3,
+    label: 'Underground tunnel', labelAt: offset(SCHOOL, 165, 32), movers: [{icon: 'person', from: w('kids'), to: w('outside') + 0.3}]},
   {k: 'icon', name: 'school', at: SCHOOL, from: w('school') - 0.05, to: B.why + 0.3, size: 130, dy: -40},
   {k: 'title', from: w('without') - 0.05, to: B.why - 0.05, y: 300, size: 92, lines: [{t: 'NEVER GO', c: 'white'}, {t: 'OUTSIDE', c: 'gold'}]},
   // why
   {k: 'title', from: B.why + 0.05, to: B.war - 0.05, y: 360, size: 130, lines: [{t: 'BUT', c: 'white'}, {t: 'WHY?', c: 'red'}]},
   // war
   {k: 'title', from: w('secret') - 0.1, to: w('hidden') - 0.1, y: 300, lines: [{t: 'SECRET', c: 'red'}, {t: 'ARMY PORT', c: 'white'}]},
-  {k: 'pin', at: TOWN, from: w('hidden') - 0.1, to: B.buckner + 0.2, label: 'Ice-free harbor'},
-  {k: 'icon', name: 'anchor', at: TOWN, from: w('harbor') - 0.1, to: B.buckner + 0.2, size: 120, dx: 150, dy: -40},
+  {k: 'pin', at: HARBOR_PIN, from: w('hidden') - 0.1, to: w('perfect') + 0.1, label: 'Ice-free harbor'},
+  {k: 'icon', name: 'anchor', at: HARBOR_PIN, from: w('harbor') - 0.1, to: w('perfect') + 0.1, size: 120, dy: 130},
   {k: 'title', from: w('war') - 0.05, to: w('secret') - 0.15, y: 300, size: 120, lines: [{t: 'WORLD', c: 'white'}, {t: 'WAR II', c: 'gold'}]},
   // buckner
-  {k: 'region', ring: BUCKNER_RING, color: 'purple', from: w('giant') - 0.05, to: B.left - 0.05, dim: 0.4, label: 'Buckner Building', labelAt: offset(BUCKNER, 0, -5)},
+  {k: 'region', ring: BUCKNER_RING, color: 'purple', from: w('giant') - 0.05, to: B.left - 0.05, dim: 0.4, label: 'Buckner Building', labelAt: offset(BUCKNER, 0, 95)},
   {k: 'title', from: w('city', B.buckner) - 0.05, to: w('movie') - 0.05, y: 300, size: 96, lines: [{t: '"A CITY UNDER', c: 'white'}, {t: 'ONE ROOF"', c: 'gold'}]},
   {k: 'chips', at: BUCKNER, from: w('movie') - 0.15, to: B.left - 0.05, dy: -560, icons: ['film', 'bowling', 'jail'], labels: ['Theater', 'Bowling', 'Jail'],
     times: [w('movie'), w('bowling'), w('jail')].map((x) => x - 0.12)},
@@ -103,21 +108,27 @@ const items: Item[] = [
   {k: 'counter', a: 0, b: 196, suffix: 'apartments', from: w('196') - 0.1, to: B.tunnel + 0.1, y: 330, run: 0.8},
   // tunnel
   {k: 'title', from: w('strangest') - 0.1, to: w('road') + 0.35, y: 320, size: 120, lines: [{t: 'HOW DO YOU', c: 'white'}, {t: 'GET IN?', c: 'gold'}]},
-  {k: 'route', path: TUNNEL, color: 'gold', dash: true, width: 14, from: w('road') - 0.45, to: B.night + 0.5, label: '2.5-mile tunnel', labelAt: [-148.748, 60.7720],
+  {k: 'route', path: TUNNEL, color: 'gold', dash: true, width: 14, from: w('road') - 0.45, to: B.night + 0.5, label: '2.5-mile tunnel', labelAt: offset(PORTAL_W, 262, 1000),
     movers: [{icon: 'car', from: w('cars'), to: w('cars') + 2.0}, {icon: 'train', from: w('trains'), to: w('trains') + 2.2, reverse: true}]},
-  {k: 'pin', at: PORTAL_W, from: w('road') + 0.5, to: B.night + 2.2},
+  {k: 'pin', at: PORTAL_W, from: w('road') + 0.5, to: B.night + 0.4},   // the portal leaves the frame at 52.8 s
   {k: 'title', from: w('longest') - 0.1, to: B.lane - 0.05, y: 300, size: 92, lines: [{t: 'LONGEST', c: 'gold'}, {t: 'HIGHWAY TUNNEL', c: 'white'}, {t: 'IN NORTH AMERICA', c: 'white'}]},
   // lane
   {k: 'tag', text: '1 lane', from: w('single') - 0.05, to: B.night - 0.05, y: 430},
   {k: 'tag', text: 'switches every 30 min', from: w('switches') - 0.05, to: B.night - 0.05, y: 560},
   // night
   {k: 'night', from: w('night') - 0.2, to: B.loop + 0.6},
-  {k: 'sign', text: 'CLOSED', at: PORTAL_W, from: w('closes') - 0.05, to: B.loop + 0.3, dy: -30},
+  {k: 'sign', text: 'CLOSED', at: ROAD_SIGN, from: w('closes') - 0.05, to: w('stuck') - 0.1, dy: -30},   // gives way to STUCK
   {k: 'title', from: w('stuck') - 0.05, to: B.loop - 0.05, y: 300, size: 120, lines: [{t: 'STUCK', c: 'red'}, {t: 'UNTIL MORNING', c: 'white'}]},
   // loop
-  {k: 'region', ring: TOWER_RING, color: 'red', from: B.loop + 0.9, to: END_REAL + 1, dim: 0.35, label: 'Same building', labelAt: offset(TOWER, 0, -10)},
+  {k: 'region', ring: TOWER_RING, color: 'red', from: B.loop + 0.9, to: END_REAL + 1, dim: 0.35, label: 'Same building', labelAt: TOWER_C},
   {k: 'pin', at: TOWER, from: B.loop + 1.0, to: END_REAL + 1},
   {k: 'people', n: 10, hi: 10, from: B.loop + 0.05, to: END_REAL + 1, y: 300},
 ];
 
-export const MAP: MapSpec = {fovV: 35, keys, items, title: 'whittier_one_building_v2'};
+// The footage (v2 project, rendered by the owner): 1,805 JPEG frames in public/ges/whittier_v2/ (gitignored: 2 GB).
+// Earth Studio's lens is 20.0° vertical (its tracking export), so fovV is 20, not the 35 the path was planned with.
+export const MAP: MapSpec = {fovV: 20, keys, items, title: 'whittier_one_building_v2',
+  ges: {dir: 'ges/whittier_v2', prefix: 'whittier_one_building_v2_', digits: 4, ext: 'jpeg', track: TRACK as Track,
+    // the v2 path dived onto a first guess 200 m west of the Buckner Building, so the real building leaves the frame at 31.2 s:
+    // settle on frame 930 (the building in view) and push in slowly until the army leaves, then dissolve back
+    retime: [{from: 30.4, to: 38.25, frames: [912, 930], settle: 1.8, zoom: [1, 1.3], focus: BUCKNER, dst: [540, 1150], fade: 0.35}]}};

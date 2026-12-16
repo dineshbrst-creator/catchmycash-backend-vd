@@ -10,7 +10,7 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, spring, delayRender, continueRender} from 'remotion';
-import {camAt, projector, type Projector, type LonLat, type Cam} from './geo';
+import {camAt, viewAt, viewProjector, type Projector, type LonLat, type Cam} from './geo';
 import {Icon} from './icons';
 import type {Item, MapSpec, Tone} from './spec';
 import {StandIn} from './standin';
@@ -25,6 +25,8 @@ const smooth = (x: number) => { const u = clamp(x); return u * u * (3 - 2 * u); 
 // presence of an item: 0 → 1 over `fin` s after `from`, 1 → 0 over `fout` s before `to`
 const life = (it: {from: number; to: number}, t: number, fin = 0.35, fout = 0.25) => clamp((t - it.from) / fin) * clamp((it.to - t) / fout);
 const pop = (f: number, at: number, fps: number) => spring({frame: f - Math.round(at * fps), fps, config: {damping: 11, stiffness: 170, mass: 0.7}});
+// region fill: lighter over real imagery, so the building still shows through
+const FILL = MAP.ges ? 0.3 : 0.58;
 const SHADOW = '0 4px 0 rgba(0,0,0,0.30), 0 8px 22px rgba(0,0,0,0.65)';
 
 const pathOf = (pts: {x: number; y: number}[], close: boolean) => pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') + (close ? ' Z' : '');
@@ -41,7 +43,7 @@ const along = (pts: {x: number; y: number}[], u: number) => {   // point at frac
 const Region: React.FC<{it: Extract<Item, {k: 'region'}>; t: number; P: Projector}> = ({it, t, P}) => {
   const a = life(it, t, 0.45, 0.3); if (a <= 0) return null;
   const pts = it.ring.map(([lo, la]) => P(lo, la)), d = pathOf(pts, true), col = TONE[it.color];
-  const trace = smooth((t - it.from) / 0.6), fill = smooth((t - it.from - 0.2) / 0.45) * (it.opacity ?? 0.58);
+  const trace = smooth((t - it.from) / 0.6), fill = smooth((t - it.from - 0.2) / 0.45) * (it.opacity ?? FILL);
   const id = `g${Math.abs(Math.round(it.from * 1000))}${it.color}`;
   return <g opacity={clamp((it.to - t) / 0.3)}>
     {it.dim ? <><defs><mask id={`m${id}`}><rect x={-2000} y={-2000} width={W + 4000} height={H + 4000} fill="#fff" /><path d={d} fill="#000" /></mask></defs>
@@ -182,13 +184,17 @@ export const MapVideo: React.FC = () => {
   const [fontH] = useState(() => delayRender('fonts'));
   useEffect(() => { Promise.all(['400 40px "Archivo Black"', '800 40px Poppins', '700 40px Poppins'].map((x) => document.fonts.load(x))).then(() => continueRender(fontH)); }, [fontH]);
   const cam: Cam = useMemo(() => camAt(spec.keys, t), [t]);
-  const P = useMemo(() => projector(cam, {w: W, h: H, fovV: spec.fovV}), [cam]);
+  const V = useMemo(() => viewAt(spec, t, FPS, W, H), [t]), P = useMemo(() => viewProjector(V, W, H), [V]);
   const on = spec.items.filter((it) => t >= it.from - 0.01 && t <= it.to + 0.01);
   const g = spec.ges;
   return <AbsoluteFill style={{background: '#06121c', overflow: 'hidden'}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${width / W})`, transformOrigin: '0 0'}}>
-      {g ? <Img src={staticFile(`${g.dir}/${g.prefix}${pad(f, g.digits)}.${g.ext}`)} style={{position: 'absolute', width: W, height: H, objectFit: 'cover', filter: 'saturate(1.12) contrast(1.06)'}} />
-        : <StandIn cam={cam} P={P} w={W} h={H} t={t} />}
+      {g ? <>
+        <Img src={staticFile(`${g.dir}/${g.prefix}${pad(V.frame, g.digits)}.${g.ext}`)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, objectFit: 'cover',
+          filter: 'saturate(1.12) contrast(1.06)', transformOrigin: '0 0', transform: V.push ? `translate(${V.push.tx}px, ${V.push.ty}px) scale(${V.push.z})` : undefined}} />
+        {V.fade ? <Img src={staticFile(`${g.dir}/${g.prefix}${pad(V.fade.frame, g.digits)}.${g.ext}`)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H,
+          objectFit: 'cover', filter: 'saturate(1.12) contrast(1.06)', opacity: V.fade.a}} /> : null}
+      </> : <StandIn cam={cam} P={P} w={W} h={H} t={t} />}
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         <defs>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" /></filter>

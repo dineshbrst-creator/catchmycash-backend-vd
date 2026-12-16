@@ -15,7 +15,11 @@ if (!process.env.STORY_DIR) {
   const sfx: any[] = [], add = (file: string, at: number, gain: number, extra: object = {}) => sfx.push({file, at: +Math.max(0, at).toFixed(2), gain, ...extra});
   const K = MAP.keys;
   for (let i = 1; i < K.length; i++) { const r = Math.abs(Math.log(K[i].alt / K[i - 1].alt)), turn = Math.abs((K[i].head ?? 0) - (K[i - 1].head ?? 0));
-    if (r > 1.0 || turn > 90) add('sfx_whoosh.mp3', K[i - 1].t + (K[i].t - K[i - 1].t) * 0.35 - 0.3, r > 3 ? -8 : -13); }
+    const at = K[i - 1].t + (K[i].t - K[i - 1].t) * 0.35 - 0.3;
+    // a Retime segment holds the picture: no whoosh for the camera moves it replaces
+    const held = (MAP.ges?.retime ?? []).some((rt: any) => at > rt.from + 0.3 && at < rt.to - (rt.fade ?? 0));
+    if ((r > 1.0 || turn > 90) && !held) add('sfx_whoosh.mp3', at, r > 3 ? -8 : -13); }
+  for (const rt of MAP.ges?.retime ?? []) if (rt.fade) add('sfx_whoosh.mp3', rt.to - rt.fade - 0.25, -14);   // the dissolve back
   for (const it of MAP.items) {
     if (it.k === 'title' || it.k === 'year') add('sfx_slam.mp3', it.from, it.k === 'year' ? -9 : -14);
     if (it.k === 'pin' || it.k === 'tag' || it.k === 'icon' || it.k === 'label' || it.k === 'sign') add(it.k === 'sign' ? 'sfx_gate.mp3' : 'sfx_pop.mp3', it.from, it.k === 'sign' ? -8 : -16);

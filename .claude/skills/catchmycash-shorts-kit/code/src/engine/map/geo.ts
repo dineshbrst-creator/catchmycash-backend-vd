@@ -71,15 +71,58 @@ const basis = (c: Cam) => {
   return {D, U, Rt: right, up};
 };
 
+// A camera POSE: position C and screen basis (D look direction, U screen up, Rt screen right) in Earth-centred metres, plus
+// the Earth model that turns (lon, lat, h) into the same coordinates. A keyed camera (camAt) uses WGS84; an Earth Studio
+// tracked camera (trackPose) uses Earth Studio's own globe, a sphere of radius 6,371,010 m (measured from its 3D-tracking
+// export: every camera position sits at |P| = 6,371,010 + altitude).
+export type Pose = {C: V; D: V; U: V; Rt: V; pt: (lon: number, lat: number, h: number) => V; alt: number};
+export const poseOf = (c: Cam): Pose => ({C: ecef(c.lat, c.lon, c.alt), ...basis(c), pt: (lon, lat, h) => ecef(lat, lon, h), alt: c.alt});
+
+// Earth Studio's 3D-tracking export (the After Effects .jsx), one row per frame: camera [x, y, z] in Earth-centred metres
+// and the After Effects camera rotations [rx, ry, rz] in degrees (world = Rx·Ry·Rz · camera; camera x right, y down,
+// z forward), plus the vertical field of view. scripts/map_track.ts writes it to <video>/ges/track.json.
+export type Track = {fovV: number; earthR: number; frames: number[][]};
+const sphere = (r0: number) => (lon: number, lat: number, h: number): V => {
+  const la = lat * R, lo = lon * R, r = r0 + h; return [r * Math.cos(la) * Math.cos(lo), r * Math.cos(la) * Math.sin(lo), r * Math.sin(la)];
+};
+export const trackPose = (tr: Track, frame: number): Pose => {
+  const row = tr.frames[Math.max(0, Math.min(tr.frames.length - 1, Math.round(frame)))];
+  const [x, y, z, ax, ay, az] = row, a = ax * R, b = ay * R, g = az * R;
+  const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+  // M = Rx(a) · Ry(b) · Rz(g); columns are the camera axes in world space
+  const M = [
+    [cb * cg, -cb * sg, sb],
+    [sa * sb * cg + ca * sg, -sa * sb * sg + ca * cg, -sa * cb],
+    [-ca * sb * cg + sa * sg, ca * sb * sg + sa * cg, ca * cb]];
+  const col = (j: number): V => [M[0][j], M[1][j], M[2][j]];
+  const C: V = [x, y, z], down = col(1);
+  return {C, Rt: col(0), U: [-down[0], -down[1], -down[2]], D: col(2), pt: sphere(tr.earthR), alt: Math.hypot(x, y, z) - tr.earthR};
+};
+
 export type Projector = (lon: number, lat: number, h?: number) => {x: number; y: number; vis: boolean};
-export const projector = (c: Cam, v: View): Projector => {
-  const C = ecef(c.lat, c.lon, c.alt), {D, U, Rt} = basis(c), f = v.h / 2 / Math.tan((v.fovV * R) / 2);
+export const projector = (cam: Cam | Pose, v: View): Projector => {
+  const ps = 'C' in cam ? cam : poseOf(cam), {C, D, U, Rt, pt} = ps, f = v.h / 2 / Math.tan((v.fovV * R) / 2);
   return (lon, lat, h = 0) => {
-    const P = ecef(lat, lon, h), d = sub(P, C), z = dot(d, D);
-    const n = ecef(lat, lon, 1), nrm = sub(n, P);   // the ground normal: the point faces the camera if dot(nrm, C - P) > 0
+    const P = pt(lon, lat, h), d = sub(P, C), z = dot(d, D);
+    const nrm = sub(pt(lon, lat, h + 1), P);   // the ground normal: the point faces the camera if dot(nrm, C - P) > 0
     const vis = z > 1 && dot(nrm, sub(C, P)) > 0;
     return {x: v.w / 2 + (dot(d, Rt) / z) * f, y: v.h / 2 - (dot(d, U) / z) * f, vis};
   };
+};
+
+// The inverse: the ground point (h = 0 on the pose's Earth) seen at screen pixel (x, y), or null for the sky. Used to
+// trace places on Earth Studio frames (scripts/map_trace.ts).
+export const unproject = (ps: Pose, v: View, x: number, y: number, h = 0): LonLat | null => {
+  const f = v.h / 2 / Math.tan((v.fovV * R) / 2), rx = (x - v.w / 2) / f, ry = (v.h / 2 - y) / f;
+  const dir = add(add(ps.D, ps.Rt, rx), ps.U, ry), n = Math.hypot(...dir), u: V = [dir[0] / n, dir[1] / n, dir[2] / n];
+  // iterate: intersect the ray with the sphere through the pose's Earth model at the current guess
+  let s = 0, r0 = Math.hypot(...ps.pt(0, 0, h));
+  for (let it = 0; it < 6; it++) {
+    const b = dot(ps.C, u), c = dot(ps.C, ps.C) - r0 * r0, disc = b * b - c; if (disc < 0) return null;
+    s = -b - Math.sqrt(disc); const P = add(ps.C, u, s), lat = Math.asin(P[2] / Math.hypot(...P)) / R, lon = Math.atan2(P[1], P[0]) / R;
+    const r1 = Math.hypot(...ps.pt(lon, lat, h)); if (Math.abs(r1 - r0) < 0.01) return [lon, lat]; r0 = r1;
+  }
+  const P = add(ps.C, u, s); return [Math.atan2(P[1], P[0]) / R, Math.asin(P[2] / Math.hypot(...P)) / R];
 };
 
 // metres on the ground per screen pixel at the screen centre (top-down camera)
@@ -115,7 +158,35 @@ export const wordAt = (words: [string, number, number][]) => (w: string, after =
 
 // camera-space coordinates (right, up, depth) of a ground point, for drawing big polygons that reach behind the camera:
 // clip them at depth > near first, then divide (see standin.tsx).
-export const cameraSpace = (c: Cam) => {
-  const C = ecef(c.lat, c.lon, c.alt), {D, U, Rt} = basis(c);
-  return (lon: number, lat: number, h = 0): V => { const d = sub(ecef(lat, lon, h), C); return [dot(d, Rt), dot(d, U), dot(d, D)]; };
+export const cameraSpace = (cam: Cam | Pose) => {
+  const {C, D, U, Rt, pt} = 'C' in cam ? cam : poseOf(cam);
+  return (lon: number, lat: number, h = 0): V => { const d = sub(pt(lon, lat, h), C); return [dot(d, Rt), dot(d, U), dot(d, D)]; };
+};
+
+// What a map video shows at time t: the background frame, the camera pose and lens that drew it, and (when a Retime
+// segment is active, see spec.ts) a 2D push-in `push` (screen x' = tx + x·z) plus an optional cross-fade to the normal
+// frame `fade`. Earth Studio's tracked camera is used when the video has its track, else the keyed camera path.
+type RetimeLike = {from: number; to: number; frames: [number, number]; settle: number; zoom?: [number, number]; focus?: LonLat; dst?: [number, number]; fade?: number};
+export type ViewAt = {pose: Pose; fovV: number; frame: number; push?: {z: number; tx: number; ty: number}; fade?: {frame: number; a: number}};
+export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; retime?: RetimeLike[]}}, t: number, fps = 30, w = 1080, h = 1920): ViewAt => {
+  const tr = spec.ges?.track, frame = Math.round(t * fps);
+  if (!tr) return {pose: poseOf(camAt(spec.keys, t)), fovV: spec.fovV, frame};
+  const rt = spec.ges?.retime?.find((r) => t >= r.from && t < r.to);
+  if (!rt) return {pose: trackPose(tr, frame), fovV: tr.fovV, frame};
+  const cl = (x: number) => Math.max(0, Math.min(1, x)), us = cl((t - rt.from) / rt.settle), u = EASE.io(cl((t - rt.from) / (rt.to - rt.from)));
+  const src = Math.round(rt.frames[0] + (rt.frames[1] - rt.frames[0]) * EASE.out(us)), pose = trackPose(tr, src);
+  const z = rt.zoom ? lerp(rt.zoom[0], rt.zoom[1], u) : 1;
+  let tx = 0, ty = 0;
+  if (rt.focus) {
+    const c = projector(trackPose(tr, rt.frames[1]), {w, h, fovV: tr.fovV})(rt.focus[0], rt.focus[1]), d = rt.dst ?? [c.x, c.y];
+    tx = lerp(c.x, d[0], u) - c.x * z; ty = lerp(c.y, d[1], u) - c.y * z;
+  } else { tx = (w - w * z) / 2; ty = (h - h * z) / 2; }
+  tx = Math.min(0, Math.max(w - w * z, tx)); ty = Math.min(0, Math.max(h - h * z, ty));   // never show past the frame's edge
+  const fd = rt.fade && t > rt.to - rt.fade ? {frame, a: EASE.io((t - (rt.to - rt.fade)) / rt.fade)} : undefined;
+  return {pose, fovV: tr.fovV, frame: src, push: {z, tx, ty}, fade: fd};
+};
+// the projector of a ViewAt (with its push-in applied)
+export const viewProjector = (v: ViewAt, w = 1080, h = 1920): Projector => {
+  const P = projector(v.pose, {w, h, fovV: v.fovV}), q = v.push;
+  return q ? (lon, lat, hh = 0) => { const p = P(lon, lat, hh); return {x: q.tx + p.x * q.z, y: q.ty + p.y * q.z, vis: p.vis}; } : P;
 };

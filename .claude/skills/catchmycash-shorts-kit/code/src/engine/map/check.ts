@@ -4,7 +4,7 @@
 // WARN: a caption window longer than 2.5 s, overlapping titles, an EST coordinate still in map.ts (re-trace on the frames).
 import fs from 'fs';
 import path from 'path';
-import {camAt, projector, type LonLat} from './geo';
+import {viewAt, viewProjector, type LonLat} from './geo';
 import type {Item} from './spec';
 import {MAP} from '@story/map';
 import {WORDS, CAPS, END_REAL} from '@story/timeline';
@@ -21,7 +21,7 @@ MAP.items.forEach((it, i) => {
   if (it.from < 0 || it.from > END_REAL) hard.push(`${name}: starts outside the video (${it.from.toFixed(2)}s)`);
   const a = anchor(it); if (!a) return;
   for (let t = Math.max(it.from + 0.4, 0); t < Math.min(it.to, END_REAL) - 0.1; t += 0.25) {
-    const p = projector(camAt(k, t), {w: W, h: H, fovV: MAP.fovV})(a[0], a[1]);
+    const p = viewProjector(viewAt(MAP, t, FPS, W, H), W, H)(a[0], a[1]);
     const half = it.k === 'sign' ? 240 : it.k === 'chips' ? ((Math.min(it.icons.length, 3) - 1) / 2) * 240 + 105 : 40;   // half the drawn width
     if (!p.vis || p.x < half || p.x > W - half || p.y < 40 || p.y > H - 40) { hard.push(`${name}: anchor off screen at ${t.toFixed(2)}s (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`); break; }
   }

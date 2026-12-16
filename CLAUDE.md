@@ -126,7 +126,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    voice, SFX, music; `PSYCH.md` beat sheet), and on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`), the Himachal
    kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
    `widecreators/90_fighter_jet_showcase` v4).
-7. **Map short** `widecreators/02_whittier_one_building` v2 is rendered on a stand-in map. It waits for the owner's Google Earth Studio export (steps in its `ges/README.md`).
+7. **Map short** `widecreators/02_whittier_one_building` **v3** is rendered on the owner's Google Earth Studio footage (1080×1920; v2 stand-in kept). It waits for the owner's verdict. The footage (2 GB) is gitignored in `shorts/public/ges/`, so it exists only in the container that downloaded it; `ges/track.json` (Earth Studio's camera) is committed.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).
