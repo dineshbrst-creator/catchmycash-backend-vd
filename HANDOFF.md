@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.1 (research: how to make map-based geography shorts like `thetopquest`; `research/MAP_VIDEOS.md`).
+> - **Last updated:** 2026-12-16, session 2, entry C2.2 (cost of the map-video imagery routes; recommendation: Google Earth Studio, $0).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -1014,6 +1014,13 @@ Full notes: `research/MAP_VIDEOS.md`. Key numbers from 3 owner-uploaded `thetopq
 - hard cuts 0 / 13 frames in 4 clusters / 4 (A / B / C);
 - hook: a wide view at 0.0 s, zoom to the place by ~1.0 s, a title slam at ~2.0 s.
 
+Costs (C2.2):
+- **Google Earth Studio:** $0, and online entertainment use is allowed with on-screen attribution.
+- **Mapbox:** 50,000 free web map loads a month, then about $5 per 1,000. But its July 2026 Product Terms allow video only to
+  promote your own app; other video needs **purchased video rights** (price by quote).
+- **Google Map Tiles API:** 2D tiles are free up to 100,000 a month, then $0.60 per 1,000; Photorealistic 3D tiles are free up to
+  1,000, then $6 per 1,000. Whether its terms allow use in videos is unconfirmed.
+
 The tool chain (Google Earth Studio + After Effects) is inferred, not confirmed. Google Earth Studio terms: on-screen
 attribution is mandatory; online entertainment/education video needs no permission; promotional use needs approval.
 
@@ -1356,6 +1363,16 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "research: map-based geography shorts (thetopquest format)".
 - **Decisions:** D49.
 - **Asked the owner / open:** the imagery source and which channel (A4.9).
+
+### C2.2 · 2026-12-16 · "what do you think how much it costs" (the imagery routes of C2.1)
+- **Done:** priced the routes (B16). Recommendation: Google Earth Studio, $0, because it is free and explicitly allowed for
+  YouTube and Instagram entertainment with attribution. Its camera export can drive our overlays. Mapbox needs a purchased
+  video licence.
+- **Result / numbers:** see B16. The real running cost is the ElevenLabs voice: about 1.5–3k characters per video with retakes
+  (my estimate).
+- **Commits:** this entry's commit "HANDOFF: map-video imagery costs (C2.2)".
+- **Decisions:** none (the owner decides, A4.9).
+- **Asked the owner / open:** A4.9.
 
 ---
 
