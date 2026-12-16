@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.6 (`widecreators/02_whittier_one_building` **v3 on the real Google Earth Studio footage**, 1080×1920; waiting for the owner's verdict).
+> - **Last updated:** 2026-12-16, session 2, entry C2.7 (owner approved Whittier v3; Chandigarh / Tricity map-video topics listed for aroundtricity, `research/MAP_VIDEOS.md` §8).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -63,7 +63,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
-| **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **waiting for the owner's verdict** |
+| **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -155,7 +155,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     Also asked: the owner's verdict on the v2 preview (timing, graphics, voice).
     **C2.6: received** (Drive link, 2.1 GB) and used for v3. Now asked: *"Does v3 hold you to the end?"* If the Buckner
     push-in (31–38 s, a held frame zoomed 1.3×) is not good enough, the fix is a short Earth Studio re-render of that
-    segment only (A5.11).
+    segment only (A5.11). **C2.7: the owner answered "Yes"** (v3 approved).
+11. **First Chandigarh map video** (C2.7). Asked: *"Which topic first?"* from `research/MAP_VIDEOS.md` §8 (recommended #1:
+    Chandigarh, Mohali, Panchkula & Tricity, what's the difference?), for aroundtricity.
 
 ## A5. Next steps (suggested order)
 
@@ -186,13 +188,16 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Get the starter-kit author's permission for `kit-derived` assets, or replace them with original ones.
    - Decide repo visibility.
    - Package a pack = registry entries + their folders + previews.
-11. **Map video `widecreators/02_whittier_one_building` v3** (C2.6): waiting for the owner's verdict. Possible follow-ups,
+11. **Map video `widecreators/02_whittier_one_building` v3** (C2.6): approved by the owner (C2.7). Possible follow-ups,
     only if asked:
     - re-shoot the Buckner beat (29.7–38 s) for real: fix `BUCKNER_V2` → `BUCKNER` in the keys, write a segment-only
       `.esp`, have the owner render just those ~250 frames, and splice them in (no engine support for spliced segments yet);
     - fix `esp.ts` to nest `cameraRotationGroup` inside `cameraGroup` and write the lens (20°) the way Earth Studio re-saves
       it (both work as they are);
     - plan the next map video with **fovV 20** from the start (the 35° plan cost re-framing; see B17.10).
+12. **Chandigarh map video** (C2.7): once the owner picks a topic from `research/MAP_VIDEOS.md` §8, check its ✱ facts,
+    write `facts.md` + script, voice it, make the video with `npm run new-video -- aroundtricity <NN_name>` (then the
+    `KIND` map files, as in Whittier), plan the camera with **fovV 20**, and write the Earth Studio project for the owner.
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
@@ -1550,6 +1555,16 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Decisions:** D54, D55.
 - **Asked the owner / open:** *"Does v3 hold you to the end?"* (A4.10); still open: briefs, ElevenLabs key rotation,
   verdicts on earlier videos.
+
+### C2.7 · 2026-12-16 · "Yes, can you find the topic for chandigarh channel for this type of video"
+- **Owner's verdict:** "Yes" to "Does v3 hold you to the end?": Whittier v3 approved.
+- **Done:** a Chandigarh / Tricity topic shortlist for aroundtricity, 10 topics with patterns and fact status, in
+  `research/MAP_VIDEOS.md` §8. Checked: Sector 13 (Manimajra, 2020) and the city's name (Chandi Mandir, Panchkula). Found a
+  conflict: sources disagree on whether the airport runway is in Chandigarh.
+- **Result / numbers:** no code change; no gates needed.
+- **Commits:** this entry's commit "research: Chandigarh map-video topics (C2.7)".
+- **Decisions:** none.
+- **Asked the owner / open:** *"Which topic first?"* (recommended #1, the Tricity difference).
 
 ---
 

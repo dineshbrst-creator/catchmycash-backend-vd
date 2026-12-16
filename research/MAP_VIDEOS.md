@@ -141,3 +141,23 @@ empty" (14k).
 | 10 | Big & Little Diomede: the US and Russia about 2.4 miles apart, a day apart in time | why weird (326k) |
 | 11 | Whittier, Alaska: the town where almost everyone lives in one building | weird place |
 | 12 | The Oklahoma Panhandle: why it was once "No Man's Land" | why weird (326k) |
+
+## 8. Chandigarh / Tricity topic shortlist (C2.7, channel aroundtricity; ours, original)
+
+Patterns are those of their best Shorts (§4). Fact status: ✓ checked in C2.7 · ✱ to check before scripting.
+
+| # | Topic | Pattern | Facts |
+|---|---|---|---|
+| 1 | **Chandigarh, Mohali, Panchkula & "Tricity": what's the difference?** Three cities, three governments: a Union Territory, Punjab and Haryana, with borders you can see from above | difference (10M) | ✱ borders to trace on the footage |
+| 2 | The airport on an Air Force base: runway in Chandigarh, terminal in Punjab (Jhiurheri, Mohali) | why weird | ✱ sources disagree on where the runway is (Wikipedia: the whole site in Mohali) |
+| 3 | Why Chandigarh had no Sector 13 for over 50 years, and how it finally got one (Manimajra, 2020) | why weird | ✓ Tribune / Daily Pioneer; the "unlucky 13" reason is disputed, so say "the story goes" |
+| 4 | The city named after a temple in another state: Chandi Mandir, Panchkula (Haryana) | why weird | ✓ Wikipedia (Chandi Mandir, Chandigarh) |
+| 5 | Why does Chandigarh belong to no state, yet is the capital of two? | why weird (326k) | ✱ |
+| 6 | A city drawn as a human body: the Capitol Complex is the head, Sector 17 the heart, the parks the lungs, the V-roads the arteries | seen from above | ✱ |
+| 7 | The grid you can see from space: sectors of about 800 × 1,200 m, numbered, not named | record / seen from above | ✱ sector size |
+| 8 | Sukhna Lake: a lake that did not exist before 1958 (a dammed seasonal stream) | record | ✱ |
+| 9 | The Capitol Complex: a UNESCO World Heritage site (2016) in the middle of the city | record | ✱ |
+| 10 | Planned for 5 lakh people, home to over 10 lakh: why the city spilled into Mohali, Panchkula, Zirakpur and New Chandigarh | money / growth | ✱ census numbers |
+
+Recommended first: **#1** (their 10M pattern, and it is the channel's own name). One Earth Studio project covers all three
+cities; the overlays are three coloured regions on the real borders.
