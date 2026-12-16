@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-15, session 1, entry C1.20 (widecreators/01 "The jet that landed itself" **v2**: the 10 weak moments of v1 fixed).
+> - **Last updated:** 2026-12-16, session 2, entry C2.1 (research: how to make map-based geography shorts like `thetopquest`; `research/MAP_VIDEOS.md`).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -144,6 +144,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    asked: *"Does v2 hold you to the end?"*
 8. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15. It is stored only as this environment's network secret (D41);
    the owner should rotate it in ElevenLabs and update the secret in the environment settings.
+9. **Imagery source for map videos** (C2.1, `research/MAP_VIDEOS.md` §2). The question asked: *"Google Earth Studio on your
+   computer (free, same imagery, mandatory on-screen attribution), or a satellite tile provider with an API key (fully
+   automated cloud renders)?"* Also: which channel the map videos are for.
 
 ## A5. Next steps (suggested order)
 
@@ -174,6 +177,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Get the starter-kit author's permission for `kit-derived` assets, or replace them with original ones.
    - Decide repo visibility.
    - Package a pack = registry entries + their folders + previews.
+11. **Map kit** (C2.1): after the owner's answer to A4.9, build the global `map` kit from `research/MAP_VIDEOS.md` §3, then a
+    first map short in the chosen channel.
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
 ## A6. Latest check results (session 1, after C1.19)
@@ -307,6 +312,7 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D46 | A render's weak moments are fixed **before the owner sees it, as a new version**: v1 is kept (render name, git history, HANDOFF numbers) and v2 is delivered | The owner's bar is "really stunning" and "never delete a version". The v1 review found 10 weak moments, 3 of them empty or washed-out frames. |
 | D47 | Two subjects **more than ~20 m apart** get a **hard cut** (an extra take `<shot>_b` whose first key is at a literal time), never an in-take camera travel | A travelling aim between far subjects frames empty sky (v1: 7.0 s and 26.1 s, `moments.py` detail 1.0 and 0.6). A take start is a hard cut and the camera smoothing never crosses it. Written into the skill's `references/03_CAMERA_GRAMMAR.md` section 5. |
 | D48 | The review helpers become engine tools: `tools/shotsheet.py` (one frame per take) and `tools/moments.py` (detail / contrast / brightness above the captions at given seconds) | "Numbers instead of opinions, before/after from the same moment": every video can now be compared this way. Stand-alone scripts, imported by no video, so no gate counts can change. |
+| D49 | Map-based geography shorts (the `thetopquest` style) are made as the **same format with our own stories and original graphics**, never as one-for-one copies of their videos | Copying their scripts, voice, characters or graphics is copyright infringement, trips the Instagram and YouTube reused-content rules, and breaks the original-designs rule. The format itself (satellite camera, glow polygons, word captions, title slams) is free to use. |
 
 ---
 
@@ -1000,6 +1006,17 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
     The measure finds empty and washed-out frames; it does not judge composition, so the 4 "by design" rows are checked by eye
     in the sheets.
 
+## B16. Map-video research (C2.1)
+
+Full notes: `research/MAP_VIDEOS.md`. Key numbers from 3 owner-uploaded `thetopquest` Reels:
+- 720×1280 at 30 fps (Instagram delivery), 70.7 / 85.7 / 108.7 s long;
+- −14.3 LUFS with LRA 2.0–2.5 LU;
+- hard cuts 0 / 13 frames in 4 clusters / 4 (A / B / C);
+- hook: a wide view at 0.0 s, zoom to the place by ~1.0 s, a title slam at ~2.0 s.
+
+The tool chain (Google Earth Studio + After Effects) is inferred, not confirmed. Google Earth Studio terms: on-screen
+attribution is mandatory; online entertainment/education video needs no permission; promotional use needs approval.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1320,6 +1337,25 @@ Full doc: `shorts/src/engine/objects/vehicles/air/fighter-jet/README.md` (props,
   museum) + review tools".
 - **Decisions:** D46–D48.
 - **Asked the owner / open:** "Does v2 hold you to the end?" (A4.7). Rotate the ElevenLabs key (A4.8); A4.1–A4.6 still open.
+
+## Session 2: 2026-12-16 (branch `claude/modest-maxwell-0rmhhy`)
+
+### C2.1 · 2026-12-16 · "deep research and find out how we can create those map based video like this channel… thetopquest… totally same video without compromising the single percentage of quality"
+- **Done:**
+  - Instagram is blocked from the sandbox. With the owner's approval, the environment now allows `www.youtube.com` and
+    `i.ytimg.com`. YouTube video pages ask for sign-in, so only the channel's Shorts list (48 titles) and the covers plus
+    auto-frames of 16 Shorts were read.
+  - The owner then uploaded 3 of their Reels. Each was measured with `sheet.py` (contact sheets, motion report) and ffmpeg
+    ebur128.
+  - Findings, legal limits and a proposed global `map` kit are in `research/MAP_VIDEOS.md`; key numbers are in B16. No frames of
+    theirs are committed, because the repo is public.
+- **Result / numbers:**
+  - 720×1280, 30 fps, −14.3 LUFS, hard cuts 0 / 13 / 4;
+  - hook: zoom by ~1.0 s, title by ~2.0 s.
+  - No engine or video files changed, so no gates or catalogue run was needed.
+- **Commits:** this entry's commit "research: map-based geography shorts (thetopquest format)".
+- **Decisions:** D49.
+- **Asked the owner / open:** the imagery source and which channel (A4.9).
 
 ---
 
