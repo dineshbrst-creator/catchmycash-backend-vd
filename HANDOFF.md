@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.4 (map videos: a 12-topic USA shortlist, `research/MAP_VIDEOS.md` §7).
+> - **Last updated:** 2026-12-16, session 2, entry C2.5 (first map video `widecreators/02_whittier_one_building` v2 on a stand-in map + the map engine; waiting for the owner's Google Earth Studio export).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -63,6 +63,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | Himachal kit (`env.himachal`, Himachal-area MAIN) | **v1.0 done** (C1.14): demo `04_himachal_showcase` v1, 0 glitches; **waiting for the owner's verdict** |
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
+| **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v2 preview rendered on a STAND-IN map** (C2.5): 60.1 s, 35 overlays, 31 camera keys, ElevenLabs voice + 8 SFX + music, −14.0 LUFS, 0 glitch frames; the Google Earth Studio project `ges/whittier_one_building_v2.esp` is ready; **waiting for the owner's Earth Studio export** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -148,6 +149,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    computer (free, same imagery, mandatory on-screen attribution), or a satellite tile provider with an API key (fully
    automated cloud renders)?"* Also: which channel the map videos are for. C2.3: the owner chose Google Earth Studio + ElevenLabs.
    Now asked: *"Which topic first, and for which channel?"* (shortlist in `research/MAP_VIDEOS.md` §5).
+   C2.4–C2.5: the owner picked "Whittier, Alaska" (USA list); made for widecreators.
+10. **Google Earth Studio export for `widecreators/02_whittier_one_building`** (C2.5). The steps are in the video's
+    `ges/README.md`: import the `.esp`, render 1080×1920 at 30 fps with attribution and 3D tracking data, then send the zip.
+    Also asked: the owner's verdict on the v2 preview (timing, graphics, voice).
 
 ## A5. Next steps (suggested order)
 
@@ -178,8 +183,11 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    - Get the starter-kit author's permission for `kit-derived` assets, or replace them with original ones.
    - Decide repo visibility.
    - Package a pack = registry entries + their folders + previews.
-11. **Map kit** (C2.1): after the owner's answer to A4.9, build the global `map` kit from `research/MAP_VIDEOS.md` §3, then a
-    first map short in the chosen channel.
+11. **Map video with real footage** (C2.5): when the Earth Studio zip arrives:
+    - frames → `shorts/public/ges/whittier_v2/`, set `MAP.ges`, and set `fovV` from `tracking.json`;
+    - re-trace the 9 `EST` coordinates on the frames;
+    - gates, then render `Video` (1080×1920) and mix as `_v3`.
+    If the `.esp` import fails, compare it with a small project exported by the owner and fix `src/engine/map/esp.ts`.
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
 ## A6. Latest check results (session 1, after C1.19)
@@ -314,6 +322,10 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D47 | Two subjects **more than ~20 m apart** get a **hard cut** (an extra take `<shot>_b` whose first key is at a literal time), never an in-take camera travel | A travelling aim between far subjects frames empty sky (v1: 7.0 s and 26.1 s, `moments.py` detail 1.0 and 0.6). A take start is a hard cut and the camera smoothing never crosses it. Written into the skill's `references/03_CAMERA_GRAMMAR.md` section 5. |
 | D48 | The review helpers become engine tools: `tools/shotsheet.py` (one frame per take) and `tools/moments.py` (detail / contrast / brightness above the captions at given seconds) | "Numbers instead of opinions, before/after from the same moment": every video can now be compared this way. Stand-alone scripts, imported by no video, so no gate counts can change. |
 | D49 | Map-based geography shorts (the `thetopquest` style) are made as the **same format with our own stories and original graphics**, never as one-for-one copies of their videos | Copying their scripts, voice, characters or graphics is copyright infringement, trips the Instagram and YouTube reused-content rules, and breaks the original-designs rule. The format itself (satellite camera, glow polygons, word captions, title slams) is free to use. |
+| D50 | Map videos get their **own engine** (`src/engine/map/`: camera + projection, overlays, stand-in, gates, `.esp` writer), selected by a `KIND` file containing `map`; `remotion.config.ts` swaps `src/Root.tsx` for the map Root, and `scripts/gates.ts` dispatches to `map/check.ts` | The 3D engine (characters, takes, framing gates) doesn't fit a satellite camera. A KIND switch keeps the same commands (`gates`, `cloud_render.sh`, `sheet.py`) and leaves every 3D video untouched (all 13 re-gated, counts unchanged). |
+| D51 | **One camera model drives three things**: the overlays, the stand-in map and the Google Earth Studio project (sampled every 2 frames, 903 keys) | Overlays then land where Earth Studio puts the ground; dense keys make Earth Studio follow our easing exactly. Remaining unknown: Earth Studio's FOV, which is calibrated from `tracking.json` `fovVertical` after the export. |
+| D52 | Before the footage exists, the video is rendered on a **stand-in map** (Natural Earth 1:10m, public domain) marked "STAND-IN", and the owner judges timing and graphics on it | The owner sees the whole video (voice, music, graphics) before spending time in Earth Studio; the footage pass then changes only the background and the `EST` coordinates. |
+| D53 | Map overlay times come from **spoken words** (`w('word')`), and SFX cues are placed automatically from the overlay and camera timings (`scripts/map_cues.ts`) | A new voice take re-times graphics and sound together; no hand-placed cue list to drift. |
 
 ---
 
@@ -1025,6 +1037,43 @@ Costs (C2.2):
 The tool chain (Google Earth Studio + After Effects) is inferred, not confirmed. Google Earth Studio terms: on-screen
 attribution is mandatory; online entertainment/education video needs no permission; promotional use needs approval.
 
+## B17. Video `widecreators/02_whittier_one_building` ("The town that lives in one building"), v1 + v2 (C2.5)
+
+1. **Facts:** `facts.md`, 13 claims with sources (272 people at the 2020 census; 80–90 % in Begich Towers per Snopes / the
+   city; 14 floors; 196 units; a school tunnel; a WWII secret ice-free port; the Buckner Building "city under one roof" with
+   a theater, bowling alley and jail; the Army left in 1960; a 13,300 ft (2.5 mi) one-lane rail + road tunnel, the longest
+   highway tunnel in North America; alternating every 30 min; closed at night).
+   - Coordinates: Begich Towers 60.77225, −148.6861. Nine others are `EST`.
+2. **Script:** 211 words, 12 beats. `PSYCH.md` records the principles.
+3. **Voice:** ElevenLabs Brian, the settings of D41 (speed 1.2), 1,214 characters. 59.5 s spoken (3.54 words/s); `voice.wav` is
+   60.13 s (−16 LUFS, padded).
+4. **Sound:** 8 SFX (whoosh, pop, slam, tick, wind, car, train, gate) and the music bed `music_v1.mp3` (62 s; plucked strings
+   and marimba, curious → playful). `cues.json` has 52 cues from `map_cues.ts`; the bed is at −10 dB, ducked.
+5. **Camera:** 31 look-at keys, from all of Alaska (2,600 km) down to the tower (453 m minimum altitude). Tilted shots look
+   south from over the water (mountains behind the tower). Vertical FOV is assumed 35° until `tracking.json` arrives.
+6. **Overlays (35):** the tower in red (3×), the town in blue, the Buckner Building in purple; a 270 counter and a 196
+   counter; an 8-of-10 people grid; inside chips (police, post office, store, laundromat, city office); a school tunnel
+   with a walker; 8 titles; the 1960 year; the tunnel route with a car and a train; tags; a night tint; the CLOSED sign;
+   a loop ending on the same tower.
+7. **Earth Studio project:** `ges/whittier_one_building_v2.esp`, 1,804 frames, 903 keys every 2 frames, modelVersion 18.
+   The structure follows GES-utils `gen_esp.py` (Aug 2026); the encodings are confirmed by two tools (B11). The owner's
+   steps are in `ges/README.md`.
+8. **Renders** (Preview 540×960, stand-in map):
+   - **v1** `out/whittier_one_building_v1.mp4`: 0 glitch frames after the near-plane fix (29 before), −14.0 LUFS.
+   - **v2** `out/whittier_one_building_v2.mp4`: 1,804 frames, 0 glitch frames, 1 min 34 s in 4 processes, 9.0 MB,
+     −14.0 LUFS, true peak −1.2 dBFS.
+   - Motion report: 0 CUT; 3 POP (chips appearing, by design); 1 FREEZE at 58.8 s (the flat stand-in hides the slow push;
+     real imagery will show it).
+9. **v1 → v2 fixes:**
+   - route labels were never drawn when a route had movers (code bug);
+   - titles now auto-fit ("UNTIL MORNING" overflowed);
+   - the train icon is redrawn side-on (it read as a bus);
+   - chips are larger (150 → 190 px);
+   - the CLOSED sign stays in frame (the gate now checks widths);
+   - the ALASKA label no longer collides with a title;
+   - the hand-drawn Passage Canal polygon is replaced by a pin + anchor;
+   - the empty moments are filled.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1391,6 +1440,37 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "research: USA map topics (C2.4)".
 - **Decisions:** none.
 - **Asked the owner / open:** which USA topic first (suggested channel: widecreators, the global one).
+
+### C2.5 · 2026-12-16 · "create for this : Whittier, Alaska: the town where almost everyone lives in one building"
+- **Asked:** nothing first. The channel is widecreators (the global one, suggested in C2.4); the route is Google Earth
+  Studio + ElevenLabs (C2.3).
+- **Done:**
+  - **Facts:** sources and coordinates in `facts.md` (B17.1).
+  - **Script and voice:** ElevenLabs Brian; `timeline.ts` built by `timeline.py`.
+  - **Map engine** `shorts/src/engine/map/`:
+    - `geo.ts`: WGS84 camera, look-space interpolation, projection, near-plane camera space;
+    - `MapVideo.tsx` (overlays + captions), `icons.tsx` (17 original icons), `spec.ts`, `standin.tsx`, `Root.tsx`;
+    - `check.ts` (gates) and `esp.ts` (Earth Studio project);
+    - scripts `map_esp.ts` and `map_cues.ts`;
+    - the `KIND` switch in `remotion.config.ts` and `scripts/gates.ts` (D50–D53).
+  - **New npm packages:** `@fontsource/poppins` (OFL), `world-atlas` (Natural Earth, public domain), `topojson-client`.
+  - **Video folder** `widecreators/02_whittier_one_building`: `map.ts`, `script.txt`, `facts.md`, `PSYCH.md`, `audio/`,
+    `ges/` (`.esp` + `README.md`), `KIND`, `VERSION` v2.
+  - **Skill:** `references/09_MAP_VIDEOS.md` and a line in `SKILL.md`; skill synced.
+  - **Review:** v1 → 8 weak points, fixed as v2 (B17.9, D46).
+- **Result / numbers:**
+  - map gates hard 0 / warnings 1 (9 EST coordinates);
+  - **all 13 other videos re-gated** after the shared-file change, counts unchanged (75, 18, 22, 2, 8, 0 × 8); a 3D still
+    (`01_example`) still renders;
+  - catalogue PASS (30 assets, 4 channels, 0 errors, 11 warnings);
+  - v2: 1,804 frames, 0 glitches, −14.0 LUFS;
+  - same moments v1 → v2, detail: 31.0 s 1.7 → 2.5, 37.5 s 1.6 → 2.5, 43.5 s 2.5 → 4.7, 57.5 s 1.4 → 2.3;
+  - ElevenLabs: 13,568 of 40,000 characters used before (voice 1,214 + SFX + music after).
+- **Commits:** this entry's commit "widecreators 02: Whittier map short v2 (stand-in) + map engine + Earth Studio project".
+- **Decisions:** D50–D53.
+- **Asked the owner / open:**
+  - the Earth Studio export (A4.10, steps in `ges/README.md`);
+  - a verdict on the v2 preview.
 
 ---
 

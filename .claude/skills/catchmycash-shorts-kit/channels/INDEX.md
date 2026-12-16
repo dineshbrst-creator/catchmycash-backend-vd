@@ -9,7 +9,7 @@ Everything else is in the **GLOBAL** library ([`../global/CATALOG.md`](../global
 |---|---|---|---|---|---|---|---|
 | [Money Meter Show](moneymetershow/README.md) | [@moneymetershow](https://www.instagram.com/moneymetershow/) | global | `plain` | money / personal finance stories (GUESS from the name) | 6 / 2 / 2 | 1 | draft |
 | [Around Tricity](aroundtricity/README.md) | [@aroundtricity](https://www.instagram.com/aroundtricity) | plain | `plain` | local stories from Chandigarh, Mohali and Panchkula (GUESS from the name) | 8 / 3 / 1 | 2 | draft |
-| [Wide Creators](widecreators/README.md) | [@widecreators](https://www.instagram.com/widecreators) | global | `plain` | TO CONFIRM (nothing known yet) | 6 / 3 / 3 | 3 | draft |
+| [Wide Creators](widecreators/README.md) | [@widecreators](https://www.instagram.com/widecreators) | global | `plain` | TO CONFIRM (nothing known yet) | 6 / 3 / 3 | 4 | draft |
 | [Fourth Alpha](fourthalphaprofile/README.md) | [@fourthalphaprofile](https://www.instagram.com/fourthalphaprofile) | global | `plain` | TO CONFIRM (nothing known yet) | 6 / 2 / 1 | 1 | draft |
 
 Presets for new channels: `plain` (Punjab / Chandigarh / North-India plains, wardrobe `plain`) · `himachal` (Himachal Pradesh / hills, wardrobe `himachal`) · `global` (worldwide YouTube / Instagram, wardrobe `plain`)

@@ -1,0 +1,31 @@
+// MAP ENGINE: what a map video's `map.ts` describes. Times are in seconds of the voice (timeline.ts WORDS), and places
+// are [lon, lat]. Screen sizes are in pixels of the 1080×1920 master (the Preview composition scales everything by 0.5).
+import type {CamKey, LonLat} from './geo';
+import type {IconName} from './icons';
+
+export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange';
+type Span = {from: number; to: number};
+export type Item = Span & (
+  | {k: 'region'; ring: LonLat[]; color: Tone; label?: string; labelAt?: LonLat; dim?: number; opacity?: number}
+  | {k: 'pin'; at: LonLat; label?: string}
+  | {k: 'route'; path: LonLat[]; color?: Tone; label?: string; labelAt?: LonLat; width?: number; dash?: boolean;
+      movers?: {icon: IconName; from: number; to: number; reverse?: boolean}[]}
+  | {k: 'label'; at: LonLat; text: string; size?: number; dy?: number}
+  | {k: 'title'; lines: {t: string; c: Tone; strikeAt?: number}[]; y?: number; size?: number}
+  | {k: 'year'; text: string; y?: number}
+  | {k: 'counter'; a: number; b: number; prefix?: string; suffix?: string; y?: number; size?: number; run?: number}
+  | {k: 'chips'; icons: IconName[]; labels?: string[]; times?: number[]; at: LonLat; step?: number; dy?: number}
+  | {k: 'people'; n: number; hi: number; y?: number; caption?: string}
+  | {k: 'tag'; text: string; at?: LonLat; y?: number; dy?: number}
+  | {k: 'night'}
+  | {k: 'sign'; text: string; at: LonLat; dy?: number}
+  | {k: 'icon'; name: IconName; at: LonLat; size?: number; dx?: number; dy?: number}
+);
+
+export type MapSpec = {
+  fovV: number;                       // vertical field of view of the camera (deg); must match Earth Studio's
+  keys: CamKey[];                     // the camera path (also written to the Earth Studio project)
+  items: Item[];
+  ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'};   // Earth Studio frames: public/<dir>/<prefix><NNN>.<ext>
+  title: string;                      // the Earth Studio project name
+};

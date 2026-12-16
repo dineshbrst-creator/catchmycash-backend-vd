@@ -1,0 +1,12 @@
+[hook] Almost an entire town in Alaska lives inside this one building.
+[where] This is Whittier. About 270 people live here, [tower] and around eight out of ten of them share one fourteen-story tower, called Begich Towers.
+[inside] Inside, there's the police station, the post office, a grocery store, a laundromat, and the city office.
+[school] Even the school is connected by an underground tunnel, so kids can get to class without ever going outside.
+[why] But why would a whole town move into one tower?
+[war] During World War Two, the Army wanted a secret port in Alaska. This hidden, ice-free harbor, tucked between the mountains, was perfect.
+[buckner] Soldiers lived in giant buildings like this one, the Buckner Building, once called a city under one roof, with a movie theater, a bowling alley, and even a jail.
+[left] When the Army left in 1960, the town took over the tower's 196 apartments.
+[tunnel] But the strangest part is how you get in. The only road is a two-and-a-half-mile tunnel, the longest highway tunnel in North America.
+[lane] It's a single lane, shared by cars and trains, and the direction switches every half hour.
+[night] And at night, it closes. Miss the last opening, and you're stuck in Whittier until morning.
+[loop] Good thing almost everyone you know lives in the same building.

@@ -1,0 +1,34 @@
+# Map videos (satellite geography shorts): the map engine
+
+The format: one continuous satellite camera, glowing regions, pins, word captions and title slams (research:
+`research/MAP_VIDEOS.md` in the repo). First video: `widecreators/02_whittier_one_building`.
+
+## How a map video is made
+1. **Facts:** `facts.md`, one row per claim, with sources and coordinates. Mark guessed coordinates `EST`.
+2. **Script:** `script.txt` with `[beat]` markers, then the ElevenLabs voice → `words.json`, then `timeline.py` → `timeline.ts`
+   (as for 3D videos).
+3. **Story file:** `map.ts` (camera + overlays). Every time comes from `w('word')`, the start of a spoken word, so a
+   new voice take re-times everything.
+   - Camera keys: `aim(t, [lon, lat], range_m, heading, tilt)`. They are interpolated in look space, so the subject stays
+     centred through turns.
+   - Tilted shots near mountains: look from over water or flat ground. The camera sits `range × sin(tilt)` behind
+     the target at `range × cos(tilt)` altitude.
+   - Overlays: `region`, `route` (+ `movers`), `pin`, `label`, `icon`, `chips`, `title`, `year`, `counter`, `people`, `tag`,
+     `sign` and `night` (see `src/engine/map/spec.ts`).
+4. **The `KIND` file** contains `map`. `remotion.config.ts` then registers the map engine's Root; the composition ids stay
+   `Video` / `Preview`.
+5. **Checks:** `VIDEO=<id> npm run gates` runs `src/engine/map/check.ts`. HARD failures: key order, overlays off screen
+   (including sign and chip widths), missing Earth Studio frames.
+6. **Earth Studio project:** `npx tsx scripts/map_esp.ts` writes `ges/<title>.esp`. The owner imports it in Google Earth
+   Studio, renders 1080×1920 at 30 fps with attribution and 3D tracking data, and sends the zip (`ges/README.md`).
+7. **Preview before the footage:** `cloud_render.sh` renders the overlays on a STAND-IN map (Natural Earth 1:10m). It is
+   for timing only.
+8. **With the footage:** put the frames in `public/ges/<dir>/` and set `MAP.ges`. Set `fovV` from `tracking.json`
+   `fovVertical`, re-trace every `EST`, then render `Video`.
+9. **Sound:** `npx tsx scripts/map_cues.ts` places the SFX from the overlay and camera timings → `cues.json` → `mix.py`.
+
+## Rules learned (C2.5)
+- An empty frame (no graphic for > 0.5 s) reads as dead air: start the next graphic on the word that leads into it.
+- Titles fit automatically: the font size is capped so the longest line is ≤ 990 px wide.
+- Hand-drawn coastline polygons go wrong: highlight water with a pin + icon until it can be traced on the footage.
+- Big polygons that reach behind the camera must be clipped at the near plane (done in `standin.tsx`), or the fill flips.

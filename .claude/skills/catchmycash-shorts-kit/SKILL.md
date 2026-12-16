@@ -30,6 +30,7 @@ Version 1 is frozen in `catchmycash-shorts-kit-v1` (do not edit it).
 | `references/05_AGENT_TEAM.md` | Prompts for the agent team, the director and the judge | Improving a version |
 | `references/06_CHECKS.md` | Logic + framing checklists and hard gates | Before every render |
 | `references/07_BASIC_LIGHT.md` / `08_PREMIUM_LIGHT.md` | Light rules; premium light Lite / Full; measure → compare → prompt | Lighting |
+| `references/09_MAP_VIDEOS.md` | Map videos: satellite camera, overlays, Google Earth Studio project, stand-in preview | Geography / map shorts |
 | `code/` | The working studio: read `code/CODE_README.md` | Building / rendering |
 
 ## How to work with the user
