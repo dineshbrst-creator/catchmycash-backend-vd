@@ -129,8 +129,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
    `widecreators/90_fighter_jet_showcase` v4).
 7. **Map short** `widecreators/02_whittier_one_building` **v3** is rendered on the owner's Google Earth Studio footage (1080×1920; v2 stand-in kept). The owner approved it (C2.7). The footage (2 GB) is gitignored in `shorts/public/ges/`, so it exists only in the container that downloaded it; `ges/track.json` (Earth Studio's camera) is committed.
-8. **Hinglish map short** `aroundtricity/01_city_human_body` v1 ("Chandigarh, a city drawn as a human body") is on the stand-in map;
-   the owner is to render its `ges/chandigarh_city_human_body_v1.esp` in Google Earth Studio (steps in `ges/README.md`) and judge the preview.
+8. **Hinglish map short** `aroundtricity/01_city_human_body` **v2** ("Chandigarh, a city drawn as a human body") is rendered on the owner's
+   Earth Studio footage (1080×1920; v1 stand-in kept) and waits for the owner's verdict. The footage (3.1 GB) is gitignored in
+   `shorts/public/ges/chandigarh_v1/`. Inland cities need `ground` in `map.ts` (D59: Chandigarh ~380 m).
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

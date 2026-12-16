@@ -28,3 +28,17 @@ Then Claude:
 
 Credit in the post's description: "Map data © OpenStreetMap contributors; imagery Google Earth" (Earth Studio also burns
 its own attribution into the frames).
+
+## Done (C2.9, v2)
+
+The owner rendered this project (1,733 JPEG frames 1080×1920, 3.1 GB zip, shared from Drive; the After Effects `.jsx`
+gave `ges/track.json`, lens 20.0° as planned). Findings:
+- **Chandigarh's ground is ~380 m above sea level** (fitted on roundabouts: 375 m at the Sector 16/17 corner, frame 900;
+  388 m on the Capitol road, frame 510). The overlays now sit on that ground (`ground` in `map.ts`, D59); top-down shots
+  barely change, tilted shots moved up to ~240 px.
+- The v1 keys were planned at sea level, so the **Open Hand dive** centred ~500 m short, reached the treetops at frame 738
+  and went **under the terrain (frames 794–860 are black)**. v2 holds frame 718 (3.1 km up, the Open Hand's sunken square
+  in view) with a 1.12× push-in, then cuts to frames 882 → 897 (already over Sector 17), which flow into the live footage.
+  The push-in stays ≤ 1.12 so the Google Earth logo remains in frame.
+- Imagery credit (`ImagerySources.txt`): **Airbus**. The Google Earth logo is burned into every frame.
+- For the next inland map video: plan the keys with the ground height (alt above the terrain, not sea level).

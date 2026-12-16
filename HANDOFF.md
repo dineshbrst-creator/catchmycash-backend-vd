@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.8 (first Hinglish map short `aroundtricity/01_city_human_body` v1 on the stand-in map + its Earth Studio `.esp` for the owner).
+> - **Last updated:** 2026-12-16, session 2, entry C2.9 (Chandigarh human-body short **v2 on the owner's Earth Studio footage**: ground height, Open Hand retime).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -64,7 +64,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
-| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v1 on the stand-in map** (C2.8): 57.7 s, 1,732 frames, 0 glitch frames, −14.3 LUFS; Hinglish voice (Viraj, mixed-script TTS, Roman captions); OSM shapes; the `.esp` is ready for the owner; **waiting for the Earth Studio export and the owner's verdict on the preview** |
+| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v2 rendered on the real Google Earth Studio footage** (C2.9): 1080×1920, 57.7 s, 1,732 frames, 0 glitch frames, −14.3 LUFS; overlays on Earth Studio's camera at Chandigarh's ground height (~380 m); Open Hand beat re-timed (held frame + push-in) because the dive went under the terrain; v1 (stand-in, C2.8) kept; **waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -163,6 +163,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 12. **Google Earth Studio export for `aroundtricity/01_city_human_body`** (C2.8). Steps in its `ges/README.md` (same render
     settings as Whittier). Also asked: the verdict on the stand-in preview `city_human_body_v1_standin.mp4` (timing,
     graphics, Hinglish voice).
+    **C2.9: received** (Drive link, 3.1 GB) and used for v2. Now asked: *"Does v2 hold you to the end?"*
 
 ## A5. Next steps (suggested order)
 
@@ -200,7 +201,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     - fix `esp.ts` to nest `cameraRotationGroup` inside `cameraGroup` and write the lens (20°) the way Earth Studio re-saves
       it (both work as they are);
     - plan the next map video with **fovV 20** from the start (the 35° plan cost re-framing; see B17.10).
-12. **Chandigarh map video** `aroundtricity/01_city_human_body` (C2.8): v1 is built on the stand-in map. When the owner's
+12. **Chandigarh map video** `aroundtricity/01_city_human_body` **v2** (C2.9) is rendered on the footage; wait for the owner's
+    verdict. Possible follow-ups, only if asked: a real Open Hand close-up (a segment re-render with keys planned above the
+    terrain; Earth Studio's imagery here is flat, so very low shots stay soft), trace the Sector 22 walking path (`EST`).
+    *(superseded, C2.9: the steps below are done)* v1 is built on the stand-in map. When the owner's
     Earth Studio zip arrives (A4.12): frames → `shorts/public/ges/chandigarh_v1/`, `scripts/map_track.ts` → `ges/track.json`,
     set `ges` in `map.ts`, trace the `EST` walking path in Sector 22 and check the OSM shapes on the frames, fix any anchor the
     real lens moves, render the 1080×1920 `Video`, mix (`cues_v1.json`), VERSION v2. Only if asked: a Hindi-script or
@@ -220,11 +224,13 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 | `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
-| `aroundtricity/01_city_human_body` (v1, map gates) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
+| `aroundtricity/01_city_human_body` (v2, map gates, tracked camera) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
 Catalogue after C2.8: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
+C2.9 changed `geo.ts` / `spec.ts` (optional `ground`), `scripts/map_trace.ts` and `scripts/map_cues.ts`; all 14 other videos
+re-run, unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -357,6 +363,7 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D56 | **Hinglish voice-overs are allowed when the owner asks** (first: aroundtricity, C2.8). The TTS reads **mixed script** (Hindi words in Devanagari, English words in Latin); captions show **Roman Hinglish**, paired token by token in `script_pairs.txt` (`engine/tools/hinglish.py`). Code, file names and docs stay English | The owner asked for Hinglish. Measured with ElevenLabs speech-to-text: Roman-only text mis-said "sir" as "sar"; the mixed text was right and 0.7 s shorter. Roman captions are what Tricity viewers read on Reels. |
 | D57 | Map places for a city come from **OpenStreetMap** (Nominatim polygons, simplified to ~4 m, in the video's `places.ts`), credited "© OpenStreetMap contributors" (ODbL) | Real outlines (sectors, buildings, parks) instead of hand-drawn guesses; ODbL allows use with attribution. Overpass connections drop from the sandbox; Nominatim works with 3 s between requests. |
 | D58 | A city map video may turn the camera to the city's own grid (Chandigarh: **heading 56°** in every shot) so a shape reads upright; metaphor outlines (the human figure) are **original drawings** placed in that city frame | The body only reads if the head is up; a fixed heading also keeps the sector grid square on screen. |
+| D59 | Inland map videos set **`MapSpec.ground`** (the terrain height under the overlays, constant or per point; default 0 = sea level), fitted on sharp ground points (roundabouts) in tilted frames; plan camera keys **above the terrain**, not sea level | Earth Studio draws imagery on its terrain: at Chandigarh (~380 m) sea-level overlays sat ~240 px low in tilted shots, and keys planned at sea level put the Open Hand shot under the ground (67 black frames). |
 
 ---
 
@@ -1182,6 +1189,28 @@ attribution is mandatory; online entertainment/education video needs no permissi
     Capitol shot over the flat stand-in; the footage has texture). Drafts kept in `out/` (`_draft2`, `_draft3`,
     `_draft4_voice1`).
 
+### B18.11 v2 on the Earth Studio footage (C2.9)
+- **Footage:** the owner's render of `chandigarh_city_human_body_v1.esp`: 1,733 JPEG frames 1080×1920 (zip 3,292,780,945
+  bytes) in `shorts/public/ges/chandigarh_v1/` (gitignored); `.jsx` → `ges/track.json` (1,733 frames, lens 20.000°, globe
+  6,371,010 m). Imagery: Airbus. Earth Studio imported our `.esp` as written.
+- **Ground height:** roundabout fits with `solve` (nearest OSM sector vertex, h stepped 0–500 m): Sector 16/17 corner at
+  frame 900 → 375 m (0 px error); Capitol road (S3 corner) at frame 510 → 388 m (7 px). At h = 400 the three Capitol
+  buildings' OSM roofs sit on the photo's roofs. Model in `map.ts`: `376 + 0.005 × y` (y = metres up the city frame).
+- **Black frames 794–860** (26.5–28.7 s): the camera under the terrain (track altitude 353–460 m vs ground ~385 m); frames
+  738–793 are treetop blur. Fix: `retime` [23.85 s → 28.25 s, frames 715→718, zoom 1→1.12 on the Open Hand, dst
+  (640, 344)] + [28.25 → 29.9 s, frames 882→897] (frame 897 = the live frame at 29.9 s). The pin lands on the Open Hand's
+  sunken square (frame 714 crop). Counter / title of that beat moved to y 1480 / 1460 (the pin is near the top).
+- **Rose Garden close-up:** label/flower anchor traced at frame 1230 (`map_trace 560,760` → 76.780869, 30.746249).
+- **Render:** `out/city_human_body_v2.mp4` (`Video` 1080×1920, 1,732 frames, 0 glitch, ~4 min in 4 processes, 206 MB),
+  mix −14.3 LUFS, peak −1.5 dBFS, `cues_v2.json` (71 cues; a whoosh at the retime cut). Review copy `_v2_540.mp4`; first
+  draft kept as `_v2_draft1.mp4`. Motion report: 2 CUT (28.27 s the planned cut, 28.6 s settle), 1 POP (chips).
+- **Same moments v1 (stand-in) → v2 (footage), 540×960, detail / contrast / brightness:** 5.0 s 6.4/26.1/112.5 →
+  29.6/44.8/83.5 · 13.5 s 3.6 → 24.1 · 17.5 s 2.7 → 34.5 · 25.5 s 2.9 → 30.8 · 30.0 s 3.5 → 20.7 · 37.0 s 6.3 → 41.7 ·
+  41.0 s 5.1 → 24.0 · 46.0 s 5.0 → 26.9 · 51.0 s 4.1 → 39.2 · 56.5 s 3.8/20.1/103.0 → 17.5/31.7/83.5.
+- **Engine (C2.9):** `Ground` type, `groundAt`, `viewAt` carries `spec.ground`, `viewProjector` projects at the ground
+  (an explicit h still wins; the push-in path keeps it), the retime focus uses it; `map_trace.ts` unprojects onto the
+  ground (iterated); `map_cues.ts` adds a whoosh at a cut between two retime segments.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1259,6 +1288,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Chandigarh 01 | Labels on the caption line (Sector 17, Rose Garden) | Moved above the region / next to the icon |
 | Chandigarh 01 | Script error: "andar sirf paidal raaste" (inside only footpaths) | Re-voiced as v2: "andar dheemi galiyan aur paidal raaste" (all overlays are word-timed, so nothing else moved by hand) |
 | Chandigarh 01 | Eleven Music HTTP 429 `system_busy` | Retried after 20 s |
+| Chandigarh 01 v2 | Tilted-shot overlays ~240 px below the real buildings | Ground ~380 m: `MapSpec.ground` (D59) |
+| Chandigarh 01 v2 | Open Hand dive under the terrain: 67 black frames, 56 blurred | `retime` on frames 718 and 882–897 (D55) |
+| Chandigarh 01 v2 | A 1.3× push-in pushed the Google Earth logo out of the frame | Push-in ≤ 1.12 with the focus near the top (Whittier's bottom-anchored push kept its logo) |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -1318,6 +1350,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-16 | Chandigarh 01 voice | v1 57.35 s (165 words), v2 56.98 s (167 words); voice.wav 57.73 s; STT v2: 0 wrong words |
 | 12-16 | Chandigarh 01 v1 render (stand-in) | 1,732 frames Preview, 0 glitch, ~3 min (4 processes); −14.3 LUFS, peak −1.5 dBFS, 73 inputs; gates hard 0 / warnings 1 (first pass: 57 hard) |
 | 12-16 | ElevenLabs credits | 15,712 before C2.8 → 18,086 after (2 voice takes, 2 SFX, 1 music bed; limit 40,000) |
+| 12-16 | Chandigarh footage (Earth Studio) | 1,733 frames 1080×1920 JPEG, zip 3,292,780,945 bytes; lens 20.0°; ground fit 375 m (f900) / 388 m (f510); black frames 794–860 |
+| 12-16 | Chandigarh 01 v2 render | 1,732 frames `Video`, 0 glitch, ~4 min (4 processes), 206 MB; −14.3 LUFS, peak −1.5 dBFS; 2 CUT, 1 POP; gates hard 0 / warnings 1 |
+| 12-16 | Chandigarh v1 → v2, same moments (detail, 540×960) | 5.0 s 6.4 → 29.6 · 13.5 s 3.6 → 24.1 · 17.5 s 2.7 → 34.5 · 25.5 s 2.9 → 30.8 · 30.0 s 3.5 → 20.7 · 37.0 s 6.3 → 41.7 · 41.0 s 5.1 → 24.0 · 46.0 s 5.0 → 26.9 · 51.0 s 4.1 → 39.2 · 56.5 s 3.8 → 17.5 |
 ---
 
 # PART C: SESSION LOG (append-only, oldest first)
@@ -1647,6 +1682,20 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Decisions:** D56, D57, D58.
 - **Asked the owner / open:** the Earth Studio export (A4.12) and the verdict on the stand-in preview; still open: briefs,
   ElevenLabs key rotation, earlier verdicts.
+
+### C2.9 · 2026-12-16 · "here is the zip file link for chandigarh : https://drive.google.com/file/d/…/view"
+- **Done:**
+  - downloaded the 3.1 GB zip; frames → `shorts/public/ges/chandigarh_v1/` (gitignored); `.jsx` → `ges/track.json`;
+  - measured the ground (~380 m) on roundabouts and added `MapSpec.ground` (engine, D59); found the Open Hand dive went
+    under the terrain and re-timed it (held frame 718 + push-in, then frames 882–897);
+  - re-placed the Rose Garden close-up label/flower (traced on frame 1230), the hand beat's counter/title (low), kept the
+    push-in ≤ 1.12 for the Google Earth logo; `VERSION` v2; `ges/README.md` "Done (C2.9)"; skill reference updated;
+  - rendered `Video` 1080×1920 and mixed; checked by contact sheets (3 passes) and same-moment numbers.
+- **Result / numbers:** map gates hard 0 / warnings 1; all 14 other videos unchanged; catalogue PASS (30 / 4 / 0 / 11);
+  1,732 frames, 0 glitch, −14.3 LUFS; v1 → v2 detail ×2.5 to ×12.8 at the same moments (B11).
+- **Commits:** this entry's commit "aroundtricity 01: v2 on Earth Studio footage (ground height, Open Hand retime)".
+- **Decisions:** D59.
+- **Asked the owner / open:** *"Does v2 hold you to the end?"*; still open: briefs, ElevenLabs key rotation, earlier verdicts.
 
 ---
 

@@ -20,6 +20,8 @@ if (!process.env.STORY_DIR) {
     const held = (MAP.ges?.retime ?? []).some((rt: any) => at > rt.from + 0.3 && at < rt.to - (rt.fade ?? 0));
     if ((r > 1.0 || turn > 90) && !held) add('sfx_whoosh.mp3', at, r > 3 ? -8 : -13); }
   for (const rt of MAP.ges?.retime ?? []) if (rt.fade) add('sfx_whoosh.mp3', rt.to - rt.fade - 0.25, -14);   // the dissolve back
+  // a cut from one retime segment straight into the next (C2.9)
+  for (const rt of MAP.ges?.retime ?? []) if ((MAP.ges?.retime ?? []).some((q: any) => Math.abs(q.to - rt.from) < 0.02)) add('sfx_whoosh.mp3', rt.from - 0.25, -11);
   for (const it of MAP.items) {
     if (it.k === 'title' || it.k === 'year') add('sfx_slam.mp3', it.from, it.k === 'year' ? -9 : -14);
     if (it.k === 'pin' || it.k === 'tag' || it.k === 'icon' || it.k === 'label' || it.k === 'sign') add(it.k === 'sign' ? 'sfx_gate.mp3' : 'sfx_pop.mp3', it.from, it.k === 'sign' ? -8 : -16);

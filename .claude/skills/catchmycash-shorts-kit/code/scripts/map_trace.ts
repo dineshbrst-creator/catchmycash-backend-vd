@@ -14,7 +14,7 @@ if (!process.env.MAP_TRACE_INNER) {
   process.exit(r.status ?? 1);
 }
 (async () => {
-  const {viewAt, viewProjector, unproject} = await import('../src/engine/map/geo');
+  const {viewAt, viewProjector, unproject, groundAt} = await import('../src/engine/map/geo');
   const {MAP} = await import('@story/map' as any);
   // the frame number is the VIDEO frame; with a Retime segment the background shows source frame v.frame (printed)
   const W = 1080, H = 1920, FPS = 30, f = +process.argv[2], t = f / FPS, v = viewAt(MAP, t, FPS, W, H), view = {w: W, h: H, fovV: v.fovV};
@@ -28,7 +28,10 @@ if (!process.env.MAP_TRACE_INNER) {
   });
   for (const p of pts) if (p.on) console.log(`item ${p.i} ${p.k} "${p.name}" -> (${p.x}, ${p.y})${p.vis ? '' : ' HIDDEN'}`);
   for (const a of process.argv.slice(3).filter((x) => x.startsWith('@'))) { const [lo, la] = a.slice(1).split(',').map(Number), q = P(lo, la); console.log(`[${lo}, ${la}] -> (${Math.round(q.x)}, ${Math.round(q.y)})${q.vis ? '' : ' HIDDEN'}`); }
-  const picks = process.argv.slice(3).filter((x) => !x.startsWith('@')).map((s) => s.split(',').map(Number)).map(([x, y]) => ({x, y, ll: unproject(v.pose, view, v.push ? (x - v.push.tx) / v.push.z : x, v.push ? (y - v.push.ty) / v.push.z : y)}));
+  const picks = process.argv.slice(3).filter((x) => !x.startsWith('@')).map((s) => s.split(',').map(Number)).map(([x, y]) => ({x, y, ll: (() => { const sx = v.push ? (x - v.push.tx) / v.push.z : x, sy = v.push ? (y - v.push.ty) / v.push.z : y;
+    let ll = unproject(v.pose, view, sx, sy, typeof v.ground === "number" ? v.ground : 0);   // then refine with the ground under the guess
+    for (let k = 0; k < 3 && ll; k++) ll = unproject(v.pose, view, sx, sy, groundAt(v.ground, ll[0], ll[1]));
+    return ll; })()}));
   for (const q of picks) console.log(`pixel (${q.x}, ${q.y}) -> [${q.ll ? q.ll[0].toFixed(6) + ', ' + q.ll[1].toFixed(6) : 'sky'}]`);
   console.log(JSON.stringify({f, t, src: v.frame, push: v.push, alt: Math.round(v.pose.alt), pts, picks}));
 })();

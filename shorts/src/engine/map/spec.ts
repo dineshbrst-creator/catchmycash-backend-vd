@@ -1,6 +1,6 @@
 // MAP ENGINE: what a map video's `map.ts` describes. Times are in seconds of the voice (timeline.ts WORDS), and places
 // are [lon, lat]. Screen sizes are in pixels of the 1080×1920 master (the Preview composition scales everything by 0.5).
-import type {CamKey, LonLat, Track} from './geo';
+import type {CamKey, Ground, LonLat, Track} from './geo';
 import type {IconName} from './icons';
 
 export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange';
@@ -39,5 +39,7 @@ export type MapSpec = {
   title: string;                      // the Earth Studio project name
   // the stand-in map (before the footage): the lon/lat box of Natural Earth land to draw ([west, south, east, north]), plus
   // optional street lines and coloured areas (e.g. from OpenStreetMap) so a city reads as a city
+  // the ground height under the overlays (m above sea level; default 0): needed inland, see Ground in geo.ts (C2.9)
+  ground?: Ground;
   standin?: {box?: number[]; lines?: LonLat[][]; areas?: {ring: LonLat[]; color: string}[]};
 };

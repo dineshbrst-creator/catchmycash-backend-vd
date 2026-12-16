@@ -5,7 +5,8 @@
 // The city frame: Chandigarh's sector grid runs at bearing 56° (towards the Capitol) and 146° (across). Every shot looks
 // with heading 56, so the city stands upright like a body: the Capitol (head) at the top, Sector 17 (heart) in the chest.
 // `C(x, y)` is the point x metres right and y metres up of Sector 17's middle in that frame.
-import {aim, offset, wordAt, type CamKey, type LonLat} from '../../../../engine/map/geo';
+import {aim, offset, wordAt, type CamKey, type LonLat, type Track} from '../../../../engine/map/geo';
+import TRACK from './ges/track.json';   // Earth Studio's camera for every frame (scripts/map_track.ts), C2.9
 import type {Item, MapSpec} from '../../../../engine/map/spec';
 import {WORDS, SHOT_REAL as B, END_REAL} from './timeline';
 import {ASSEMBLY, CAPITOL_SECTOR, HIGH_COURT, LEISURE_VALLEY, ROADS, ROSE_GARDEN, SECRETARIAT, SECTORS, SHANTI_KUNJ, SUKHNA_LAKE, ROCK_GARDEN} from './places';
@@ -30,6 +31,8 @@ const close = (r: LonLat[]): LonLat[] => [...r, r[0]];
 const S17 = SECTORS[17], S17_C = mid(S17);
 const CAPITOL_C = C(-640, 2810);                              // between the three Capitol buildings (x -1000…-261 m, y 2603…3018 m)
 const OPEN_HAND: LonLat = [76.80740, 30.75909];               // OSM node 1431104888
+// v2: traced on frame 1230 (map_trace 560,760): the middle of the close-up, under the counters
+const ROSE_MID: LonLat = [76.780869, 30.746249];
 const ROSE_C = mid(ROSE_GARDEN), LV_C = mid(LEISURE_VALLEY), SHANTI_C = mid(SHANTI_KUNJ);
 const LUNGS_C = C(-690, 1060);                                // frames Leisure Valley (y 1256…1960) down to Shanti Kunj (y -373) under the title
 void SHANTI_C;
@@ -127,9 +130,9 @@ const items: Item[] = [
   {k: 'year', text: '2016', from: w('2016') - 0.1, to: w('unesco') - 0.1, y: 150},
   {k: 'title', from: w('unesco') - 0.05, to: B.hand - 0.05, y: 210, size: 92, lines: [{t: 'UNESCO', c: 'gold'}, {t: 'WORLD HERITAGE', c: 'white'}]},
   // hand
-  {k: 'pin', at: OPEN_HAND, from: w('open') - 0.1, to: B.heart + 0.1, label: 'Open Hand'},
-  {k: 'counter', a: 0, b: 26, suffix: 'meter', from: w('26') - 0.1, to: w('ghoomta') - 0.1, y: 230, run: 0.7},
-  {k: 'title', from: w('ghoomta') - 0.05, to: B.heart - 0.05, y: 220, size: 92, lines: [{t: 'HAWA KE SAATH', c: 'white'}, {t: 'GHOOMTA HAI', c: 'gold'}]},
+  {k: 'pin', at: OPEN_HAND, from: w('open') - 0.1, to: B.heart - 0.02, label: 'Open Hand'},   // v2: on the held, pushed-in frame 718
+  {k: 'counter', a: 0, b: 26, suffix: 'meter', from: w('26') - 0.1, to: w('ghoomta') - 0.1, y: 1480, run: 0.7},   // v2: low, the pin is at the top
+  {k: 'title', from: w('ghoomta') - 0.05, to: B.heart - 0.05, y: 1460, size: 92, lines: [{t: 'HAWA KE SAATH', c: 'white'}, {t: 'GHOOMTA HAI', c: 'gold'}]},
   // heart
   {k: 'region', ring: S17, color: 'red', from: w('dil', B.heart) - 0.15, to: B.lungs + 0.3, pulse: BEAT, dim: 0.3, label: 'Sector 17', labelAt: offset(S17_C, HEAD + 180, 130)},
   {k: 'icon', name: 'heart', at: S17_C, from: w('dil', B.heart) - 0.05, to: w('market') - 0.15, size: 190, pulse: BEAT, color: 'red'},
@@ -140,12 +143,12 @@ const items: Item[] = [
   {k: 'title', from: w('phephde') - 0.05, to: w('rose', B.lungs + 4) - 0.1, y: 230, size: 120, lines: [{t: 'PHEPHDE', c: 'green'}]},
   {k: 'region', ring: LEISURE_VALLEY, color: 'green', from: w('leisure') - 0.1, to: w('parks') + 0.6, label: 'Leisure Valley', labelAt: offset(LV_C, HEAD + 90, 450)},
   {k: 'region', ring: ROSE_GARDEN, color: 'green', from: w('rose') - 0.1, to: w('parks') + 0.6, label: 'Rose Garden', labelAt: offset(ROSE_C, HEAD, 430)},
-  {k: 'region', ring: ROSE_GARDEN, color: 'green', from: w('parks') + 0.5, to: B.veins + 0.2, label: 'Rose Garden', labelAt: ROSE_C},   // the close-up: traced again
+  {k: 'region', ring: ROSE_GARDEN, color: 'green', from: w('parks') + 0.5, to: B.veins + 0.2, label: 'Rose Garden', labelAt: ROSE_MID},   // the close-up: traced again
   {k: 'region', ring: SHANTI_KUNJ, color: 'green', from: w('parks') - 0.25, to: w('parks') + 0.6},
   {k: 'icon', name: 'lungs', at: LUNGS_C, from: w('parks') - 0.1, to: w('parks') + 0.6, size: 180, color: 'green', dx: 330},
   {k: 'counter', a: 0, b: 30, suffix: 'acre', from: w('30') - 0.1, to: w('1500') - 0.1, y: 230, run: 0.6},
   {k: 'counter', a: 0, b: 1500, suffix: '+ gulab', from: w('1500') - 0.05, to: B.veins - 0.05, y: 230, run: 1.0},
-  {k: 'icon', name: 'flower', at: ROSE_C, from: w('gulab') - 0.1, to: B.veins - 0.05, size: 150, color: 'red', dy: -210},
+  {k: 'icon', name: 'flower', at: ROSE_MID, from: w('gulab') - 0.1, to: B.veins - 0.05, size: 150, color: 'red', dy: -115},
   // veins
   {k: 'title', from: w('nasein') - 0.05, to: w('saat') - 0.1, y: 230, size: 120, lines: [{t: 'NASEIN', c: 'blue'}]},
   ...VEINS.map((r, i): Item => ({k: 'route', path: r, color: 'blue', width: 4, from: w('sadkein') - 0.2 + (i % 9) * 0.05, to: w('tak') + 0.35})),
@@ -169,4 +172,18 @@ void SUKHNA_LAKE; void ROCK_GARDEN;
 export const MAP: MapSpec = {fovV: 20, keys, items, title: 'chandigarh_city_human_body_v1',
   standin: {box: [74, 28, 80, 33], lines: VEINS, areas: [
     {ring: SUKHNA_LAKE, color: '#3e7fa8'}, {ring: LEISURE_VALLEY, color: '#5d8a4a'}, {ring: ROSE_GARDEN, color: '#5d8a4a'}, {ring: SHANTI_KUNJ, color: '#5d8a4a'},
-    {ring: ROCK_GARDEN, color: '#6f7d52'}]}};
+    {ring: ROCK_GARDEN, color: '#6f7d52'}]},
+  // v2 (C2.9): the owner's Earth Studio render of chandigarh_city_human_body_v1.esp, 1,733 JPEG frames in
+  // public/ges/chandigarh_v1/ (gitignored: 3.1 GB); lens 20.0° vertical, as planned
+  // the ground under the overlays (C2.9): Earth Studio's terrain, fitted on roundabouts in tilted frames (Sector 16/17
+  // corner 375 m at frame 900, the Capitol road 388 m at frame 510), rising 5 m per km towards the hills
+  ground: (lon, lat) => 376 + 0.005 * toC([lon, lat])[1],
+  ges: {dir: 'ges/chandigarh_v1', prefix: 'chandigarh_city_human_body_v1_', digits: 4, ext: 'jpeg', track: TRACK as Track,
+    // v1's keys aimed at sea level, ~380 m under Chandigarh's ground: the Open Hand dive centred ~500 m short, went down to
+    // treetops (from frame 738) and under the terrain (frames 794-860 are black). So: hold frame 718 (3.1 km up, the Open
+    // Hand's sunken square in view) and push in on it; then cut to frames 882 -> 897 (already over Sector 17), which run
+    // into the live footage at frame 897 with no jump
+    retime: [
+      {from: 23.85, to: B.heart, frames: [715, 718], settle: 0.4, zoom: [1, 1.12], focus: OPEN_HAND, dst: [640, 344]},   // ≤ 1.12 keeps the Google Earth logo in frame
+      {from: B.heart, to: 29.9, frames: [882, 897], settle: 29.9 - B.heart},
+    ]}};

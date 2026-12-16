@@ -166,9 +166,16 @@ export const cameraSpace = (cam: Cam | Pose) => {
 // What a map video shows at time t: the background frame, the camera pose and lens that drew it, and (when a Retime
 // segment is active, see spec.ts) a 2D push-in `push` (screen x' = tx + x·z) plus an optional cross-fade to the normal
 // frame `fade`. Earth Studio's tracked camera is used when the video has its track, else the keyed camera path.
+// Ground height under the overlays (MapSpec.ground): metres above sea level, constant or per point. Earth Studio draws the
+// imagery on its terrain, so an inland city (Chandigarh ~380 m) needs it or tilted shots put overlays below the real places.
+export type Ground = number | ((lon: number, lat: number) => number);
 type RetimeLike = {from: number; to: number; frames: [number, number]; settle: number; zoom?: [number, number]; focus?: LonLat; dst?: [number, number]; fade?: number};
-export type ViewAt = {pose: Pose; fovV: number; frame: number; push?: {z: number; tx: number; ty: number}; fade?: {frame: number; a: number}};
-export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; retime?: RetimeLike[]}}, t: number, fps = 30, w = 1080, h = 1920): ViewAt => {
+export type ViewAt = {pose: Pose; fovV: number; frame: number; push?: {z: number; tx: number; ty: number}; fade?: {frame: number; a: number}; ground?: Ground};
+export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; retime?: RetimeLike[]}; ground?: Ground}, t: number, fps = 30, w = 1080, h = 1920): ViewAt => {
+  const g = spec.ground ? {ground: spec.ground} : {};
+  return {...viewAt0(spec, t, fps, w, h), ...g};
+};
+const viewAt0 = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; retime?: RetimeLike[]}; ground?: Ground}, t: number, fps: number, w: number, h: number): ViewAt => {
   const tr = spec.ges?.track, frame = Math.round(t * fps);
   if (!tr) return {pose: poseOf(camAt(spec.keys, t)), fovV: spec.fovV, frame};
   const rt = spec.ges?.retime?.find((r) => t >= r.from && t < r.to);
@@ -178,7 +185,7 @@ export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track
   const z = rt.zoom ? lerp(rt.zoom[0], rt.zoom[1], u) : 1;
   let tx = 0, ty = 0;
   if (rt.focus) {
-    const c = projector(trackPose(tr, rt.frames[1]), {w, h, fovV: tr.fovV})(rt.focus[0], rt.focus[1]), d = rt.dst ?? [c.x, c.y];
+    const c = projector(trackPose(tr, rt.frames[1]), {w, h, fovV: tr.fovV})(rt.focus[0], rt.focus[1], groundAt(spec.ground, rt.focus[0], rt.focus[1])), d = rt.dst ?? [c.x, c.y];
     tx = lerp(c.x, d[0], u) - c.x * z; ty = lerp(c.y, d[1], u) - c.y * z;
   } else { tx = (w - w * z) / 2; ty = (h - h * z) / 2; }
   tx = Math.min(0, Math.max(w - w * z, tx)); ty = Math.min(0, Math.max(h - h * z, ty));   // never show past the frame's edge
@@ -186,7 +193,9 @@ export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track
   return {pose, fovV: tr.fovV, frame: src, push: {z, tx, ty}, fade: fd};
 };
 // the projector of a ViewAt (with its push-in applied)
+export const groundAt = (g: Ground | undefined, lon: number, lat: number) => (g == null ? 0 : typeof g === 'number' ? g : g(lon, lat));
 export const viewProjector = (v: ViewAt, w = 1080, h = 1920): Projector => {
-  const P = projector(v.pose, {w, h, fovV: v.fovV}), q = v.push;
-  return q ? (lon, lat, hh = 0) => { const p = P(lon, lat, hh); return {x: q.tx + p.x * q.z, y: q.ty + p.y * q.z, vis: p.vis}; } : P;
+  const P0 = projector(v.pose, {w, h, fovV: v.fovV}), q = v.push;
+  const P: Projector = v.ground == null ? P0 : (lon, lat, hh) => P0(lon, lat, hh ?? groundAt(v.ground, lon, lat));
+  return q ? (lon, lat, hh?: number) => { const p = P(lon, lat, hh); return {x: q.tx + p.x * q.z, y: q.ty + p.y * q.z, vis: p.vis}; } : P;
 };

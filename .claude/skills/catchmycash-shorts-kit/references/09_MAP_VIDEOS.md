@@ -56,3 +56,12 @@ The format: one continuous satellite camera, glowing regions, pins, word caption
   `map_cues.ts` adds a heartbeat sound on every beat of a pulsing region.
 - **Gates:** an overlay's anchor must stay on screen while it shows. When the camera leaves, end the overlay first (or
   give a big region a `labelAt` inside the frame).
+
+## Inland cities: the ground height (C2.9, D59)
+- Earth Studio draws its imagery on terrain. Away from the sea, set `MAP.ground` (m above sea level, a number or
+  `(lon, lat) => h`) or tilted shots put overlays below the real places (Chandigarh ~380 m: ~240 px).
+- Fit it on sharp ground points in tilted frames (roundabouts at sector corners): project the point for h = 0…500 m and
+  keep the h that lands on the pixel.
+- Plan camera keys **above the terrain**: keys planned at sea level put Chandigarh's Open Hand shot under the ground
+  (67 black frames). Check `track.json` altitudes against the ground before rendering.
+- A push-in (`retime.zoom`) must keep the burned-in Google Earth logo in frame: ≤ ~1.12 when anchored at the top.
