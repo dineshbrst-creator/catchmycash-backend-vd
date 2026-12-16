@@ -78,3 +78,49 @@ overlays (the GEOlayers plugin or hand-traced masks).
 
 **Owner decision needed first:** the imagery source (Google Earth Studio on the owner's computer, or a tile provider with an
 API key for full automation in the cloud).
+
+## 4. What goes viral for them (C2.3, 48 latest YouTube Shorts, views on 2026-12-16)
+
+The median is about 78k views. Only 4 of 48 passed 1M views:
+
+| Views | Title | Pattern |
+|---|---|---|
+| 10M | New York, NYC, Manhattan & Long Island: What's the Difference? | **"A, B & C: what's the difference?"** |
+| 2.8M | The World's Longest Continuous Bridge Over Water | **Record-breaking structure** |
+| 2.7M | Inside One of America's Largest Private Mansions | **Wealth seen from above** |
+| 1.4M | The Mansion Where Airplanes Taxi to the Front Door | Wealth seen from above |
+| 326k | Why Are There Two Congos? | **"Why are there two / why is X weird?"** |
+| 307k | The Deepest Lake in the United States | Record |
+| 285k | 114 Days Around the World for Around $18,400? | **A surprising money number** |
+| 203k | The Shortest State Borders in the U.S. | Border oddity |
+| 171k | 5 U.S. Towns Where You Can Still Get Free Land | Money |
+
+The weakest were person stories (micronation 4.3k), attraction lists (aquariums 12k), malls (14k–26k) and "why is the West
+empty" (14k).
+
+## 5. Topic shortlist (ours, original; facts to be checked before scripting)
+
+| # | Topic | Pattern | Channel fit |
+|---|---|---|---|
+| 1 | Chandigarh, Mohali, Panchkula & "Tricity": what's the difference? | difference | aroundtricity |
+| 2 | Delhi, New Delhi & NCR: what's the difference? | difference | global / India |
+| 3 | Chenab Bridge: the world's highest railway bridge | record | widecreators |
+| 4 | Atal Tunnel: the tunnel that saves hours on the way to Lahaul | record | Himachal |
+| 5 | The country inside a country inside a country (the Cooch Behar enclaves, exchanged in 2015) | why weird | widecreators |
+| 6 | Why does Puducherry have pieces in 3 different states? | why weird | widecreators |
+| 7 | India's "Chicken's Neck": the ~20 km strip that holds the North-East | geopolitics | widecreators |
+| 8 | Madhapar: the village called the richest in Asia | wealth | widecreators |
+| 9 | Why does Chandigarh belong to no state, yet is the capital of two? | why weird | aroundtricity |
+| 10 | Why outsiders can't simply buy land in Himachal (Section 118) | money | Himachal |
+
+## 6. Workflow with Google Earth Studio
+
+1. **Claude** fact-checks, writes the script (`PSYCH.md` beats), makes the ElevenLabs voice (`words.json`) and plans the camera
+   path. Claude then writes a Google Earth Studio project file (`.esp`) with every camera key timed to the words.
+2. **Owner** (Chrome on a computer, about 10 minutes):
+   - open earth.google.com/studio with a Google account;
+   - File → Import the `.esp`;
+   - Render at 1080×1920, 30 fps, attribution on, with **3D tracking data** exported;
+   - upload the zip (to the chat, or to Google Drive for the Drive connector; or connect the computer through Remote Control).
+3. **Claude** lays the overlays on the frames, locked to the tracking data (polygons, pins, titles, captions, icons). It
+   renders with `cloud_render.sh`, mixes at −14 LUFS and delivers `_v1`.

@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.2 (cost of the map-video imagery routes; recommendation: Google Earth Studio, $0).
+> - **Last updated:** 2026-12-16, session 2, entry C2.3 (map videos: what goes viral for `thetopquest`, a 10-topic shortlist, the Google Earth Studio workflow).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -146,7 +146,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
    the owner should rotate it in ElevenLabs and update the secret in the environment settings.
 9. **Imagery source for map videos** (C2.1, `research/MAP_VIDEOS.md` §2). The question asked: *"Google Earth Studio on your
    computer (free, same imagery, mandatory on-screen attribution), or a satellite tile provider with an API key (fully
-   automated cloud renders)?"* Also: which channel the map videos are for.
+   automated cloud renders)?"* Also: which channel the map videos are for. C2.3: the owner chose Google Earth Studio + ElevenLabs.
+   Now asked: *"Which topic first, and for which channel?"* (shortlist in `research/MAP_VIDEOS.md` §5).
 
 ## A5. Next steps (suggested order)
 
@@ -1373,6 +1374,16 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "HANDOFF: map-video imagery costs (C2.2)".
 - **Decisions:** none (the owner decides, A4.9).
 - **Asked the owner / open:** A4.9.
+
+### C2.3 · 2026-12-16 · "find the similar topic… that can go viral and also share steps… if needed anything from my end" (route: Google Earth Studio + ElevenLabs)
+- **Done:**
+  - Read the view counts of their 48 latest Shorts: the median is ~78k, and 4 passed 1M. The top patterns are "A, B & C: what's
+    the difference?" (10M), record structures (2.8M) and wealth from above (2.7M, 1.4M).
+  - Wrote a 10-topic shortlist and the owner/Claude workflow (`research/MAP_VIDEOS.md` §4–6).
+- **Result / numbers:** see §4. No engine files changed.
+- **Commits:** this entry's commit "research: viral map topics + Google Earth Studio workflow (C2.3)".
+- **Decisions:** none.
+- **Asked the owner / open:** which topic first and for which channel (A4.9).
 
 ---
 
