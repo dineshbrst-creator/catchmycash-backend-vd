@@ -28,6 +28,8 @@ const pop = (f: number, at: number, fps: number) => spring({frame: f - Math.roun
 // region fill: lighter over real imagery, so the building still shows through
 const FILL = MAP.ges ? 0.3 : 0.58;
 const SHADOW = '0 4px 0 rgba(0,0,0,0.30), 0 8px 22px rgba(0,0,0,0.65)';
+// a heartbeat (lub-dub) at `rate` beats per second: 0 at rest, 1 at the first beat's peak
+export const beat = (t: number, rate: number) => { const ph = ((t * rate) % 1 + 1) % 1; return Math.exp(-(((ph - 0.08) / 0.06) ** 2)) + 0.6 * Math.exp(-(((ph - 0.28) / 0.06) ** 2)); };
 
 const pathOf = (pts: {x: number; y: number}[], close: boolean) => pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') + (close ? ' Z' : '');
 const centroid = (ring: LonLat[]): LonLat => [ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length];
@@ -43,14 +45,15 @@ const along = (pts: {x: number; y: number}[], u: number) => {   // point at frac
 const Region: React.FC<{it: Extract<Item, {k: 'region'}>; t: number; P: Projector}> = ({it, t, P}) => {
   const a = life(it, t, 0.45, 0.3); if (a <= 0) return null;
   const pts = it.ring.map(([lo, la]) => P(lo, la)), d = pathOf(pts, true), col = TONE[it.color];
-  const trace = smooth((t - it.from) / 0.6), fill = smooth((t - it.from - 0.2) / 0.45) * (it.opacity ?? FILL);
+  const bt = it.pulse ? beat(t - it.from, it.pulse) : 0;
+  const trace = smooth((t - it.from) / 0.6), fill = smooth((t - it.from - 0.2) / 0.45) * Math.min(0.95, (it.opacity ?? FILL) * (1 + 1.2 * bt));
   const id = `g${Math.abs(Math.round(it.from * 1000))}${it.color}`;
   return <g opacity={clamp((it.to - t) / 0.3)}>
     {it.dim ? <><defs><mask id={`m${id}`}><rect x={-2000} y={-2000} width={W + 4000} height={H + 4000} fill="#fff" /><path d={d} fill="#000" /></mask></defs>
       <rect x={-50} y={-50} width={W + 100} height={H + 100} fill="#000" opacity={it.dim * smooth((t - it.from) / 0.5)} mask={`url(#m${id})`} /></> : null}
     <path d={d} fill="#000" opacity={0.35 * fill} transform="translate(0 10)" filter="url(#soft)" />
     <path d={d} fill={col} opacity={fill} />
-    <path d={d} fill="none" stroke={col} strokeWidth={14} opacity={0.55 * a} filter="url(#glow)" pathLength={1} strokeDasharray={`${trace} 1`} />
+    <path d={d} fill="none" stroke={col} strokeWidth={14 + 26 * bt} opacity={(0.55 + 0.4 * bt) * a} filter="url(#glow)" pathLength={1} strokeDasharray={`${trace} 1`} />
     <path d={d} fill="none" stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" opacity={0.95 * a} pathLength={1} strokeDasharray={`${trace} 1`} />
   </g>;
 };
@@ -219,9 +222,9 @@ export const MapVideo: React.FC = () => {
         if (movers) return <React.Fragment key={i}>{movers}</React.Fragment>;
         if (it.k === 'label') { const p = P(it.at[0], it.at[1]); return <Label key={i} x={p.x} y={p.y + (it.dy ?? 0)} text={it.text} size={it.size} a={life(it, t, 0.25, 0.25)} s={0.6 + 0.4 * pop(f, it.from, FPS)} />; }
         if (it.k === 'pin' && it.label) { const p = P(it.at[0], it.at[1]); return <Label key={i} x={p.x} y={p.y - 205} text={it.label} a={smooth((t - it.from - 0.25) / 0.25) * clamp((it.to - t) / 0.25)} s={0.6 + 0.4 * pop(f, it.from + 0.25, FPS)} />; }
-        if (it.k === 'icon') { const p = P(it.at[0], it.at[1]), s = pop(f, it.from, FPS);
+        if (it.k === 'icon') { const p = P(it.at[0], it.at[1]), s = pop(f, it.from, FPS) * (1 + (it.pulse ? 0.18 * beat(t - it.from, it.pulse) : 0));
           return <div key={i} style={{position: 'absolute', left: p.x + (it.dx ?? 0), top: p.y + (it.dy ?? 0), transform: `translate(-50%,-50%) scale(${s})`, opacity: clamp((it.to - t) / 0.25)}}>
-            <Icon name={it.name} size={it.size ?? 120} style={{filter: 'drop-shadow(0 8px 12px rgba(0,0,0,.65))'}} /></div>; }
+            <Icon name={it.name} size={it.size ?? 120} color={it.color ? TONE[it.color] : undefined} style={{filter: 'drop-shadow(0 8px 12px rgba(0,0,0,.65))'}} /></div>; }
         if (it.k === 'chips') return <Chips key={i} it={it} t={t} f={f} P={P} />;
         if (it.k === 'tag') { const p = it.at ? P(it.at[0], it.at[1]) : {x: W / 2, y: it.y ?? 900}; return <Tag key={i} x={p.x} y={p.y + (it.dy ?? 0)} text={it.text} s={pop(f, it.from, FPS)} a={clamp((it.to - t) / 0.25)} />; }
         if (it.k === 'sign') { const p = P(it.at[0], it.at[1]); return <Sign key={i} x={p.x} y={p.y + (it.dy ?? 0)} text={it.text} s={pop(f, it.from, FPS)} a={clamp((it.to - t) / 0.25)} />; }

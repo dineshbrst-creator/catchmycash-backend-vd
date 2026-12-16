@@ -39,7 +39,7 @@ const landRings = (box: number[]): Ring[] => {
 };
 
 export const StandIn: React.FC<{cam: Cam; P: Projector; w: number; h: number; t: number}> = ({cam, P, w, h}) => {
-  const box = (MAP as any).standinBox ?? [-170, 50, -125, 72];
+  const box = MAP.standin?.box ?? (MAP as any).standinBox ?? [-170, 50, -125, 72];
   const rings = useMemo(() => landRings(box), [box.join(',')]);
   // clip every ring at the near plane in camera space before the perspective divide (points behind the camera would
   // otherwise mirror and flip the land fill on single frames)
@@ -54,6 +54,21 @@ export const StandIn: React.FC<{cam: Cam; P: Projector; w: number; h: number; t:
     if (out.length < 3) return '';
     return out.map((p, i) => `${i ? 'L' : 'M'}${(w / 2 + (p[0] / p[2]) * f).toFixed(1)} ${(h / 2 - (p[1] / p[2]) * f).toFixed(1)}`).join(' ') + ' Z';
   }).join(' ');
+  // optional street plan (MapSpec.standin): open lines and coloured areas, clipped at the near plane the same way
+  const toPath = (r: number[][], closed: boolean) => {
+    const q = r.map(([lo, la]) => cs(lo, la)); let out = '', pen = false;
+    const put = (p: number[]) => { out += `${pen ? 'L' : 'M'}${(w / 2 + (p[0] / p[2]) * f).toFixed(1)} ${(h / 2 - (p[1] / p[2]) * f).toFixed(1)}`; pen = true; };
+    const pts = closed ? [...q, q[0]] : q;
+    for (let i = 0; i < pts.length; i++) {
+      const b = pts[i], inb = b[2] > near;
+      if (i) { const a = pts[i - 1], ina = a[2] > near;
+        if (ina !== inb) { const k = (near - a[2]) / (b[2] - a[2]), c = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, near]; if (!ina) pen = false; put(c); if (!inb) pen = false; } }
+      if (inb) put(b);
+    }
+    return out;
+  };
+  const sl = MAP.standin?.lines?.map((r) => toPath(r, false)).join(' ') ?? '';
+  const sa = MAP.standin?.areas ?? [];
   const close = cam.alt < 12000;
   return <div style={{position: 'absolute', inset: 0}}>
     <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 40% 35%, #1d6f8f 0%, #134e6b 45%, #0a2d45 100%)'}} />
@@ -66,7 +81,10 @@ export const StandIn: React.FC<{cam: Cam; P: Projector; w: number; h: number; t:
       <path d={d} fill="#3ea7b8" opacity={0.55} filter="url(#coast)" fillRule="evenodd" />
       <path d={d} fill="url(#landG)" fillRule="evenodd" />
       <path d={d} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={2} />
-      {close ? <rect width={w} height={h} fill="url(#grid)" /> : null}
+      {sa.map((x, i) => <path key={i} d={toPath(x.ring, true)} fill={x.color} opacity={0.85} />)}
+      {sl ? <><path d={sl} fill="none" stroke="rgba(30,30,30,0.55)" strokeWidth={Math.max(2, Math.min(14, 9000 / cam.alt * 3))} strokeLinejoin="round" />
+        <path d={sl} fill="none" stroke="#e9e3cf" strokeWidth={Math.max(1, Math.min(9, 9000 / cam.alt * 2))} strokeLinejoin="round" /></> : null}
+      {close && !sl ? <rect width={w} height={h} fill="url(#grid)" /> : null}
     </svg>
     <div style={{position: 'absolute', top: 36, left: 0, right: 0, textAlign: 'center', fontFamily: 'Poppins, sans-serif', fontWeight: 700, fontSize: 26, color: 'rgba(255,255,255,0.75)',
       letterSpacing: 3}}>STAND-IN MAP · GOOGLE EARTH FOOTAGE GOES HERE</div>

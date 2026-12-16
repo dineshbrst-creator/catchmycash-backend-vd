@@ -20,6 +20,13 @@ const P: Record<string, React.ReactNode> = {
   anchor: <><circle cx="50" cy="14" r="9" fill="none" stroke="currentColor" strokeWidth="7" /><path d="M46 22 H54 V84 Q72 82 80 64 L72 62 L86 50 L90 70 L84 66 Q74 92 50 94 Q26 92 16 66 L10 70 L14 50 L28 62 L20 64 Q28 82 46 84 Z M34 34 H66 V42 H34 Z" /></>,
   tower: <path d="M22 4 H78 V96 H22 Z M30 12 V20 H40 V12 Z M46 12 V20 H54 V12 Z M60 12 V20 H70 V12 Z M30 28 V36 H40 V28 Z M46 28 V36 H54 V28 Z M60 28 V36 H70 V28 Z M30 44 V52 H40 V44 Z M46 44 V52 H54 V44 Z M60 44 V52 H70 V44 Z M30 60 V68 H40 V60 Z M46 60 V68 H54 V60 Z M60 60 V68 H70 V60 Z M42 80 V96 H58 V80 Z" fillRule="evenodd" />,
   lock: <path d="M28 44 V30 A22 22 0 0 1 72 30 V44 H82 V94 H18 V44 Z M38 44 H62 V30 A12 12 0 0 0 38 30 Z M46 62 A6 6 0 1 0 54 62 L54 78 H46 Z" fillRule="evenodd" />,
+  heart: <path d="M50 92 C24 72 6 54 6 32 A22 22 0 0 1 50 20 A22 22 0 0 1 94 32 C94 54 76 72 50 92 Z" />,
+  lungs: <><path d="M46 4 H54 V38 L68 50 L63 55 L50 45 L37 55 L32 50 L46 38 Z" /><path d="M30 26 Q10 38 7 68 Q5 94 24 94 Q41 94 42 76 V50 Q42 30 30 26 Z" /><path d="M70 26 Q90 38 93 68 Q95 94 76 94 Q59 94 58 76 V50 Q58 30 70 26 Z" /></>,
+  brain: <path d="M50 14 C40 5 23 9 21 22 C9 24 4 38 11 47 C3 58 10 74 23 73 C27 86 43 90 50 81 C57 90 73 86 77 73 C90 74 97 58 89 47 C96 38 91 24 79 22 C77 9 60 5 50 14 Z M48.5 18 V80 H51.5 V18 Z M24 40 Q34 34 40 42 L38 45 Q33 39 26 44 Z M76 40 Q66 34 60 42 L62 45 Q67 39 74 44 Z M22 58 Q32 52 40 60 L38 63 Q31 56 24 62 Z M78 58 Q68 52 60 60 L62 63 Q69 56 76 62 Z" fillRule="evenodd" />,
+  hand: <path d="M28 52 V22 A6 6 0 0 1 40 22 V46 H42 V12 A6 6 0 0 1 54 12 V46 H56 V16 A6 6 0 0 1 68 16 V50 H70 V28 A6 6 0 0 1 82 28 V62 Q82 94 52 95 Q34 95 26 82 L10 58 A6 6 0 0 1 19 50 L28 60 Z" />,
+  court: <><path d="M48 10 H52 V84 H48 Z M26 84 H74 V92 H26 Z M12 20 H88 V26 H12 Z M44 6 H56 V14 H44 Z" /><path d="M6 58 Q18 72 30 58 Z M70 58 Q82 72 94 58 Z" /><path d="M18 26 L8 58 M18 26 L28 58 M82 26 L72 58 M82 26 L92 58" stroke="currentColor" strokeWidth="3" fill="none" /></>,
+  tree: <path d="M50 4 C70 4 84 18 82 36 C93 44 90 64 74 68 H56 V95 H44 V68 H26 C10 64 7 44 18 36 C16 18 30 4 50 4 Z" />,
+  flower: <><circle cx="50" cy="20" r="14" /><circle cx="68" cy="33" r="14" /><circle cx="61" cy="54" r="14" /><circle cx="39" cy="54" r="14" /><circle cx="32" cy="33" r="14" /><circle cx="50" cy="38" r="8" fill="#000" opacity="0.3" /><path d="M48 60 H52 V96 H48 Z M52 80 Q64 68 74 72 Q66 84 52 84 Z" /></>,
   moon: <path d="M62 8 A42 42 0 1 0 92 66 A34 34 0 1 1 62 8 Z" />,
 };
 export type IconName = keyof typeof P;

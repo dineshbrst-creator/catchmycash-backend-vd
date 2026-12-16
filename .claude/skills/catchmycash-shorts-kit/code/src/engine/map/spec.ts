@@ -6,7 +6,7 @@ import type {IconName} from './icons';
 export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange';
 type Span = {from: number; to: number};
 export type Item = Span & (
-  | {k: 'region'; ring: LonLat[]; color: Tone; label?: string; labelAt?: LonLat; dim?: number; opacity?: number}
+  | {k: 'region'; ring: LonLat[]; color: Tone; label?: string; labelAt?: LonLat; dim?: number; opacity?: number; pulse?: number}   // pulse: heartbeats per second
   | {k: 'pin'; at: LonLat; label?: string}
   | {k: 'route'; path: LonLat[]; color?: Tone; label?: string; labelAt?: LonLat; width?: number; dash?: boolean;
       movers?: {icon: IconName; from: number; to: number; reverse?: boolean}[]}
@@ -19,7 +19,7 @@ export type Item = Span & (
   | {k: 'tag'; text: string; at?: LonLat; y?: number; dy?: number}
   | {k: 'night'}
   | {k: 'sign'; text: string; at: LonLat; dy?: number}
-  | {k: 'icon'; name: IconName; at: LonLat; size?: number; dx?: number; dy?: number}
+  | {k: 'icon'; name: IconName; at: LonLat; size?: number; dx?: number; dy?: number; pulse?: number; color?: Tone}
 );
 
 // Re-timing the Earth Studio footage without re-rendering it (needs ges.track): from `from` to `to` (s), show source frames
@@ -37,4 +37,7 @@ export type MapSpec = {
   // the overlays use Earth Studio's camera for every frame instead of the keys
   ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'; track?: Track; retime?: Retime[]};
   title: string;                      // the Earth Studio project name
+  // the stand-in map (before the footage): the lon/lat box of Natural Earth land to draw ([west, south, east, north]), plus
+  // optional street lines and coloured areas (e.g. from OpenStreetMap) so a city reads as a city
+  standin?: {box?: number[]; lines?: LonLat[][]; areas?: {ring: LonLat[]; color: string}[]};
 };

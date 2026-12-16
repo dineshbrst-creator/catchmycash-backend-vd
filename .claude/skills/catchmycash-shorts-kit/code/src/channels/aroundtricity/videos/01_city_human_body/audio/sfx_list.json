@@ -1,0 +1,9 @@
+[
+ ["sfx_whoosh", "(copied from widecreators/02_whittier_one_building) deep cinematic air whoosh, fast fly-in transition, clean, no music", 1.6],
+ ["sfx_pop", "(copied) soft satisfying UI pop, bubbly click for an icon appearing, clean", 0.5],
+ ["sfx_slam", "(copied) punchy cinematic hit for a title appearing, short low boom with a snap, clean", 1.0],
+ ["sfx_tick", "(copied) fast mechanical counter ticking up, numbers rolling, short", 1.0],
+ ["sfx_car", "(copied) a single car driving through a long concrete tunnel, echo, passing by", 2.5],
+ ["sfx_heartbeat", "one single strong human heartbeat, lub-dub, deep low thump, clean, close, no reverb", 1.0],
+ ["sfx_wind", "soft high altitude wind with a faint distant city hum far below, calm aerial ambience", 6.0]
+]

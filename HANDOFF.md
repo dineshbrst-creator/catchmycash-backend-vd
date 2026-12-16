@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.7 (owner approved Whittier v3; Chandigarh / Tricity map-video topics listed for aroundtricity, `research/MAP_VIDEOS.md` §8).
+> - **Last updated:** 2026-12-16, session 2, entry C2.8 (first Hinglish map short `aroundtricity/01_city_human_body` v1 on the stand-in map + its Earth Studio `.esp` for the owner).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -64,6 +64,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
+| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v1 on the stand-in map** (C2.8): 57.7 s, 1,732 frames, 0 glitch frames, −14.3 LUFS; Hinglish voice (Viraj, mixed-script TTS, Roman captions); OSM shapes; the `.esp` is ready for the owner; **waiting for the Earth Studio export and the owner's verdict on the preview** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -158,6 +159,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     segment only (A5.11). **C2.7: the owner answered "Yes"** (v3 approved).
 11. **First Chandigarh map video** (C2.7). Asked: *"Which topic first?"* from `research/MAP_VIDEOS.md` §8 (recommended #1:
     Chandigarh, Mohali, Panchkula & Tricity, what's the difference?), for aroundtricity.
+    **C2.8: the owner chose "A city drawn as a human body"**, with the map, the same quality and a Hinglish voice.
+12. **Google Earth Studio export for `aroundtricity/01_city_human_body`** (C2.8). Steps in its `ges/README.md` (same render
+    settings as Whittier). Also asked: the verdict on the stand-in preview `city_human_body_v1_standin.mp4` (timing,
+    graphics, Hinglish voice).
 
 ## A5. Next steps (suggested order)
 
@@ -195,9 +200,11 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     - fix `esp.ts` to nest `cameraRotationGroup` inside `cameraGroup` and write the lens (20°) the way Earth Studio re-saves
       it (both work as they are);
     - plan the next map video with **fovV 20** from the start (the 35° plan cost re-framing; see B17.10).
-12. **Chandigarh map video** (C2.7): once the owner picks a topic from `research/MAP_VIDEOS.md` §8, check its ✱ facts,
-    write `facts.md` + script, voice it, make the video with `npm run new-video -- aroundtricity <NN_name>` (then the
-    `KIND` map files, as in Whittier), plan the camera with **fovV 20**, and write the Earth Studio project for the owner.
+12. **Chandigarh map video** `aroundtricity/01_city_human_body` (C2.8): v1 is built on the stand-in map. When the owner's
+    Earth Studio zip arrives (A4.12): frames → `shorts/public/ges/chandigarh_v1/`, `scripts/map_track.ts` → `ges/track.json`,
+    set `ges` in `map.ts`, trace the `EST` walking path in Sector 22 and check the OSM shapes on the frames, fix any anchor the
+    real lens moves, render the 1080×1920 `Video`, mix (`cues_v1.json`), VERSION v2. Only if asked: a Hindi-script or
+    English version, a second take of the voice.
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
@@ -213,6 +220,11 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 | `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
+| `aroundtricity/01_city_human_body` (v1, map gates) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
+
+C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
+`scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
+Catalogue after C2.8: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -342,6 +354,9 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D53 | Map overlay times come from **spoken words** (`w('word')`), and SFX cues are placed automatically from the overlay and camera timings (`scripts/map_cues.ts`) | A new voice take re-times graphics and sound together; no hand-placed cue list to drift. |
 | D54 | With footage, the overlays use **Earth Studio's own camera for every frame** (`ges/track.json`, from its After Effects export via `scripts/map_track.ts`), not our keys | Earth Studio interpolates between our keys its own way (up to ~0.0007° off at 24 s), its globe is a sphere of radius 6,371,010 m (20 km from WGS84), and its lens was 20°, not 35°. Using its camera removes all three errors at once: pins land where its ground is. |
 | D55 | A place the rendered path misses is fixed by a **`retime` segment** (hold a frame that shows it, push in ≤ 1.3×, dissolve back) before asking the owner to re-render | A re-render costs the owner time and a 2 GB upload; a short hold with graphics reads as intended. The owner can still ask for the real shot (A5.11). |
+| D56 | **Hinglish voice-overs are allowed when the owner asks** (first: aroundtricity, C2.8). The TTS reads **mixed script** (Hindi words in Devanagari, English words in Latin); captions show **Roman Hinglish**, paired token by token in `script_pairs.txt` (`engine/tools/hinglish.py`). Code, file names and docs stay English | The owner asked for Hinglish. Measured with ElevenLabs speech-to-text: Roman-only text mis-said "sir" as "sar"; the mixed text was right and 0.7 s shorter. Roman captions are what Tricity viewers read on Reels. |
+| D57 | Map places for a city come from **OpenStreetMap** (Nominatim polygons, simplified to ~4 m, in the video's `places.ts`), credited "© OpenStreetMap contributors" (ODbL) | Real outlines (sectors, buildings, parks) instead of hand-drawn guesses; ODbL allows use with attribution. Overpass connections drop from the sandbox; Nominatim works with 3 s between requests. |
+| D58 | A city map video may turn the camera to the city's own grid (Chandigarh: **heading 56°** in every shot) so a shape reads upright; metaphor outlines (the human figure) are **original drawings** placed in that city frame | The body only reads if the head is up; a fixed heading also keeps the sector grid square on screen. |
 
 ---
 
@@ -1127,6 +1142,46 @@ attribution is mandatory; online entertainment/education video needs no permissi
    - **New tools:** `scripts/map_track.ts` (AE script → `track.json`), `scripts/map_trace.ts` (anchors on a frame; pixel →
      [lon, lat]; `@lon,lat` → pixel), `src/engine/tools/map_trace_sheet.py` (overlay outlines drawn on frames, `--grid`).
 
+## B18. Video `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body"), v1 (C2.8)
+
+1. **Facts:** `facts.md`. Le Corbusier 1951; the head = the Capitol Complex (both Vidhan Sabhas, the Secretariat, the High
+   Court); UNESCO 2016 (WHC 1321); the Open Hand 26 m, turns with the wind; the heart = Sector 17; the lungs = parks
+   (Leisure Valley, Rose Garden: 30 acres, 1,600 varieties per Chandigarh Tourism, the script says "1500 se zyada"); the
+   veins = the 7V roads. Not used (weakly sourced): "viscera = industrial area", "intellect", Leisure Valley's length.
+2. **Script:** `script_pairs.txt` (9 beats, 167 tokens): Roman caption line + mixed-script spoken line per beat;
+   `hinglish.py build` writes `script.txt` and `audio/tts_text.txt`.
+3. **Voice:** ElevenLabs "Viraj – Energetic, Clear Narrator" (`FmBhnvP58BK0vz65OOj7`, added to the library as "Viraj
+   narrator"), eleven_multilingual_v2, stability 0.4, similarity 0.8, style 0.4, speaker boost, speed 1.2, `/with-timestamps`.
+   - v1 (`voice_viraj_v1.mp3`, ends 57.35 s) said "andar sirf paidal raaste" (only footpaths inside a sector): wrong, since
+     V4–V6 streets are inside too. **v2** (`voice_viraj_v2.mp3`, ends 56.98 s) says "andar dheemi galiyan aur paidal
+     raaste". Speech-to-text of v2 (`stt_viraj_v2.json`): every word right ("Capital" for "Capitol", same sound).
+   - `voice.wav`: loudnorm I −16 / TP −1.5, padded 0.75 s → 57.73 s. `timeline.ts`: 9 shots, 167 words, 67 captions.
+4. **Places (OSM, `places.ts`, 29 KB):** sectors 1–63 (no 13, 45, 54), Capitol sector, Palace of Assembly, Secretariat,
+   High Court, Leisure Valley (Sector 10 piece), Rose Garden, Shanti Kunj, Sukhna Lake, Rock Garden, UT boundary, road
+   pieces. City frame: origin Sector 17 (30.7401, 76.7826), up = bearing 56°. Capitol buildings at x −1000…−261 m,
+   y 2603…3018 m; the Open Hand (OSM node 1431104888) at (−413, 3141).
+5. **Body outline:** original Catmull-Rom figure (head circle r 700 on the Capitol, scale 1.12, lean 8.4°); Sector 17 in
+   the chest on the figure's left; feet on the southern sectors.
+6. **Camera (fovV 20, heading 56):** starts over Sector 17 at 5.2 km → whole body at 46 km (a 9.8 km figure fills
+   ~1,150 px) → Capitol at 5.8 km tilt 32 (the three buildings fit the narrow frame) → Open Hand 750 m tilt 52 with a 60°
+   orbit → Sector 17 4.6 km → parks 10 km → Rose Garden 1.9 km → grid 45 km → Sector 22 4.7 km → Sector 17 5.2 km (the
+   first frame: loop). `.esp`: 1,732 frames, 867 keys, altitude 353–46,000 m.
+7. **Overlays (106 items):** body route, head/heart/lungs regions (heart pulses at 1.25 beats/s, `pulse`), building
+   regions with labels, Open Hand pin + 26 m counter, chips (market/offices/plaza), 30 acre and 1,500 counters, 58 sector
+   outlines as blue veins + 5 red arteries along sector edges, Sector 22 with a car on the fast road and a walker on the
+   inner path (EST). Hinglish titles: YEH CITY (struck), EK INSAAN, SIR, DIMAAG, DIL, PHEPHDE, NASEIN, DIL MEIN.
+8. **Engine additions (C2.8, additive):** region `pulse` + exported `beat()`; icon `pulse` / `color`; 7 new original
+   icons (heart, lungs, brain, hand, court, tree, flower); `MapSpec.standin` (box, street lines, coloured areas: the
+   stand-in shows the OSM grid); `map_cues.ts`: a heartbeat on every beat of a pulsing region, wind per run of wide keys
+   (was one cue from the first to the last wide key; Whittier's committed cues are not regenerated).
+9. **Sound:** `sfx_heartbeat.mp3` and `sfx_wind.mp3` (city air) generated; whoosh, pop, slam, tick, car copied from
+   Whittier (`sfx_list.json`); `music_v1.mp3` (Eleven Music, 60 s, −15.2 LUFS: tabla/dholak groove, sitar motif, pads).
+   `cues_v1.json`: 71 SFX cues (20 heartbeats).
+10. **Render:** `out/city_human_body_v1_standin.mp4` (Preview 540×960, 1,732 frames, 0 glitch frames, ~3 min in 4
+    processes), mix −14.3 LUFS, true peak −1.5 dBFS, 73 inputs. Motion report: 2 FREEZE notes (12.6 s, 22.4 s: the slow
+    Capitol shot over the flat stand-in; the footage has texture). Drafts kept in `out/` (`_draft2`, `_draft3`,
+    `_draft4_voice1`).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1198,6 +1253,12 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Whittier v3 | 6 anchors off screen on the real footage | Earth Studio's lens is 20°, not 35° → re-placed anchors, label instead of the town ring |
 | Whittier v3 | The Buckner close-up showed the rail yard | The v2 key used a guess 200 m off → `retime` hold + push-in on frame 930 (D55) |
 | Whittier v3 | `sync_skill.sh` copied the 2 GB footage into the skill's `code/public/` | Deleted the copy; the script now excludes `public/ges`, and `.gitignore` lists the skill path too |
+| Chandigarh 01 | Overpass API connections dropped (`ws_closed_mid_exchange`); Nominatim HTTP 629 | Used Nominatim with 3 s gaps; sectors 45 and 54 still failed (not needed) |
+| Chandigarh 01 | Closed OSM rings simplified to 2 points (Douglas-Peucker on a ring whose ends meet) | Split the ring at its farthest point, simplify both halves |
+| Chandigarh 01 | 57 HARD gates: veins, the body outline, building labels, lung labels left the frame while the camera moved | Ended those overlays before the camera leaves; widened the Capitol shot to 5.8 km; labels moved inside the frame |
+| Chandigarh 01 | Labels on the caption line (Sector 17, Rose Garden) | Moved above the region / next to the icon |
+| Chandigarh 01 | Script error: "andar sirf paidal raaste" (inside only footpaths) | Re-voiced as v2: "andar dheemi galiyan aur paidal raaste" (all overlays are word-timed, so nothing else moved by hand) |
+| Chandigarh 01 | Eleven Music HTTP 429 `system_busy` | Retried after 20 s |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -1254,6 +1315,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-16 | Whittier footage (Earth Studio) | 1,805 frames 1080×1920 JPEG, zip 2,118,582,940 bytes; lens 20.0° vertical; globe radius 6,371,010 m; rotation match 0.14° |
 | 12-16 | Whittier v3 render | 1,804 frames `Video`, 0 glitch, 3 min 8 s (4 processes), 126 MB; −14.0 LUFS, peak −1.5 dBFS; 3 POP, 0 CUT, 0 FREEZE; gates hard 0 / warnings 1 |
 | 12-16 | Whittier v2 → v3, same moments (detail, 540×960) | 3.0 s 4.3 → 16.1 · 10.0 s 4.5 → 14.6 · 31.0 s 2.5 → 7.1 · 37.5 s 2.5 → 16.3 · 43.5 s 4.7 → 17.3 · 57.5 s 2.3 → 8.0 |
+| 12-16 | Chandigarh 01 voice | v1 57.35 s (165 words), v2 56.98 s (167 words); voice.wav 57.73 s; STT v2: 0 wrong words |
+| 12-16 | Chandigarh 01 v1 render (stand-in) | 1,732 frames Preview, 0 glitch, ~3 min (4 processes); −14.3 LUFS, peak −1.5 dBFS, 73 inputs; gates hard 0 / warnings 1 (first pass: 57 hard) |
+| 12-16 | ElevenLabs credits | 15,712 before C2.8 → 18,086 after (2 voice takes, 2 SFX, 1 music bed; limit 40,000) |
 ---
 
 # PART C: SESSION LOG (append-only, oldest first)
@@ -1565,6 +1629,24 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "research: Chandigarh map-video topics (C2.7)".
 - **Decisions:** none.
 - **Asked the owner / open:** *"Which topic first?"* (recommended #1, the Tricity difference).
+
+### C2.8 · 2026-12-16 · "I chosen this I would like to use the map and it should be same high level video share with me .esp file I will import accordingly and it would be same type of background voice but with hinglish : A city drawn as a human body…"
+- **Asked first:** two network hosts for OpenStreetMap (`nominatim.openstreetmap.org`, `overpass-api.de`; owner-approved
+  environment change).
+- **Done:**
+  - **video** `aroundtricity/01_city_human_body` (`npm run new-video`, then the map files as in Whittier): `facts.md`,
+    `script_pairs.txt` → `script.txt`, Hinglish voice (Viraj) v1 then **v2** (a wrong claim fixed, B18.3), `timeline.ts`,
+    `places.ts` (OSM), `map.ts` (body outline, organs, veins), `PSYCH.md`, `audio/` (2 new SFX, 5 copied, new music,
+    `cues_v1.json`), `ges/chandigarh_city_human_body_v1.esp` + `ges/README.md`, `KIND` map, `VERSION` v1;
+  - **engine (additive):** region/icon `pulse`, icon `color`, 7 icons, `MapSpec.standin`, heartbeat + per-run wind cues
+    (B18.8); new tool `src/engine/tools/hinglish.py` (D56);
+  - render + mix of the stand-in preview; review sheets checked by eye (3 passes: label collisions fixed).
+- **Result / numbers:** map gates hard 0 / warnings 1; all 14 other videos unchanged; catalogue PASS (30 / 4 / 0 / 11);
+  1,732 frames, 0 glitch, −14.3 LUFS (B11).
+- **Commits:** this entry's commit "aroundtricity 01: Chandigarh human-body map short v1 (Hinglish, stand-in) + Earth Studio project".
+- **Decisions:** D56, D57, D58.
+- **Asked the owner / open:** the Earth Studio export (A4.12) and the verdict on the stand-in preview; still open: briefs,
+  ElevenLabs key rotation, earlier verdicts.
 
 ---
 

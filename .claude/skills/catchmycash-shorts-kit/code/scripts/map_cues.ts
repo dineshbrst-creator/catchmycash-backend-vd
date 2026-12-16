@@ -29,8 +29,14 @@ if (!process.env.STORY_DIR) {
     if (it.k === 'people') add('sfx_tick.mp3', it.from, -19, {dur: 0.7, fade_out: 0.15});
     if (it.k === 'route' && it.movers) for (const m of it.movers) add(m.icon === 'train' ? 'sfx_train.mp3' : m.icon === 'car' ? 'sfx_car.mp3' : 'sfx_pop.mp3', m.from, m.icon === 'train' ? -14 : -15, {fade_out: 0.4});
   }
-  const wide = K.filter((k: any) => k.alt > 20000).map((k: any) => k.t);
-  if (wide.length) add('sfx_wind.mp3', Math.min(...wide) - 0.5, -22, {loop: true, dur: Math.max(...wide) - Math.min(...wide) + 2, fade_in: 0.4, fade_out: 0.8});
+  // a heartbeat on every beat of a pulsing region (MapVideo's beat(): the first peak is at 8% of each beat)
+  for (const it of MAP.items) if (it.k === 'region' && it.pulse) {
+    for (let k = 0; ; k++) { const at = it.from + (k + 0.08) / it.pulse - 0.04; if (at > Math.min(it.to, END_REAL) - 0.2) break; add('sfx_heartbeat.mp3', at, -15); } }
+  // wind under each run of wide keys (above 20 km); C2.8: one cue per run (was one cue from the first to the last wide key)
+  const runs: number[][] = [];
+  K.forEach((k: any, i: number) => { if (k.alt <= 20000) return; const last = runs[runs.length - 1];
+    if (last && K[i - 1]?.alt > 20000) last.push(k.t); else runs.push([k.t]); });
+  for (const r of runs) add('sfx_wind.mp3', r[0] - 0.5, -22, {loop: true, dur: r[r.length - 1] - r[0] + 2, fade_in: 0.4, fade_out: 0.8});
   add('sfx_wind.mp3', 0, -24, {dur: 3.0, fade_out: 0.6});
   sfx.sort((a, b) => a.at - b.at);
   const cues = {length: +(END_REAL).toFixed(2), lufs: -14, voice: {file: 'voice.wav', gain: 0}, bed: {file: 'music_v1.mp3', gain: -10, offset: 0, duck: true, fade_out: 1.5}, sfx};

@@ -39,3 +39,20 @@ The format: one continuous satellite camera, glowing regions, pins, word caption
 - Titles fit automatically: the font size is capped so the longest line is ≤ 990 px wide.
 - Hand-drawn coastline polygons go wrong: highlight water with a pin + icon until it can be traced on the footage.
 - Big polygons that reach behind the camera must be clipped at the near plane (done in `standin.tsx`), or the fill flips.
+
+## City shapes, Hinglish, heartbeat (C2.8, example `aroundtricity/01_city_human_body`)
+- **Plan with fovV 20** (Earth Studio's lens at 1080×1920): ground view height ≈ 0.3527 × altitude, width ≈ 0.1984 × altitude.
+  A 9.8 km figure fills ~1,150 px at 46 km.
+- **Real outlines from OpenStreetMap:** Nominatim (`polygon_geojson=1`, 3 s between requests; Overpass drops from the
+  sandbox), simplified to ~4 m, written into the video's `places.ts`, credited "© OpenStreetMap contributors" (ODbL).
+- **A city's own "up":** for a grid city, turn every shot to the grid's bearing (Chandigarh 56°) and place shapes in a
+  city frame `C(x, y)` (metres right / up of an origin) so metaphor drawings (the human outline) stay upright.
+- **Hinglish voice:** write `script_pairs.txt` (marker / Roman caption line / spoken line, token for token, `_` joins
+  spoken words); `python3 src/engine/tools/hinglish.py build` → `script.txt` + `audio/tts_text.txt`; TTS with
+  `/with-timestamps`; `hinglish.py words` → `words.json` with Roman words and spoken times; then `timeline.py`. Spoken
+  text in mixed script (Hindi words in Devanagari) is said more correctly than Roman Hinglish; check with speech-to-text.
+- **Overlay extras:** region `pulse` (beats per second: a lub-dub glow), icon `pulse` / `color`, icons heart, lungs,
+  brain, hand, court, tree, flower; `MAP.standin = {box, lines, areas}` draws streets and parks on the stand-in map;
+  `map_cues.ts` adds a heartbeat sound on every beat of a pulsing region.
+- **Gates:** an overlay's anchor must stay on screen while it shows. When the camera leaves, end the overlay first (or
+  give a big region a `labelAt` inside the frame).

@@ -1,0 +1,31 @@
+# The narration, one beat per block: line 1 = what the captions show (Roman Hinglish), line 2 = what the voice reads
+# (Hindi words in Devanagari, English words in Latin: measured more accurate than Roman Hinglish, C2.8). Token i of
+# line 1 shows while token i of line 2 is spoken; "_" joins several spoken words into one caption token (1951 ->
+# nineteen_fifty-one). scripts/hinglish_voice.py builds tts_text.txt, script.txt and words.json from this file.
+[hook]
+Yeh Chandigarh hai. Aur upar se dekho, toh yeh ek city nahi... ek insaan hai.
+ये Chandigarh है। और ऊपर से देखो, तो ये एक city नहीं... एक इंसान है।
+[who]
+1951 mein, French architect Le Corbusier ne is shehar ko ek human body ki tarah design kiya.
+nineteen_fifty-one में, French architect Le Corbusier ने इस शहर को एक human body की तरह design किया।
+[head]
+Sabse upar, iska sir: Capitol Complex. Yahan Punjab aur Haryana, dono ki Vidhan Sabha, Secretariat aur High Court hai. Yaani shehar ka dimaag.
+सबसे ऊपर, इसका सिर: Capitol Complex. यहाँ Punjab और Haryana, दोनों की विधान सभा, Secretariat और High Court है। यानी शहर का दिमाग।
+[unesco]
+2016 se yeh UNESCO World Heritage Site bhi hai.
+twenty_sixteen से ये UNESCO World Heritage Site भी है।
+[hand]
+Aur yahin khada hai Open Hand: 26 meter uncha, jo hawa ke saath ghoomta hai.
+और यहीं खड़ा है Open Hand: छब्बीस मीटर ऊँचा, जो हवा के साथ घूमता है।
+[heart]
+Beech mein dhadakta hai iska dil: Sector 17. Shehar ka main market, offices aur plaza, sab yahin.
+बीच में धड़कता है इसका दिल: Sector seventeen. शहर का main market, offices और plaza, सब यहीं।
+[lungs]
+Phir iske phephde: Leisure Valley aur Rose Garden jaise hare-bhare parks. Rose Garden akela 30 acre ka hai, 1500 se zyada gulab ki kismon ke saath.
+फिर इसके फेफड़े: Leisure Valley और Rose Garden जैसे हरे-भरे parks. Rose Garden अकेला तीस एकड़ का है, पंद्रह_सौ से ज़्यादा गुलाब की किस्मों के साथ।
+[veins]
+Aur iski nasein: sadkein. Le Corbusier ne sadkon ko saat levels mein baanta, V1 se V7 tak. Tez traffic bahar, aur andar dheemi galiyan aur paidal raaste.
+और इसकी नसें: सड़कें। Le Corbusier ने सड़कों को सात levels में बाँटा, V_one से V_seven तक। तेज़ traffic बाहर, और अंदर धीमी गलियाँ और पैदल रास्ते।
+[loop]
+Toh agli baar jab Sector 17 mein ghoomo, yaad rakhna: tum is shehar ke dil mein khade ho.
+तो अगली बार जब Sector seventeen में घूमो, याद रखना: तुम इस शहर के दिल में खड़े हो।

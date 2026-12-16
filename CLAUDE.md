@@ -47,7 +47,8 @@ names (Instagram is blocked in the cloud sandbox) until the owner confirms them.
   - **Never delete a version.** New renders and versions get new names (`_v1`, `_v2`…), and each video folder has a `VERSION` file.
   - **Numbers instead of opinions** when comparing versions; before/after always from the same moment.
   - **The owner is the final judge.**
-- **Language:** English (code, file names and voice-over scripts in English).
+- **Language:** English (code, file names and voice-over scripts in English). Exception (D56): a **Hinglish** voice-over when the
+  owner asks for it (Roman captions, mixed-script TTS via `src/engine/tools/hinglish.py`; example `aroundtricity/01_city_human_body`).
 - **Channel first:** for any new video, ask which channel it is for, unless the owner already said. Then read
   `channels/<id>/README.md` in the skill.
   - Use the channel's MAIN kit first. Take GLOBAL assets only when the story needs them.
@@ -117,7 +118,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
     (−14 LUFS). Example: `widecreators/01_jet_landed_itself/audio/`.
 - **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
   `widecreators/01_jet_landed_itself/world.tsx`).
-- **Git:** all work so far is on `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
+- **Git:** session 1 work is on `claude/determined-fermi-sv7xkc` (also the GitHub default branch); session 2 work is on
+  `claude/modest-maxwell-0rmhhy`.
 
 ## Open items (details in HANDOFF.md)
 1. The owner to confirm the 4 channel briefs (topic, language, audience).
@@ -126,7 +128,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    voice, SFX, music; `PSYCH.md` beat sheet), and on the Chandigarh kit (`env.chandigarh` v1.0, demo `aroundtricity/90_chandigarh_showcase`), the Himachal
    kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
    `widecreators/90_fighter_jet_showcase` v4).
-7. **Map short** `widecreators/02_whittier_one_building` **v3** is rendered on the owner's Google Earth Studio footage (1080×1920; v2 stand-in kept). It waits for the owner's verdict. The footage (2 GB) is gitignored in `shorts/public/ges/`, so it exists only in the container that downloaded it; `ges/track.json` (Earth Studio's camera) is committed.
+7. **Map short** `widecreators/02_whittier_one_building` **v3** is rendered on the owner's Google Earth Studio footage (1080×1920; v2 stand-in kept). The owner approved it (C2.7). The footage (2 GB) is gitignored in `shorts/public/ges/`, so it exists only in the container that downloaded it; `ges/track.json` (Earth Studio's camera) is committed.
+8. **Hinglish map short** `aroundtricity/01_city_human_body` v1 ("Chandigarh, a city drawn as a human body") is on the stand-in map;
+   the owner is to render its `ges/chandigarh_city_human_body_v1.esp` in Google Earth Studio (steps in `ges/README.md`) and judge the preview.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).
