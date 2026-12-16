@@ -124,3 +124,20 @@ empty" (14k).
    - upload the zip (to the chat, or to Google Drive for the Drive connector; or connect the computer through Remote Control).
 3. **Claude** lays the overlays on the frames, locked to the tracking data (polygons, pins, titles, captions, icons). It
    renders with `cloud_render.sh`, mixes at −14 LUFS and delivers `_v1`.
+
+## 7. USA topic shortlist (C2.4; ours, chosen not to repeat their 48 titles; facts to be checked before scripting)
+
+| # | Topic | Pattern (their best) |
+|---|---|---|
+| 1 | Washington, Washington D.C. & Washington State: what's the difference? | difference (10M) |
+| 2 | Las Vegas, the Strip & "Paradise": the Strip is mostly not in Las Vegas city | difference (10M) |
+| 3 | Kansas City, Missouri vs Kansas City, Kansas: two cities, one name, one state line | difference (10M) |
+| 4 | Los Angeles, LA County & Hollywood: what's the difference? | difference (10M) |
+| 5 | Indian Creek Island: the "billionaire bunker" with a few dozen homes and its own police | wealth (2.7M) |
+| 6 | The Overseas Highway: 113 miles of road over the ocean to Key West | record (2.8M) |
+| 7 | Chesapeake Bay Bridge-Tunnel: the highway that dives under the sea | record (2.8M) |
+| 8 | Why does Delaware have a perfect circle for a border? (Twelve-Mile Circle) | border (203k) |
+| 9 | The Kentucky Bend: the piece of Kentucky you can't drive to from Kentucky | why weird (326k) |
+| 10 | Big & Little Diomede: the US and Russia about 2.4 miles apart, a day apart in time | why weird (326k) |
+| 11 | Whittier, Alaska: the town where almost everyone lives in one building | weird place |
+| 12 | The Oklahoma Panhandle: why it was once "No Man's Land" | why weird (326k) |

@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.3 (map videos: what goes viral for `thetopquest`, a 10-topic shortlist, the Google Earth Studio workflow).
+> - **Last updated:** 2026-12-16, session 2, entry C2.4 (map videos: a 12-topic USA shortlist, `research/MAP_VIDEOS.md` §7).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -1384,6 +1384,13 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "research: viral map topics + Google Earth Studio workflow (C2.3)".
 - **Decisions:** none.
 - **Asked the owner / open:** which topic first and for which channel (A4.9).
+
+### C2.4 · 2026-12-16 · "find the topic for usa"
+- **Done:** a 12-topic USA shortlist mapped to their winning patterns, avoiding their 48 titles (`research/MAP_VIDEOS.md` §7).
+- **Result / numbers:** no code changed.
+- **Commits:** this entry's commit "research: USA map topics (C2.4)".
+- **Decisions:** none.
+- **Asked the owner / open:** which USA topic first (suggested channel: widecreators, the global one).
 
 ---
 
