@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-17, session 2, entry C2.10 (Chandigarh human-body short **v3**: new voice, music and sound, the clean overlay look, a content-aware footage clock).
+> - **Last updated:** 2026-12-17, session 2, entry C2.11 (Chandigarh human-body short **v4**: the voice now says "Chandigarh" in Hindi, चंडीगढ़; everything else as v3).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -64,7 +64,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
-| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v3** (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v2 (C2.9) and v1 kept; **waiting for the owner's verdict** |
+| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v4** (C2.11): v3 with only the first sentence re-voiced, so "Chandigarh" is said in Hindi (चंडीगढ़, "Chun-dee-garh"); the owner said everything else in v3 is fine; every later word, the footage and the overlays are as in v3; **waiting for the owner's check of the name**. v3 (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v3, v2 (C2.9) and v1 kept |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -165,7 +165,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     graphics, Hinglish voice).
     **C2.9: received** (Drive link, 3.1 GB) and used for v2. Asked: *"Does v2 hold you to the end?"*
     **C2.10:** the owner answered that the background sound, voice, captions, icons and borders should be improved → v3.
-    Now asked: *"Does v3 hold you to the end?"* (voice samples sent too: old Viraj, Rudra (chosen), Gaurav, Raqib).
+    Asked: *"Does v3 hold you to the end?"* (voice samples sent too: old Viraj, Rudra (chosen), Gaurav, Raqib).
+    **C2.11:** the owner: "rest everything is fine", only the voice should say Chandigarh in Hindi (चंडीगढ़) → v4.
+    Now asked: *"Does चंडीगढ़ sound right now?"* (a before/after clip of the first sentence sent too).
 
 ## A5. Next steps (suggested order)
 
@@ -203,7 +205,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     - fix `esp.ts` to nest `cameraRotationGroup` inside `cameraGroup` and write the lens (20°) the way Earth Studio re-saves
       it (both work as they are);
     - plan the next map video with **fovV 20** from the start (the 35° plan cost re-framing; see B17.10).
-12. **Chandigarh map video** `aroundtricity/01_city_human_body` **v3** (C2.10) is rendered; wait for the owner's verdict.
+12. **Chandigarh map video** `aroundtricity/01_city_human_body` **v4** (C2.11) is rendered; wait for the owner's check of the
+    name. If it still sounds wrong: try another of the 6 first-sentence takes (B18.13) or a spelling hint, splice the same
+    way, re-render. *(superseded by C2.11: v3 below)* **v3** (C2.10) is rendered; wait for the owner's verdict.
     If the owner prefers another narrator: re-voice with that voice (`audio/` samples), `tighten.py`, `timeline.py`, the
     same `CLOCK` anchors, re-render. *(superseded by C2.10: v2 below)* **v2** (C2.9) is rendered on the footage; wait for the owner's
     verdict. Possible follow-ups, only if asked: a real Open Hand close-up (a segment re-render with keys planned above the
@@ -228,7 +232,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 | `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
-| `aroundtricity/01_city_human_body` (v3, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
+| `aroundtricity/01_city_human_body` (v4, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
@@ -240,6 +244,8 @@ clock, frame blending), `spec.ts`, `check.ts` (checks the frames actually shown)
 videos re-run, unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
 Whittier v3 re-rendered stills (frames 90, 700, 1300) vs its v3 video: worst 24 px block differs 4.4–5.7/255 (compression
 noise), so the classic look is unchanged.
+C2.11 changed only files in the Chandigarh 01 folder (and the docstring of `engine/tools/hinglish.py`; no code), so only
+that video was re-checked: 0 / 1.
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -374,6 +380,7 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D58 | A city map video may turn the camera to the city's own grid (Chandigarh: **heading 56°** in every shot) so a shape reads upright; metaphor outlines (the human figure) are **original drawings** placed in that city frame | The body only reads if the head is up; a fixed heading also keeps the sector grid square on screen. |
 | D59 | Inland map videos set **`MapSpec.ground`** (the terrain height under the overlays, constant or per point; default 0 = sea level), fitted on sharp ground points (roundabouts) in tilted frames; plan camera keys **above the terrain**, not sea level | Earth Studio draws imagery on its terrain: at Chandigarh (~380 m) sea-level overlays sat ~240 px low in tilted shots, and keys planned at sea level put the Open Hand shot under the ground (67 black frames). |
 | D60 | Map videos may opt into the **clean look** (`MAP.look = 'clean'`: glow double-line borders with a spark, inner-glow fills, pill labels, badge icons, karaoke captions, scrims) and the **soft sound set**; the classic look stays the default. A new voice on footage planned for an older take uses a **footage clock** (`ges.clock`, word anchors; `contentClock` puts the stretch on slow frames, fast flies stay 1× with whole frames). Voices are chosen by measurement (warmth, pitch range, clarity, sibilance, speech-to-text) and taken at a natural speed (1.1–1.15) with pauses tightened by `tighten.py`, not at 1.2 | The owner asked for a more pleasant voice, sound, captions, icons and borders (C2.10). Whittier v3 (approved) must not change. Re-rendering Earth Studio for a new voice would cost the owner another export; the clock reuses the footage. Speed 1.2 flattened Rudra's pitch range (5.3 → 3.7 semitones). |
+| D61 | In a Hinglish voice text (`script_pairs.txt` line 2), **Indian names (places, people) are written in Devanagari** like the Hindi words (चंडीगढ़, not Chandigarh); English words stay in Latin; captions stay Roman. A one-word voice fix re-voices only that sentence (same voice and settings, a few takes, the one closest in pitch and length) and splices it in the silence after it, so the rest of an approved take does not change | The voice read the Roman "Chandigarh" the English way; the owner asked for the Hindi "Chun-dee-garh" and said everything else was fine (C2.11). A full new take would change every word and the footage clock. |
 
 ---
 
@@ -1261,6 +1268,32 @@ attribution is mandatory; online entertainment/education video needs no permissi
   fly-in jump), `_v3_draft2` (ghosted blends in a fast zoom at 53.2 s). Voice samples: `out/city_human_body_v3_voice_samples.mp3`
   (old Viraj, Rudra, Gaurav, Raqib v3; ~10 s each).
 
+### B18.13 v4: "Chandigarh" said in Hindi (C2.11)
+- **The issue:** the spoken line had the Roman word (`ये Chandigarh है।`), and the voice read it the English way. The
+  owner asked for चंडीगढ़ (IPA /tʃəɳɖiːɡəɽʱ/, "Chun-dee-garh"). The name is spoken once (0.19 s); the captions keep "Chandigarh".
+- **Fix:** `script_pairs.txt` line 2 now has `ये चंडीगढ़ है।` (D61); `tts_text.txt` rebuilt (`script.txt` unchanged).
+  6 takes of the first beat (Rudra, eleven_multilingual_v2, speed 1.15, stability 0.4, similarity 0.8, style 0.35, the
+  same as v3); every take and the v3 take pass speech-to-text as "चंडीगढ़" (Scribe writes the Hindi name either way, so it
+  cannot judge the accent: the owner's ear is the test). Chosen by the closest match to v3's first sentence:
+
+  | Take | Pitch on "ye" / the name (Hz) | Sentence ends (s) | Level (dB) |
+  |---|---|---|---|
+  | v3 (Roman) | 130 / 106 | 1.138 | −14.8 |
+  | **a5 (chosen)** | **130 / 108** | **1.115** | −14.5 |
+  | a2 | 118 / 117 | 1.022 | −13.8 |
+  | a1, a3, a4, a6 | 110–183 / 87–144 | 0.906–0.929 | −15.2 to −14.1 |
+
+- **Splice:** a5 (level −0.26 dB) up to 1.16 s, then the v3 take from 1.16 s (both at −67 to −70 dBFS there; 20 ms
+  cross-fade) → `audio/voice_rudra_v4.flac` (65.43 s, the same length); `words_rudra_v4.json`; `tighten.py` → `voice.wav`
+  (63.199 s, −16.1 LUFS, as v3). After 1.3 s the new voice equals v3's (gain −0.05 dB, difference 48 dB below the voice);
+  165 of 167 word times unchanged ("Chandigarh" 0.186–0.662 → 0.197–0.708 s, "hai." 0.685–1.138 → 0.778–1.115 s).
+  `timeline.ts`: only those two words change; `cues.json` (= `cues_v4.json`): 70 cues, one pop moved 0.14 → 0.15 s.
+  Kept: `voice_rudra_v4_s1.mp3` + `alignment_rudra_v4_s1.json` (the chosen take of the first beat); v3's `voice.wav` and
+  `words.json` are in git `0c0a80a`.
+- **Render:** `out/city_human_body_v4.mp4` (`Video` 1080×1920, 1,896 frames, 0 glitch, ~6 min in 4 processes),
+  `_v4_540.mp4`; mix −14.0 LUFS, true peak −1.5 dBFS; v3 vs v4 frames: frames 0–39 differ only in the first sentence's caption highlight (mean ≤ 1.1/255; frames 20–22: "hai." lights up 0.09 s later), from frame 40 the same (mean ≤ 0.5/255, worst pixel 6/255: encoding); motion report the same as v3 (1 CUT at 30.37 s + 15 POPs, same times); the mix after 1.3 s −0.01 dB vs v3. Before/after clip: `out/chandigarh_name_v3_vs_v4.mp3`
+  (v3, v4, v3, v4; 8.6 s).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1349,6 +1382,7 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Chandigarh 01 v3 | Blended frames in a fast zoom alternated sharp / ghosted (POP 5 % at 53.2 s) | `contentClock` + `ges.motion`: fast frames 1×, never blended |
 | Chandigarh 01 v3 | A vein route's anchor went off screen at 52.44 s with the new clock | The veins end 0.2 s earlier |
 | Any map video | Each still bundle copied the 3–5 GB `public/` (3.5 min) | `--public-dir` on a folder with a symlink `ges/<dir>` → 46 MB, ~20 s |
+| Chandigarh 01 v3 | The voice said "Chandigarh" the English way (the spoken line had the Roman spelling) | Devanagari चंडीगढ़ in the spoken line; the first sentence re-voiced and spliced in the pause (C2.11, D61) |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -1413,6 +1447,8 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-17 | Chandigarh v3 voice (Rudra 1.15 vs Viraj 1.2, full takes) | pitch sd 4.29 vs 4.43 st on the full take; brightness 2,524 vs 3,108 Hz; HNR 10.1 vs 8.5 dB; 167 words in 62.6 s (2.67 words/s) vs 57.0 s (2.93) |
 | 12-17 | Chandigarh v2 → v3 mix | voice-to-background in speech median 15.4 → 20.5 dB, 10th percentile −2.9 → 4.4 dB; −14.3 → −14.0 LUFS; sfx 71 → 70 cues (slams 17 → soft hits 12) |
 | 12-17 | Chandigarh v3 render | 1,896 frames `Video`, 0 glitch, 6.5 min (4 processes); ElevenLabs characters 18,086 → 20,438 (session start 18,086) |
+| 12-17 | Chandigarh v4 first sentence (6 takes vs v3) | chosen a5: pitch 130 / 108 Hz vs 130 / 106, ends 1.115 vs 1.138 s; after the splice the rest of the voice differs 48 dB below the voice, gain −0.05 dB; 165 / 167 word times unchanged |
+| 12-17 | Chandigarh v4 render | 1,896 frames `Video`, 0 glitch, ~6 min (4 processes); mix −14.0 LUFS, true peak −1.5 dBFS; ElevenLabs characters 20,438 → 20,603 |
 | 12-16 | Chandigarh v1 → v2, same moments (detail, 540×960) | 5.0 s 6.4 → 29.6 · 13.5 s 3.6 → 24.1 · 17.5 s 2.7 → 34.5 · 25.5 s 2.9 → 30.8 · 30.0 s 3.5 → 20.7 · 37.0 s 6.3 → 41.7 · 41.0 s 5.1 → 24.0 · 46.0 s 5.0 → 26.9 · 51.0 s 4.1 → 39.2 · 56.5 s 3.8 → 17.5 |
 ---
 
@@ -1772,6 +1808,20 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "aroundtricity 01: v3 (Rudra voice, new music and soft sound, clean look, footage clock)".
 - **Decisions:** D60.
 - **Asked the owner / open:** *"Does v3 hold you to the end?"*; voice samples offered if another narrator is preferred.
+
+### C2.11 · 2026-12-17 · "rest everything is fine, Just a small change in the voice to pronounce correctly the chandgarh. it pronouced as a चंडीगढ़" (with the sound-by-sound breakdown "Chun-dee-garh")
+- **Done:**
+  - found the cause: the spoken line had the Roman "Chandigarh" (read the English way); `script_pairs.txt` now has
+    चंडीगढ़ (D61), `tts_text.txt` rebuilt, a comment added; `hinglish.py` docstring notes the rule;
+  - 6 takes of the first beat with the v3 voice settings; chose the closest in pitch and length; spliced it into the v3 take
+    in the pause before "Aur" (`voice_rudra_v4.flac`); `tighten.py` → `voice.wav`, `words.json`; `timeline.py`; `map_cues.ts`;
+  - VERSION v4; rendered `Video`, mixed; a before/after clip of the first sentence.
+  - `scripts/sync_skill.sh` now also skips `*.flac` and `__pycache__` (like the other audio files).
+- **Result / numbers:** map gates 0 / 1; only 2 word times and 1 sound cue moved (≤ 0.1 s); the rest of the voice is
+  v3's (difference 48 dB below the voice); 1,896 frames, 0 glitch; mix −14.0 LUFS, true peak −1.5 dBFS (B18.13, B11).
+- **Commits:** this entry's commit "aroundtricity 01: v4 (Chandigarh said in Hindi)".
+- **Decisions:** D61.
+- **Asked the owner / open:** *"Does चंडीगढ़ sound right now?"*; still open: briefs, ElevenLabs key rotation, earlier verdicts.
 
 ---
 

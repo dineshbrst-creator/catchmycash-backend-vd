@@ -2,9 +2,10 @@
 # (Hindi words in Devanagari, English words in Latin: measured more accurate than Roman Hinglish, C2.8). Token i of
 # line 1 shows while token i of line 2 is spoken; "_" joins several spoken words into one caption token (1951 ->
 # nineteen_fifty-one). scripts/hinglish_voice.py builds tts_text.txt, script.txt and words.json from this file.
+# Indian names are in Devanagari in line 2 too (चंडीगढ़): the Roman "Chandigarh" was read the English way (C2.11, D61).
 [hook]
 Yeh Chandigarh hai. Aur upar se dekho, toh yeh ek city nahi... ek insaan hai.
-ये Chandigarh है। और ऊपर से देखो, तो ये एक city नहीं... एक इंसान है।
+ये चंडीगढ़ है। और ऊपर से देखो, तो ये एक city नहीं... एक इंसान है।
 [who]
 1951 mein, French architect Le Corbusier ne is shehar ko ek human body ki tarah design kiya.
 nineteen_fifty-one में, French architect Le Corbusier ने इस शहर को एक human body की तरह design किया।

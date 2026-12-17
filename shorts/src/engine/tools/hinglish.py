@@ -8,7 +8,9 @@ usage:
   python3 hinglish.py words <script_pairs.txt> <alignment.json> <words.json>
       -> Roman caption words with the times of the spoken words (ElevenLabs /with-timestamps character alignment)
 script_pairs.txt: blocks of 3 lines: [beat] / Roman caption line / spoken line; '#' lines are comments; '_' joins several
-spoken words into one caption token (1951 <-> nineteen_fifty-one)."""
+spoken words into one caption token (1951 <-> nineteen_fifty-one).
+Indian names (places, people) go in Devanagari in the spoken line too: the Roman "Chandigarh" was read the English way
+(C2.11, D61); the caption line keeps the Roman spelling."""
 import json, sys, os
 
 def pairs(fn):

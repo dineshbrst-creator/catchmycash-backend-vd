@@ -49,6 +49,7 @@ names (Instagram is blocked in the cloud sandbox) until the owner confirms them.
   - **The owner is the final judge.**
 - **Language:** English (code, file names and voice-over scripts in English). Exception (D56): a **Hinglish** voice-over when the
   owner asks for it (Roman captions, mixed-script TTS via `src/engine/tools/hinglish.py`; example `aroundtricity/01_city_human_body`).
+  In the spoken line, Hindi words **and Indian names** are in Devanagari (चंडीगढ़, not Chandigarh: D61).
 - **Channel first:** for any new video, ask which channel it is for, unless the owner already said. Then read
   `channels/<id>/README.md` in the skill.
   - Use the channel's MAIN kit first. Take GLOBAL assets only when the story needs them.
@@ -131,8 +132,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    kit (`env.himachal` v1.0, demo `04_himachal_showcase`) and the fighter jet (`obj.fighter-jet` v1.1, demo
    `widecreators/90_fighter_jet_showcase` v4).
 7. **Map short** `widecreators/02_whittier_one_building` **v3** is rendered on the owner's Google Earth Studio footage (1080×1920; v2 stand-in kept). The owner approved it (C2.7). The footage (2 GB) is gitignored in `shorts/public/ges/`, so it exists only in the container that downloaded it; `ges/track.json` (Earth Studio's camera) is committed.
-8. **Hinglish map short** `aroundtricity/01_city_human_body` **v3** ("Chandigarh, a city drawn as a human body") is rendered on the owner's
-   Earth Studio footage (1080×1920; new voice Rudra, new music, soft sound, the clean look; v2 and v1 kept) and waits for the owner's verdict. The footage (3.1 GB) is gitignored in
+8. **Hinglish map short** `aroundtricity/01_city_human_body` **v4** ("Chandigarh, a city drawn as a human body") is rendered on the owner's
+   Earth Studio footage (1080×1920). The owner approved v3 apart from the name; in v4 the voice says चंडीगढ़ in Hindi (only the first sentence
+   re-voiced; v3, v2 and v1 kept). It waits for the owner's check of the name. The footage (3.1 GB) is gitignored in
    `shorts/public/ges/chandigarh_v1/`. Inland cities need `ground` in `map.ts` (D59: Chandigarh ~380 m).
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

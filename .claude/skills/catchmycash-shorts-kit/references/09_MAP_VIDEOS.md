@@ -51,6 +51,9 @@ The format: one continuous satellite camera, glowing regions, pins, word caption
   spoken words); `python3 src/engine/tools/hinglish.py build` → `script.txt` + `audio/tts_text.txt`; TTS with
   `/with-timestamps`; `hinglish.py words` → `words.json` with Roman words and spoken times; then `timeline.py`. Spoken
   text in mixed script (Hindi words in Devanagari) is said more correctly than Roman Hinglish; check with speech-to-text.
+  Write **Indian names in Devanagari too** (चंडीगढ़): the Roman "Chandigarh" was read the English way (C2.11, D61).
+  To fix one word in an approved take, re-voice only its sentence (same settings, a few takes, the closest in pitch and
+  length), splice it in the following pause, then `tighten.py` and `timeline.py` again: the other words keep their times.
 - **Overlay extras:** region `pulse` (beats per second: a lub-dub glow), icon `pulse` / `color`, icons heart, lungs,
   brain, hand, court, tree, flower; `MAP.standin = {box, lines, areas}` draws streets and parks on the stand-in map;
   `map_cues.ts` adds a heartbeat sound on every beat of a pulsing region.
