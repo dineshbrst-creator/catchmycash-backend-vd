@@ -15,6 +15,7 @@ Despite the repo name (`catchmycash-backend-vd`), this repository has **no backe
 - It must install into any Claude Code account, and assets may be sold later.
 
 **Read `HANDOFF.md` first.** It has the full context, the decisions and why, what's open, and the next steps.
+For **map videos**, read **`map-based-handover.md`** (repo root): the complete map-video context, pipeline and history.
 
 ## Keeping the history (every progress conversation)
 `HANDOFF.md` is the project's **living history**. Before ending any conversation that made progress (and before the context
@@ -33,6 +34,7 @@ runs out on a long one), update it as part of the same commit:
 |---|---|
 | `.claude/skills/catchmycash-shorts-kit/` | **Skill v2 (channel based): use this one.** `SKILL.md`, `channels/` (per-channel pages + main-cast previews), `global/` (catalogue, asset standard, characters, environments, previews), `references/`, `code/` |
 | `.claude/skills/catchmycash-shorts-kit-v1/` | Skill v1, a **frozen** copy (commit `10ca476`). Use it only when the owner asks for v1. **Never edit it.** |
+| `map-based-handover.md` | **Map videos**: complete context, pipeline, both videos, decisions D49–D61, history C2.1–C2.12, next-video checklist |
 | `shorts/` | The **working code project**: edit here (`CODE_README.md` explains it) |
 | `shorts/src/engine/` | Engine + **GLOBAL library**: `chars/` + `chars_full/` (16 characters), `kits/` (market, downtown, saloon, rail, chandigarh, himachal), `objects/` (vehicles/air/fighter-jet), `library/` (registry, wardrobe, channels, lineup), `camera/`, `check/`, `look/`, `tools/`, `map/` (**map-video engine**: satellite camera, overlays, Google Earth Studio project; a video with a `KIND` file `map` uses it) |
 | `shorts/src/channels/<id>/` | One folder per real channel: `profile.ts` (MAIN kit + wardrobe), `BRIEF.md`, `assets/` (channel-only), `videos/` |

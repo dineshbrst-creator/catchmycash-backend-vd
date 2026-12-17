@@ -1,0 +1,738 @@
+# Map-based videos: handover (complete context and history)
+
+> - **Written:** 2026-12-17, at the close of session 2 (entry C2.12 in `HANDOFF.md`), branch `claude/modest-maxwell-0rmhhy`,
+>   last work commit `0290735`.
+> - **What this file is:** the whole story of the **map-based geography shorts** in one place: what they are, how they are
+>   made, every decision and why, every version with its numbers, what is open, and how to start the next one. It is
+>   self-contained: a new Claude Code session (or a person) can continue the map videos from this file alone.
+> - **How it relates to `HANDOFF.md`:** `HANDOFF.md` stays the living history of the **whole** project (3D shorts, kits,
+>   channels, and maps). Its map parts are B16–B18, D49–D61 and C2.1–C2.11; this file gathers and explains them. If the two
+>   ever disagree, the newer entry wins; record the correction in both.
+> - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
+>   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
+
+---
+
+## Contents
+1. What the map videos are
+2. Status at a glance
+3. Open items and next steps
+4. What is not in git (and how to get it back)
+5. How a map video is made (the pipeline)
+6. The owner's part: Google Earth Studio
+7. The map engine (files and features)
+8. Tools and commands
+9. Services, accounts and costs
+10. Video 1: Whittier, Alaska (`widecreators/02_whittier_one_building`)
+11. Video 2: Chandigarh as a human body (`aroundtricity/01_city_human_body`)
+12. Decisions D49–D61
+13. Errors met and their fixes
+14. Numbers log
+15. Research and topic shortlists
+16. History: session log C2.1–C2.12
+17. Rules that apply to map videos
+18. Checklist for the next map video
+
+---
+
+## 1. What the map videos are
+
+- **The format:** satellite-imagery geography shorts (YouTube Shorts, Instagram Reels, TikTok), inspired by the
+  Instagram / YouTube channel `thetopquest`: one continuous satellite camera that dives from a wide view onto a place,
+  glowing region outlines traced on real borders, pins and labels, word-by-word captions, big title slams, counters,
+  icons, a voice-over and a music bed.
+- **Our rule (D49):** the same *format* with **our own stories, scripts, voices and original graphics**. We never copy
+  their videos one for one (copyright, reused-content rules, and the project's original-designs rule). No frames of
+  theirs are stored in this public repo.
+- **The route chosen by the owner (C2.3):**
+  - **Google Earth Studio** (GES) for the imagery and camera: free, and online entertainment use is allowed with its
+    on-screen attribution;
+  - **ElevenLabs** for the voice, music and sound effects;
+  - our **Remotion map engine** for overlays, captions and the final render.
+- **The split of work:**
+  - Claude: facts, script, voice, camera plan, the `.esp` project, overlays, render, mix.
+  - The owner: about 10 minutes in Earth Studio (import, render, upload the zip).
+- **Videos made so far:** two. Whittier (English, widecreators) is approved. Chandigarh (Hinglish, aroundtricity) is at v4,
+  waiting for the owner's check of one word.
+
+## 2. Status at a glance
+
+| Video | Channel | Language | Current version | State |
+|---|---|---|---|---|
+| **"The town that lives in one building"** `widecreators/02_whittier_one_building` | widecreators (global) | English (voice "Brian") | **v3** on the owner's Earth Studio footage, 1080×1920, 1,804 frames (60.1 s), classic look | **Approved by the owner** (C2.7: "Yes" to "Does v3 hold you to the end?") |
+| **"Chandigarh, a city drawn as a human body"** `aroundtricity/01_city_human_body` | aroundtricity (Chandigarh / Tricity) | Hinglish (voice "Rudra") | **v4**, 1080×1920, 1,896 frames (63.2 s), clean look | The owner said v3 is fine apart from how the voice said "Chandigarh". v4 says चंडीगढ़ ("Chun-dee-garh"). **Waiting for the owner's answer to "Does चंडीगढ़ sound right now?"** |
+
+All versions are kept:
+- Whittier v1, v2 (stand-in map) and v3;
+- Chandigarh v1 (stand-in), v2, v3 and v4.
+
+Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`).
+
+**Checks at close:**
+- Map gates: Whittier hard 0 / warnings 1; Chandigarh hard 0 / warnings 1. In both, the warning is one `EST` coordinate.
+- The 13 other videos of the repo are unchanged (75, 18, 22, 2, 8, 0 × 8).
+- Catalogue: PASS (30 assets, 4 channels, 0 errors, 11 warnings).
+
+## 3. Open items and next steps
+
+**Waiting on the owner:**
+1. **Chandigarh v4:** does चंडीगढ़ sound right now? A before/after clip (`out/chandigarh_name_v3_vs_v4.mp3`: v3, v4, v3,
+   v4) was sent with the video.
+   - If yes: v4 is final.
+   - If not: ask what still sounds wrong, then try another of the 6 first-sentence takes (§11.6; the takes were scratch
+     files, so make new ones the same way) or a few new takes. Splice it the same way and re-render (about 10 minutes of
+     machine time).
+2. **Next map topic and channel.** The shortlists are in §15. The recommended next one for aroundtricity is
+   **"Chandigarh, Mohali, Panchkula & Tricity: what's the difference?"** (their best pattern, 10M views, and the channel's own
+   name). One Earth Studio project covers all three cities.
+3. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15 and is stored only as the environment's network secret.
+   Rotate it in ElevenLabs, then update the secret in the environment settings.
+
+**Possible follow-ups (only if the owner asks):**
+- **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
+  - correct `BUCKNER_V2` → `BUCKNER` in the keys;
+  - write a segment-only `.esp`, and have the owner render those ~250 frames;
+  - splice them in. The engine has no support for spliced footage segments yet.
+- **Chandigarh: a real Open Hand close-up.** v2–v4 hold frame 718 and push in, because the planned dive went under the
+  terrain.
+  - The fix is a segment re-render with keys planned above the ground (~380 m).
+  - Earth Studio's imagery here is flat, so very low shots stay soft.
+- **Chandigarh: trace the Sector 22 walking path** (still `EST`) on the footage.
+- **Later engine work:**
+  - footage segment splicing;
+  - promote the clean look to the default for new map videos (keep `classic` for Whittier);
+  - a flat-map style switch (as in their videos).
+
+## 4. What is not in git (and how to get it back)
+
+The cloud container is temporary. When it is reclaimed, these are lost; everything else is committed.
+
+| What | Where it was | Why not in git | How to restore |
+|---|---|---|---|
+| Earth Studio frames, Whittier | `shorts/public/ges/whittier_v2/` (1,805 JPEGs, ~2.1 GB zip) | Size, and the imagery licence (public repo) | The owner's Drive zip (link given in chat, not stored here because the repo is public). Unzip the frames into that folder. `ges/track.json` is committed. |
+| Earth Studio frames, Chandigarh | `shorts/public/ges/chandigarh_v1/` (1,733 JPEGs, ~3.1 GB zip) | Same | The owner's Drive zip; unzip into that folder. `ges/track.json` and `ges/motion.json` are committed. |
+| Renders | `shorts/out/` (gitignored), e.g. `city_human_body_v4.mp4`, `whittier_one_building_v3.mp4`, review sheets, drafts | Size; renders are rebuilt from code | The owner already has the delivered finals. To rebuild: restore the frames, then `bash scripts/cloud_render.sh <id> out/<name>_vN_silent.mp4 Video lite 4`, `map_cues.ts`, `mix.py` (§8). The same code and frames give the same video. |
+| Scratch files | `/tmp/claude-0/.../scratchpad/` (voice candidates, stills, measurements) | Temporary | The chosen takes are committed in each video's `audio/` folder. |
+
+The download needs `drive.google.com` and `drive.usercontent.google.com` in the environment's allowed hosts. They are
+already allowed (§9).
+
+## 5. How a map video is made (the pipeline)
+
+The steps below are the ones used for both videos. The skill reference
+`.claude/skills/catchmycash-shorts-kit/references/09_MAP_VIDEOS.md` has the same steps, kept short.
+
+1. **Channel and topic.** Ask which channel (channel-first rule), then pick a topic from §15 or a new one. Make the folder
+   with `npm run new-video -- <channel> <NN_name>`, add a `KIND` file containing `map`, and remove the 3D story files the map
+   engine does not use.
+2. **Facts:** write `facts.md`, one row per claim with its sources.
+   - Coordinates for each place; mark guesses `EST`.
+   - Drop weakly sourced claims and say a range when sources differ (e.g. "1,500 se zyada" when sources say 1,600).
+3. **Script.**
+   - **English:** `script.txt` with `[beat]` markers.
+   - **Hinglish (D56, D61):** `script_pairs.txt`, one block per beat with three lines: `[beat]`, the Roman caption line, and
+     the spoken line. In the spoken line, Hindi words **and Indian names** are in Devanagari and English words are in Latin.
+     The two lines match token for token, and `_` joins several spoken words into one caption token (`1951` ↔
+     `nineteen_fifty-one`).
+     Then run `python3 src/engine/tools/hinglish.py build script_pairs.txt <video dir>`, which writes `script.txt` and
+     `audio/tts_text.txt`.
+   - A `PSYCH.md` beat sheet records why each beat holds attention (D40).
+4. **Voice** (ElevenLabs, §9):
+   - Use `/v1/text-to-speech/<voice>/with-timestamps` to get the character alignment.
+   - Choose the voice by **measurement**, not taste (D60): sample takes of the first beats, then compare pitch range,
+     clarity (HNR), brightness and sibilance, and run a speech-to-text check.
+   - Take it at a natural speed (1.1–1.15). Then `src/engine/tools/tighten.py` caps the pauses and runs a light voice chain
+     to −16 LUFS.
+   - Hinglish: `hinglish.py words` turns the alignment into `words.json` with Roman words and spoken times.
+5. **Timeline:** `python3 src/engine/tools/timeline.py script.txt audio/words.json audio/voice.wav timeline.ts` writes
+   `WORDS`, `CAPS`, `SHOT_REAL` and `END_REAL`.
+6. **Places:** real outlines from **OpenStreetMap** (Nominatim polygons, 3 s between requests, simplified to ~4 m) go into
+   the video's `places.ts` (D57). Credit "© OpenStreetMap contributors". Water and coastlines get a pin + icon until they
+   can be traced on the footage.
+7. **Story file `map.ts`:**
+   - **Camera keys:** `aim(t, [lon, lat], range_m, heading, tilt)`. Plan with **fovV 20** (Earth Studio's lens at 1080×1920):
+     the ground view is ≈ 0.3527 × altitude high and ≈ 0.1984 × altitude wide.
+   - **City heading:** a grid city may turn every shot to its own heading (Chandigarh 56°, D58).
+   - **Overlay times** come from spoken words: `w('word')` (D53). A new voice take then re-times every graphic and sound.
+   - **Overlay kinds:** `region`, `route` (+ `movers`), `pin`, `label`, `icon`, `chips`, `title`, `year`, `counter`,
+     `people`, `tag`, `sign`, `night` (§7).
+   - **Inland places:** set `ground` (D59).
+   - **Look:** choose `look: 'clean'` (D60) and a music `bed`.
+8. **Gates:** `VIDEO=<id> npm run gates` runs `src/engine/map/check.ts`. It must show `hard=0` before any render.
+   - Hard failures: key order, an overlay's anchor off screen while it shows (including sign and chip widths), and missing
+     Earth Studio frames.
+   - When the camera leaves an overlay, end the overlay first, or give a big region a `labelAt` inside the frame.
+9. **Stand-in preview** (D52): before the footage exists, `cloud_render.sh` renders everything on a STAND-IN map (Natural
+   Earth 1:10m, plus OSM streets and areas for a city). The owner judges timing, voice and graphics on it.
+10. **Earth Studio project:** `VIDEO=<id> npx tsx scripts/map_esp.ts` writes `ges/<title>.esp`, with keys every 2 frames that follow our
+    easing exactly (D51). Send it with `ges/README.md` (the owner's steps, §6).
+11. **With the footage:**
+    1. Put the frames in `public/ges/<dir>/` and set `MAP.ges`.
+    2. `VIDEO=<id> npx tsx scripts/map_track.ts <export>.jsx` writes `ges/track.json`, Earth Studio's own camera per frame (D54).
+    3. Re-trace every `EST` on the frames:
+       - `python3 src/engine/tools/map_trace_sheet.py <id> out.jpg <frame> --grid --all` draws the overlays on a frame;
+       - `VIDEO=<id> npx tsx scripts/map_trace.ts <frame> x,y` turns a pixel into [lon, lat].
+    4. Fit the ground height inland (D59).
+    5. Fix any missed place with a `retime` segment (D55).
+12. **A new voice on old footage** (D60), without a new export:
+    - `ges.clock` holds anchor pairs [new word time, old word time];
+    - `contentClock(anchors, motion)` puts the stretch on slow frames; fast flies play at 1× with whole frames;
+    - `ges.motion` comes from `src/engine/tools/ges_motion.py`.
+13. **Render:** `bash scripts/cloud_render.sh <id> out/<name>_vN_silent.mp4 Video lite 4` (4 processes, concurrency 1 each).
+    It must report **0 glitch frames**.
+14. **Sound:**
+    - `VIDEO=<id> npx tsx scripts/map_cues.ts` places the SFX from the overlay and camera timings and writes
+      `audio/cues.json`. Keep a copy as `cues_vN.json`.
+    - Then `python3 src/engine/tools/mix.py audio/cues.json out/<name>_vN_mix.wav --mux <silent.mp4> out/<name>_vN.mp4`
+      mixes the voice, the ducked bed and the SFX, at −14 LUFS and −1.5 dBTP.
+15. **Review with numbers:**
+    - `sheet.py` gives contact sheets and a motion report (CUT / POP / FREEZE);
+    - `moments.py` gives same-moment detail, contrast and brightness between versions;
+    - for a small fix, a frame-by-frame difference against the previous version.
+    - Fix the weak moments *before* the owner sees the video, as a new version (D46).
+16. **Deliver:** send the 1080×1920 mp4 (and a 540×960 review copy if useful), ask **one** question, and update `HANDOFF.md`
+    and this file. Run `npm run catalog` and `bash scripts/sync_skill.sh`, then commit and push.
+
+**Credit line for every post's description:** "Imagery: Google Earth (Earth Studio); map data © OpenStreetMap
+contributors". Earth Studio also burns its attribution into every frame; keep it visible.
+
+## 6. The owner's part: Google Earth Studio
+
+About 10 minutes on a computer, the same for every video. The exact steps for each video are in its `ges/README.md`.
+
+1. Open Chrome, go to **earth.google.com/studio**, and sign in with any Google account.
+2. Download the video's `.esp` from GitHub (open the file, then **Download raw file**), or use the copy sent in chat.
+3. **Import** it (on the start screen, or File → Import). Press play once and check that the path matches the description
+   in the README.
+4. **Render** with:
+   - Dimensions: Custom, **1080 × 1920**;
+   - Frame rate: **30**;
+   - **Attribution on, bottom left**;
+   - Advanced → **3D tracking data** ticked.
+5. **Start.** Earth Studio downloads a **zip**: the JPEG frames plus an After Effects `.jsx`, which holds the camera.
+6. Upload the zip to Google Drive, set it to "Anyone with the link", and paste the link in the chat.
+
+Why the tracking data matters: our overlays then use Earth Studio's exact camera for every frame (D54). Earth Studio's
+globe is a sphere of radius 6,371,010 m, and its lens is 20.0° vertical at 1080×1920.
+
+## 7. The map engine (files and features)
+
+All map code lives in `shorts/src/engine/map/`. A video is a map video when its folder has a `KIND` file containing `map`.
+In that case `remotion.config.ts` registers the map Root, and `scripts/gates.ts` runs `map/check.ts` (D50). Composition ids
+stay `Video` (1080×1920) and `Preview` (540×960).
+
+| File | Lines | What it does |
+|---|---|---|
+| `geo.ts` | 254 | WGS84 and Earth Studio sphere camera; look-space key interpolation; projection with a near plane; `trackPose` (Earth Studio camera per frame); `unproject`; `viewAt` / `viewProjector`; `retime`; `Ground` / `groundAt`; footage clock `clockAt` (monotone cubic) and `contentClock` |
+| `spec.ts` | 54 | The `MapSpec` type (below) |
+| `MapVideo.tsx` | 234 | The composition: footage frame (with push-in, dissolve and blend), overlays, captions; classic look |
+| `clean.tsx` | 190 | The clean look (D60): glow double-line borders with a tracing spark, inner-glow fills, pill labels with a coloured dot, gradient badge icons with a ripple, outlined titles, karaoke captions (spoken word gold, +5 %), scrims |
+| `ui.ts` | 20 | Shared helpers: `W, H, FPS`, `clamp`, `smooth`, `life`, `pop`, `beat`, path helpers |
+| `icons.tsx` | 37 | 25 original icons: person, police, mail, cart, washer, cityhall, school, film, bowling, jail, car, train, clock, snow, anchor, tower, lock, heart, lungs, brain, hand, court, tree, flower, moon |
+| `standin.tsx` | 92 | The stand-in map (Natural Earth land + optional OSM streets and areas), clipped at the near plane |
+| `check.ts` | 41 | Map gates: key order, overlays on screen, Earth Studio frames that are actually shown exist |
+| `esp.ts` | 54 | Writes the Google Earth Studio project (keys every 2 frames) |
+| `Root.tsx` | 11 | Registers `Video` and `Preview` for map videos |
+
+**`MapSpec` (what a video's `map.ts` exports):**
+- `fovV` (20 for Earth Studio), `keys` (the camera), `items` (overlays), `title` (Earth Studio project name).
+- `ges`:
+  - `{dir, prefix, digits, ext}`: the Earth Studio frames;
+  - `track`: Earth Studio's camera;
+  - `retime`: footage segments, each `{from, to, frames, settle, zoom ≤ 1.3, focus, dst, fade}`, in footage time;
+  - `clock`: [video t, footage t] pairs;
+  - `motion`: per-frame change.
+- `ground`: terrain height in metres, a constant or `(lon, lat) => h`; default 0 (sea level).
+- `look`: `'classic'` (default) | `'clean'`.
+- `bed`: `{file, gain}`, the music bed for `map_cues.ts`.
+- `standin`: `{box, lines, areas}`.
+
+**Overlay items** (each has `from` / `to` in seconds):
+- `region` (ring, colour, label, `labelAt`, `dim`, `opacity`, `pulse` = heartbeats per second);
+- `route` (path, colour, width, dash, label, `movers` with icons);
+- `pin`, `label`;
+- `title` (stacked coloured lines, `strikeAt` for a strike-through), `year`;
+- `counter` (a → b, prefix, suffix), `chips` (icons with labels), `people` (n with hi highlighted), `tag`, `sign`;
+- `night`;
+- `icon` (name, size, `pulse`, `color`).
+- Colours: red, white, gold, blue, green, purple, orange.
+
+**Scripts in `shorts/scripts/`:**
+- `map_esp.ts` writes the `.esp`;
+- `map_track.ts` turns Earth Studio's `.jsx` into `track.json`;
+- `map_trace.ts` converts a pixel to [lon, lat] and back, on the ground;
+- `map_cues.ts` places the SFX cues:
+  - classic set: whoosh, pop, slam, tick, wind, car, train, gate, heartbeat;
+  - soft set with the clean look: soft hit, soft pop, soft whoosh, shimmer;
+  - the same file is never stacked within 0.12 s.
+
+## 8. Tools and commands
+
+Run these in `shorts/`, with `VIDEO=<channel>/<NN_name>` where a command needs it.
+
+```bash
+VIDEO=aroundtricity/01_city_human_body npm run gates                       # hard=0 before any render
+VIDEO=<id> npx tsx scripts/map_esp.ts                                      # write ges/<title>.esp
+VIDEO=<id> npx tsx scripts/map_track.ts <export>.jsx                       # Earth Studio camera → ges/track.json
+VIDEO=<id> npx tsx scripts/map_trace.ts <frame> x,y                        # pixel → [lon, lat] (on the ground); @lon,lat → pixel
+python3 src/engine/tools/map_trace_sheet.py <id> out.jpg <frame> --grid --all   # overlays drawn on a footage frame
+python3 src/engine/tools/ges_motion.py public/ges/<dir> <prefix> <digits> <ext> <video>/ges/motion.json   # per-frame change
+python3 src/engine/tools/hinglish.py build script_pairs.txt <video dir>     # → script.txt + audio/tts_text.txt
+python3 src/engine/tools/hinglish.py words script_pairs.txt <alignment.json> <words.json>
+python3 src/engine/tools/tighten.py <voice.mp3|flac> <raw words.json> script.txt audio/voice.wav audio/words.json 0.75
+python3 src/engine/tools/timeline.py script.txt audio/words.json audio/voice.wav timeline.ts
+bash scripts/cloud_render.sh aroundtricity/01_city_human_body out/city_human_body_v4_silent.mp4 Video lite 4
+VIDEO=<id> npx tsx scripts/map_cues.ts                                     # → audio/cues.json
+python3 src/engine/tools/mix.py <video>/audio/cues.json out/<name>_mix.wav --mux out/<name>_silent.mp4 out/<name>.mp4
+python3 src/engine/tools/sheet.py out/<name>.mp4 out/<name>_review 0.5      # contact sheets + motion report
+python3 src/engine/tools/moments.py out/<name>.mp4 7.0 26.1                # same-moment numbers
+npm run catalog && bash scripts/sync_skill.sh                              # before a commit
+```
+
+**Notes:**
+- **Fast stills** for checking a frame without a full render: bundle with `--public-dir` pointing at a folder that holds
+  only a symlink `ges/<dir>` to the real frames. That makes a 46 MB bundle in ~20 s instead of copying 3–5 GB.
+- **`cloud_render.sh`** renders in 4 processes with concurrency 1 each, then joins and checks for glitch frames. Never use
+  `--concurrency>1` in one process: without a GPU it garbles about 1 frame in 5.
+- **Render times (Video 1080×1920, 4 processes):** Whittier 1,804 frames ~3 min; Chandigarh 1,896 frames ~6–6.5 min (the
+  clean look and frame blending cost more).
+
+## 9. Services, accounts and costs
+
+**Google Earth Studio:**
+- $0.
+- Online entertainment or education video needs no permission, but the on-screen attribution is mandatory.
+- Promotional use needs Google's approval.
+- It runs in the owner's browser, not in the cloud sandbox.
+
+**ElevenLabs** (Starter plan, 40,000 characters a month):
+
+| Use | Endpoint | Notes |
+|---|---|---|
+| Voice | `/v1/text-to-speech/<voice_id>/with-timestamps` | `eleven_multilingual_v2`; output `mp3_44100_128` only (192 is refused on this plan); at most **3 requests at once** (429 otherwise) |
+| Speech-to-text check | `/v1/speech-to-text` | `model_id scribe_v1`, `language_code hin` for Hinglish. It normalises names, so it cannot judge an accent. |
+| Music | `/v1/music` | A `composition_plan` with one section per beat works well |
+| SFX | `/v1/sound-generation` | Peak-normalise to −1 dBFS after download |
+
+- **Auth:** the key is a network secret on the environment. Send the header `xi-api-key: proxy-injected` and the proxy fills
+  it in. **Never write the key anywhere.**
+- **Usage:**
+  - 13,568 characters before Whittier;
+  - 15,712 before C2.8 → 18,086 after;
+  - 20,438 after C2.10 → **20,603 / 40,000** after C2.11.
+- A map video costs about 1.5–3k characters with retakes. Music and SFX are counted separately.
+- **Voices used:**
+  - **Brian** (English, Whittier; speed 1.2);
+  - **Viraj** `FmBhnvP58BK0vz65OOj7` (Hinglish, Chandigarh v1–v2; speed 1.2);
+  - **Rudra** `vIdhHAZdn1bGjKe1dFw8` (Hinglish, Chandigarh v3–v4: speed 1.15, stability 0.4, similarity 0.8, style 0.35,
+    speaker boost).
+- **Also measured** for Chandigarh: Gaurav `3LeCGabFP6aWC1JfuN45`, Raqib `0UZ29F1kNDvmelKG8QCM`, Suraj
+  `vn4e1QbAEOawHqqSIJvz`, Ranga `d0grukerEzs069eKIauC` (§11.5).
+
+**Other imagery routes (priced in C2.2, not used):**
+- **Mapbox:** 50,000 free web map loads a month, then ~$5 per 1,000. Its July 2026 terms allow video only to promote your
+  own app; other video needs purchased video rights.
+- **Google Map Tiles API:** 2D tiles free up to 100,000 a month, then $0.60 per 1,000; Photorealistic 3D free up to 1,000, then
+  $6 per 1,000. Whether its terms allow use in video is unconfirmed.
+
+**Cloud environment** (`catchmycash-backend-vd`, personal):
+- network limited, with package registries allowed;
+- allowed hosts: `www.youtube.com` and `i.ytimg.com` (research, C2.1), `drive.google.com` and `drive.usercontent.google.com`
+  (footage downloads, C2.6), `nominatim.openstreetmap.org` and `overpass-api.de` (places, C2.8);
+- network secret: the ElevenLabs key for `api.elevenlabs.io`;
+- the setup script runs `npm install` in `shorts/`.
+- Instagram is not reachable from the sandbox. YouTube video pages ask for sign-in, so only thumbnails could be read.
+- **Overpass** connections drop from the sandbox, so use Nominatim with 3 s gaps.
+
+**npm packages added for maps:**
+- `@fontsource/poppins` (OFL; captions and titles);
+- `world-atlas` (Natural Earth, public domain; stand-in map);
+- `topojson-client`.
+
+## 10. Video 1: Whittier, Alaska (`widecreators/02_whittier_one_building`)
+
+**Folder:** `shorts/src/channels/widecreators/videos/02_whittier_one_building/`. It holds `KIND`, `VERSION` (v3),
+`facts.md`, `script.txt`, `PSYCH.md`, `timeline.ts`, `map.ts` (134 lines), `audio/` (voice, 8 SFX, `music_v1.mp3`,
+`cues_v2.json`, `cues_v3.json`) and `ges/` (`whittier_one_building_v1.esp`, `_v2.esp`, `track.json`, `README.md`).
+
+### 10.1 Story
+- **Facts** (13 claims, sourced):
+  - 272 people at the 2020 census, 80–90 % of them in **Begich Towers** (60.77225, −148.6861);
+  - 14 floors, 196 units, a school tunnel;
+  - a WWII secret ice-free port; the Buckner Building, "a city under one roof" (theater, bowling alley, jail); the Army
+    left in 1960;
+  - a 13,300 ft (2.5 mi) one-lane rail and road tunnel, the longest highway tunnel in North America, alternating every
+    30 min and closed at night.
+- **Script:** 211 words in 12 beats.
+- **Voice:** ElevenLabs Brian, speed 1.2, 1,214 characters. 59.5 s spoken (3.54 words/s); `voice.wav` 60.13 s.
+- **Sound:** 8 SFX (whoosh, pop, slam, tick, wind, car, train, gate) and `music_v1.mp3` (62 s, plucked strings and marimba,
+  curious → playful). Bed −10 dB, ducked.
+- **Camera:** 31 look-at keys, from all of Alaska (2,600 km) down to the tower (453 m minimum altitude). Tilted shots look
+  south from over the water, with the mountains behind the tower.
+- **Overlays (35):**
+  - the tower in red (3×), the town in blue, the Buckner Building in purple;
+  - a 270 counter, a 196 counter, an 8-of-10 people grid;
+  - inside chips (police, post office, store, laundromat, city office);
+  - a school tunnel with a walker; 8 titles; the 1960 year;
+  - the tunnel route with a car and a train; tags; a night tint; the CLOSED sign;
+  - a loop ending on the same tower.
+
+### 10.2 Versions
+| Version | What | Numbers |
+|---|---|---|
+| v1 (C2.5) | Stand-in map, Preview 540×960 | 0 glitch frames after a near-plane fix (29 before); −14.0 LUFS. Review found 8 weak points (D46) |
+| v2 (C2.5) | Stand-in, fixes: route labels with movers drawn, titles auto-fit (≤ 990 px), the train icon redrawn side-on, chips 150 → 190 px, the CLOSED sign kept in frame, the ALASKA label collision, a pin + anchor instead of a hand-drawn canal polygon, the empty moments filled | 1,804 frames, 0 glitch, 1 min 34 s, −14.0 LUFS, peak −1.2 dBFS; motion 0 CUT, 3 POP, 1 FREEZE (flat stand-in) |
+| **v3** (C2.6) | On the owner's Earth Studio footage, `Video` 1080×1920 | 1,804 frames, 0 glitch, 3 min 8 s, 126 MB; −14.0 LUFS, peak −1.5 dBFS; 51 SFX cues; motion 3 POP (chips), 0 CUT, 0 FREEZE; gates 0 / 1. **Approved (C2.7)** |
+
+### 10.3 What the footage taught (C2.6)
+- **Earth Studio's camera** comes from its After Effects `.jsx` (no `tracking.json` in this Earth Studio version), as
+  1,805 rows [x, y, z, rx, ry, rz]:
+  - positions are on a **sphere of radius 6,371,010 m** (WGS84 projection put the overlays 20 km off);
+  - rotations are in After Effects order Rx·Ry·Rz, matching our keyed camera to 0.14°;
+  - the lens is **20.0° vertical** (zoom 5,444.43 px for 1,920 px), not the 35° first assumed.
+- **The 35° → 20° lens change:** 6 anchors fell off screen, and the tunnel (4.05 km) became wider than the frame. The anchors
+  were re-placed, and the town ring became a label.
+- **The imagery at Whittier is flat:** no 3D buildings, the facades are baked into the photo. Places were traced at ground
+  level:
+  - the tower outline (10 points, frame 90);
+  - the school [−148.68629, 60.77164] (frame 690);
+  - the Buckner Building [−148.6751, 60.7746] (frame 930) with an 11-point outline;
+  - the tunnel portal [−148.7335, 60.7771] (frame 1440);
+  - the road sign [−148.7112, 60.7762] (frame 1650);
+  - the harbour pin [−148.64, 60.786].
+- **Buckner:** the v2 keys dived 200 m off. v3 holds frame 930 from 31.2 s, pushes in 1.0 → 1.3×, and dissolves back over
+  37.9–38.25 s (`retime`, D55).
+- **Region fill** went 0.58 → 0.3 over real imagery.
+- **Same moments v2 → v3** (detail at 540×960): 3.0 s 4.3 → 16.1 · 10.0 s 4.5 → 14.6 · 31.0 s 2.5 → 7.1 · 37.5 s 2.5 → 16.3 ·
+  43.5 s 4.7 → 17.3 · 57.5 s 2.3 → 8.0.
+- **Imagery credits** in the zip: "Landsat / Copernicus, Data SIO, NOAA, U.S. Navy, NGA, GEBCO, IBCAO, Airbus, Maxar
+  Technologies, CNES / Airbus".
+- **Classic look unchanged after C2.10:** v3 stills re-rendered on the new engine (frames 90, 700, 1300) differ from the v3
+  video by at most 4.4–5.7/255 per 24 px block (compression noise).
+
+## 11. Video 2: Chandigarh as a human body (`aroundtricity/01_city_human_body`)
+
+**Folder:** `shorts/src/channels/aroundtricity/videos/01_city_human_body/`. It holds `KIND`, `VERSION` (v4), `facts.md`,
+`script_pairs.txt`, `script.txt`, `PSYCH.md`, `timeline.ts`, `places.ts` (OSM, 29 KB), `map.ts` (209 lines), `audio/`
+(38 files) and `ges/` (`chandigarh_city_human_body_v1.esp`, `track.json`, `motion.json`, `README.md`).
+
+### 11.1 Story
+- **Chosen by the owner** (C2.8) from the Chandigarh shortlist: "A city drawn as a human body", with the map at the same
+  high level and a Hinglish voice.
+- **Facts:**
+  - Le Corbusier, 1951;
+  - **head** = the Capitol Complex (both Vidhan Sabhas, the Secretariat, the High Court); UNESCO World Heritage 2016;
+  - the **Open Hand**, 26 m, turns with the wind;
+  - **heart** = Sector 17 (main market, offices, plaza);
+  - **lungs** = the parks (Leisure Valley, Rose Garden: 30 acres, "1500 se zyada" rose varieties; sources say 1,600);
+  - **veins** = the 7 road levels V1–V7.
+  - Not used (weakly sourced): "viscera = industrial area", "intellect", Leisure Valley's length.
+- **Script:** 9 beats (hook, who, head, unesco, hand, heart, lungs, veins, loop), 167 tokens.
+- **Places (OSM):**
+  - sectors 1–63 (no 13, 45, 54), the Capitol buildings, Leisure Valley, Rose Garden, Shanti Kunj, Sukhna Lake, Rock
+    Garden, the UT boundary;
+  - the Open Hand is OSM node 1431104888.
+  - City frame: origin Sector 17 (30.7401, 76.7826), up = bearing 56°.
+- **Body outline:** an original Catmull-Rom figure: head circle r 700 m on the Capitol, scale 1.12, lean 8.4°, Sector 17 in
+  the chest, feet on the southern sectors.
+- **Camera (fovV 20, heading 56°):**
+  1. Sector 17 at 5.2 km → the whole body at 46 km (a 9.8 km figure fills ~1,150 px).
+  2. The Capitol at 5.8 km, tilt 32.
+  3. The Open Hand at 750 m, tilt 52, with a 60° orbit.
+  4. Sector 17 → parks at 10 km → Rose Garden at 1.9 km.
+  5. The grid at 45 km → Sector 22 at 4.7 km → Sector 17 (loop).
+  - `.esp`: 1,732 frames, 867 keys.
+- **Overlays (106 items):**
+  - body route; head, heart and lungs regions (the heart pulses at 1.25 beats/s);
+  - building regions with labels; Open Hand pin + 26 m counter;
+  - chips (market, offices, plaza); 30 acre and 1,500 counters;
+  - 58 sector outlines as blue veins + 5 red arteries;
+  - Sector 22 with a car on the fast road and a walker on the inner path (`EST`).
+  - Hinglish titles: YEH CITY (struck), EK INSAAN, SIR, DIMAAG, DIL, PHEPHDE, NASEIN, DIL MEIN.
+
+### 11.2 v1, the stand-in (C2.8)
+- **Voice:** Viraj, eleven_multilingual_v2, speed 1.2.
+  - First take: "andar sirf paidal raaste" (only footpaths inside a sector), which is wrong.
+  - Re-voiced v2 take: "andar dheemi galiyan aur paidal raaste". Speech-to-text found every word right.
+- **Sound:** new heartbeat and wind SFX; `music_v1.mp3` (tabla / dholak, sitar motif); 71 cues (20 heartbeats).
+- **Engine additions:** region `pulse`, icon `pulse` / `color`, 7 icons, `MapSpec.standin`, heartbeat + per-run wind cues,
+  `hinglish.py`.
+- **Render:** Preview 540×960, 1,732 frames, 0 glitch; −14.3 LUFS. 57 hard gates on the first pass were fixed by ending
+  overlays before the camera leaves.
+
+### 11.3 v2 on the Earth Studio footage (C2.9)
+- **Footage:** 1,733 JPEGs (zip 3,292,780,945 bytes); imagery Airbus; Earth Studio imported our `.esp` as written.
+- **Ground ~380 m** (D59): fitted on roundabouts: 375 m at the Sector 16/17 corner (frame 900) and 388 m on the Capitol road
+  (frame 510). Model `376 + 0.005 × y` (y = metres up the city frame). Tilted overlays moved up to ~240 px.
+- **The Open Hand dive went under the terrain** (keys planned at sea level): frames 794–860 are black and 738–793 are
+  treetop blur. Fixed with `retime`:
+  - [23.85 → 28.25 s: hold frame 718, push 1 → 1.12 on the Open Hand];
+  - [28.25 → 29.9 s: frames 882 → 897].
+  - The push-in stays ≤ 1.12 so the Google Earth logo remains in frame.
+- **Render:** 1080×1920, 1,732 frames, 0 glitch, ~4 min, 206 MB; −14.3 LUFS. Motion: 2 CUT, 1 POP.
+- **Same moments v1 → v2:** detail ×2.5 to ×12.8.
+
+### 11.4 v3: the owner's request "background sound and voice… caption and icon and visuals border… more pleasant" (C2.10)
+- **Voice:** Rudra at speed 1.15 (§11.5).
+  - The full take is 65.4 s; `tighten.py` shortened 14 pauses → 62.5 s.
+  - Voice chain: high-pass 70 Hz, −2 dB at 260 Hz, de-ess, then −16 LUFS.
+  - `timeline.ts`: END 63.20 s, 167 words, 66 captions.
+- **Footage clock:**
+  - 26 word anchors map the new take onto the footage, which was planned for the Viraj take;
+  - `contentClock` + `ges/motion.json` (median change 1.6/255 per frame; 355 frames over 12);
+  - speed 0.56–2.2; 0 blended or repeated fast frames;
+  - retime 2 now starts at frame 891, because 882–890 read as a jump.
+- **Music:** `music_v2.mp3`, made from a composition plan with 7 sections on the beats (intro, discovery, monument, heart,
+  lungs, veins, outro).
+  - Instruments: santoor, bansuri, tabla, strings, soft piano; no vocals.
+  - 64.1 s, −12.2 LUFS. Bed −10 dB.
+- **Soft sound set:** `sfx_hit_soft`, `sfx_pop_soft`, `sfx_whoosh_soft`, `sfx_shimmer`.
+  - 70 cues: pop 24, heartbeat 17 (regions in focus only), hit 12 (big titles and years), whoosh 8, wind 3, tick 3,
+    shimmer 1, car 1, pop 1.
+- **Clean look:**
+  - captions 60 → 74 px, the spoken word in gold;
+  - pill labels and badge icons;
+  - region fill 0.30 → 0.17 with an inner glow, a 6.5 px line with a 2.2 px white core, and a spark;
+  - scrims at the top and behind the captions.
+- **Mix:** −14.0 LUFS. Voice above the background while speaking: median **15.4 → 20.5 dB**, 10th percentile −2.9 → 4.4 dB.
+- **Render:** 1,896 frames, 0 glitch, 6.5 min. Motion: 1 CUT (the planned cut to Sector 17 at 30.37 s) + 15 POPs of 1–2 %
+  (caption words).
+- **Drafts kept:** `_v3_draft1` (the 882–890 jump) and `_v3_draft2` (ghosted blends in a fast zoom).
+- **Voice samples** were sent (old Viraj, Rudra, Gaurav, Raqib).
+
+### 11.5 Voice measurements (first two beats, 290 characters)
+| Take | s | Pitch sd (st) | Range (st) | HNR dB | Brightness Hz | Sibilance % |
+|---|---|---|---|---|---|---|
+| Viraj v2 (old, 1.2) | 9.98 | 4.43 | 9.40 | 8.5 | 3,108 | 14.1 |
+| **Rudra, 1.1 (chosen voice)** | 12.29 | **5.28** | **13.91** | **11.6** | **2,328** | **8.6** |
+| Rudra 1.2 | 10.36 | 3.74 | 9.94 | 11.0 | 2,382 | 8.9 |
+| Rudra, v3 model | 13.14 | 4.18 | 10.68 | 11.2 | 2,953 | 6.5 |
+| Gaurav 1.1 | 12.14 | 3.85 | 9.92 | 10.7 | 2,831 | 9.5 |
+| Raqib, v3 model | 13.07 | 4.14 | 9.92 | 10.7 | 3,129 | 9.9 |
+| Suraj 1.1 | 12.03 | 2.55 | 6.65 | 12.5 | 3,428 | 15.8 |
+| Ranga 1.1 | 15.24 | 4.96 | 12.79 | 10.7 | 2,412 | 12.2 |
+
+- **Higher is better** for pitch sd and range (more expressive) and for HNR (clearer).
+- **Lower is better** for brightness (warmer, less harsh) and for sibilance.
+- Speed 1.2 flattened Rudra (5.3 → 3.7 semitones), hence 1.15 plus `tighten.py`.
+
+### 11.6 v4: "Chandigarh" said in Hindi (C2.11)
+- **The owner:** "rest everything is fine". The voice said "Chandigarh" the English way; it should be चंडीगढ़
+  (/tʃəɳɖiːɡəɽʱ/, "Chun-dee-garh").
+- **Cause:** the spoken line had the Roman word (`ये Chandigarh है।`). It now reads `ये चंडीगढ़ है।` (D61); the captions keep
+  "Chandigarh".
+- **Fix:** 6 takes of the first beat with the same settings, then the closest to v3 chosen and spliced into the pause before
+  "Aur" (`voice_rudra_v4.flac`).
+
+  | Take | Pitch on "ye" / the name (Hz) | Sentence ends (s) | Level (dB) |
+  |---|---|---|---|
+  | v3 (Roman) | 130 / 106 | 1.138 | −14.8 |
+  | **a5 (chosen)** | **130 / 108** | **1.115** | −14.5 |
+  | a2 | 118 / 117 | 1.022 | −13.8 |
+  | a1, a3, a4, a6 | 110–183 / 87–144 | 0.906–0.929 | −15.2 to −14.1 |
+
+- **Result:**
+  - 165 of 167 word times are unchanged; only "Chandigarh" and "hai." moved (≤ 0.1 s);
+  - the rest of the voice equals v3's: gain −0.05 dB, and the difference is 48 dB below the voice;
+  - 1 sound cue moved 0.01 s.
+- **Render:** 1,896 frames, 0 glitch, ~6 min; −14.0 LUFS, −1.5 dBTP.
+  - From frame 40 on, v4 matches v3 (mean difference ≤ 0.5/255, which is encoding).
+  - Frames 0–39 differ only in the caption highlight.
+  - Motion report: the same as v3.
+- **Kept:** the chosen take of the first beat (`voice_rudra_v4_s1.mp3`, `alignment_rudra_v4_s1.json`). v3's `voice.wav` /
+  `words.json` are in git `0c0a80a`.
+- Speech-to-text writes चंडीगढ़ for both v3 and v4, so it cannot judge the accent: **the owner's ear is the test.**
+
+### 11.7 Audio folder (what each file is)
+- **Voice:**
+  - `voice_viraj_v1.mp3` / `_v2.mp3`, `voice_rudra_v3.mp3`: raw takes;
+  - `voice_rudra_v4.flac`: the spliced raw take;
+  - `voice_rudra_v4_s1.mp3`: the new first beat;
+  - `voice.wav`: the processed voice used in the mix.
+- **Alignment and words:**
+  - `alignment_*.json`: ElevenLabs character timings;
+  - `words_*.json`: word times per take; `words.json` is the current one, after tightening;
+  - `stt_*.json`: speech-to-text checks.
+- **Music:** `music_v1.mp3` (v1–v2); `music_v2.mp3` + `music_v2_plan.json` (v3–v4).
+- **SFX:**
+  - classic: whoosh, pop, slam, tick, wind, car, heartbeat;
+  - soft: hit, pop, whoosh, shimmer;
+  - `sfx_list.json` holds the prompts.
+- **Text and cues:** `tts_text.txt` (what the voice reads); `cues.json` (current) and `cues_v1…v4.json`.
+
+## 12. Decisions D49–D61
+
+The full wording, with the reasons, is in `HANDOFF.md` A9.
+
+| # | Decision | Why |
+|---|---|---|
+| D49 | Same format as `thetopquest`, our own stories and original graphics; never one-for-one copies | Copyright, reused-content rules, the original-designs rule |
+| D50 | Map videos get their own engine (`src/engine/map/`), selected by a `KIND` file `map` | The 3D engine (characters, takes, framing gates) does not fit a satellite camera |
+| D51 | One camera model drives the overlays, the stand-in and the Earth Studio project (keys every 2 frames) | Overlays land where Earth Studio puts the ground |
+| D52 | Before the footage, render on a STAND-IN map for the owner to judge timing and graphics | The owner sees the whole video before spending time in Earth Studio |
+| D53 | Overlay times come from spoken words (`w('word')`); SFX cues are placed automatically (`map_cues.ts`) | A new voice re-times graphics and sound together |
+| D54 | With footage, use Earth Studio's own camera per frame (`track.json`) | Its interpolation, sphere globe (6,371,010 m) and 20° lens differ from our assumptions |
+| D55 | A place the footage misses is fixed by a `retime` (hold, push-in ≤ 1.3, dissolve) before asking for a re-render | A re-render costs the owner time and a multi-GB upload |
+| D56 | Hinglish voice-overs when the owner asks: mixed-script TTS, Roman captions, paired in `script_pairs.txt` | Measured: mixed script is said more correctly than Roman Hinglish |
+| D57 | City places from OpenStreetMap (Nominatim), credited (ODbL) | Real outlines instead of guesses |
+| D58 | A grid city's shots may turn to the city's heading (Chandigarh 56°); metaphor outlines are original drawings | The body only reads with the head up |
+| D59 | Inland videos set `MapSpec.ground`, fitted on roundabouts; plan keys above the terrain | Sea-level overlays sat ~240 px low; sea-level keys dived under the ground |
+| D60 | The clean look and soft sound set (opt-in); footage clock for a new voice; voices chosen by measurement at natural speed + `tighten.py` | The owner asked for a more pleasant video; Whittier must not change; no new export needed |
+| D61 | Indian names in Devanagari in the Hinglish spoken line; a one-word fix re-voices only that sentence and splices it | The Roman name was read the English way; the rest of an approved take must not change |
+
+## 13. Errors met and their fixes
+
+| Where | Error | Fix |
+|---|---|---|
+| Whittier v1 | 29 glitch frames: big polygons behind the camera flipped | Clip at the near plane (`standin.tsx`) |
+| Whittier v1 | Route labels never drawn when a route had movers | Code fix |
+| Whittier v1 | "UNTIL MORNING" overflowed | Titles auto-fit (longest line ≤ 990 px) |
+| Whittier v3 | Overlays 20 km off when projected with WGS84 | Earth Studio's globe is a sphere (6,371,010 m): `trackPose` + sphere model |
+| Whittier v3 | 6 anchors off screen on the real footage | The lens is 20°, not 35°: anchors re-placed |
+| Whittier v3 | The Buckner close-up showed the rail yard | The key used a guess 200 m off: `retime` on frame 930 |
+| Whittier v3 | `sync_skill.sh` copied the 2 GB footage into the skill | The script excludes `public/ges`; `.gitignore` lists the skill path |
+| Chandigarh v1 | Overpass connections dropped; Nominatim HTTP 629 | Nominatim with 3 s gaps |
+| Chandigarh v1 | Closed OSM rings simplified to 2 points | Split the ring at its farthest point, simplify both halves |
+| Chandigarh v1 | 57 hard gates: overlays left the frame while the camera moved | End overlays before the camera leaves; widen the Capitol shot; labels inside |
+| Chandigarh v1 | Script error "andar sirf paidal raaste" | Re-voiced; word-timed overlays followed automatically |
+| Chandigarh v1 | Eleven Music HTTP 429 `system_busy` | Retry after 20 s |
+| Chandigarh v2 | Tilted overlays ~240 px below the buildings | `MapSpec.ground` (~380 m) |
+| Chandigarh v2 | Open Hand dive under the terrain: 67 black frames | `retime` on frames 718 and 882–897 |
+| Chandigarh v2 | A 1.3× push-in pushed the Google Earth logo out | Push-in ≤ 1.12 with the focus near the top |
+| Chandigarh v3 | ElevenLabs 403 `output_format_not_allowed` (mp3_44100_192) | Use mp3_44100_128 |
+| Chandigarh v3 | ElevenLabs 429 `concurrent_limit_exceeded` | At most 3 requests at once |
+| Chandigarh v3 | Gates said frame 1733 was missing | `check.ts` checks the frames actually shown |
+| Chandigarh v3 | Caption words ran together ("Corbusierne") | 15 px margin per word; the spoken word grows 5 % |
+| Chandigarh v3 | A presence boost or compressor made the voice harsher (sibilance up, HNR down) | Chain is high-pass, de-mud and de-ess only |
+| Chandigarh v3 | A jump 0.3 s after the cut to Sector 17 (frames 882–890) | Retime 2 starts at frame 891 |
+| Chandigarh v3 | Blended frames in a fast zoom alternated sharp and ghosted | `contentClock` + `ges.motion`: fast frames 1×, never blended |
+| Chandigarh v3 | A vein route's anchor off screen at 52.44 s with the new clock | The veins end 0.2 s earlier |
+| Any map video | Still bundles copied the 3–5 GB `public/` | `--public-dir` with a symlink |
+| Chandigarh v3 → v4 | The voice said "Chandigarh" the English way | Devanagari चंडीगढ़; re-voice and splice the first sentence |
+| Skill sync | `.flac` and `__pycache__` copied into the skill snapshot | `sync_skill.sh` excludes them (C2.11) |
+
+## 14. Numbers log
+
+| When | What | Numbers |
+|---|---|---|
+| 12-16 | Their 3 Reels (measured) | 720×1280, 30 fps, 70.7 / 85.7 / 108.7 s; −14.3 LUFS, LRA 2.0–2.5; hard cuts 0 / 13 / 4; zoom by ~1.0 s, title by ~2.0 s |
+| 12-16 | Their 48 latest Shorts | median ~78k views; 4 over 1M (10M "what's the difference", 2.8M record bridge, 2.7M and 1.4M wealth) |
+| 12-16 | Whittier voice | Brian 1.2: 211 words, 59.5 s (3.54 words/s); 1,214 characters |
+| 12-16 | Whittier v2 render | 1,804 frames Preview, 0 glitch, 1 min 34 s, 9.0 MB; −14.0 LUFS |
+| 12-16 | Whittier footage | 1,805 JPEGs, zip 2,118,582,940 bytes; lens 20.0°; globe 6,371,010 m; rotation match 0.14° |
+| 12-16 | Whittier v3 render | 1,804 frames Video, 0 glitch, 3 min 8 s, 126 MB; −14.0 LUFS, −1.5 dBFS; 3 POP; gates 0 / 1 |
+| 12-16 | Chandigarh voice v1 / v2 | 57.35 s (165 words) / 56.98 s (167 words); speech-to-text 0 wrong |
+| 12-16 | Chandigarh v1 render | 1,732 frames Preview, 0 glitch, ~3 min; −14.3 LUFS |
+| 12-16 | Chandigarh footage | 1,733 JPEGs, zip 3,292,780,945 bytes; lens 20.0°; ground 375 / 388 m; black frames 794–860 |
+| 12-16 | Chandigarh v2 render | 1,732 frames Video, 0 glitch, ~4 min, 206 MB; −14.3 LUFS; 2 CUT, 1 POP |
+| 12-17 | Chandigarh v3 voice | Rudra 1.15 vs Viraj 1.2 (full takes): pitch sd 4.29 vs 4.43 st; brightness 2,524 vs 3,108 Hz; HNR 10.1 vs 8.5 dB; 2.67 vs 2.93 words/s |
+| 12-17 | Chandigarh v3 mix | voice-to-background median 15.4 → 20.5 dB; 10th percentile −2.9 → 4.4 dB; −14.0 LUFS |
+| 12-17 | Chandigarh v3 render | 1,896 frames Video, 0 glitch, 6.5 min; 1 CUT + 15 POPs |
+| 12-17 | Chandigarh v4 | 165 / 167 word times unchanged; the rest of the voice 48 dB below difference; 1,896 frames, 0 glitch, ~6 min; −14.0 LUFS |
+| 12-17 | ElevenLabs characters | 13,568 → … → 20,603 of 40,000 |
+
+## 15. Research and topic shortlists
+
+The full notes are in `research/MAP_VIDEOS.md`: what they make, the legal limits, the build proposal, the viral patterns
+and the shortlists.
+
+**Their visual grammar (measured):**
+- one continuous satellite camera; the hook zooms in by ~1 s and slams a stacked 3-colour title by ~2 s;
+- traced regions at 60–70 % fill with a glow and a dimmed outside;
+- 1–3-word white captions at ~70 % height;
+- price chips, counters, 3D years, flat icons, map-style switches.
+- The tool chain (Earth Studio + After Effects) is inferred, not confirmed.
+
+**What goes viral for them:** "A, B & C: what's the difference?" (10M), record structures (2.8M), wealth from above (2.7M),
+"why are there two / why is X weird?" (326k). Person stories, attraction lists and malls do worst.
+
+**Chandigarh / Tricity shortlist (aroundtricity):**
+1. **Chandigarh, Mohali, Panchkula & Tricity: what's the difference?** (recommended next)
+2. The airport on an Air Force base (sources disagree on where the runway is)
+3. Why there was no Sector 13 for 50 years (Manimajra, 2020) ✓
+4. The city named after a temple in another state (Chandi Mandir) ✓
+5. Why does Chandigarh belong to no state, yet is the capital of two?
+6. ~~A city drawn as a human body~~ (made)
+7. The grid you can see from space
+8. Sukhna Lake did not exist before 1958
+9. The Capitol Complex, UNESCO 2016
+10. Planned for 5 lakh, home to 10 lakh+: the spill into Mohali, Panchkula, Zirakpur
+
+**USA shortlist (widecreators):** Washington × 3 · Las Vegas vs the Strip · Kansas City × 2 · LA vs LA County vs Hollywood ·
+Indian Creek Island · the Overseas Highway · Chesapeake Bay Bridge-Tunnel · Delaware's Twelve-Mile Circle · the Kentucky
+Bend · Big & Little Diomede · ~~Whittier~~ (made) · the Oklahoma Panhandle.
+
+**India / global shortlist:** Delhi vs New Delhi vs NCR · Chenab Bridge · Atal Tunnel (Himachal) · the Cooch Behar enclaves ·
+Puducherry in 3 states · the Chicken's Neck · Madhapar · Himachal Section 118 (Himachal).
+
+Facts marked ✱ in `research/MAP_VIDEOS.md` must be checked before scripting.
+
+## 16. History: session log C2.1–C2.12
+
+Session 2: 2026-12-16 → 2026-12-17, branch `claude/modest-maxwell-0rmhhy`. The full entries are in `HANDOFF.md` Part C.
+
+| Entry | Owner's request (short) | What was done | Commit |
+|---|---|---|---|
+| C2.1 | Deep research: map videos like `thetopquest`, same quality | Allowed YouTube hosts (owner-approved); measured 3 uploaded Reels; `research/MAP_VIDEOS.md`; D49 | `d1f02bb` |
+| C2.2 | "How much it costs" | Priced Earth Studio ($0), Mapbox, Google tiles; recommended Earth Studio | `cb31b3e` |
+| C2.3 | Viral topics + steps | Their 48 Shorts' views; 10-topic shortlist; the Earth Studio workflow. **Owner chose Earth Studio + ElevenLabs** | `94ecf07` |
+| C2.4 | "Find the topic for USA" | 12-topic USA shortlist | `c065bbd` |
+| C2.5 | "Create for this: Whittier, Alaska" | The map engine (D50–D53), the Whittier video v1 → v2 on the stand-in, `.esp` + README | `3326b2b` |
+| C2.6 | Drive link to the Whittier footage | Drive hosts allowed (owner-approved); tracked camera (D54), traced places, Buckner retime (D55); **v3** 1080×1920 | `93ee28e` |
+| C2.7 | "Yes" (Whittier v3 approved) + Chandigarh topics | 10-topic Chandigarh shortlist | `79ef466` |
+| C2.8 | "A city drawn as a human body", Hinglish, share the `.esp` | OSM hosts allowed (owner-approved); OSM places (D57), body outline (D58), `hinglish.py` (D56), stand-in v1, `.esp` | `598b0f6` |
+| C2.9 | Drive link to the Chandigarh footage | Ground height (D59), Open Hand retime; **v2** 1080×1920 | `7a11282` |
+| C2.10 | Better background sound, voice, captions, icons, borders | Rudra voice, `tighten.py`, footage clock + `contentClock`, clean look, music v2, soft SFX (D60); **v3** | `0c0a80a` |
+| C2.11 | "Rest everything is fine": say Chandigarh as चंडीगढ़ | Devanagari name, first sentence re-voiced and spliced (D61); **v4** | `0290735` |
+| C2.12 | "Create the map-based-handover.md… complete context and history… before we close this project" | This file; pointers in `HANDOFF.md` and `CLAUDE.md` | this entry's commit |
+
+**Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
+```markdown
+### CN.M · YYYY-MM-DD · "<owner's request>"
+- **Done:** …
+- **Result / numbers:** gates, render frames + glitch count, loudness, measurements
+- **Commits:** `<hash>` <title>
+- **Decisions:** D<n> (if any)
+- **Asked the owner / open:** …
+```
+
+## 17. Rules that apply to map videos
+
+These come from `CLAUDE.md` and the owner.
+- **Owner's workflow:**
+  - short answers, one question at a time;
+  - **never delete a version** (new names `_v1`, `_v2`…, and a `VERSION` file);
+  - **numbers instead of opinions**, with before/after from the same moment;
+  - **the owner is the final judge.**
+- **Channel first:** ask which channel unless the owner said. Use `npm run new-video`.
+- **Rendering:**
+  - render in the cloud sandbox, only with `scripts/cloud_render.sh`, never with `--concurrency>1` in one process;
+  - `npm run gates` must show `hard=0` before any render.
+- **Shared engine files:** if one changes, re-run the gates of **every** video and compare the counts (13 other videos: 75,
+  18, 22, 2, 8, 0 × 8).
+- **Before a commit** that touches assets or channels: `npm run catalog` must PASS, then `bash scripts/sync_skill.sh`.
+  Edit `shorts/`, never the skill's `code/` snapshot.
+- **Public repo:**
+  - never commit secrets or personal details (no Drive links, no keys, no emails);
+  - never commit Earth Studio frames or other channels' frames;
+  - keep Google's on-screen attribution and credit OSM.
+- **Language:** English for code, files and docs. Hinglish voice when the owner asks, with Hindi words and Indian names in
+  Devanagari (D56, D61).
+- **Ask first** before outward or irreversible changes (repo visibility, default branch, pull requests) and before
+  environment changes (network hosts).
+- **Git:** commit and push only on `claude/modest-maxwell-0rmhhy`. Session 1 work is on `claude/determined-fermi-sv7xkc`
+  (the GitHub default branch).
+
+## 18. Checklist for the next map video
+
+1. Ask the channel; pick the topic (§15); `npm run new-video -- <channel> <NN_name>`; `KIND` = `map`.
+2. `facts.md` with sources and coordinates (`EST` for guesses); `PSYCH.md` beats.
+3. Script (`script.txt`, or `script_pairs.txt` for Hinglish with Devanagari names) → voice candidates measured → full
+   take at 1.1–1.15 → `tighten.py` → `timeline.py`.
+4. Places from OSM (`places.ts`); `map.ts` with fovV 20, word-timed overlays, `look: 'clean'`, a bed, and `ground` if inland.
+   Plan camera keys **above the terrain**.
+5. Gates `hard=0` → stand-in render → review sheets → fix weak moments → send the stand-in preview + `.esp` +
+   `ges/README.md` to the owner.
+6. Footage arrives → frames in `public/ges/<dir>/` → `map_track.ts` → trace `EST`s → fit the ground → `retime` misses →
+   `ges_motion.py` → gates → render `Video` → `map_cues.ts` → `mix.py` → `sheet.py` / `moments.py`.
+7. Deliver, ask one question, update `HANDOFF.md` and this file, `npm run catalog`, `sync_skill.sh`, commit, push.

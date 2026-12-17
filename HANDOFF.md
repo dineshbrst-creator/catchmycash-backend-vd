@@ -1,7 +1,8 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-17, session 2, entry C2.11 (Chandigarh human-body short **v4**: the voice now says "Chandigarh" in Hindi, चंडीगढ़; everything else as v3).
+> - **Last updated:** 2026-12-17, session 2, entry C2.12 (`map-based-handover.md`: the complete context and history of the map videos, written at the close of the project).
+> - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -73,6 +74,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 ```
 /                                     repo root
 ├── HANDOFF.md                        this file (living history)
+├── map-based-handover.md             map videos only: complete context, pipeline, both videos, decisions, history (C2.12)
+├── research/MAP_VIDEOS.md            map-video research: their format, legal limits, viral patterns, topic shortlists
 ├── CLAUDE.md                         project rules + quick facts, loaded by Claude Code every session
 ├── .gitignore                        node_modules/ out/ .env .env.* .DS_Store
 ├── .claude/skills/
@@ -1822,6 +1825,24 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "aroundtricity 01: v4 (Chandigarh said in Hindi)".
 - **Decisions:** D61.
 - **Asked the owner / open:** *"Does चंडीगढ़ sound right now?"*; still open: briefs, ElevenLabs key rotation, earlier verdicts.
+
+### C2.12 · 2026-12-17 · "kindly create the map-based-handover.md file and update the complete context and history there before we close this project"
+- **Done:**
+  - `map-based-handover.md` (repo root), 18 sections, self-contained:
+    - what the map videos are; status; open items; what is not in git and how to restore it;
+    - the pipeline step by step; the owner's Earth Studio part; the engine files and `MapSpec`; the commands;
+    - services, accounts and costs (ElevenLabs plan limits, voices, credits; network hosts);
+    - both videos with every version and its numbers;
+    - decisions D49–D61; the map errors and fixes; the numbers log; the research and topic shortlists;
+    - the session log C2.1–C2.12 with commits; the rules; a checklist for the next map video.
+  - Pointers to it at the top of this file, in A3, in `CLAUDE.md` and in the skill's `references/09_MAP_VIDEOS.md`.
+- **Result / numbers:** docs only (no code or video change), so no gates or render were needed; catalogue PASS
+  (30 / 4 / 0 / 11); ElevenLabs 20,603 / 40,000 characters.
+- **Commits:** this entry's commit "map-based-handover.md: complete map-video context and history (C2.12)".
+- **Decisions:** none.
+- **Asked the owner / open:** still *"Does चंडीगढ़ sound right now?"* (Chandigarh v4); still open: next map topic, briefs,
+  ElevenLabs key rotation, earlier verdicts. The Earth Studio frames and the renders live only in this container (see
+  `map-based-handover.md` §4 to restore them).
 
 ---
 

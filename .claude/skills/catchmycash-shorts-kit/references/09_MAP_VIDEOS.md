@@ -2,6 +2,8 @@
 
 The format: one continuous satellite camera, glowing regions, pins, word captions and title slams (research:
 `research/MAP_VIDEOS.md` in the repo). First video: `widecreators/02_whittier_one_building`.
+The complete context and history of the map videos (both videos, every version, decisions, services, restore steps) is
+`map-based-handover.md` in the repo root.
 
 ## How a map video is made
 1. **Facts:** `facts.md`, one row per claim, with sources and coordinates. Mark guessed coordinates `EST`.
