@@ -31,8 +31,10 @@ titles.forEach((a, i) => titles.slice(i + 1).forEach((b) => { if (a.from < b.to 
 CAPS.forEach(([a, b]) => { const d = WORDS[b][2] - WORDS[a][1]; if (d > 2.5) warn.push(`caption "${WORDS.slice(a, b + 1).map((x) => x[0]).join(' ')}" lasts ${d.toFixed(1)}s`); });
 const src = fs.readFileSync(path.join(process.env.STORY_DIR ?? '', 'map.ts'), 'utf8'), est = (src.match(/\bEST\b/g) || []).length;
 if (est) warn.push(`${est} EST (estimated) coordinates in map.ts: re-trace them on the Google Earth frames`);
-if (MAP.ges) { const total = Math.round(END_REAL * FPS), dir = path.join('public', MAP.ges.dir);
-  for (let f = 0; f < total; f++) { const fn = path.join(dir, `${MAP.ges.prefix}${String(f).padStart(MAP.ges.digits, '0')}.${MAP.ges.ext}`); if (!fs.existsSync(fn)) { hard.push(`Earth Studio frame missing: ${fn}`); break; } } }
+if (MAP.ges) { const total = Math.round(END_REAL * FPS), dir = path.join('public', MAP.ges.dir), need = new Set<number>();
+  // the frames the video shows (with a footage clock or retimes these are not simply 0..total-1), C2.10
+  for (let f = 0; f < total; f++) { const v = viewAt(MAP, f / FPS, FPS, W, H); need.add(v.frame); if (v.fade) need.add(v.fade.frame); }
+  for (const f of [...need].sort((a, b) => a - b)) { const fn = path.join(dir, `${MAP.ges.prefix}${String(f).padStart(MAP.ges.digits, '0')}.${MAP.ges.ext}`); if (!fs.existsSync(fn)) { hard.push(`Earth Studio frame missing: ${fn}`); break; } } }
 for (const x of hard) console.log('HARD  ' + x);
 for (const x of warn) console.log('warn  ' + x);
 console.log(`\nMAP gates: hard=${hard.length} warnings=${warn.length}  (${Math.round(END_REAL * FPS)} frames, ${MAP.items.length} items, ${k.length} camera keys)`);

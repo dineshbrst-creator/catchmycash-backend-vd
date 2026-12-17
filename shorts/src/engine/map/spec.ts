@@ -35,11 +35,20 @@ export type MapSpec = {
   items: Item[];
   // Earth Studio frames public/<dir>/<prefix><NNNN>.<ext>, and its 3D-tracking camera (scripts/map_track.ts): with a track
   // the overlays use Earth Studio's camera for every frame instead of the keys
-  ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'; track?: Track; retime?: Retime[]};
+  // `clock` (C2.10): anchor pairs [video t, footage t] when the voice runs at another pace than the footage was planned on
+  // (see clockAt in geo.ts); retime segments are in footage time
+  // `motion` (C2.10): per-frame change from engine/tools/ges_motion.py; with it, fast frames are never blended (and
+  // contentClock in geo.ts can put a clock's stretch on the slow frames only)
+  ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'; track?: Track; retime?: Retime[]; clock?: [number, number][]; motion?: number[]};
   title: string;                      // the Earth Studio project name
   // the stand-in map (before the footage): the lon/lat box of Natural Earth land to draw ([west, south, east, north]), plus
   // optional street lines and coloured areas (e.g. from OpenStreetMap) so a city reads as a city
   // the ground height under the overlays (m above sea level; default 0): needed inland, see Ground in geo.ts (C2.9)
   ground?: Ground;
+  // the overlay look (C2.10): 'classic' (default, MapVideo.tsx) or 'clean' (clean.tsx: glow borders, pill labels, badge
+  // icons, karaoke captions, scrims)
+  look?: 'classic' | 'clean';
+  // the music bed for scripts/map_cues.ts (file in the video's audio/, gain in dB before ducking); default music_v1.mp3 at -10
+  bed?: {file: string; gain: number};
   standin?: {box?: number[]; lines?: LonLat[][]; areas?: {ring: LonLat[]; color: string}[]};
 };

@@ -65,3 +65,18 @@ The format: one continuous satellite camera, glowing regions, pins, word caption
 - Plan camera keys **above the terrain**: keys planned at sea level put Chandigarh's Open Hand shot under the ground
   (67 black frames). Check `track.json` altitudes against the ground before rendering.
 - A push-in (`retime.zoom`) must keep the burned-in Google Earth logo in frame: ≤ ~1.12 when anchored at the top.
+
+## The clean look, a new voice on old footage, softer sound (C2.10, D60)
+- **`MAP.look = 'clean'`** (engine `src/engine/map/clean.tsx`): glowing double-line borders with a tracing spark and an
+  inner-glow fill, pill labels with a coloured dot, round gradient badge icons with a ripple, outlined titles, karaoke
+  captions (the spoken word in gold), soft scrims. The classic look stays the default (older videos render unchanged).
+- **A new voice take on footage planned for an older take:** set `ges.clock` to anchor pairs [new word time, old word
+  time] (the camera-key words); the footage follows with a smooth (monotone cubic) clock and blends frames instead of
+  repeating them. Retime segments stay in footage time. Keep the speed between ~0.7 and 1.4.
+- **Natural voice, short pauses:** `python3 src/engine/tools/tighten.py <tts.mp3> <words.json> <script.txt> <voice.wav>
+  <words out>` caps the pauses (beats 0.55 s, sentences 0.40, commas 0.26, words 0.16), keeps the word times true, and
+  runs a light voice chain (high-pass, de-mud, de-ess) + loudnorm −16.
+- **Soft sound set** (`map_cues.ts` with the clean look): soft hit only on big one-line titles and years, soft pops,
+  soft whooshes, heartbeats only on focus regions, one shimmer on the outline reveal; `MAP.bed` names the music bed.
+- Stills without copying the 3–5 GB footage: bundle with `--public-dir` pointing at a folder that holds a symlink
+  `ges/<dir>` to the real frames (46 MB bundle, ~20 s for 13 stills).

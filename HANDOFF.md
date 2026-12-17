@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-16, session 2, entry C2.9 (Chandigarh human-body short **v2 on the owner's Earth Studio footage**: ground height, Open Hand retime).
+> - **Last updated:** 2026-12-17, session 2, entry C2.10 (Chandigarh human-body short **v3**: new voice, music and sound, the clean overlay look, a content-aware footage clock).
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
 
@@ -64,7 +64,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `obj.fighter-jet` ("Kestrel", widecreators MAIN) | **v1.2** (C1.19: canopy-off / seat-off / `JetCanopy`, additive); **v1.1 done** (C1.16, after the owner's "more real… wow"): demo `widecreators/90_fighter_jet_showcase` v4 (C1.18: natural daylight, blue sky, white clouds, mown grass), 0 glitches; **waiting for the owner's verdict on v4** |
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
-| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v2 rendered on the real Google Earth Studio footage** (C2.9): 1080×1920, 57.7 s, 1,732 frames, 0 glitch frames, −14.3 LUFS; overlays on Earth Studio's camera at Chandigarh's ground height (~380 m); Open Hand beat re-timed (held frame + push-in) because the dive went under the terrain; v1 (stand-in, C2.8) kept; **waiting for the owner's verdict** |
+| **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v3** (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v2 (C2.9) and v1 kept; **waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -163,7 +163,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 12. **Google Earth Studio export for `aroundtricity/01_city_human_body`** (C2.8). Steps in its `ges/README.md` (same render
     settings as Whittier). Also asked: the verdict on the stand-in preview `city_human_body_v1_standin.mp4` (timing,
     graphics, Hinglish voice).
-    **C2.9: received** (Drive link, 3.1 GB) and used for v2. Now asked: *"Does v2 hold you to the end?"*
+    **C2.9: received** (Drive link, 3.1 GB) and used for v2. Asked: *"Does v2 hold you to the end?"*
+    **C2.10:** the owner answered that the background sound, voice, captions, icons and borders should be improved → v3.
+    Now asked: *"Does v3 hold you to the end?"* (voice samples sent too: old Viraj, Rudra (chosen), Gaurav, Raqib).
 
 ## A5. Next steps (suggested order)
 
@@ -201,7 +203,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     - fix `esp.ts` to nest `cameraRotationGroup` inside `cameraGroup` and write the lens (20°) the way Earth Studio re-saves
       it (both work as they are);
     - plan the next map video with **fovV 20** from the start (the 35° plan cost re-framing; see B17.10).
-12. **Chandigarh map video** `aroundtricity/01_city_human_body` **v2** (C2.9) is rendered on the footage; wait for the owner's
+12. **Chandigarh map video** `aroundtricity/01_city_human_body` **v3** (C2.10) is rendered; wait for the owner's verdict.
+    If the owner prefers another narrator: re-voice with that voice (`audio/` samples), `tighten.py`, `timeline.py`, the
+    same `CLOCK` anchors, re-render. *(superseded by C2.10: v2 below)* **v2** (C2.9) is rendered on the footage; wait for the owner's
     verdict. Possible follow-ups, only if asked: a real Open Hand close-up (a segment re-render with keys planned above the
     terrain; Earth Studio's imagery here is flat, so very low shots stay soft), trace the Sector 22 walking path (`EST`).
     *(superseded, C2.9: the steps below are done)* v1 is built on the stand-in map. When the owner's
@@ -224,13 +228,18 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `widecreators/90_fighter_jet_showcase` (v4) | 0 | 2 (OFFC at climb0 f318 and roll1 f256: the tracked jet is slightly off centre for a frame) |
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 | `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
-| `aroundtricity/01_city_human_body` (v2, map gates, tracked camera) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
+| `aroundtricity/01_city_human_body` (v3, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
 Catalogue after C2.8: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
 C2.9 changed `geo.ts` / `spec.ts` (optional `ground`), `scripts/map_trace.ts` and `scripts/map_cues.ts`; all 14 other videos
 re-run, unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
+C2.10 changed `MapVideo.tsx` (helpers moved to `ui.ts`, the clean look opt-in), `geo.ts` (footage clock, content-aware
+clock, frame blending), `spec.ts`, `check.ts` (checks the frames actually shown) and `scripts/map_cues.ts`; all 14 other
+videos re-run, unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
+Whittier v3 re-rendered stills (frames 90, 700, 1300) vs its v3 video: worst 24 px block differs 4.4–5.7/255 (compression
+noise), so the classic look is unchanged.
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -364,6 +373,7 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D57 | Map places for a city come from **OpenStreetMap** (Nominatim polygons, simplified to ~4 m, in the video's `places.ts`), credited "© OpenStreetMap contributors" (ODbL) | Real outlines (sectors, buildings, parks) instead of hand-drawn guesses; ODbL allows use with attribution. Overpass connections drop from the sandbox; Nominatim works with 3 s between requests. |
 | D58 | A city map video may turn the camera to the city's own grid (Chandigarh: **heading 56°** in every shot) so a shape reads upright; metaphor outlines (the human figure) are **original drawings** placed in that city frame | The body only reads if the head is up; a fixed heading also keeps the sector grid square on screen. |
 | D59 | Inland map videos set **`MapSpec.ground`** (the terrain height under the overlays, constant or per point; default 0 = sea level), fitted on sharp ground points (roundabouts) in tilted frames; plan camera keys **above the terrain**, not sea level | Earth Studio draws imagery on its terrain: at Chandigarh (~380 m) sea-level overlays sat ~240 px low in tilted shots, and keys planned at sea level put the Open Hand shot under the ground (67 black frames). |
+| D60 | Map videos may opt into the **clean look** (`MAP.look = 'clean'`: glow double-line borders with a spark, inner-glow fills, pill labels, badge icons, karaoke captions, scrims) and the **soft sound set**; the classic look stays the default. A new voice on footage planned for an older take uses a **footage clock** (`ges.clock`, word anchors; `contentClock` puts the stretch on slow frames, fast flies stay 1× with whole frames). Voices are chosen by measurement (warmth, pitch range, clarity, sibilance, speech-to-text) and taken at a natural speed (1.1–1.15) with pauses tightened by `tighten.py`, not at 1.2 | The owner asked for a more pleasant voice, sound, captions, icons and borders (C2.10). Whittier v3 (approved) must not change. Re-rendering Earth Studio for a new voice would cost the owner another export; the clock reuses the footage. Speed 1.2 flattened Rudra's pitch range (5.3 → 3.7 semitones). |
 
 ---
 
@@ -1211,6 +1221,46 @@ attribution is mandatory; online entertainment/education video needs no permissi
   (an explicit h still wins; the push-in path keeps it), the retime focus uses it; `map_trace.ts` unprojects onto the
   ground (iterated); `map_cues.ts` adds a whoosh at a cut between two retime segments.
 
+### B18.12 v3: voice, music, sound and the clean look (C2.10)
+- **Voice:** 9 candidate takes of the first two beats (290 characters) measured against the old Viraj (speed 1.2):
+  | take | s | pitch sd (st) | range p10–p90 (st) | HNR dB | brightness Hz | sibilance % |
+  |---|---|---|---|---|---|---|
+  | Viraj v2 (old, 1.2) | 9.98 | 4.43 | 9.40 | 8.5 | 3,108 | 14.1 |
+  | **Rudra** `vIdhHAZdn1bGjKe1dFw8`, multilingual v2, 1.1 | 12.29 | **5.28** | **13.91** | **11.6** | **2,328** | **8.6** |
+  | Rudra 1.2 | 10.36 | 3.74 | 9.94 | 11.0 | 2,382 | 8.9 |
+  | Rudra v3 model | 13.14 | 4.18 | 10.68 | 11.2 | 2,953 | 6.5 |
+  | Gaurav `3LeCGabFP6aWC1JfuN45`, 1.1 | 12.14 | 3.85 | 9.92 | 10.7 | 2,831 | 9.5 |
+  | Raqib `0UZ29F1kNDvmelKG8QCM`, v3 model | 13.07 | 4.14 | 9.92 | 10.7 | 3,129 | 9.9 |
+  | Suraj `vn4e1QbAEOawHqqSIJvz`, 1.1 | 12.03 | 2.55 | 6.65 | 12.5 | 3,428 | 15.8 |
+  | Ranga `d0grukerEzs069eKIauC`, 1.1 | 15.24 | 4.96 | 12.79 | 10.7 | 2,412 | 12.2 |
+  Full take: Rudra, eleven_multilingual_v2, speed 1.15, stability 0.4, similarity 0.8, style 0.35 (`voice_rudra_v3.mp3`,
+  65.4 s, 1,711 characters); speech-to-text: every word right. `tighten.py`: 14 pauses shortened, 65.4 → 62.5 s; chain
+  high-pass 70 Hz, −2 dB at 260 Hz, de-ess (sibilance 12.5 → 9.1 % on a 20 s test; a presence boost or a compressor made
+  it worse) → `voice.wav` −16 LUFS, padded 0.75 s; `timeline.ts`: END 63.20 s, 167 words, 66 captions. Beats: who 5.64,
+  head 11.6, unesco 21.91, hand 25.24, heart 30.36, lungs 36.72, veins 46.22, loop 57.03 s.
+- **Footage clock:** 26 word anchors (new take → `words_viraj_v2.json`), then `contentClock` with `ges/motion.json`
+  (`ges_motion.py`: median change 1.6/255 per frame, 355 frames over 12): fast frames play at 1× unblended, the stretch
+  goes to slow and held frames; speed 0.56–2.2; 0 blended or repeated fast frames, 4 single-frame skips inside one fast fly.
+  Retime 2 now starts at frame 891 (882–890 change 20–45/255 per frame: it read as a jump 0.3 s after the cut).
+- **Music:** `music_v2.mp3`, Eleven Music `music_v1` model with a composition plan (`music_v2_plan.json`): 7 sections on
+  the beats (intro, discovery, monument, heart, lungs, veins, outro), santoor / bansuri / tabla / strings / soft piano,
+  no vocals; 64.1 s, −12.2 LUFS, spectral centroid 2,067 Hz. Bed gain −10 dB (ducked).
+- **Sound set (soft):** new `sfx_hit_soft` (centroid 1,248 Hz, 9.8 % above 4 kHz; the old slam 2,077 Hz, 17.0 %, peak
+  +3.5 dBFS), `sfx_pop_soft` (235 Hz), `sfx_whoosh_soft`, `sfx_shimmer` (low-passed 9 kHz); all peak-normalised to −1 dBFS.
+  70 cues: pop 24, heartbeat 17 (only regions in focus), hit 12 (big one-line titles + years), whoosh 8, wind 3, tick 3,
+  shimmer 1 (body outline), car 1, pop 1.
+- **Mix:** −14.0 LUFS, true peak −1.5 dBFS. Voice-to-background while speaking (least-squares fit of the voice in the
+  mix): v2 median 15.4 dB, 10th percentile −2.9 dB → v3 20.5 dB / 4.4 dB (the voice is never buried now); background in
+  pauses −26.4 → −24.0 dB (the music carries the pauses).
+- **Clean look (engine `clean.tsx`):** captions 60 → 74 px, outlined, the spoken word gold (+5 %); labels on pills with a
+  coloured dot; icons on gradient badges with a white rim and a ripple; regions: fill 0.30 → 0.17 plus an inner glow,
+  a 6.5 px colour line with a 2.2 px white core and a glow, a spark while drawing; scrims top (0.42 → 0) and behind
+  the captions (0.30).
+- **Render:** `out/city_human_body_v3.mp4` (`Video` 1080×1920, 1,896 frames, 0 glitch, 6.5 min in 4 processes),
+  `_v3_540.mp4`, sheets `out/chbody_v3_review/`; motion report: only the planned cut at 30.37 s plus 15 caption-word changes of 1–2 % (v2: 2 CUT + 1 POP). Drafts kept: `_v3_draft1` (frames 882–890
+  fly-in jump), `_v3_draft2` (ghosted blends in a fast zoom at 53.2 s). Voice samples: `out/city_human_body_v3_voice_samples.mp3`
+  (old Viraj, Rudra, Gaurav, Raqib v3; ~10 s each).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1291,6 +1341,14 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Chandigarh 01 v2 | Tilted-shot overlays ~240 px below the real buildings | Ground ~380 m: `MapSpec.ground` (D59) |
 | Chandigarh 01 v2 | Open Hand dive under the terrain: 67 black frames, 56 blurred | `retime` on frames 718 and 882–897 (D55) |
 | Chandigarh 01 v2 | A 1.3× push-in pushed the Google Earth logo out of the frame | Push-in ≤ 1.12 with the focus near the top (Whittier's bottom-anchored push kept its logo) |
+| Chandigarh 01 v3 | ElevenLabs 403 `output_format_not_allowed` for mp3_44100_192 | The starter plan allows mp3_44100_128 |
+| Chandigarh 01 v3 | ElevenLabs 429 `concurrent_limit_exceeded` | At most 3 requests at once on this plan |
+| Chandigarh 01 v3 | The gates said frame 1733 was missing (they checked 0…video frames − 1) | `check.ts` now checks the frames the video actually shows |
+| Chandigarh 01 v3 | Caption words ran together ("Corbusierne") when the spoken word grew | Each word gets a 15 px margin; the spoken word grows 5 % |
+| Chandigarh 01 v3 | A jump 0.3 s after the cut to Sector 17 (source frames 882–890 change 20–45/255 each) | Retime 2 starts at frame 891 |
+| Chandigarh 01 v3 | Blended frames in a fast zoom alternated sharp / ghosted (POP 5 % at 53.2 s) | `contentClock` + `ges.motion`: fast frames 1×, never blended |
+| Chandigarh 01 v3 | A vein route's anchor went off screen at 52.44 s with the new clock | The veins end 0.2 s earlier |
+| Any map video | Each still bundle copied the 3–5 GB `public/` (3.5 min) | `--public-dir` on a folder with a symlink `ges/<dir>` → 46 MB, ~20 s |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -1352,6 +1410,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-16 | ElevenLabs credits | 15,712 before C2.8 → 18,086 after (2 voice takes, 2 SFX, 1 music bed; limit 40,000) |
 | 12-16 | Chandigarh footage (Earth Studio) | 1,733 frames 1080×1920 JPEG, zip 3,292,780,945 bytes; lens 20.0°; ground fit 375 m (f900) / 388 m (f510); black frames 794–860 |
 | 12-16 | Chandigarh 01 v2 render | 1,732 frames `Video`, 0 glitch, ~4 min (4 processes), 206 MB; −14.3 LUFS, peak −1.5 dBFS; 2 CUT, 1 POP; gates hard 0 / warnings 1 |
+| 12-17 | Chandigarh v3 voice (Rudra 1.15 vs Viraj 1.2, full takes) | pitch sd 4.29 vs 4.43 st on the full take; brightness 2,524 vs 3,108 Hz; HNR 10.1 vs 8.5 dB; 167 words in 62.6 s (2.67 words/s) vs 57.0 s (2.93) |
+| 12-17 | Chandigarh v2 → v3 mix | voice-to-background in speech median 15.4 → 20.5 dB, 10th percentile −2.9 → 4.4 dB; −14.3 → −14.0 LUFS; sfx 71 → 70 cues (slams 17 → soft hits 12) |
+| 12-17 | Chandigarh v3 render | 1,896 frames `Video`, 0 glitch, 6.5 min (4 processes); ElevenLabs characters 18,086 → 20,438 (session start 18,086) |
 | 12-16 | Chandigarh v1 → v2, same moments (detail, 540×960) | 5.0 s 6.4 → 29.6 · 13.5 s 3.6 → 24.1 · 17.5 s 2.7 → 34.5 · 25.5 s 2.9 → 30.8 · 30.0 s 3.5 → 20.7 · 37.0 s 6.3 → 41.7 · 41.0 s 5.1 → 24.0 · 46.0 s 5.0 → 26.9 · 51.0 s 4.1 → 39.2 · 56.5 s 3.8 → 17.5 |
 ---
 
@@ -1696,6 +1757,21 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "aroundtricity 01: v2 on Earth Studio footage (ground height, Open Hand retime)".
 - **Decisions:** D59.
 - **Asked the owner / open:** *"Does v2 hold you to the end?"*; still open: briefs, ElevenLabs key rotation, earlier verdicts.
+
+### C2.10 · 2026-12-17 · "background sound and Voice should be improved and caption and icon and visuals border and many other thing should be improved so it looks more pleasant"
+- **Done:**
+  - voice: 9 candidate takes measured (B18.12), chose Rudra; full take at speed 1.15, `engine/tools/tighten.py` (new:
+    pauses capped, word times kept, voice chain) → `voice.wav`, `words.json`, `timeline.ts` (63.2 s);
+  - footage clock: `ges.clock` (26 word anchors) + `contentClock` (new, geo.ts) with `ges/motion.json`
+    (`engine/tools/ges_motion.py`, new); frame blending for slow frames; retime 2 from frame 891;
+  - the clean look (`engine/map/clean.tsx`, new; helpers in `ui.ts`; `MAP.look`); `check.ts` checks the frames shown;
+  - sound: `music_v2.mp3` (composition plan), 4 new soft SFX, `map_cues.ts` soft set + `MAP.bed`; `cues_v3.json`;
+  - VERSION v3; `PSYCH.md`, `ges/README.md`, skill reference `09_MAP_VIDEOS.md` updated.
+- **Result / numbers:** map gates 0 / 1; all 14 other videos unchanged; catalogue PASS (30 / 4 / 0 / 11); 1,896 frames,
+  0 glitch; mix −14.0 LUFS; voice-to-background 15.4 → 20.5 dB (B11).
+- **Commits:** this entry's commit "aroundtricity 01: v3 (Rudra voice, new music and soft sound, clean look, footage clock)".
+- **Decisions:** D60.
+- **Asked the owner / open:** *"Does v3 hold you to the end?"*; voice samples offered if another narrator is preferred.
 
 ---
 

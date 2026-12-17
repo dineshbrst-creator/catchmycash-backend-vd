@@ -42,3 +42,9 @@ gave `ges/track.json`, lens 20.0° as planned). Findings:
   The push-in stays ≤ 1.12 so the Google Earth logo remains in frame.
 - Imagery credit (`ImagerySources.txt`): **Airbus**. The Google Earth logo is burned into every frame.
 - For the next inland map video: plan the keys with the ground height (alt above the terrain, not sea level).
+
+## v3 (C2.10): the same footage, a new voice
+v3 keeps these frames but uses a new, slower voice take (63.2 s instead of 57.7 s). `ges.clock` in `map.ts` maps every
+camera-key word of the new take to the same word of the old one (`audio/words_viraj_v2.json`), so the footage plays at
+0.7–1.4× speed between words and each move still lands on its word; frames in between are blended. The retime segments
+(Open Hand hold, cut to Sector 17) are in footage time.

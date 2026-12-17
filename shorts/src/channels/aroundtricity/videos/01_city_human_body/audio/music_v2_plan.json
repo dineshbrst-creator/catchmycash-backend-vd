@@ -1,0 +1,109 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "cinematic documentary underscore",
+   "warm and uplifting",
+   "Indian instrumental colour",
+   "santoor, bansuri, tabla, strings, soft piano",
+   "clean modern mix",
+   "instrumental",
+   "pleasant background music for narration",
+   "92 bpm"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "choir",
+   "harsh",
+   "distorted",
+   "EDM drop",
+   "heavy drums",
+   "loud brass"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "curious and soft",
+     "airy warm pad",
+     "gentle plucked santoor motif",
+     "no drums"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5600,
+    "lines": []
+   },
+   {
+    "section_name": "Discovery",
+    "positive_local_styles": [
+     "a gentle pulse enters",
+     "light tabla and soft shaker",
+     "warm legato strings",
+     "soft felt piano",
+     "a sense of wonder"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 19600,
+    "lines": []
+   },
+   {
+    "section_name": "Monument",
+    "positive_local_styles": [
+     "suspended and spacious",
+     "sparse santoor notes",
+     "soft swell"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5200,
+    "lines": []
+   },
+   {
+    "section_name": "Heart",
+    "positive_local_styles": [
+     "warm and full",
+     "a soft deep kick on every beat like a heartbeat",
+     "fuller strings"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6300,
+    "lines": []
+   },
+   {
+    "section_name": "Lungs",
+    "positive_local_styles": [
+     "open and airy",
+     "light bansuri flute melody",
+     "soft strings",
+     "calm"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9500,
+    "lines": []
+   },
+   {
+    "section_name": "Veins",
+    "positive_local_styles": [
+     "rhythmic and light",
+     "tabla groove",
+     "plucked strings ostinato",
+     "building energy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10800,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "warm resolution",
+     "emotional string swell",
+     "then a soft ending"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7000,
+    "lines": []
+   }
+  ]
+ },
+ "model_id": "music_v1"
+}

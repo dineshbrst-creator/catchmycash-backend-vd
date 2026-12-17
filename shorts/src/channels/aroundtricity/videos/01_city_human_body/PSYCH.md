@@ -1,6 +1,10 @@
 # Why each beat is there (D40)
 
 Times are the voice v2 times (see timeline.ts); they shift with a new take because every overlay is word-timed.
+v3 (C2.10, voice Rudra, 63.2 s) moves the beats to: who 5.6, head 11.6, unesco 21.9, hand 25.2, heart 30.4, lungs 36.7,
+veins 46.2, loop 57.0 s; the table below keeps the v2 times. v3 also softens the sound: the heavy hit only on the chapter
+words (EK INSAAN, SIR, DIMAAG, DIL, PHEPHDE, NASEIN, DIL MEIN…), the heartbeat only while the heart is in focus, and a
+music bed with one section per beat (`audio/music_v2_plan.json`).
 
 | Time | Beat | Principle | Why |
 |---|---|---|---|

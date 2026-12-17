@@ -170,18 +170,70 @@ export const cameraSpace = (cam: Cam | Pose) => {
 // imagery on its terrain, so an inland city (Chandigarh ~380 m) needs it or tilted shots put overlays below the real places.
 export type Ground = number | ((lon: number, lat: number) => number);
 type RetimeLike = {from: number; to: number; frames: [number, number]; settle: number; zoom?: [number, number]; focus?: LonLat; dst?: [number, number]; fade?: number};
-export type ViewAt = {pose: Pose; fovV: number; frame: number; push?: {z: number; tx: number; ty: number}; fade?: {frame: number; a: number}; ground?: Ground};
-export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; retime?: RetimeLike[]}; ground?: Ground}, t: number, fps = 30, w = 1080, h = 1920): ViewAt => {
+// The footage clock (C2.10): when a new voice take runs at another pace than the one the Earth Studio camera was planned on,
+// `ges.clock` maps video time -> footage time through anchor pairs [video t, footage t] (e.g. the same word in both takes),
+// with a monotone cubic (Fritsch-Carlson), so the camera's speed changes smoothly; slope 1 outside the anchors. Retime
+// segments stay in footage time. Between two footage frames the image is blended (ViewAt.fade) instead of repeated.
+export const clockAt = (pts: [number, number][] | undefined, t: number): number => {
+  if (!pts || pts.length < 2) return t;
+  const n = pts.length, X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]);
+  if (t <= X[0]) return Y[0] + (t - X[0]);
+  if (t >= X[n - 1]) return Y[n - 1] + (t - X[n - 1]);
+  const d = X.slice(1).map((x, i) => (Y[i + 1] - Y[i]) / (x - X[i]));
+  const m = X.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2));
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], r = a * a + b * b;
+    if (r > 9) { const k = 3 / Math.sqrt(r); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+  }
+  let i = 0; while (t > X[i + 1]) i++;
+  const hh = X[i + 1] - X[i], u = (t - X[i]) / hh, u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * Y[i] + (u3 - 2 * u2 + u) * hh * m[i] + (-2 * u3 + 3 * u2) * Y[i + 1] + (u3 - u2) * hh * m[i + 1];
+};
+// fade.blend: an in-between frame of the same shot (footage clock / retime), drawn with the same push-in (C2.10)
+export type ViewAt = {pose: Pose; fovV: number; frame: number; push?: {z: number; tx: number; ty: number}; fade?: {frame: number; a: number; blend?: boolean}; ground?: Ground};
+// Content-aware footage clock (C2.10): from sparse anchors [video t, footage t] and the footage's per-frame motion
+// (engine/tools/ges_motion.py: mean |luma change| to the next frame, 0-255), dense pairs in which fast frames (motion >= hi)
+// play at 1x and slow frames (<= lo) take the stretch, so a fast fly never shows repeated or ghosted frames. Footage inside
+// `still` windows (footage seconds, e.g. retime holds) counts as slow. Slow frames go at most 2x faster or slower; the rest
+// of a segment's stretch is spread evenly over all its frames.
+export const contentClock = (anchors: [number, number][], motion: number[], fps = 30, still: [number, number][] = [], lo = 4, hi = 12): [number, number][] => {
+  const g = (ft: number) => { if (still.some(([a, b]) => ft >= a && ft < b)) return 1;
+    const m = motion[Math.max(0, Math.min(motion.length - 1, Math.floor(ft * fps + 1e-6)))] ?? 0; return Math.max(0, Math.min(1, (hi - m) / (hi - lo))); };
+  const out: [number, number][] = [anchors[0]];
+  for (let i = 0; i + 1 < anchors.length; i++) {
+    const [v0, f0] = anchors[i], [v1, f1] = anchors[i + 1], cuts = [f0];
+    for (let k = Math.floor(f0 * fps) + 1; k / fps < f1 - 1e-6; k++) cuts.push(k / fps);
+    cuts.push(f1);
+    const steps = cuts.slice(1).map((b, j) => ({df: b - cuts[j], g: g((b + cuts[j]) / 2)}));
+    const sumG = steps.reduce((s, x) => s + x.g * x.df, 0), L = 1 + ((v1 - v0) - (f1 - f0)) / Math.max(sumG, 1e-9);
+    // slow frames take the stretch up to 2x (or 0.5x); whatever is left is spread evenly over the whole segment
+    const Lc = sumG < 1e-6 ? 1 : Math.max(0.5, Math.min(2, L)), r0 = (x: {g: number}) => 1 + (Lc - 1) * x.g;
+    const c = (v1 - v0) / steps.reduce((s2, x) => s2 + x.df * r0(x), 0);
+    let v = v0;
+    steps.forEach((x, j) => { v += x.df * r0(x) * c; out.push([j === steps.length - 1 ? v1 : v, cuts[j + 1]]); });
+  }
+  return out;
+};
+type GesLike = {track?: Track; retime?: RetimeLike[]; clock?: [number, number][]; motion?: number[]};
+export const viewAt = (spec: {fovV: number; keys: CamKey[]; ges?: GesLike; ground?: Ground}, t: number, fps = 30, w = 1080, h = 1920): ViewAt => {
   const g = spec.ground ? {ground: spec.ground} : {};
   return {...viewAt0(spec, t, fps, w, h), ...g};
 };
-const viewAt0 = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; retime?: RetimeLike[]}; ground?: Ground}, t: number, fps: number, w: number, h: number): ViewAt => {
-  const tr = spec.ges?.track, frame = Math.round(t * fps);
-  if (!tr) return {pose: poseOf(camAt(spec.keys, t)), fovV: spec.fovV, frame};
+const viewAt0 = (spec: {fovV: number; keys: CamKey[]; ges?: GesLike; ground?: Ground}, tv: number, fps: number, w: number, h: number): ViewAt => {
+  const tr = spec.ges?.track;
+  if (!tr) return {pose: poseOf(camAt(spec.keys, tv)), fovV: spec.fovV, frame: Math.round(tv * fps)};
+  const clk = spec.ges?.clock, t = clockAt(clk, tv), frame = Math.round(t * fps);
   const rt = spec.ges?.retime?.find((r) => t >= r.from && t < r.to);
-  if (!rt) return {pose: trackPose(tr, frame), fovV: tr.fovV, frame};
+  if (!rt) {
+    if (!clk) return {pose: trackPose(tr, frame), fovV: tr.fovV, frame};
+    const fr = Math.max(0, Math.min(tr.frames.length - 1, t * fps)), f0 = Math.floor(fr), a = fr - f0;   // blend f0 -> f0 + 1
+    if ((spec.ges?.motion?.[f0] ?? 0) >= 12) { const fs = Math.round(fr); return {pose: trackPose(tr, fs), fovV: tr.fovV, frame: fs}; }   // fast: whole frames
+    return {pose: trackPose(tr, Math.round(fr)), fovV: tr.fovV, frame: f0, fade: a > 0.04 && f0 + 1 < tr.frames.length ? {frame: f0 + 1, a, blend: true} : undefined};
+  }
   const cl = (x: number) => Math.max(0, Math.min(1, x)), us = cl((t - rt.from) / rt.settle), u = EASE.io(cl((t - rt.from) / (rt.to - rt.from)));
-  const src = Math.round(rt.frames[0] + (rt.frames[1] - rt.frames[0]) * EASE.out(us)), pose = trackPose(tr, src);
+  const sf = rt.frames[0] + (rt.frames[1] - rt.frames[0]) * EASE.out(us), src = clk ? Math.floor(sf) : Math.round(sf), pose = trackPose(tr, Math.round(sf));
+  const ba = sf - src;   // with a footage clock, blend the in-between frame (C2.10)
   const z = rt.zoom ? lerp(rt.zoom[0], rt.zoom[1], u) : 1;
   let tx = 0, ty = 0;
   if (rt.focus) {
@@ -189,7 +241,8 @@ const viewAt0 = (spec: {fovV: number; keys: CamKey[]; ges?: {track?: Track; reti
     tx = lerp(c.x, d[0], u) - c.x * z; ty = lerp(c.y, d[1], u) - c.y * z;
   } else { tx = (w - w * z) / 2; ty = (h - h * z) / 2; }
   tx = Math.min(0, Math.max(w - w * z, tx)); ty = Math.min(0, Math.max(h - h * z, ty));   // never show past the frame's edge
-  const fd = rt.fade && t > rt.to - rt.fade ? {frame, a: EASE.io((t - (rt.to - rt.fade)) / rt.fade)} : undefined;
+  const fd = rt.fade && t > rt.to - rt.fade ? {frame, a: EASE.io((t - (rt.to - rt.fade)) / rt.fade)}
+    : clk && ba > 0.04 && (spec.ges?.motion?.[src] ?? 0) < 12 ? {frame: src + 1, a: ba, blend: true} : undefined;
   return {pose, fovV: tr.fovV, frame: src, push: {z, tx, ty}, fade: fd};
 };
 // the projector of a ViewAt (with its push-in applied)

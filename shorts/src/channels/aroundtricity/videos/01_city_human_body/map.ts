@@ -5,13 +5,27 @@
 // The city frame: Chandigarh's sector grid runs at bearing 56° (towards the Capitol) and 146° (across). Every shot looks
 // with heading 56, so the city stands upright like a body: the Capitol (head) at the top, Sector 17 (heart) in the chest.
 // `C(x, y)` is the point x metres right and y metres up of Sector 17's middle in that frame.
-import {aim, offset, wordAt, type CamKey, type LonLat, type Track} from '../../../../engine/map/geo';
+import {aim, contentClock, offset, wordAt, type CamKey, type LonLat, type Track} from '../../../../engine/map/geo';
 import TRACK from './ges/track.json';   // Earth Studio's camera for every frame (scripts/map_track.ts), C2.9
+import OLD_WORDS from './audio/words_viraj_v2.json';
+import MOTION from './ges/motion.json';   // v3: per-frame change of the footage (engine/tools/ges_motion.py)   // v3: the take the Earth Studio camera was planned on (Viraj v2)
 import type {Item, MapSpec} from '../../../../engine/map/spec';
 import {WORDS, SHOT_REAL as B, END_REAL} from './timeline';
 import {ASSEMBLY, CAPITOL_SECTOR, HIGH_COURT, LEISURE_VALLEY, ROADS, ROSE_GARDEN, SECRETARIAT, SECTORS, SHANTI_KUNJ, SUKHNA_LAKE, ROCK_GARDEN} from './places';
 
 const w = wordAt(WORDS);
+// v3 (C2.10): the new voice (Rudra) runs 63.2 s, the footage 57.73 s (planned on Viraj v2). The footage clock maps each
+// camera-key word of the new take to the same word in the old one, so every move still lands on its word.
+const OW: [string, number, number][] = (OLD_WORDS as {w: string; s: number; e: number}[]).map((o) => [o.w, o.s, o.e]);
+const ow = wordAt(OW);
+const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+const anchor = (word: string, after = 0): [number, number] => {
+  const i = OW.findIndex((x) => x[1] >= after - 1e-6 && norm(x[0]) === norm(word)); if (i < 0) throw new Error(`anchor ${word}`);
+  return [WORDS[i][1], OW[i][1]];
+};
+const CLOCK: [number, number][] = [[0, 0], ...(['upar', 'insaan', '1951', 'sabse', 'capitol', 'vidhan', 'dimaag', '2016', 'aur@23', 'open', 'ghoomta',
+  'beech', 'sector@28', 'market', 'phir', 'leisure', 'parks', 'rose@39', 'aur@43', 'sadkein', 'v1', 'tak', 'tez', 'toh@52', 'sector@53', 'ho@56']
+  .map((a) => { const [x, y] = a.split('@'); return anchor(x, +(y ?? 0)); })), [END_REAL, OW[OW.length - 1][2] + 0.75]];
 const HEAD = 56;                                              // the grid's "up"
 const O: LonLat = [76.7826, 30.7401];                         // Sector 17's middle (OSM)
 const C = (x: number, y: number): LonLat => offset(offset(O, HEAD, y), HEAD + 90, x);
@@ -151,8 +165,8 @@ const items: Item[] = [
   {k: 'icon', name: 'flower', at: ROSE_MID, from: w('gulab') - 0.1, to: B.veins - 0.05, size: 150, color: 'red', dy: -115},
   // veins
   {k: 'title', from: w('nasein') - 0.05, to: w('saat') - 0.1, y: 230, size: 120, lines: [{t: 'NASEIN', c: 'blue'}]},
-  ...VEINS.map((r, i): Item => ({k: 'route', path: r, color: 'blue', width: 4, from: w('sadkein') - 0.2 + (i % 9) * 0.05, to: w('tak') + 0.35})),
-  ...[MADHYA, DAKSHIN, UTTAR, JAN, EAST_V2].map((p, i): Item => ({k: 'route', path: p, color: 'red', width: 9, from: w('sadkein') + 0.3 + i * 0.12, to: w('tak') + 0.35})),
+  ...VEINS.map((r, i): Item => ({k: 'route', path: r, color: 'blue', width: 4, from: w('sadkein') - 0.2 + (i % 9) * 0.05, to: w('tak') + 0.15})),   // v3: +0.15 (was +0.35): the zoom starts sooner
+  ...[MADHYA, DAKSHIN, UTTAR, JAN, EAST_V2].map((p, i): Item => ({k: 'route', path: p, color: 'red', width: 9, from: w('sadkein') + 0.3 + i * 0.12, to: w('tak') + 0.15})),
   {k: 'title', from: w('saat') - 0.05, to: w('v1') - 0.1, y: 230, size: 110, lines: [{t: '7 LEVELS', c: 'gold'}]},
   {k: 'title', from: w('v1') - 0.05, to: w('tez') - 0.1, y: 230, size: 120, lines: [{t: 'V1 → V7', c: 'gold'}]},
   {k: 'route', path: close(S22), color: 'red', width: 12, from: w('tez') - 0.1, to: B.loop + 0.3, label: 'Tez traffic', labelAt: offset(S22_C, HEAD, 520),
@@ -168,6 +182,15 @@ const items: Item[] = [
 ];
 void SUKHNA_LAKE; void ROCK_GARDEN;
 
+// the footage re-timed (footage time, C2.9): v1's keys aimed at sea level, ~380 m under Chandigarh's ground: the Open Hand
+// dive centred ~500 m short, went down to treetops (from frame 738) and under the terrain (frames 794-860 are black). So:
+// hold frame 718 (3.1 km up, the Open Hand's sunken square in view) and push in on it; then cut to frames 891 -> 897
+// (already over Sector 17), which run into the live footage at frame 897 with no jump
+const RETIME = [
+  {from: 23.85, to: ow('beech'), frames: [715, 718] as [number, number], settle: 0.4, zoom: [1, 1.12] as [number, number], focus: OPEN_HAND, dst: [640, 344] as [number, number]},   // ≤ 1.12 keeps the Google Earth logo in frame
+  {from: ow('beech'), to: 29.9, frames: [891, 897] as [number, number], settle: 29.9 - ow('beech')},   // v3: from 891 (882-890 fly too fast: 20-45/255 change per frame)
+];
+
 // The stand-in (before the footage): the sector grid, the lake and the parks from OSM, so the preview reads as Chandigarh.
 export const MAP: MapSpec = {fovV: 20, keys, items, title: 'chandigarh_city_human_body_v1',
   standin: {box: [74, 28, 80, 33], lines: VEINS, areas: [
@@ -178,12 +201,9 @@ export const MAP: MapSpec = {fovV: 20, keys, items, title: 'chandigarh_city_huma
   // the ground under the overlays (C2.9): Earth Studio's terrain, fitted on roundabouts in tilted frames (Sector 16/17
   // corner 375 m at frame 900, the Capitol road 388 m at frame 510), rising 5 m per km towards the hills
   ground: (lon, lat) => 376 + 0.005 * toC([lon, lat])[1],
+  look: 'clean',   // v3 (C2.10)
+  bed: {file: 'music_v2.mp3', gain: -10},   // v3: Eleven Music, 7 sections on the beats (audio/music_v2_plan.json)
   ges: {dir: 'ges/chandigarh_v1', prefix: 'chandigarh_city_human_body_v1_', digits: 4, ext: 'jpeg', track: TRACK as Track,
-    // v1's keys aimed at sea level, ~380 m under Chandigarh's ground: the Open Hand dive centred ~500 m short, went down to
-    // treetops (from frame 738) and under the terrain (frames 794-860 are black). So: hold frame 718 (3.1 km up, the Open
-    // Hand's sunken square in view) and push in on it; then cut to frames 882 -> 897 (already over Sector 17), which run
-    // into the live footage at frame 897 with no jump
-    retime: [
-      {from: 23.85, to: B.heart, frames: [715, 718], settle: 0.4, zoom: [1, 1.12], focus: OPEN_HAND, dst: [640, 344]},   // ≤ 1.12 keeps the Google Earth logo in frame
-      {from: B.heart, to: 29.9, frames: [882, 897], settle: 29.9 - B.heart},
-    ]}};
+    retime: RETIME,   // see RETIME above   // (in footage time: the v2 voice's clock)
+    // v3: the content-aware clock: fast flies play at 1x with whole frames, the stretch goes to slow and held moments
+    clock: contentClock(CLOCK, MOTION as number[], 30, RETIME.map((r) => [r.from, r.to] as [number, number])), motion: MOTION as number[]}};
