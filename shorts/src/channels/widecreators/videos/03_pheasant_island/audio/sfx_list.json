@@ -1,0 +1,12 @@
+[
+ ["sfx_clock", "(C3.4) a small mechanical clock dial turning fast with soft ratcheting ticks, clean, close, no music", 1.2],
+ ["sfx_chime", "(C3.4) a short bright royal chime: harp glissando with soft sparkling bells, elegant, no brass, no music bed", 1.6],
+ ["sfx_hit_soft", "(copied from aroundtricity/02, C2.10) soft cinematic impact for a title appearing", 1.5],
+ ["sfx_pop_soft", "(copied, C2.10) soft warm round bubble pop", 0.5],
+ ["sfx_whoosh_soft", "(copied, C2.10) smooth soft airy cinematic whoosh", 1.5],
+ ["sfx_shimmer", "(copied, C2.10) magical soft sparkle shimmer", 1.8],
+ ["sfx_wind", "(copied) soft high altitude wind with a faint distant city hum far below", 6.0],
+ ["sfx_tick", "(copied) fast mechanical counter ticking up", 1.0],
+ ["sfx_paddle", "(copied, C3.1) a small paddle boat on a calm lake, gentle paddle strokes and soft water lapping, no music", 3.0],
+ ["sfx_stamp", "(copied, C3.1) a rubber stamp slammed hard on paper on a wooden desk, one single thud, clean, no music", 0.8]
+]

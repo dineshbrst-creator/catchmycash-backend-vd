@@ -15,7 +15,7 @@ import {Icon} from './icons';
 import type {Item, MapSpec, Tone} from './spec';
 import {StandIn} from './standin';
 import {CleanDefs, RegionC, RouteC, PinC, LabelC, IconC, ChipsC, TitleC, CounterC, CaptionsC, Scrims} from './clean';
-import {arcPoints, RippleC, GaugeC, SectionC, StampC, NoteC} from './extras';   // C3.1
+import {arcPoints, RippleC, GaugeC, SectionC, StampC, NoteC, CalendarC} from './extras';   // C3.1, C3.4 (calendar)
 import {MAP} from '@story/map';
 import {WORDS, CAPS} from '@story/timeline';
 
@@ -232,7 +232,7 @@ export const MapVideo: React.FC = () => {
       <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%)'}} />
       {CLEAN ? <Scrims /> : null}
       {on.map((it, i) => it.k === 'gauge' ? <GaugeC key={i} it={it} t={t} f={f} P={P} /> : it.k === 'section' ? <SectionC key={i} it={it} t={t} f={f} />
-        : it.k === 'note' ? <NoteC key={i} it={it} t={t} f={f} /> : null)}
+        : it.k === 'note' ? <NoteC key={i} it={it} t={t} f={f} /> : it.k === 'calendar' ? <CalendarC key={i} it={it} t={t} f={f} /> : null)}
       {on.map((it, i) => it.k === 'title' ? (CLEAN ? <TitleC key={i} it={it} t={t} f={f} /> : <Title key={i} it={it} t={t} f={f} />) : it.k === 'year' ? <Year key={i} it={it} t={t} f={f} />
         : it.k === 'counter' ? (CLEAN ? <CounterC key={i} it={it} t={t} f={f} /> : <Counter key={i} it={it} t={t} f={f} />) : it.k === 'people' ? <People key={i} it={it} t={t} f={f} /> : null)}
       {on.map((it, i) => it.k === 'stamp' ? <StampC key={i} it={it} t={t} f={f} /> : null)}

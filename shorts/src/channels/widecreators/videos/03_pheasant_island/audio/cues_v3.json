@@ -1,0 +1,291 @@
+{
+ "length": 50.62,
+ "lufs": -14,
+ "voice": {
+  "file": "voice.wav",
+  "gain": 0
+ },
+ "bed": {
+  "offset": 0,
+  "duck": true,
+  "fade_out": 2,
+  "file": "music_v1.mp3",
+  "gain": -11
+ },
+ "sfx": [
+  {
+   "file": "sfx_wind.mp3",
+   "at": 0,
+   "gain": -25,
+   "loop": true,
+   "dur": 2,
+   "fade_in": 0.4,
+   "fade_out": 0.8
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 0.21,
+   "gain": -11
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 1.05,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 1.5,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 1.67,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 2.5,
+   "gain": -20
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 4.47,
+   "gain": -15
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 5,
+   "gain": -23
+  },
+  {
+   "file": "sfx_shimmer.mp3",
+   "at": 6.09,
+   "gain": -21
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 6.96,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 7.38,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 7.93,
+   "gain": -20
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 8.02,
+   "gain": -15
+  },
+  {
+   "file": "sfx_clock.mp3",
+   "at": 8.28,
+   "gain": -18,
+   "dur": 1.2499999999999996,
+   "fade_out": 0.15
+  },
+  {
+   "file": "sfx_clock.mp3",
+   "at": 10.41,
+   "gain": -18,
+   "dur": 1.2499999999999996,
+   "fade_out": 0.15
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 10.42,
+   "gain": -18
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 13.63,
+   "gain": -20
+  },
+  {
+   "file": "sfx_stamp.mp3",
+   "at": 15.09,
+   "gain": -12
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 15.12,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 17.54,
+   "gain": -23
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 19.01,
+   "gain": -23
+  },
+  {
+   "file": "sfx_shimmer.mp3",
+   "at": 19.06,
+   "gain": -21
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 19.19,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 19.81,
+   "gain": -20
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 20.15,
+   "gain": -15
+  },
+  {
+   "file": "sfx_hit_soft.mp3",
+   "at": 21.91,
+   "gain": -13
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 24.16,
+   "gain": -20
+  },
+  {
+   "file": "sfx_tick.mp3",
+   "at": 25.26,
+   "gain": -20,
+   "dur": 0.8,
+   "fade_out": 0.15
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 26.98,
+   "gain": -20
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 27.28,
+   "gain": -15
+  },
+  {
+   "file": "sfx_paddle.mp3",
+   "at": 28.17,
+   "gain": -17,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_shimmer.mp3",
+   "at": 28.69,
+   "gain": -21
+  },
+  {
+   "file": "sfx_tick.mp3",
+   "at": 31.52,
+   "gain": -20,
+   "dur": 0.8,
+   "fade_out": 0.15
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 33.02,
+   "gain": -20
+  },
+  {
+   "file": "sfx_hit_soft.mp3",
+   "at": 35.06,
+   "gain": -13
+  },
+  {
+   "file": "sfx_chime.mp3",
+   "at": 35.88,
+   "gain": -18
+  },
+  {
+   "file": "sfx_chime.mp3",
+   "at": 37.84,
+   "gain": -16
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 38.77,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 40.73,
+   "gain": -20
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 42,
+   "gain": -11
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 42.07,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 42.37,
+   "gain": -20
+  },
+  {
+   "file": "sfx_wind.mp3",
+   "at": 42.59,
+   "gain": -25,
+   "loop": true,
+   "dur": 5.190000000000005,
+   "fade_in": 0.4,
+   "fade_out": 0.8
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 43.09,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 44.15,
+   "gain": -20
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 46.24,
+   "gain": -11
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 46.29,
+   "gain": -20
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 47.18,
+   "gain": -23
+  },
+  {
+   "file": "sfx_clock.mp3",
+   "at": 47.88,
+   "gain": -18,
+   "dur": 1.15,
+   "fade_out": 0.15
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 48.55,
+   "gain": -18
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 49.08,
+   "gain": -23
+  }
+ ]
+}

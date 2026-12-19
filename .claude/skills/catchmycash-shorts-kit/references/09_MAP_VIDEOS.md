@@ -103,5 +103,11 @@ The complete context and history of the map videos (both videos, every version, 
 - **Layout lessons:** keep labels and badges off the caption line (y ≈ 1,250); number badges in story order (a letter can
   read as the other name: a gold "B" on Chhota read as "Bada"); an anchor that passes a frame corner in a fast move fails
   the gates: start the overlay once it swings in.
+- **C3.4 (example `widecreators/03_pheasant_island`):** `calendar` {a, b, split, paint, dur, hand, now, y, r, pills}: a 12-month
+  wheel shared by two owners (the hand paints each half; the hub flag shrinks and grows back at each change of owner, timed
+  by the pure `engine/map/calendar.ts` that the sound cues share; at rest it shows the half the hand came from; sounds: clock
+  + pop); icons
+  `flagFR`, `flagES` (own colours), `crown`, `ring`, `swords`. Borders from OSM: the shared edge of the two sides' town
+  boundaries (Nominatim polygons), tinted per side with the far corners off screen.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

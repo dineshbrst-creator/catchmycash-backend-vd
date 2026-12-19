@@ -38,6 +38,14 @@ export type Item = Span & (
   | {k: 'stamp'; text: string; y?: number; tone?: Tone; rot?: number}
   // a glass card: a badge icon + a line of text (+ a smaller line), optionally a bouncing arrow under it
   | {k: 'note'; icon: IconName; text: string; sub?: string; y?: number; tone?: Tone; arrow?: boolean}
+  // ---- C3.4 (extras.tsx) ----
+  // a 12-month wheel split between two owners: months are positions 0-12 clockwise from the top (0 = 1 January,
+  // 1 = 1 February…); owner `a` holds split[0] → split[1], owner `b` the rest. `paint` = the times each owner's half
+  // paints itself (over `dur` s; a time before `from` = already painted). `hand` = [time, position] waypoints (eased);
+  // the hub shows the flag of the owner under the hand and flips when it crosses. `now` puts a TODAY tag on the rim.
+  | {k: 'calendar'; a: {label: string; sub?: string; tone: Tone; icon: IconName}; b: {label: string; sub?: string; tone: Tone; icon: IconName};
+      split?: [number, number]; paint: [number, number]; dur?: number; hand: [number, number][]; now?: {pos: number; at: number; text: string};
+      y?: number; r?: number; pills?: boolean}
 );
 
 // Re-timing the Earth Studio footage without re-rendering it (needs ges.track): from `from` to `to` (s), show source frames

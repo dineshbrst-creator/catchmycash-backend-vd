@@ -1,0 +1,10 @@
+[hook] This tiny island changes country every six months, without moving an inch.
+[where] It sits in the Bidasoa River, right on the border between France and Spain.
+[swap] From February to July, it's Spanish. On August first, it becomes French, until the end of January.
+[closed] Nobody lives here, and it's closed to the public almost all year. The whole island is about the size of a football field.
+[why] So why do two countries share it?
+[war] In 1659, France and Spain were ending a war that had lasted twenty-four years. They needed neutral ground, so they met in the middle of the border river, on this island.
+[talks] Their chief ministers held twenty-four meetings here, and signed the Treaty of the Pyrenees.
+[wedding] A year later, the kings of France and Spain met here too, to seal the peace with a royal wedding.
+[today] Today, it belongs to both countries, and two naval commanders, one in San Sebastián and one in Bayonne, take turns running it.
+[loop] Right now, it's French. On February first, it changes country again.

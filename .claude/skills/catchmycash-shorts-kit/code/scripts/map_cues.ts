@@ -14,7 +14,7 @@ if (!process.env.STORY_DIR) {
 }
 (async () => {
   const fs = await import('fs');
-  const {MAP} = await import('@story/map' as any), {END_REAL} = await import('@story/timeline' as any), {clockAt} = await import('../src/engine/map/geo');
+  const {MAP} = await import('@story/map' as any), {END_REAL} = await import('@story/timeline' as any), {clockAt} = await import('../src/engine/map/geo'), {ownerSwaps} = await import('../src/engine/map/calendar');
   const SOFT = MAP.look === 'clean';
   const F = SOFT ? {whoosh: 'sfx_whoosh_soft.mp3', slam: 'sfx_hit_soft.mp3', pop: 'sfx_pop_soft.mp3'} : {whoosh: 'sfx_whoosh.mp3', slam: 'sfx_slam.mp3', pop: 'sfx_pop.mp3'};
   const G = (classic: number, soft: number) => (SOFT ? soft : classic);
@@ -36,7 +36,9 @@ if (!process.env.STORY_DIR) {
     // soft set: the hit only on big one-line titles (chapter words) and years; other titles get a pop
     const big = it.k === 'year' || (it.k === 'title' && it.lines.length === 1 && (it.size ?? 100) >= 110);
     if (it.k === 'title' || it.k === 'year') { if (!SOFT || big) add(F.slam, it.from, it.k === 'year' ? G(-9, -13) : G(-14, -17)); else add(F.pop, it.from, -20); }
-    if (it.k === 'pin' || it.k === 'tag' || it.k === 'icon' || it.k === 'label' || it.k === 'sign') add(it.k === 'sign' ? 'sfx_gate.mp3' : F.pop, it.from, it.k === 'sign' ? -8 : G(-16, it.k === 'label' ? -23 : -20));
+    // C3.4: a ring icon chimes instead of popping
+    if (it.k === 'icon' && it.name === 'ring') add('sfx_chime.mp3', it.from, -16);
+    else if (it.k === 'pin' || it.k === 'tag' || it.k === 'icon' || it.k === 'label' || it.k === 'sign') add(it.k === 'sign' ? 'sfx_gate.mp3' : F.pop, it.from, it.k === 'sign' ? -8 : G(-16, it.k === 'label' ? -23 : -20));
     if (it.k === 'region' && it.label) add(F.pop, it.from + 0.35, G(-18, -23));
     if (it.k === 'chips') (it.times ?? []).forEach((t: number) => add(F.pop, t, G(-15, -19)));
     if (it.k === 'counter') add('sfx_tick.mp3', it.from, G(-17, -20), {dur: it.run ?? 0.9, fade_out: 0.15});
@@ -46,6 +48,7 @@ if (!process.env.STORY_DIR) {
       // C3: a boat paddles, an eye glides (whoosh); other icons as before
       if (m.icon === 'boat') { add('sfx_paddle.mp3', m.from, -17, {fade_out: 0.4}); continue; }
       if (m.icon === 'eye') { add(F.whoosh, m.from - 0.1, G(-14, -16)); continue; }
+      if (m.icon === 'crown') { add('sfx_chime.mp3', m.from, -18); continue; }   // C3.4
       add(m.icon === 'train' ? 'sfx_train.mp3' : m.icon === 'car' ? 'sfx_car.mp3' : 'sfx_pop.mp3', m.from, m.icon === 'train' ? -14 : -15, {fade_out: 0.4}); }
     // C3 overlay kinds (extras.tsx): a drip on each ripple, water filling the gauges and a hit on the "=" line, a rumble
     // under the cross-section and a trickle while water runs through its cracks, a stamp, a pop on a note card
@@ -55,6 +58,15 @@ if (!process.env.STORY_DIR) {
       add('sfx_flow.mp3', it.flowAt, -20, {loop: true, dur: Math.max(0.5, Math.min(it.to, END_REAL) - it.flowAt), fade_in: 0.3, fade_out: 0.6}); }
     if (it.k === 'stamp') add('sfx_stamp.mp3', it.from + 0.12, -12);
     if (it.k === 'note') add(F.pop, it.from, -20);
+    // C3.4: the 12-month wheel: a pop as it appears, clockwork while the hand turns, a pop each time the hub flag changes
+    // owner
+    if (it.k === 'calendar') {
+      add(F.pop, it.from, -20);
+      const [s0, s1] = it.split ?? [1, 7];
+      for (let j = 1; j < it.hand.length; j++) { const [t0, p0] = it.hand[j - 1], [t1, p1] = it.hand[j]; if (p0 !== p1) add('sfx_clock.mp3', t0, -18, {dur: t1 - t0 + 0.15, fade_out: 0.15}); }
+      // a pop where the hub flag changes owner (the same times as the picture, engine/map/calendar.ts)
+      for (const u of ownerSwaps(it.hand, s0, s1 - s0, 30)) add(F.pop, u - 1 / 60, -18);
+    }
   }
   // a heartbeat on every beat of a pulsing region (MapVideo's beat(): the first peak is at 8% of each beat)
   for (const it of MAP.items) if (it.k === 'region' && it.pulse && (!SOFT || it.dim)) {   // soft set: only the regions in focus (dimmed around)

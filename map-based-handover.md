@@ -10,6 +10,8 @@
 >   ever disagree, the newer entry wins; record the correction in both.
 > - **Updated:** 2026-12-19, session 3 (entry C3.1, branch `claude/eager-faraday-obnjq9`): the third map video,
 >   `aroundtricity/02_morni_twin_lakes` (§11A), new explainer overlay kinds (§7), decisions D62–D64.
+>   Then C3.4: the fourth, `widecreators/03_pheasant_island` (§11B, stand-in v3 + `.esp`, waiting for the owner's Earth
+>   Studio render), the `calendar` overlay kind (§7), D65.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -28,11 +30,12 @@
 10. Video 1: Whittier, Alaska (`widecreators/02_whittier_one_building`)
 11. Video 2: Chandigarh as a human body (`aroundtricity/01_city_human_body`)
 11A. Video 3: Morni Hills twin lakes (`aroundtricity/02_morni_twin_lakes`)
-12. Decisions D49–D64
+11B. Video 4: Pheasant Island (`widecreators/03_pheasant_island`)
+12. Decisions D49–D65
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12, C3.1–C3.3
+16. History: session log C2.1–C2.12, C3.1–C3.4
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -66,18 +69,21 @@
 | **"The town that lives in one building"** `widecreators/02_whittier_one_building` | widecreators (global) | English (voice "Brian") | **v3** on the owner's Earth Studio footage, 1080×1920, 1,804 frames (60.1 s), classic look | **Approved by the owner** (C2.7: "Yes" to "Does v3 hold you to the end?") |
 | **"Chandigarh, a city drawn as a human body"** `aroundtricity/01_city_human_body` | aroundtricity (Chandigarh / Tricity) | Hinglish (voice "Rudra") | **v4**, 1080×1920, 1,896 frames (63.2 s), clean look | The owner said v3 is fine apart from how the voice said "Chandigarh". v4 says चंडीगढ़ ("Chun-dee-garh"). **Waiting for the owner's answer to "Does चंडीगढ़ sound right now?"** |
 | **"Morni Hills: do lakes, ek pahadi aur ek mystery"** `aroundtricity/02_morni_twin_lakes` | aroundtricity | Hinglish (voice "Rudra") | **v3** on the **owner's own** Earth Studio project and footage (their KML burned in), 1080×1920, 1,705 frames (56.8 s), clean look + explainer overlays; v3 = the owner's Sukhna Lake hook (C3.2) | **Waiting for the owner's answer to "Does the new hook work for you?"** |
+| **"The island that changes country every six months"** `widecreators/03_pheasant_island` | widecreators (global) | English (voice "Brian") | **v3 on the stand-in map**, 1080×1920, 1,519 frames (50.6 s), clean look + a new calendar wheel; `ges/pheasant_island_v1.esp` ready | **Waiting for the owner's Earth Studio render (zip) and verdict on the preview.** The last line ("Right now, it's French") holds until 31 Jan 2027 (D65) |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
-- Chandigarh v1 (stand-in), v2, v3 and v4.
+- Chandigarh v1 (stand-in), v2, v3 and v4;
+- Morni v1, v2 and v3;
+- Pheasant Island v1, v2 and v3 (all stand-in).
 
-Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v3`; Morni v1 and v2 are kept in `out/`).
+Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v3`, Pheasant `v3`; older renders are kept in `out/`).
 
 **Checks at close:**
 - Map gates: Whittier hard 0 / warnings 1; Chandigarh hard 0 / warnings 1. In both, the warning is one `EST` coordinate.
-  Morni hard 0 / warnings 0. (In a container without a video's footage, its gates add one hard "Earth Studio frame
+  Morni hard 0 / warnings 0. Pheasant hard 0 / warnings 1 (5 `EST` marks). (In a container without a video's footage, its gates add one hard "Earth Studio frame
   missing": expected, see §4.)
-- The 13 other videos of the repo are unchanged (75, 18, 22, 2, 8, 0 × 8).
+- The 13 other videos of the repo are unchanged (75, 18, 22, 2, 8, 0 × 8); re-run after C3.4's engine changes (twice).
 - Catalogue: PASS (30 assets, 4 channels, 0 errors, 11 warnings).
 
 ## 3. Open items and next steps
@@ -89,7 +95,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    - If not: ask what still sounds wrong, then try another of the 6 first-sentence takes (§11.6; the takes were scratch
      files, so make new ones the same way) or a few new takes. Splice it the same way and re-render (about 10 minutes of
      machine time).
-2. **Next map topic and channel.** The shortlists are in §15. The recommended next one for aroundtricity is
+2. **Next map topic and channel.** *(C3.4: the owner picked Pheasant Island from the C3.3 list; see 5.)* The shortlists are in §15. The recommended next one for aroundtricity is
    **"Chandigarh, Mohali, Panchkula & Tricity: what's the difference?"** (their best pattern, 10M views, and the channel's own
    name). One Earth Studio project covers all three cities.
 3. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15 and is stored only as the environment's network secret.
@@ -97,6 +103,12 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
 4. **Morni twin lakes v3** (C3.2, the owner's Sukhna Lake hook): "Does the new hook work for you?" (v2's question was "Does v2 hold you to the end?") The owner's plan had real lake photos at 11–19 s; none with a
    usable licence were found, so the Earth Studio close-up is used. If the owner sends their own photos, add them (a `photo`
    overlay item would be new engine work).
+
+5. **Pheasant Island** (C3.4): render `ges/pheasant_island_v1.esp` in Earth Studio (steps in the video's `ges/README.md`:
+   1080×1920, 30 fps, attribution, 3D tracking data), upload the zip, share the link; and the verdict on the stand-in preview
+   `pheasant_island_v3.mp4`. Then: frames → `public/ges/pheasant_v1/`, `map_track.ts`, re-trace the 4 `EST` points, check the
+   outlines, `ges_motion.py`, gates, render, mix, v4. **Date:** "Right now, it's French" is true only until 31 Jan 2027; after
+   that, re-voice the last sentence ("Right now, it's Spanish. On August first, it changes country again.") first (D65).
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -122,6 +134,7 @@ The cloud container is temporary. When it is reclaimed, these are lost; everythi
 | Earth Studio frames, Whittier | `shorts/public/ges/whittier_v2/` (1,805 JPEGs, ~2.1 GB zip) | Size, and the imagery licence (public repo) | The owner's Drive zip (link given in chat, not stored here because the repo is public). Unzip the frames into that folder. `ges/track.json` is committed. |
 | Earth Studio frames, Chandigarh | `shorts/public/ges/chandigarh_v1/` (1,733 JPEGs, ~3.1 GB zip) | Same | The owner's Drive zip; unzip into that folder. `ges/track.json` and `ges/motion.json` are committed. |
 | Earth Studio frames, Morni | `shorts/public/ges/morni_v1/` (1,741 JPEGs, ~3.1 GB zip; the owner's own project) | Same | The owner's Drive zip; unzip the `.jpeg` frames into that folder. `ges/track.json`, `ges/motion.json` and the owner's `.esp` (KML references blanked) are committed. |
+| Earth Studio frames, Pheasant Island | not yet: `shorts/public/ges/pheasant_v1/` once the owner renders the `.esp` | Same | The owner's Drive zip. Until then the video renders on the stand-in map. |
 | Renders | `shorts/out/` (gitignored), e.g. `city_human_body_v4.mp4`, `whittier_one_building_v3.mp4`, review sheets, drafts | Size; renders are rebuilt from code | The owner already has the delivered finals. To rebuild: restore the frames, then `bash scripts/cloud_render.sh <id> out/<name>_vN_silent.mp4 Video lite 4`, `map_cues.ts`, `mix.py` (§8). The same code and frames give the same video. |
 | Scratch files | `/tmp/claude-0/.../scratchpad/` (voice candidates, stills, measurements) | Temporary | The chosen takes are committed in each video's `audio/` folder. |
 
@@ -235,12 +248,13 @@ stay `Video` (1080×1920) and `Preview` (540×960).
 | File | Lines | What it does |
 |---|---|---|
 | `geo.ts` | 254 | WGS84 and Earth Studio sphere camera; look-space key interpolation; projection with a near plane; `trackPose` (Earth Studio camera per frame); `unproject`; `viewAt` / `viewProjector`; `retime`; `Ground` / `groundAt`; footage clock `clockAt` (monotone cubic) and `contentClock` |
-| `spec.ts` | 54 | The `MapSpec` type (below) |
-| `MapVideo.tsx` | 234 | The composition: footage frame (with push-in, dissolve and blend), overlays, captions; classic look |
+| `spec.ts` | 80 | The `MapSpec` type (below) |
+| `MapVideo.tsx` | 242 | The composition: footage frame (with push-in, dissolve and blend), overlays, captions; classic look |
 | `clean.tsx` | 205 | The clean look (D60): glow double-line borders with a tracing spark, inner-glow fills, pill labels with a coloured dot, gradient badge icons with a ripple, outlined titles, karaoke captions (spoken word gold, +5 %), scrims |
 | `ui.ts` | 20 | Shared helpers: `W, H, FPS`, `clamp`, `smooth`, `life`, `pop`, `beat`, path helpers |
-| `icons.tsx` | 52 | 35 original icons: person, police, mail, cart, washer, cityhall, school, film, bowling, jail, car, train, clock, snow, anchor, tower, lock, heart, lungs, brain, hand, court, tree, flower, moon; C3.1: lake1, lake2 (numbered lake badges), mountain, question, boat, drop, eye, chat, doc, arrowdown |
-| `extras.tsx` | 199 | C3.1 explainer kinds (D63): ripple rings on the ground, water-level gauges (glass tubes, leader lines, "=" badge), the underground cross-section card (soil / rock layers, cracks, flowing drops, labels, "?"), a rubber stamp, a note card; arc routes and flowing dots |
+| `icons.tsx` | 52 | 35 original icons: person, police, mail, cart, washer, cityhall, school, film, bowling, jail, car, train, clock, snow, anchor, tower, lock, heart, lungs, brain, hand, court, tree, flower, moon; C3.1: lake1, lake2 (numbered lake badges), mountain, question, boat, drop, eye, chat, doc, arrowdown; C3.4: flagFR, flagES (in their own colours), crown, ring, swords (40 in all) |
+| `extras.tsx` | 261 | C3.1 explainer kinds (D63): ripple rings on the ground, water-level gauges (glass tubes, leader lines, "=" badge), the underground cross-section card (soil / rock layers, cracks, flowing drops, labels, "?"), a rubber stamp, a note card; arc routes and flowing dots. C3.4: the 12-month `calendar` wheel |
+| `calendar.ts` | 41 | C3.4: the calendar's clock, pure (no React): `handAt` (eased waypoints), `ownerPos` / `ownerA` (a moving hand reads the half it is in; a resting one the half it came from, or before its first move the half it goes into), `ownerSwaps` (frame times the owner changes), `flipAt` (the hub flag shrinks into a change and grows back, 0.22 s each way). Shared by `extras.tsx` and `map_cues.ts` |
 | `standin.tsx` | 92 | The stand-in map (Natural Earth land + optional OSM streets and areas), clipped at the near plane |
 | `check.ts` | 41 | Map gates: key order, overlays on screen (ripples too), Earth Studio frames that are actually shown exist (checked last) |
 | `esp.ts` | 54 | Writes the Google Earth Studio project (keys every 2 frames) |
@@ -271,6 +285,10 @@ stay `Video` (1080×1920) and `Preview` (540×960).
   x, y, h}; `section` {left, right, title, soilAt, rockAt, crackAt, flowAt, askAt, labels, y}; `stamp` {text, tone, rot, y};
   `note` {icon, text, sub, tone, y, arrow}; `route` also takes `arc` (metres up, negative = under the ground), `flow` (glowing
   dots), `flowSpeed`, `caps` (end ticks).
+- C3.4 (`extras.tsx`): `calendar` {a, b (owners: label, sub, tone, icon), split [start of a, start of b] in months (0 = 1 Jan;
+  default [1, 7]), paint [time a's half paints, time b's half paints], dur, hand [[time, position]…], now {pos, at, text}, y, r,
+  pills}: a 12-month wheel; the hand paints each owner's half, the hub flag flips (shrinks and grows back) when the owner
+  changes (`calendar.ts`).
 - Colours: red, white, gold, blue, green, purple, orange, cyan (C3.1).
 
 **Scripts in `shorts/scripts/`:**
@@ -283,6 +301,9 @@ stay `Video` (1080×1920) and `Preview` (540×960).
   - the same file is never stacked within 0.12 s;
   - C3.1 rules: ripple → drip; gauge → fill + soft hit on the "=" line; section → pop, rumble, a looping trickle; stamp →
     stamp; note → pop; boat mover → paddle; eye mover → whoosh (old videos' cues are byte-identical).
+  - C3.4 rules: calendar → pop, clockwork (`sfx_clock`) while the hand turns, a pop at each change of owner (`calendar.ts`, the same
+    times as the picture); crown mover and ring icon →
+    `sfx_chime` (old videos' cues unchanged).
 
 ## 8. Tools and commands
 
@@ -604,7 +625,26 @@ Full details: `HANDOFF.md` B19. In short:
   to v2. Other hooks offered for a later test: "Morni toh aap gaye honge…", "Is weekend Morni ja rahe ho?", "Chandigarh se
   sirf 45 km door…", "Tricity waalo, guess karo…".
 
-## 12. Decisions D49–D64
+## 11B. Video 4: Pheasant Island (`widecreators/03_pheasant_island`)
+
+Full details: `HANDOFF.md` B20. In short:
+- **Topic:** #1 of the C3.3 shortlist (land nobody owns + borders, their two strongest patterns). The owner: "Make Pheasant
+  Island". English, voice Brian at speed 1.15 (3.43 words/s, Whittier 3.54), tightened, 50.6 s.
+- **Story:** a tiny island changes country every six months → in the Bidasoa, on the France–Spain border → Spanish Feb–Jul,
+  French Aug–Jan → nobody lives there, closed, the size of a football field (OSM 6,451 m² vs a pitch 7,140 m²) → why? → 1659,
+  a 24-year war, neutral ground in the middle of the river → 24 meetings, the Treaty of the Pyrenees → the kings and a royal
+  wedding a year later → today: both countries, two naval commanders take turns → "Right now, it's French. On February first,
+  it changes country again." (loop; true until 31 Jan 2027, D65).
+- **Graphics:** a new **calendar wheel** (12 months, the hand paints Spain gold and France blue, the hub flag flips at each
+  boundary), France / Spain tints either side of a dashed border, a football pitch at true scale beside the island, boats and
+  crowns crossing to the island, counters 0 → 24, a treaty card, the two naval commands on a coast shot (San Sebastián ~18 km, Bayonne ~29 km from the island, straight line to the city centres).
+- **Process:** our own `.esp` again (as Whittier and Chandigarh), stand-in first (D52). v1 → v2 fixed the calendar's hub flag
+  (it shrank to a dot while the hand rested on a boundary), a clipped river label and the island's glow in the pull-out; v2's
+  review found the flag now jumped between a dot and full size when the hand started or stopped (3 one-frame jumps), so v3
+  times the flip on the change of owner (`calendar.ts`): one smooth shrink-and-grow per change, full size at rest.
+- **Next:** the owner's Earth Studio render (§3 item 5).
+
+## 12. Decisions D49–D65
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -626,6 +666,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D62 | The owner may make the Earth Studio project and burn their KML in; we decode it, fit the ground, map the voice with the footage clock, and complement (never redraw) what is burned in; the committed `.esp` has its KML references blanked | C3.1: the owner's own camera and KML; doubled outlines would clutter; public repo |
 | D63 | Explainer graphics as reusable map-engine kinds (`ripple`, `gauge`, `section`, `stamp`, `note`, route `arc` / `flow` / `caps`), each with a sound rule | "Very creative icons and visuals"; reusable; old videos stay identical |
 | D64 | An unconfirmed claim is attributed, a theory is subjunctive, then a "not confirmed" beat and an open question | The owner's "a mystery, not a discovery"; the open question drives comments |
+| D65 | A line true only for a time may close a video; `facts.md` records when it stops being true and the one-sentence fix, and the owner is told at delivery | C3.4: "Right now, it's French" (until 31 Jan 2027) is the strongest loop line |
 
 ## 13. Errors met and their fixes
 
@@ -663,6 +704,11 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | Morni 02 | Two anchors off screen (a label in the pull-back, the dive ripple at the corner) | Later starts (gates) |
 | Any map video | Bundle: `@fontsource/poppins/700.css` not found after the branch merge | `npm install` |
 | Any map video | Placeholder-footage stills: 404 for symlinked frame files | Hard links (`cp -al`) |
+| Pheasant 03 | Wikipedia blocked (proxy 403; web-fetch ENOTFOUND) | Web-search summaries of the sources; no network change |
+| Pheasant 03 | Gates hard 12 at first (labels, border lines, flags, the two cities off screen) | Cameras moved / raised, border lines shortened, the coast shot turned 45° at 280 km |
+| Pheasant 03 | The bay ring collapsed to 2 points when simplified | Simplify each half separately |
+| Pheasant 03 v1 | The calendar's hub flag shrank to a dot when the hand rested on a boundary; a clipped label; the island's glow lost in the pull-out | Owner from the side the hand came from, shrink only while moving; later label start; longer hook glow (v2) |
+| Pheasant 03 v2 | The hub flag jumped (dot ↔ full size in one frame) when the hand started or stopped: 3 new POPs at 8.30, 9.40, 11.53 s | `calendar.ts`: the owner is read inside the half being painted; the flag shrinks into each change of owner and grows back (v3) |
 
 ## 14. Numbers log
 
@@ -690,6 +736,12 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-19 | Engine check (C3.1) | Chandigarh 01 stills old vs new engine: max 2/255; old cues byte-identical; 3D counts unchanged |
 | 12-19 | ElevenLabs characters | 24,473 of 40,000 |
 | 12-19 | Morni v3 (new hook) | take 2 of 4: pitch sd 4.18 st, range 11.23 st, speech 6.02 s; 1,705 frames, 0 glitch, −14.0 LUFS; ElevenLabs 24,637 of 40,000 |
+| 12-19 | Pheasant facts | island 6,451 m², 218 m (OSM); pitch 7,140 m²; Spain 1 Feb–31 Jul; treaty 7 Nov 1659, 24 conferences, war 1635–1659 |
+| 12-19 | Pheasant voice | Brian 1.15: 49.9 s tightened, 3.43 words/s, pitch sd 3.74 st, STT 171 / 171; 1.2: 44.5 s, 3.84 words/s; 962 characters |
+| 12-19 | Pheasant music | 52.48 s, −15.9 LUFS, 9 sections |
+| 12-19 | Pheasant gates / `.esp` | 0 / 1 (53 items, 24 keys; first pass hard 12); `.esp` 1,519 frames, 760 keys, 996 m–4,000 km |
+| 12-19 | Pheasant v1 / v2 / v3 (stand-in) | 1,519 frames each, 0 glitch, ~8.5 min, −14.0 LUFS, −1.5 dBFS; cues 52 / 52 / 51; POPs 14 / 17 / 14 |
+| 12-19 | ElevenLabs characters | 26,117 of 40,000 |
 
 ## 15. Research and topic shortlists
 
@@ -762,7 +814,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 |---|---|---|---|
 | C3.1 | Their own `.esp`, KML, footage zip and script: "create the video for the aroundcity channel… hinglish… very creative icons and visuals" | `aroundtricity/02_morni_twin_lakes`: facts, Hinglish voice, music, 6 SFX, 59 overlays on their camera, explainer kinds (D62–D64); **v2** 1080×1920 | `3735024` |
 | C3.2 | Hook ideas for Tricity viewers → "update the hook to this: Sukhna Lake toh sab jaante hain…" | 5 hook options; the chosen one re-voiced (one sentence) and its graphics redone; **v3** | `da69975` |
-| C3.3 | "Create the video similar to thetopquest… deep research and share some topics… voice crisp" | All 143 of their Shorts ranked; medians by pattern; 10 new topics with checked facts (`research/MAP_VIDEOS.md` §9–10); waiting for the topic pick | this entry's commit |
+| C3.3 | "Create the video similar to thetopquest… deep research and share some topics… voice crisp" | All 143 of their Shorts ranked; medians by pattern; 10 new topics with checked facts (`research/MAP_VIDEOS.md` §9–10); waiting for the topic pick | `2ea04ff` |
+| C3.4 | "Make Pheasant Island" | `widecreators/03_pheasant_island`: facts, Brian voice, music, 2 SFX, 53 overlays, the `calendar` kind (+ `calendar.ts`), `.esp`; **v3** stand-in preview; waiting for the owner's Earth Studio render (D65) | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

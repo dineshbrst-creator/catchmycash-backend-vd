@@ -1,6 +1,7 @@
 // MAP ENGINE extras (C3.1, made for aroundtricity/02 "Morni twin lakes", usable by any map video): ripples on the ground,
 // water-level gauges, an animated cross-section card, a rubber stamp, a note card, and routes that arc over a hill or dip
-// under the ground. Only items of these kinds (or routes with `arc`) use this file, so older videos render unchanged.
+// under the ground. C3.4 (widecreators/03 "Pheasant Island"): a 12-month wheel shared by two owners (calendar).
+// Only items of these kinds (or routes with `arc`) use this file, so older videos render unchanged.
 import React from 'react';
 import {Icon} from './icons';
 import type {Item, Tone} from './spec';
@@ -8,6 +9,7 @@ import type {Projector, LonLat} from './geo';
 import {offset} from './geo';
 import {TONE_C, LIGHT, DARK, OUTLINE, Badge} from './clean';
 import {FPS, W, clamp, smooth, life, pop, pathOf, along, type XY} from './ui';
+import {handAt, ownerA, ownerSwaps, flipAt} from './calendar';
 
 const TITLE_FONT = '"Archivo Black", sans-serif', UI_FONT = 'Poppins, sans-serif';
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -195,5 +197,65 @@ export const NoteC: React.FC<{it: Extract<Item, {k: 'note'}>; t: number; f: numb
       </div>
     </div>
     {it.arrow ? <div style={{marginTop: 10, transform: `translateY(${10 * Math.abs(Math.sin(t * 5))}px)`}}><Icon name="arrowdown" size={70} color={TONE_C[tone]} style={{filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.6))'}} /></div> : null}
+  </div>;
+};
+
+// ---------- C3.4: the 12-month wheel (two owners share the year) ----------
+const MONTHS = 'JFMAMJJASOND'.split('');
+const sector = (cx: number, cy: number, r0: number, r1: number, p0: number, p1: number) => {   // positions in months
+  const A = (p: number) => (p * 30 - 90) * Math.PI / 180, big = (p1 - p0) * 30 > 180 ? 1 : 0;
+  const pt = (r: number, p: number) => `${(cx + r * Math.cos(A(p))).toFixed(1)} ${(cy + r * Math.sin(A(p))).toFixed(1)}`;
+  return `M${pt(r1, p0)} A${r1} ${r1} 0 ${big} 1 ${pt(r1, p1)} L${pt(r0, p1)} A${r0} ${r0} 0 ${big} 0 ${pt(r0, p0)} Z`;
+};
+export const CalendarC: React.FC<{it: Extract<Item, {k: 'calendar'}>; t: number; f: number}> = ({it, t, f}) => {
+  const a = clamp((it.to - t) / 0.3); if (t < it.from || a <= 0) return null;
+  const r = it.r ?? 190, r0 = r * 0.6, cy = it.y ?? 500, cx = W / 2, [s0, s1] = it.split ?? [1, 7], dur = it.dur ?? 1.0, s = pop(f, it.from, FPS);
+  const pa = smooth((t - it.paint[0]) / dur), pb = smooth((t - it.paint[1]) / dur), half = s1 - s0;
+  // the owner under the hand (calendar.ts: the half being painted; at rest, the half it came from) and the flip: the hub badge
+  // shrinks into each change of owner and grows back with the new flag
+  const pos = handAt(it.hand, t), inA = ownerA(it.hand, t, s0, half), flip = flipAt(ownerSwaps(it.hand, s0, half, FPS), t, FPS);
+  const own = inA ? it.a : it.b, colA = TONE_C[it.a.tone], colB = TONE_C[it.b.tone];
+  const ang = (pos * 30 - 90) * Math.PI / 180, hx = cx + (r + 16) * Math.cos(ang), hy = cy + (r + 16) * Math.sin(ang);
+  const id = `cal${Math.round(it.from * 100)}`;
+  return <div style={{position: 'absolute', inset: 0, opacity: a * clamp(s * 1.5), transform: `scale(${0.85 + 0.15 * s})`, transformOrigin: `${cx}px ${cy}px`}}>
+    <svg width={W} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+      <defs><filter id={`${id}g`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+        <radialGradient id={`${id}d`}><stop offset="0" stopColor="rgba(22,28,40,.9)" /><stop offset="1" stopColor="rgba(8,12,20,.82)" /></radialGradient></defs>
+      <circle cx={cx} cy={cy} r={r + 46} fill={`url(#${id}d)`} stroke="rgba(255,255,255,.85)" strokeWidth={5} />
+      {MONTHS.map((_, m) => <path key={m} d={sector(cx, cy, r0, r, m + 0.03, m + 0.97)} fill="rgba(255,255,255,.12)" />)}
+      {pa > 0 ? <><path d={sector(cx, cy, r0, r, s0, s0 + half * pa)} fill={colA} opacity={0.55} filter={`url(#${id}g)`} />
+        <path d={sector(cx, cy, r0, r, s0, s0 + half * pa)} fill={colA} opacity={0.92} /></> : null}
+      {pb > 0 ? <><path d={sector(cx, cy, r0, r, s1, s1 + (12 - half) * pb)} fill={colB} opacity={0.55} filter={`url(#${id}g)`} />
+        <path d={sector(cx, cy, r0, r, s1, s1 + (12 - half) * pb)} fill={colB} opacity={0.92} /></> : null}
+      {MONTHS.map((_, m) => { const A = (m * 30 - 90) * Math.PI / 180; return <path key={m} d={`M${cx + r0 * Math.cos(A)} ${cy + r0 * Math.sin(A)} L${cx + r * Math.cos(A)} ${cy + r * Math.sin(A)}`}
+        stroke="rgba(8,12,20,.85)" strokeWidth={4} />; })}
+      {MONTHS.map((L, m) => { const A = ((m + 0.5) * 30 - 90) * Math.PI / 180, rr = (r0 + r) / 2;
+        return <text key={m} x={cx + rr * Math.cos(A)} y={cy + rr * Math.sin(A) + 13} textAnchor="middle" fontFamily={UI_FONT} fontWeight={800} fontSize={36} fill="#fff"
+          stroke="rgba(8,12,20,.7)" strokeWidth={5} paintOrder="stroke">{L}</text>; })}
+      {it.now && t >= it.now.at ? (() => { const A = (it.now.pos * 30 - 90) * Math.PI / 180, k = pop(f, it.now.at, FPS), tx = cx + (r + 46) * Math.cos(A), ty = cy + (r + 46) * Math.sin(A);
+        return <g transform={`translate(${tx} ${ty}) scale(${k})`}><circle r={14} fill="#fff" /><circle r={8} fill="#ff4b5c" /></g>; })() : null}
+      <path d={`M${cx} ${cy} L${hx} ${hy}`} stroke="#03060b" strokeWidth={14} strokeLinecap="round" opacity={0.35} transform="translate(0 4)" />
+      <path d={`M${cx} ${cy} L${hx} ${hy}`} stroke="#fff" strokeWidth={9} strokeLinecap="round" />
+      <circle cx={hx} cy={hy} r={13} fill="#fff" stroke={inA ? colA : colB} strokeWidth={6} />
+    </svg>
+    <div style={{position: 'absolute', left: cx, top: cy, transform: `translate(-50%,-50%) scale(${0.25 + 0.75 * flip})`}}>
+      <Badge name={own.icon} tone="white" d={r0 * 1.55} />
+    </div>
+    {it.now && t >= it.now.at ? (() => { const A = (it.now.pos * 30 - 90) * Math.PI / 180, k = pop(f, it.now.at, FPS);
+      return <div style={{position: 'absolute', left: cx + (r + 112) * Math.cos(A), top: cy + (r + 76) * Math.sin(A), transform: `translate(-50%,-50%) scale(${k})`,
+        padding: '6px 18px 8px', borderRadius: 999, background: '#ff4b5c', border: '3px solid #fff', fontFamily: UI_FONT, fontWeight: 800, fontSize: 30, color: '#fff',
+        whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(0,0,0,.5)'}}>{it.now.text}</div>; })() : null}
+    {it.pills === false ? null : <div style={{position: 'absolute', left: 0, right: 0, top: cy + r + 66, display: 'flex', justifyContent: 'center', gap: 22}}>
+      {[{o: it.a, at: it.paint[0]}, {o: it.b, at: it.paint[1]}].map(({o, at}, k) => { const q = t >= at + 0.3 ? pop(f, at + 0.3, FPS) : 0;
+        return <div key={k} style={{display: 'flex', alignItems: 'center', gap: 12, padding: '8px 24px 10px 10px', borderRadius: 999, opacity: clamp(q * 1.5),
+          transform: `scale(${0.7 + 0.3 * q})`, background: 'linear-gradient(180deg, rgba(22,28,40,.86), rgba(8,12,20,.86))', border: `3px solid ${TONE_C[o.tone]}`,
+          boxShadow: `0 8px 20px rgba(0,0,0,.45), 0 0 22px ${TONE_C[o.tone]}55`}}>
+          <Icon name={o.icon} size={58} />
+          <div style={{display: 'flex', flexDirection: 'column'}}>
+            <span style={{fontFamily: UI_FONT, fontWeight: 800, fontSize: 36, color: '#fff', lineHeight: 1}}>{o.label}</span>
+            {o.sub ? <span style={{fontFamily: UI_FONT, fontWeight: 700, fontSize: 26, color: TONE_C[o.tone], lineHeight: 1.15}}>{o.sub}</span> : null}
+          </div>
+        </div>; })}
+    </div>}
   </div>;
 };

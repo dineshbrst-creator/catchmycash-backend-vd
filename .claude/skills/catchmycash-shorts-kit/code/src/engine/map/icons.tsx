@@ -43,6 +43,16 @@ const P: Record<string, React.ReactNode> = {
   chat: <path d="M10 12 H90 Q96 12 96 18 V64 Q96 70 90 70 H44 L22 90 L26 70 H10 Q4 70 4 64 V18 Q4 12 10 12 Z M28 34 A7 7 0 1 0 28.01 34 Z M50 34 A7 7 0 1 0 50.01 34 Z M72 34 A7 7 0 1 0 72.01 34 Z" fillRule="evenodd" />,
   doc: <path d="M18 4 H62 L84 26 V96 H18 Z M62 4 V26 H84 Z M30 42 H72 V50 H30 Z M30 58 H72 V66 H30 Z M30 74 H58 V82 H30 Z" fillRule="evenodd" />,
   arrowdown: <path d="M40 6 H60 V56 H82 L50 94 L18 56 H40 Z" />,
+  // ---- C3.4 (Pheasant Island) ----
+  // national flags in their own colours (they ignore the icon colour): France's tricolour; Spain's red-yellow-red without the arms
+  flagFR: <g><rect x="4" y="20" width="31" height="60" fill="#0055a4" /><rect x="35" y="20" width="30" height="60" fill="#ffffff" /><rect x="65" y="20" width="31" height="60" fill="#ef4135" />
+    <rect x="4" y="20" width="92" height="60" fill="none" stroke="rgba(0,0,0,.25)" strokeWidth="2.5" /></g>,
+  flagES: <g><rect x="4" y="20" width="92" height="15" fill="#aa151b" /><rect x="4" y="35" width="92" height="30" fill="#f1bf00" /><rect x="4" y="65" width="92" height="15" fill="#aa151b" />
+    <rect x="4" y="20" width="92" height="60" fill="none" stroke="rgba(0,0,0,.25)" strokeWidth="2.5" /></g>,
+  crown: <path d="M8 30 L30 52 L50 16 L70 52 L92 30 L84 78 H16 Z M16 84 H84 V94 H16 Z M50 4 A7 7 0 1 0 50.01 4 Z M8 20 A6 6 0 1 0 8.01 20 Z M92 20 A6 6 0 1 0 92.01 20 Z" />,
+  ring: <><path d="M50 30 A32 32 0 1 0 50.01 30 Z M50 42 A20 20 0 1 1 49.99 42 Z" fillRule="evenodd" /><path d="M36 6 H64 L72 16 L50 34 L28 16 Z" /></>,
+  swords: <><path d="M14 6 L24 4 L76 64 L70 70 Z" /><path d="M86 6 L76 4 L24 64 L30 70 Z" /><path d="M62 66 L78 82 L74 86 L58 70 Z M38 66 L22 82 L26 86 L42 70 Z" />
+    <circle cx="80" cy="88" r="7" /><circle cx="20" cy="88" r="7" /></>,
 };
 export type IconName = keyof typeof P;
 export const ICONS = Object.keys(P) as IconName[];

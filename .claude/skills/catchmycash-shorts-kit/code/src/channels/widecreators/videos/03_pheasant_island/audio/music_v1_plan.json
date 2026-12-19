@@ -1,0 +1,19 @@
+{
+ "composition_plan": {
+  "positive_global_styles": ["light curious documentary underscore", "playful and intriguing, warm", "European colour: nylon-string Spanish guitar and French musette accordion trading phrases",
+   "pizzicato strings, harp, soft glockenspiel, light brushed percussion, warm upright bass", "clean modern mix", "instrumental", "background music for narration", "96 bpm"],
+  "negative_global_styles": ["vocals", "singing", "choir", "horror", "harsh", "distorted", "EDM drop", "heavy drums", "loud brass"],
+  "sections": [
+   {"section_name": "Hook", "positive_local_styles": ["a bright curious opening sting", "plucked harp and pizzicato", "sense of zooming in"], "negative_local_styles": [], "duration_ms": 4000, "lines": []},
+   {"section_name": "The border", "positive_local_styles": ["wide and open", "soft string pad", "guitar on one side, accordion answers"], "negative_local_styles": [], "duration_ms": 4000, "lines": []},
+   {"section_name": "Six months each", "positive_local_styles": ["a ticking clockwork pulse", "playful see-saw motif", "guitar then accordion, alternating"], "negative_local_styles": [], "duration_ms": 5700, "lines": []},
+   {"section_name": "Closed island", "positive_local_styles": ["quiet and a little mysterious", "sparse glockenspiel", "soft bass"], "negative_local_styles": [], "duration_ms": 6100, "lines": []},
+   {"section_name": "History", "positive_local_styles": ["a question, then storytelling", "gentle march feel with brushed snare", "low strings", "old-world colour"], "negative_local_styles": [], "duration_ms": 10900, "lines": []},
+   {"section_name": "The treaty", "positive_local_styles": ["warm resolution", "strings swell softly"], "negative_local_styles": [], "duration_ms": 4300, "lines": []},
+   {"section_name": "Royal wedding", "positive_local_styles": ["elegant and celebratory", "harp glissando", "light waltz feel"], "negative_local_styles": [], "duration_ms": 4900, "lines": []},
+   {"section_name": "Today", "positive_local_styles": ["modern and confident", "steady pulse", "guitar and accordion together"], "negative_local_styles": [], "duration_ms": 6500, "lines": []},
+   {"section_name": "Loop", "positive_local_styles": ["the ticking see-saw motif returns", "ends on a light open chord", "soft ending"], "negative_local_styles": [], "duration_ms": 6000, "lines": []}
+  ]
+ },
+ "model_id": "music_v1"
+}
