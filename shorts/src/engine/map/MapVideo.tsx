@@ -10,17 +10,18 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
-import {camAt, viewAt, viewProjector, type Projector, type LonLat, type Cam} from './geo';
+import {camAt, viewAt, viewProjector, groundAt, type Projector, type LonLat, type Cam} from './geo';
 import {Icon} from './icons';
 import type {Item, MapSpec, Tone} from './spec';
 import {StandIn} from './standin';
 import {CleanDefs, RegionC, RouteC, PinC, LabelC, IconC, ChipsC, TitleC, CounterC, CaptionsC, Scrims} from './clean';
+import {arcPoints, RippleC, GaugeC, SectionC, StampC, NoteC} from './extras';   // C3.1
 import {MAP} from '@story/map';
 import {WORDS, CAPS} from '@story/timeline';
 
 import {W, H, FPS, clamp, smooth, life, pop, beat, pathOf, along} from './ui';
 export {W, H, FPS, beat};
-const TONE: Record<Tone, string> = {red: '#ff3b3b', white: '#ffffff', gold: '#ffc21a', blue: '#2f8cff', green: '#2fe36a', purple: '#9b4dff', orange: '#ff8a1f'};
+const TONE: Record<Tone, string> = {red: '#ff3b3b', white: '#ffffff', gold: '#ffc21a', blue: '#2f8cff', green: '#2fe36a', purple: '#9b4dff', orange: '#ff8a1f', cyan: '#4ee6ec'};
 const TITLE_FONT = '"Archivo Black", sans-serif', UI_FONT = 'Poppins, sans-serif';
 // region fill: lighter over real imagery, so the building still shows through
 const FILL = MAP.ges ? 0.3 : 0.58;
@@ -177,6 +178,9 @@ export const MapVideo: React.FC = () => {
   const V = useMemo(() => viewAt(spec, t, FPS, W, H), [t]), P = useMemo(() => viewProjector(V, W, H), [V]);
   const on = spec.items.filter((it) => t >= it.from - 0.01 && t <= it.to + 0.01);
   const g = spec.ges;
+  // C3.1: a route with `arc` is lifted above / sunk below the ground (extras.tsx); other routes are projected as before
+  const gnd = (lo: number, la: number) => groundAt(spec.ground, lo, la);
+  const routePts = (it: Extract<Item, {k: 'route'}>) => (it.arc ? arcPoints(it, P, gnd) : it.path.map(([lo, la]) => P(lo, la)));
   return <AbsoluteFill style={{background: '#06121c', overflow: 'hidden'}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${width / W})`, transformOrigin: '0 0'}}>
       {g ? <>
@@ -194,13 +198,14 @@ export const MapVideo: React.FC = () => {
           {CLEAN ? <CleanDefs /> : null}
         </defs>
         {on.map((it, i) => it.k === 'region' ? (CLEAN ? <RegionC key={i} it={it} t={t} P={P} id={`r${spec.items.indexOf(it)}`} /> : <Region key={i} it={it} t={t} P={P} />)
-          : it.k === 'route' ? (CLEAN ? <RouteC key={i} it={it} t={t} P={P} /> : <Route key={i} it={it} t={t} P={P} />) : null)}
+          : it.k === 'route' ? (CLEAN ? <RouteC key={i} it={it} t={t} P={P} pts={it.arc ? routePts(it) : undefined} /> : <Route key={i} it={it} t={t} P={P} />)
+          : it.k === 'ripple' ? <RippleC key={i} it={it} t={t} P={P} /> : null)}
         {on.map((it, i) => it.k === 'pin' ? (CLEAN ? <PinC key={i} it={it} t={t} f={f} P={P} /> : <Pin key={i} it={it} t={t} f={f} P={P} />) : null)}
       </svg>
       {on.map((it, i) => {
         const movers = it.k === 'route' && it.movers ? it.movers.map((m, j) => {
           if (t < m.from || t > m.to) return null;
-          const pts = it.path.map(([lo, la]) => P(lo, la)), u = smooth((t - m.from) / (m.to - m.from)), p = along(pts, m.reverse ? 1 - u : u);
+          const pts = routePts(it), u = smooth((t - m.from) / (m.to - m.from)), p = along(pts, m.reverse ? 1 - u : u);
           const a = clamp((t - m.from) / 0.2) * clamp((m.to - t) / 0.2);
           return <div key={`${i}m${j}`} style={{position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%,-50%)', opacity: a, width: 112, height: 112, borderRadius: 56,
             background: '#fff', boxShadow: '0 8px 20px rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Icon name={m.icon} size={78} color="#1b1f24" /></div>;
@@ -226,8 +231,11 @@ export const MapVideo: React.FC = () => {
       {on.map((it, i) => it.k === 'night' ? <div key={i} style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, rgba(10,20,60,.45), rgba(2,6,22,.82))', opacity: life(it, t, 0.6, 0.6), mixBlendMode: 'multiply'}} /> : null)}
       <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%)'}} />
       {CLEAN ? <Scrims /> : null}
+      {on.map((it, i) => it.k === 'gauge' ? <GaugeC key={i} it={it} t={t} f={f} P={P} /> : it.k === 'section' ? <SectionC key={i} it={it} t={t} f={f} />
+        : it.k === 'note' ? <NoteC key={i} it={it} t={t} f={f} /> : null)}
       {on.map((it, i) => it.k === 'title' ? (CLEAN ? <TitleC key={i} it={it} t={t} f={f} /> : <Title key={i} it={it} t={t} f={f} />) : it.k === 'year' ? <Year key={i} it={it} t={t} f={f} />
         : it.k === 'counter' ? (CLEAN ? <CounterC key={i} it={it} t={t} f={f} /> : <Counter key={i} it={it} t={t} f={f} />) : it.k === 'people' ? <People key={i} it={it} t={t} f={f} /> : null)}
+      {on.map((it, i) => it.k === 'stamp' ? <StampC key={i} it={it} t={t} f={f} /> : null)}
       {CLEAN ? <CaptionsC t={t} f={f} words={WORDS} caps={CAPS} /> : <Captions t={t} f={f} />}
     </div>
   </AbsoluteFill>;

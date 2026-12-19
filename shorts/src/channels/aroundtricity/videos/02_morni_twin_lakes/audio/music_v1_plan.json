@@ -1,0 +1,19 @@
+{
+ "composition_plan": {
+  "positive_global_styles": ["cinematic mystery documentary underscore", "curious and intriguing, never scary", "Indian instrumental colour",
+   "santoor, bansuri, soft tabla, low strings, felt piano, deep warm drone", "clean modern mix", "instrumental",
+   "background music for narration", "84 bpm"],
+  "negative_global_styles": ["vocals", "singing", "choir", "horror", "harsh", "distorted", "EDM drop", "heavy drums", "loud brass"],
+  "sections": [
+   {"section_name": "Question", "positive_local_styles": ["mysterious and suspended", "low warm drone", "sparse plucked notes like water drops", "a rising questioning motif", "no drums"], "negative_local_styles": [], "duration_ms": 6900, "lines": []},
+   {"section_name": "Journey", "positive_local_styles": ["opening up wide", "airy pad", "soft rising string swell", "sense of flying over hills"], "negative_local_styles": [], "duration_ms": 5500, "lines": []},
+   {"section_name": "Lake", "positive_local_styles": ["calm and serene", "gentle bansuri melody", "rippling santoor", "soft shaker"], "negative_local_styles": [], "duration_ms": 7700, "lines": []},
+   {"section_name": "Other side", "positive_local_styles": ["curious pulse enters", "light tabla", "plucked strings ostinato", "a playful little twist"], "negative_local_styles": [], "duration_ms": 7750, "lines": []},
+   {"section_name": "Same level", "positive_local_styles": ["a reveal", "suspended chord", "soft swell then a hush"], "negative_local_styles": [], "duration_ms": 6750, "lines": []},
+   {"section_name": "Underground", "positive_local_styles": ["deep and mysterious", "low cello drone", "soft sub pulses", "dripping pizzicato", "gentle tension"], "negative_local_styles": [], "duration_ms": 7550, "lines": []},
+   {"section_name": "Unsolved", "positive_local_styles": ["suspense", "unresolved chords", "sparse piano", "soft ticking pulse"], "negative_local_styles": [], "duration_ms": 7200, "lines": []},
+   {"section_name": "Outro", "positive_local_styles": ["warm and curious", "bansuri returns", "gentle lift", "ends on an open questioning chord", "soft ending"], "negative_local_styles": [], "duration_ms": 8500, "lines": []}
+  ]
+ },
+ "model_id": "music_v1"
+}

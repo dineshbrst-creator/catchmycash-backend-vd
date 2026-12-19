@@ -8,6 +8,8 @@
 > - **How it relates to `HANDOFF.md`:** `HANDOFF.md` stays the living history of the **whole** project (3D shorts, kits,
 >   channels, and maps). Its map parts are B16–B18, D49–D61 and C2.1–C2.11; this file gathers and explains them. If the two
 >   ever disagree, the newer entry wins; record the correction in both.
+> - **Updated:** 2026-12-19, session 3 (entry C3.1, branch `claude/eager-faraday-obnjq9`): the third map video,
+>   `aroundtricity/02_morni_twin_lakes` (§11A), new explainer overlay kinds (§7), decisions D62–D64.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -25,11 +27,12 @@
 9. Services, accounts and costs
 10. Video 1: Whittier, Alaska (`widecreators/02_whittier_one_building`)
 11. Video 2: Chandigarh as a human body (`aroundtricity/01_city_human_body`)
-12. Decisions D49–D61
+11A. Video 3: Morni Hills twin lakes (`aroundtricity/02_morni_twin_lakes`)
+12. Decisions D49–D64
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12
+16. History: session log C2.1–C2.12, C3.1
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -52,8 +55,9 @@
 - **The split of work:**
   - Claude: facts, script, voice, camera plan, the `.esp` project, overlays, render, mix.
   - The owner: about 10 minutes in Earth Studio (import, render, upload the zip).
-- **Videos made so far:** two. Whittier (English, widecreators) is approved. Chandigarh (Hinglish, aroundtricity) is at v4,
-  waiting for the owner's check of one word.
+- **Videos made so far:** three. Whittier (English, widecreators) is approved. Chandigarh (Hinglish, aroundtricity) is at v4,
+  waiting for the owner's check of one word. Morni Hills twin lakes (Hinglish, aroundtricity, the owner's own Earth Studio
+  camera) is at v2, waiting for the owner's verdict.
 
 ## 2. Status at a glance
 
@@ -61,15 +65,18 @@
 |---|---|---|---|---|
 | **"The town that lives in one building"** `widecreators/02_whittier_one_building` | widecreators (global) | English (voice "Brian") | **v3** on the owner's Earth Studio footage, 1080×1920, 1,804 frames (60.1 s), classic look | **Approved by the owner** (C2.7: "Yes" to "Does v3 hold you to the end?") |
 | **"Chandigarh, a city drawn as a human body"** `aroundtricity/01_city_human_body` | aroundtricity (Chandigarh / Tricity) | Hinglish (voice "Rudra") | **v4**, 1080×1920, 1,896 frames (63.2 s), clean look | The owner said v3 is fine apart from how the voice said "Chandigarh". v4 says चंडीगढ़ ("Chun-dee-garh"). **Waiting for the owner's answer to "Does चंडीगढ़ sound right now?"** |
+| **"Morni Hills: do lakes, ek pahadi aur ek mystery"** `aroundtricity/02_morni_twin_lakes` | aroundtricity | Hinglish (voice "Rudra") | **v2** on the **owner's own** Earth Studio project and footage (their KML burned in), 1080×1920, 1,705 frames (56.8 s), clean look + explainer overlays | **Waiting for the owner's answer to "Does v2 hold you to the end?"** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
 - Chandigarh v1 (stand-in), v2, v3 and v4.
 
-Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`).
+Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v2`; Morni v1 is kept in `out/`).
 
 **Checks at close:**
 - Map gates: Whittier hard 0 / warnings 1; Chandigarh hard 0 / warnings 1. In both, the warning is one `EST` coordinate.
+  Morni hard 0 / warnings 0. (In a container without a video's footage, its gates add one hard "Earth Studio frame
+  missing": expected, see §4.)
 - The 13 other videos of the repo are unchanged (75, 18, 22, 2, 8, 0 × 8).
 - Catalogue: PASS (30 assets, 4 channels, 0 errors, 11 warnings).
 
@@ -87,6 +94,9 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`).
    name). One Earth Studio project covers all three cities.
 3. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15 and is stored only as the environment's network secret.
    Rotate it in ElevenLabs, then update the secret in the environment settings.
+4. **Morni twin lakes v2:** "Does v2 hold you to the end?" The owner's plan had real lake photos at 11–19 s; none with a
+   usable licence were found, so the Earth Studio close-up is used. If the owner sends their own photos, add them (a `photo`
+   overlay item would be new engine work).
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -111,6 +121,7 @@ The cloud container is temporary. When it is reclaimed, these are lost; everythi
 |---|---|---|---|
 | Earth Studio frames, Whittier | `shorts/public/ges/whittier_v2/` (1,805 JPEGs, ~2.1 GB zip) | Size, and the imagery licence (public repo) | The owner's Drive zip (link given in chat, not stored here because the repo is public). Unzip the frames into that folder. `ges/track.json` is committed. |
 | Earth Studio frames, Chandigarh | `shorts/public/ges/chandigarh_v1/` (1,733 JPEGs, ~3.1 GB zip) | Same | The owner's Drive zip; unzip into that folder. `ges/track.json` and `ges/motion.json` are committed. |
+| Earth Studio frames, Morni | `shorts/public/ges/morni_v1/` (1,741 JPEGs, ~3.1 GB zip; the owner's own project) | Same | The owner's Drive zip; unzip the `.jpeg` frames into that folder. `ges/track.json`, `ges/motion.json` and the owner's `.esp` (KML references blanked) are committed. |
 | Renders | `shorts/out/` (gitignored), e.g. `city_human_body_v4.mp4`, `whittier_one_building_v3.mp4`, review sheets, drafts | Size; renders are rebuilt from code | The owner already has the delivered finals. To rebuild: restore the frames, then `bash scripts/cloud_render.sh <id> out/<name>_vN_silent.mp4 Video lite 4`, `map_cues.ts`, `mix.py` (§8). The same code and frames give the same video. |
 | Scratch files | `/tmp/claude-0/.../scratchpad/` (voice candidates, stills, measurements) | Temporary | The chosen takes are committed in each video's `audio/` folder. |
 
@@ -226,11 +237,12 @@ stay `Video` (1080×1920) and `Preview` (540×960).
 | `geo.ts` | 254 | WGS84 and Earth Studio sphere camera; look-space key interpolation; projection with a near plane; `trackPose` (Earth Studio camera per frame); `unproject`; `viewAt` / `viewProjector`; `retime`; `Ground` / `groundAt`; footage clock `clockAt` (monotone cubic) and `contentClock` |
 | `spec.ts` | 54 | The `MapSpec` type (below) |
 | `MapVideo.tsx` | 234 | The composition: footage frame (with push-in, dissolve and blend), overlays, captions; classic look |
-| `clean.tsx` | 190 | The clean look (D60): glow double-line borders with a tracing spark, inner-glow fills, pill labels with a coloured dot, gradient badge icons with a ripple, outlined titles, karaoke captions (spoken word gold, +5 %), scrims |
+| `clean.tsx` | 205 | The clean look (D60): glow double-line borders with a tracing spark, inner-glow fills, pill labels with a coloured dot, gradient badge icons with a ripple, outlined titles, karaoke captions (spoken word gold, +5 %), scrims |
 | `ui.ts` | 20 | Shared helpers: `W, H, FPS`, `clamp`, `smooth`, `life`, `pop`, `beat`, path helpers |
-| `icons.tsx` | 37 | 25 original icons: person, police, mail, cart, washer, cityhall, school, film, bowling, jail, car, train, clock, snow, anchor, tower, lock, heart, lungs, brain, hand, court, tree, flower, moon |
+| `icons.tsx` | 52 | 35 original icons: person, police, mail, cart, washer, cityhall, school, film, bowling, jail, car, train, clock, snow, anchor, tower, lock, heart, lungs, brain, hand, court, tree, flower, moon; C3.1: lake1, lake2 (numbered lake badges), mountain, question, boat, drop, eye, chat, doc, arrowdown |
+| `extras.tsx` | 199 | C3.1 explainer kinds (D63): ripple rings on the ground, water-level gauges (glass tubes, leader lines, "=" badge), the underground cross-section card (soil / rock layers, cracks, flowing drops, labels, "?"), a rubber stamp, a note card; arc routes and flowing dots |
 | `standin.tsx` | 92 | The stand-in map (Natural Earth land + optional OSM streets and areas), clipped at the near plane |
-| `check.ts` | 41 | Map gates: key order, overlays on screen, Earth Studio frames that are actually shown exist |
+| `check.ts` | 41 | Map gates: key order, overlays on screen (ripples too), Earth Studio frames that are actually shown exist (checked last) |
 | `esp.ts` | 54 | Writes the Google Earth Studio project (keys every 2 frames) |
 | `Root.tsx` | 11 | Registers `Video` and `Preview` for map videos |
 
@@ -255,7 +267,11 @@ stay `Video` (1080×1920) and `Preview` (540×960).
 - `counter` (a → b, prefix, suffix), `chips` (icons with labels), `people` (n with hi highlighted), `tag`, `sign`;
 - `night`;
 - `icon` (name, size, `pulse`, `color`).
-- Colours: red, white, gold, blue, green, purple, orange.
+- C3.1 (`extras.tsx`): `ripple` {at, r metres, n, period, color}; `gauge` {bars [{label, tone, at}], level 0–1, eqAt, eqText,
+  x, y, h}; `section` {left, right, title, soilAt, rockAt, crackAt, flowAt, askAt, labels, y}; `stamp` {text, tone, rot, y};
+  `note` {icon, text, sub, tone, y, arrow}; `route` also takes `arc` (metres up, negative = under the ground), `flow` (glowing
+  dots), `flowSpeed`, `caps` (end ticks).
+- Colours: red, white, gold, blue, green, purple, orange, cyan (C3.1).
 
 **Scripts in `shorts/scripts/`:**
 - `map_esp.ts` writes the `.esp`;
@@ -264,7 +280,9 @@ stay `Video` (1080×1920) and `Preview` (540×960).
 - `map_cues.ts` places the SFX cues:
   - classic set: whoosh, pop, slam, tick, wind, car, train, gate, heartbeat;
   - soft set with the clean look: soft hit, soft pop, soft whoosh, shimmer;
-  - the same file is never stacked within 0.12 s.
+  - the same file is never stacked within 0.12 s;
+  - C3.1 rules: ripple → drip; gauge → fill + soft hit on the "=" line; section → pop, rumble, a looping trickle; stamp →
+    stamp; note → pop; boat mover → paddle; eye mover → whoosh (old videos' cues are byte-identical).
 
 ## 8. Tools and commands
 
@@ -560,7 +578,27 @@ npm run catalog && bash scripts/sync_skill.sh                              # bef
   - `sfx_list.json` holds the prompts.
 - **Text and cues:** `tts_text.txt` (what the voice reads); `cues.json` (current) and `cues_v1…v4.json`.
 
-## 12. Decisions D49–D61
+## 11A. Video 3: Morni Hills twin lakes (`aroundtricity/02_morni_twin_lakes`)
+
+Full details: `HANDOFF.md` B19. In short:
+- **New in the process:** the owner made the Earth Studio project **themselves** (`.esp`, 58 s) with their own KML (lake
+  outlines, labels, the hill marker, city markers), rendered it, and sent the zip plus a basic 8-beat script. So there was
+  no stand-in and no `.esp` from us. We decoded their `.esp` for the camera beats, fitted the ground on the burned-in
+  outlines (660 m, median 0.4–0.6 px), voiced the script and laid it on their camera with the footage clock (13 word
+  anchors), and drew overlays that **add** to the burned-in KML (D62).
+- **Story** ("Curiosity Gap + Local Recognition", the owner's formula): two lakes on either side of one hill with, by Haryana
+  Tourism's account, the same water level → where (45 km from Chandigarh, Panchkula's Morni Hills) → Bada Tikkar Taal (boating)
+  → the other side, Chhota Tikkar Taal, ~300 m away → the level → one possibility (seepage through soil and rock cracks) →
+  not confirmed, the mystery stays → look at the hill next time; have you seen both? comment (D64).
+- **Explainer graphics (D63):** numbered lake badges 1 / 2, a drive with a car, a boat, an eye hopping the hill on an arc, a
+  ruler with end caps, water-level gauges with an "=" line, a glowing channel under the hill, a cross-section card, a stamp,
+  a comment card.
+- **Versions:** v1 (review: the dive showed only a title while Bada passed the corner) → **v2** (a target ripple as the lake
+  swings in; the first title from frame 0). Both 1,705 frames, 0 glitch, −14.0 LUFS. The committed `.esp` copy has the KML
+  file references blanked (public repo).
+- **Not used:** real lake photographs (the owner's plan for 11–19 s): none with a usable licence.
+
+## 12. Decisions D49–D64
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -579,6 +617,9 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D59 | Inland videos set `MapSpec.ground`, fitted on roundabouts; plan keys above the terrain | Sea-level overlays sat ~240 px low; sea-level keys dived under the ground |
 | D60 | The clean look and soft sound set (opt-in); footage clock for a new voice; voices chosen by measurement at natural speed + `tighten.py` | The owner asked for a more pleasant video; Whittier must not change; no new export needed |
 | D61 | Indian names in Devanagari in the Hinglish spoken line; a one-word fix re-voices only that sentence and splices it | The Roman name was read the English way; the rest of an approved take must not change |
+| D62 | The owner may make the Earth Studio project and burn their KML in; we decode it, fit the ground, map the voice with the footage clock, and complement (never redraw) what is burned in; the committed `.esp` has its KML references blanked | C3.1: the owner's own camera and KML; doubled outlines would clutter; public repo |
+| D63 | Explainer graphics as reusable map-engine kinds (`ripple`, `gauge`, `section`, `stamp`, `note`, route `arc` / `flow` / `caps`), each with a sound rule | "Very creative icons and visuals"; reusable; old videos stay identical |
+| D64 | An unconfirmed claim is attributed, a theory is subjunctive, then a "not confirmed" beat and an open question | The owner's "a mystery, not a discovery"; the open question drives comments |
 
 ## 13. Errors met and their fixes
 
@@ -610,6 +651,12 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | Any map video | Still bundles copied the 3–5 GB `public/` | `--public-dir` with a symlink |
 | Chandigarh v3 → v4 | The voice said "Chandigarh" the English way | Devanagari चंडीगढ़; re-voice and splice the first sentence |
 | Skill sync | `.flac` and `__pycache__` copied into the skill snapshot | `sync_skill.sh` excludes them (C2.11) |
+| Morni 02 | The owner's `.esp` did not decode (different nesting) | A recursive finder for the camera attributes |
+| Morni 02 | Default `tighten.py` caps would cut pauses the owner's camera needs | Caps raised (1 pause shortened) |
+| Morni 02 | Labels and badges sat on the caption line; a gold "B" on Chhota read as "Bada"; the stamp ran off both edges | Moved off the line; badges numbered 1 / 2; the stamp's font sized to its text |
+| Morni 02 | Two anchors off screen (a label in the pull-back, the dive ripple at the corner) | Later starts (gates) |
+| Any map video | Bundle: `@fontsource/poppins/700.css` not found after the branch merge | `npm install` |
+| Any map video | Placeholder-footage stills: 404 for symlinked frame files | Hard links (`cp -al`) |
 
 ## 14. Numbers log
 
@@ -630,6 +677,12 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-17 | Chandigarh v3 render | 1,896 frames Video, 0 glitch, 6.5 min; 1 CUT + 15 POPs |
 | 12-17 | Chandigarh v4 | 165 / 167 word times unchanged; the rest of the voice 48 dB below difference; 1,896 frames, 0 glitch, ~6 min; −14.0 LUFS |
 | 12-17 | ElevenLabs characters | 13,568 → … → 20,603 of 40,000 |
+| 12-19 | Morni footage (owner's) | 1,741 JPEGs, ~3.1 GB zip, lens 20.000°, imagery Airbus; ground 660 m (median 0.4–0.6 px) |
+| 12-19 | Morni lakes | Bada 14.0 ha (496 × 448 m), Chhota 5.7 ha (351 × 355 m); shores 291 m apart |
+| 12-19 | Morni voice | Rudra take b 56.24 s (pitch sd 3.94 st, range 10.25 st; take a 57.49 s, 3.80, 9.82); 154 words; 56.82 s with the tail |
+| 12-19 | Morni v1 / v2 | 1,705 frames Video each, 0 glitch, ~6 min; −14.0 LUFS, −1.5 dBFS; cues 54 / 56; gates 0 / 0 |
+| 12-19 | Engine check (C3.1) | Chandigarh 01 stills old vs new engine: max 2/255; old cues byte-identical; 3D counts unchanged |
+| 12-19 | ElevenLabs characters | 24,473 of 40,000 |
 
 ## 15. Research and topic shortlists
 
@@ -686,6 +739,12 @@ Session 2: 2026-12-16 → 2026-12-17, branch `claude/modest-maxwell-0rmhhy`. The
 | C2.11 | "Rest everything is fine": say Chandigarh as चंडीगढ़ | Devanagari name, first sentence re-voiced and spliced (D61); **v4** | `0290735` |
 | C2.12 | "Create the map-based-handover.md… complete context and history… before we close this project" | This file; pointers in `HANDOFF.md` and `CLAUDE.md` | this entry's commit |
 
+Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from `claude/modest-maxwell-0rmhhy`).
+
+| Entry | Owner's request (short) | What was done | Commit |
+|---|---|---|---|
+| C3.1 | Their own `.esp`, KML, footage zip and script: "create the video for the aroundcity channel… hinglish… very creative icons and visuals" | `aroundtricity/02_morni_twin_lakes`: facts, Hinglish voice, music, 6 SFX, 59 overlays on their camera, explainer kinds (D62–D64); **v2** 1080×1920 | this entry's commit |
+
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
 ### CN.M · YYYY-MM-DD · "<owner's request>"
@@ -720,8 +779,8 @@ These come from `CLAUDE.md` and the owner.
   Devanagari (D56, D61).
 - **Ask first** before outward or irreversible changes (repo visibility, default branch, pull requests) and before
   environment changes (network hosts).
-- **Git:** commit and push only on `claude/modest-maxwell-0rmhhy`. Session 1 work is on `claude/determined-fermi-sv7xkc`
-  (the GitHub default branch).
+- **Git:** each session commits and pushes only on its own branch (session 2: `claude/modest-maxwell-0rmhhy`; session 3:
+  `claude/eager-faraday-obnjq9`). Session 1 work is on `claude/determined-fermi-sv7xkc` (the GitHub default branch).
 
 ## 18. Checklist for the next map video
 

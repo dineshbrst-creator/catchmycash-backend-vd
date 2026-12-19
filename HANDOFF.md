@@ -1,10 +1,11 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-17, session 2, entry C2.12 (`map-based-handover.md`: the complete context and history of the map videos, written at the close of the project).
+> - **Last updated:** 2026-12-19, session 3, entry C3.1 (third map video `aroundtricity/02_morni_twin_lakes` v2, Hinglish, on the owner's own Earth Studio project; new explainer overlay kinds in the map engine).
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
-> - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch.
+> - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
+>   Session 3: `claude/eager-faraday-obnjq9` (fast-forwarded from session 2's branch at `be007f5`, so it holds everything).
 
 ## How to use and update this file (every session)
 
@@ -66,6 +67,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
 | **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v4** (C2.11): v3 with only the first sentence re-voiced, so "Chandigarh" is said in Hindi (चंडीगढ़, "Chun-dee-garh"); the owner said everything else in v3 is fine; every later word, the footage and the overlays are as in v3; **waiting for the owner's check of the name**. v3 (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v3, v2 (C2.9) and v1 kept |
+| **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v2 rendered** (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -171,6 +173,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     Asked: *"Does v3 hold you to the end?"* (voice samples sent too: old Viraj, Rudra (chosen), Gaurav, Raqib).
     **C2.11:** the owner: "rest everything is fine", only the voice should say Chandigarh in Hindi (चंडीगढ़) → v4.
     Now asked: *"Does चंडीगढ़ sound right now?"* (a before/after clip of the first sentence sent too).
+13. **Morni twin lakes `aroundtricity/02_morni_twin_lakes` v2** (C3.1). Asked: *"Does v2 hold you to the end?"*
+    Also open: the owner's plan had real photographs of Bada Tikkar Taal at 11–19 s; none with a usable licence were found,
+    so the Earth Studio close-up is used. If the owner sends their own photos, they can be added (a photo card item would be
+    new engine work).
 
 ## A5. Next steps (suggested order)
 
@@ -221,6 +227,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     real lens moves, render the 1080×1920 `Video`, mix (`cues_v1.json`), VERSION v2. Only if asked: a Hindi-script or
     English version, a second take of the voice.
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
+13. **Morni twin lakes v2** (C3.1): wait for the owner's verdict. Possible follow-ups, only if asked: the owner's own lake
+    photos at 11–19 s (needs a new `photo` item), a second voice take, a different end card. The footage lives only in this
+    container (`shorts/public/ges/morni_v1/`); a new container needs the owner's zip again (`ges/README.md` in the video).
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
@@ -236,6 +245,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 | `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
 | `aroundtricity/01_city_human_body` (v4, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
+| `aroundtricity/02_morni_twin_lakes` (v2, map gates, the owner's camera + footage clock) | 0 | 0 |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
@@ -249,6 +259,12 @@ Whittier v3 re-rendered stills (frames 90, 700, 1300) vs its v3 video: worst 24 
 noise), so the classic look is unchanged.
 C2.11 changed only files in the Chandigarh 01 folder (and the docstring of `engine/tools/hinglish.py`; no code), so only
 that video was re-checked: 0 / 1.
+C3.1 changed shared map-engine files (`spec.ts`, `icons.tsx`, `clean.tsx`, `MapVideo.tsx`, `check.ts`, all additive; new
+`extras.tsx`) and `scripts/map_cues.ts` (additive rules). All 16 other videos re-run: the 3D counts are unchanged (75, 18, 22,
+8, 2, 0 × 8); Whittier and Chandigarh 01 keep warnings 1, and their one hard failure here is only "Earth Studio frame missing"
+(their footage is not in this container; the frame check runs last). Pixels: 10 stills of Chandigarh 01 (frames 30–1800, on
+a placeholder background) with the old and the new engine differ by at most 2/255, 0 pixels over 8/255. Both old map videos'
+`cues.json` are byte-identical with the old and the new `map_cues.ts`. Catalogue after C3.1: PASS (30 / 4 / 0 / 11).
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -384,6 +400,9 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D59 | Inland map videos set **`MapSpec.ground`** (the terrain height under the overlays, constant or per point; default 0 = sea level), fitted on sharp ground points (roundabouts) in tilted frames; plan camera keys **above the terrain**, not sea level | Earth Studio draws imagery on its terrain: at Chandigarh (~380 m) sea-level overlays sat ~240 px low in tilted shots, and keys planned at sea level put the Open Hand shot under the ground (67 black frames). |
 | D60 | Map videos may opt into the **clean look** (`MAP.look = 'clean'`: glow double-line borders with a spark, inner-glow fills, pill labels, badge icons, karaoke captions, scrims) and the **soft sound set**; the classic look stays the default. A new voice on footage planned for an older take uses a **footage clock** (`ges.clock`, word anchors; `contentClock` puts the stretch on slow frames, fast flies stay 1× with whole frames). Voices are chosen by measurement (warmth, pitch range, clarity, sibilance, speech-to-text) and taken at a natural speed (1.1–1.15) with pauses tightened by `tighten.py`, not at 1.2 | The owner asked for a more pleasant voice, sound, captions, icons and borders (C2.10). Whittier v3 (approved) must not change. Re-rendering Earth Studio for a new voice would cost the owner another export; the clock reuses the footage. Speed 1.2 flattened Rudra's pitch range (5.3 → 3.7 semitones). |
 | D61 | In a Hinglish voice text (`script_pairs.txt` line 2), **Indian names (places, people) are written in Devanagari** like the Hindi words (चंडीगढ़, not Chandigarh); English words stay in Latin; captions stay Roman. A one-word voice fix re-voices only that sentence (same voice and settings, a few takes, the one closest in pitch and length) and splices it in the silence after it, so the rest of an approved take does not change | The voice read the Roman "Chandigarh" the English way; the owner asked for the Hindi "Chun-dee-garh" and said everything else was fine (C2.11). A full new take would change every word and the footage clock. |
+| D62 | The owner may **design the Earth Studio camera themselves and burn their own KML into the footage**. Then we decode the `.esp` for the camera beats, map the voice onto them with the footage clock (no new export), fit `ground` on the burned-in outlines, and make our overlays **complement** what is burned in (no second outline drawn on top, labels where the KML has none, bigger words). The committed `.esp` copy has its KML file references blanked (they point at the owner's files); the names stay | C3.1: the owner sent their own project, KML and render; redrawing their outlines would double them, and the repo is public. |
+| D63 | Explainer graphics are **overlay kinds of the map engine** (`ripple`, `gauge`, `section`, `stamp`, `note`; route `arc`, `flow`, `caps`; `extras.tsx`), each with its own sound rule in `map_cues.ts`, added without changing old items | The owner asked for "very creative icons and visuals"; kinds are reusable in the next video, and additive code kept Whittier and Chandigarh 01 identical (pixels and cues checked). |
+| D64 | A claim from one source that science has not confirmed is **said as attributed** ("Haryana Tourism ke mutabik… bataya gaya hai") and a theory **in the subjunctive** ("pahunchta ho"), followed by an on-screen "not confirmed" beat (stamp) and an open question | The owner asked to present the underground link as a mystery, not a discovery; the open question is also the comment hook. |
 
 ---
 
@@ -1297,6 +1316,88 @@ attribution is mandatory; online entertainment/education video needs no permissi
   `_v4_540.mp4`; mix −14.0 LUFS, true peak −1.5 dBFS; v3 vs v4 frames: frames 0–39 differ only in the first sentence's caption highlight (mean ≤ 1.1/255; frames 20–22: "hai." lights up 0.09 s later), from frame 40 the same (mean ≤ 0.5/255, worst pixel 6/255: encoding); motion report the same as v3 (1 CUT at 30.37 s + 15 POPs, same times); the mix after 1.3 s −0.01 dB vs v3. Before/after clip: `out/chandigarh_name_v3_vs_v4.mp3`
   (v3, v4, v3, v4; 8.6 s).
 
+## B19. Video `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery"), v1 + v2 (C3.1)
+
+### B19.1 What the owner sent
+- Their own Google Earth Studio project `Morni_Hills_Twin_Lakes_58s.esp` (58 s, 1,741 frames, 30 fps, 1080×1920, lens 20°),
+  three KML files (01 the twin lakes, 02 the regional context, 03 the separating hill), a KMZ of custom icons, and the render
+  zip (Drive link; not stored, public repo).
+- A basic script: 8 timed beats (0–4, 4–11, 11–19, 19–27, 27–35, 35–44, 44–50, 50–58 s), "Curiosity Gap + Local
+  Recognition", end on a comment prompt, the underground link as a mystery. Their plan for 11–19 s had real lake photos.
+
+### B19.2 Footage and camera
+- Zip 3.1 GB: 1,741 JPEGs (`Morni_Hills_Twin_Lakes_58s_0000…1740.jpeg`), the After Effects `.jsx`, the `.esp` (camera keys
+  the same as the uploaded one), `ImagerySources.txt` ("Airbus"). Frames in `shorts/public/ges/morni_v1/` (gitignored).
+- **The KML is burned in:** cyan Bada and yellow Chhota outlines, small labels, the lake pins, the hill's green mountain icon
+  "HILL BETWEEN THE LAKES", and Chandigarh / Panchkula / Morni Hills / Tikkar Taal markers in the wide shot.
+- `ges/track.json` (1,741 frames, fov 20.000°, `scripts/map_track.ts`); `ges/motion.json` (`ges_motion.py`: median 2.0,
+  237 frames over 12).
+- The owner's camera (footage s): both lakes 0–4.5 · pull out to ~176 km 4.5–9.5 · wide hold to 11.5 · dive onto Bada
+  11.5–15.5 · Bada 15.5–19 · over the hill to Chhota 19–25 · Chhota to 28 · pull back 28–31.5 · tilt and orbit round the
+  hill 31.5–42 (the hill fixed at pixel 540, 962 from 34.5 to 42.5) · back to straight down 42–49.5 · settle onto frame 0
+  (loop) 49.5–58.
+- **Ground 660 m:** our lake rings projected at 660 m match the burned-in outlines on frames 0, 540, 780, 1,140, 1,260 with
+  median 0.4–0.6 px (600 m: 4–17 px; 700 m: 2–12 px).
+
+### B19.3 Facts and places (`facts.md`, `places.ts`)
+- 9 sourced claims (Haryana Tourism, haryana.gov.in, Wikipedia, Tribune; read through search snippets, the sites are not
+  reachable from the sandbox). The equal water level is always attributed to Haryana Tourism (D64).
+- Lake outlines = OSM ways 644457750 (Bada) / 644457749 (Chhota), from the owner's KML. Bada 14.0 ha, 496 × 448 m;
+  Chhota 5.7 ha, 351 × 355 m; centre to centre 654 m; **shore to shore 291 m** (said "kuch sau metre", shown "≈ 300 m");
+  Chandigarh → lakes 29.7 km straight (the "45 km" is Haryana Tourism's figure, drawn as a curved drive).
+
+### B19.4 Script and voice
+- `script_pairs.txt`: 8 beats (hook, where, bada, chhota, level, theory, unconfirmed, loop), 154 words; names in Devanagari
+  (चंडीगढ़, पंचकूला, मोरनी, हरियाणा, बड़ा / छोटा टिक्कर ताल, D61). Added to the owner's script: "Chaaron taraf pahad, beech mein
+  shaant paani," (a picture for the close-up), "Dono ke beech bas kuch sau metre ki pahadi." (the number), "Yaani mystery abhi
+  baaki hai." (keeps the gap open), "Comment mein batao." (the explicit prompt).
+- Voice Rudra (`vIdhHAZdn1bGjKe1dFw8`), eleven_multilingual_v2, speed 1.15, stability 0.4, similarity 0.8, style 0.35,
+  speaker boost; `tts_text.txt` 1,770 characters; 2 takes:
+
+  | Take | Length | Pitch sd | Pitch range | STT |
+  |---|---|---|---|---|
+  | a | 57.49 s | 3.80 st | 9.82 st | right |
+  | **b (chosen)** | **56.24 s** | **3.94 st** | **10.25 st** | right |
+  | (Chandigarh 01 v3, approved) | — | 4.02 st | 10.45 st | — |
+
+- `tighten.py` with the caps raised (beat 1.2 / stop 1.0 / comma 0.8 / word 0.5 s) so the take keeps its pace under the owner's
+  camera: 1 pause shortened (56.24 → 56.07 s), 0.75 s tail; `timeline.ts` END_REAL 56.82, 60 caption groups.
+
+### B19.5 Overlays (`map.ts`, 59 items in v2) and the footage clock
+- 13 clock anchors on words (e.g. the pull-out on "Aakhir", the dive after "mystery.", the hop after "hogi.", the pull-back on
+  "Dono", the orbit under the theory, straight down on "Agli"); `contentClock(ANCHORS, MOTION, 30)`.
+- By beat: lake badges **1 (Bada, cyan) / 2 (Chhota, gold)** and a mountain on the hill, "EK PAHADI / DO LAKES", "WATER
+  LEVEL / EK JAISA?", a "?" · "~45 km" counter, a dashed drive Chandigarh → Panchkula → Morni with a car, labels, a Morni pin,
+  a purple ripple, "MYSTERY" · "BADA TIKKAR TAAL", a target ripple as the dive swings Bada in (v2), 4 mountains round the
+  lake, a ripple on still water, a boat crossing · an eye hopping the hill on an arc, "DOOSRI TARAF", "CHHOTA TIKKAR TAAL", a
+  ruler with end caps "≈ 300 m" and "~300 metre" · "HAIRANI KI BAAT", a "Haryana Tourism / ke mutabik" card, two glass tubes
+  filling to one line "= EK JAISA" · "EK POSSIBILITY", night, a glowing channel arcing under the hill with flowing dots, the
+  cross-section card (soil, rock, cracks, water drops, "?") · "EXACT RAASTA?", a "CONFIRM NAHI" stamp, "MYSTERY / ABHI BAAKI
+  HAI" · "AGLI BAAR / MORNI HILLS", a green ripple and an eye on the hill, "DHYAN SE DEKHNA", "AAPNE DEKHI?", both lakes and
+  badges again, the card "Comment mein batao / Dono dekhi? Haan ya na".
+- Fixed on stills before v1: the letters A / B on the badges (a gold "B" on Chhota read as "Bada") → numbers 1 / 2 in story
+  order; labels and badges moved off the caption line (Bada's centre sits on it in the both-lakes framing); the gauges moved
+  down (the "=" badge sat on Chhota's label); the stamp text sized to fit (it ran off both edges); the "Boating" label
+  dropped (the boat says it); the CTA card moved to the top without an arrow (the comment button is in a different place on
+  each app).
+
+### B19.6 Sound
+- Music `audio/music_v1.mp3` from `music_v1_plan.json` (8 sections: Question 6.9 s, Journey 5.5, Lake 7.7, Other side 7.75,
+  Same level 6.75, Underground 7.55, Unsolved 7.2, Outro 8.5): 57.9 s, −15.1 LUFS, −1.6 dBTP.
+- New SFX (ElevenLabs sound generation, peak −1 dBFS): `sfx_drip`, `sfx_flow` (6 s), `sfx_stamp`, `sfx_paddle`, `sfx_fill`,
+  `sfx_rumble`; copied from Chandigarh 01: hit / pop / whoosh soft, shimmer, wind, tick, car.
+- `map_cues.ts` new rules: ripple → drip; gauge → fill + soft hit on the "=" line; section → pop, rumble when the cracks open,
+  a looping trickle while the water runs; stamp → stamp; note → pop; boat mover → paddle; eye mover → whoosh.
+  Cues: v1 54 (`cues_v1.json`), v2 56 (`cues_v2.json` = `cues.json`: + a drip at 14.25 s, + a pop at 0 s).
+
+### B19.7 Renders (all kept, `shorts/out/`, gitignored)
+- v1: `morni_twin_lakes_v1.mp4` (`Video` 1080×1920, 1,705 frames, 0 glitch, ~6 min in 4 processes); mix −14.0 LUFS, true
+  peak −1.5 dBFS; motion report 19 POPs (caption words and the stamp slam at 44.97–45.07 s), 0 CUT.
+- v2 (after the v1 review: the dive 12.4–14.6 s showed only a title while Bada sat in the corner, off screen at 13.6–14.1 s):
+  + a cyan target ripple on Bada 14.25–15.5 s; the first title starts at frame 0 (readable by ~0.1 s instead of ~0.3 s).
+  `morni_twin_lakes_v2.mp4`: 1,705 frames, 0 glitch; mix −14.0 LUFS, true peak −1.5 dBFS. v1 vs v2 same frames: 30.0 s
+  identical (0 px over 24/255); 14.5 s 1,703 px changed (the ripple); 0.1 / 0.2 s 33,806 / 86,601 px (the title).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1386,6 +1487,14 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Chandigarh 01 v3 | A vein route's anchor went off screen at 52.44 s with the new clock | The veins end 0.2 s earlier |
 | Any map video | Each still bundle copied the 3–5 GB `public/` (3.5 min) | `--public-dir` on a folder with a symlink `ges/<dir>` → 46 MB, ~20 s |
 | Chandigarh 01 v3 | The voice said "Chandigarh" the English way (the spoken line had the Roman spelling) | Devanagari चंडीगढ़ in the spoken line; the first sentence re-voiced and spliced in the pause (C2.11, D61) |
+| Morni 02 | The owner's `.esp` did not decode (IndexError: the attribute nesting differs from our own `.esp`) | A recursive finder for the camera attributes |
+| Morni 02 | haryanatourism.gov.in and wikipedia.org not reachable from the sandbox (ENOTFOUND) | Facts read from search-result snippets and marked so in `facts.md`; no network change |
+| Morni 02 | Default `tighten.py` caps would cut the pauses the owner's camera needs | Ran it with the caps raised (1 pause shortened) |
+| Morni 02 | Gates: the second Bada label off screen at 25.75 s (382, 1895) during the pull-back | Starts on "kuch" (26.0 s) |
+| Morni 02 | Gates: the dive's target ripple off screen at 13.57 s (Bada passes the corner) | Starts at 14.25 s, as the lake swings in |
+| Any map video | Bundling failed: `@fontsource/poppins/700.css` not found after the branch merge | `npm install` (the clean look's font packages were added in session 2) |
+| Any map video | Still renders with placeholder footage gave 404 for symlinked frames | Hard links (`cp -al`) in the `--public-dir` folder |
+| Old map videos in a new container | Gates hard 1: "Earth Studio frame missing" | Expected: the footage is gitignored; restore it (map-based-handover §4) before rendering |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -1453,6 +1562,13 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-17 | Chandigarh v4 first sentence (6 takes vs v3) | chosen a5: pitch 130 / 108 Hz vs 130 / 106, ends 1.115 vs 1.138 s; after the splice the rest of the voice differs 48 dB below the voice, gain −0.05 dB; 165 / 167 word times unchanged |
 | 12-17 | Chandigarh v4 render | 1,896 frames `Video`, 0 glitch, ~6 min (4 processes); mix −14.0 LUFS, true peak −1.5 dBFS; ElevenLabs characters 20,438 → 20,603 |
 | 12-16 | Chandigarh v1 → v2, same moments (detail, 540×960) | 5.0 s 6.4 → 29.6 · 13.5 s 3.6 → 24.1 · 17.5 s 2.7 → 34.5 · 25.5 s 2.9 → 30.8 · 30.0 s 3.5 → 20.7 · 37.0 s 6.3 → 41.7 · 41.0 s 5.1 → 24.0 · 46.0 s 5.0 → 26.9 · 51.0 s 4.1 → 39.2 · 56.5 s 3.8 → 17.5 |
+| 12-19 | Morni footage (owner's Earth Studio) | 1,741 frames 1080×1920 JPEG, zip ~3.1 GB, lens 20.000°, imagery Airbus; ground fit 660 m (median 0.4–0.6 px on 5 frames) |
+| 12-19 | Morni lakes (OSM via the owner's KML) | Bada 14.0 ha, 496 × 448 m; Chhota 5.7 ha, 351 × 355 m; centres 654 m apart; shores 291 m; Chandigarh → lakes 29.7 km straight |
+| 12-19 | Morni voice (Rudra, 2 takes) | a 57.49 s, pitch sd 3.80 st, range 9.82 st; b (chosen) 56.24 s, 3.94 st, 10.25 st; after tighten 56.07 s + 0.75 s tail = 56.82 s; 154 words |
+| 12-19 | Morni music v1 | 57.9 s, −15.1 LUFS, −1.6 dBTP, 8 sections |
+| 12-19 | Morni v1 / v2 renders | 1,705 frames each, 0 glitch, ~6 min (4 processes); mix −14.0 LUFS, true peak −1.5 dBFS; cues 54 / 56; gates hard 0 / warnings 0 (59 items, 13 keys) |
+| 12-19 | Engine change check (C3.1) | Chandigarh 01 stills old vs new engine: max 2/255, 0 px over 8/255 (10 frames); old map cues byte-identical |
+| 12-19 | ElevenLabs characters | 20,603 at C2.12 → 24,473 after C3.1 (limit 40,000, starter) |
 ---
 
 # PART C: SESSION LOG (append-only, oldest first)
@@ -1843,6 +1959,31 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Asked the owner / open:** still *"Does चंडीगढ़ sound right now?"* (Chandigarh v4); still open: next map topic, briefs,
   ElevenLabs key rotation, earlier verdicts. The Earth Studio frames and the renders live only in this container (see
   `map-based-handover.md` §4 to restore them).
+
+---
+
+## Session 3: 2026-12-19 (branch `claude/eager-faraday-obnjq9`)
+
+### C3.1 · 2026-12-19 · "check the map based video history and context and also create the video for the aroundcity channel… make it in hinglish voice… here is the zip file of rendered files from google earth studio… I need you to create this video with very creative icons and visuals" (+ the owner's `.esp`, 3 KML, a KMZ, a Drive link, and a basic 8-beat script "Morni Hills: Do Lakes, Ek Pahadi Aur Ek Mystery")
+- **Done:**
+  - Fast-forwarded this branch to session 2's (`be007f5`) and read `map-based-handover.md` and this file.
+  - `npm run new-video -- aroundtricity 02_morni_twin_lakes`; the 3D story files removed; `KIND` map; VERSION v2.
+  - Footage: downloaded and unzipped (`public/ges/morni_v1/`); `ges/track.json`, `ges/motion.json`; the owner's `.esp` kept as
+    `ges/morni_twin_lakes_owner.esp` with the KML file references blanked (D62); `ges/README.md`.
+  - `facts.md` (9 claims), `places.ts` (OSM lake outlines from the owner's KML), `script_pairs.txt` / `script.txt`, voice
+    (2 takes, b chosen), `words.json`, `timeline.ts`, music + 6 new SFX, `map.ts` (59 items, 13 clock anchors), `PSYCH.md`.
+  - Map engine (additive, D63): new items `ripple`, `gauge`, `section`, `stamp`, `note`; route `arc`, `flow`, `caps`; tone
+    `cyan`; icons `lake1`, `lake2`, `mountain`, `question`, `boat`, `drop`, `eye`, `chat`, `doc`, `arrowdown`; new file
+    `extras.tsx`; `map_cues.ts` sound rules for them.
+  - Stills → fixes (B19.5) → v1 render + mix → review sheets → v2 (dive target ripple, title from frame 0) → render + mix.
+- **Result / numbers:** gates hard 0 / warnings 0; v1 and v2 1,705 frames, 0 glitch, −14.0 LUFS, true peak −1.5 dBFS; all 16
+  other videos re-gated, counts unchanged (A6); old map videos pixel- and cue-identical; catalogue PASS (30 / 4 / 0 / 11);
+  ElevenLabs 24,473 / 40,000 (B11).
+- **Commits:** this entry's commit "aroundtricity 02: Morni twin lakes v2 (owner's Earth Studio camera, Hinglish) + map
+  explainer overlays".
+- **Decisions:** D62, D63, D64.
+- **Asked the owner / open:** *"Does v2 hold you to the end?"*; the lake photos (A4.13); still open: Chandigarh v4 name check,
+  briefs, ElevenLabs key rotation, earlier verdicts. The Morni frames and renders live only in this container.
 
 ---
 

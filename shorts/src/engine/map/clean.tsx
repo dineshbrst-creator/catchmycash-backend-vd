@@ -12,9 +12,9 @@ import type {Item, Tone} from './spec';
 import type {Projector} from './geo';
 import {FPS, W, H, clamp, smooth, life, pop, beat, pathOf, along, type XY} from './ui';
 
-export const TONE_C: Record<Tone, string> = {red: '#ff4b5c', white: '#ffffff', gold: '#ffc83d', blue: '#3ea6ff', green: '#2ee39a', purple: '#a873ff', orange: '#ff9f43'};
-const LIGHT: Record<Tone, string> = {red: '#ff8f9a', white: '#ffffff', gold: '#ffe38f', blue: '#93d2ff', green: '#93f5c9', purple: '#d0b3ff', orange: '#ffc690'};
-const DARK: Record<Tone, string> = {red: '#c3162f', white: '#c5cfda', gold: '#d98c00', blue: '#1b6fd0', green: '#0fa565', purple: '#6936d4', orange: '#d4680f'};
+export const TONE_C: Record<Tone, string> = {red: '#ff4b5c', white: '#ffffff', gold: '#ffc83d', blue: '#3ea6ff', green: '#2ee39a', purple: '#a873ff', orange: '#ff9f43', cyan: '#4ee6ec'};
+export const LIGHT: Record<Tone, string> = {red: '#ff8f9a', white: '#ffffff', gold: '#ffe38f', blue: '#93d2ff', green: '#93f5c9', purple: '#d0b3ff', orange: '#ffc690', cyan: '#b4f7f9'};
+export const DARK: Record<Tone, string> = {red: '#c3162f', white: '#c5cfda', gold: '#d98c00', blue: '#1b6fd0', green: '#0fa565', purple: '#6936d4', orange: '#d4680f', cyan: '#0f9aa6'};
 const TITLE_FONT = '"Archivo Black", sans-serif', UI_FONT = 'Poppins, sans-serif';
 // an outline made of shadows (12 directions) plus a soft drop shadow: legible on any imagery
 const ring = (r: number, c: string) => Array.from({length: 12}, (_, i) => `${(r * Math.cos(i * Math.PI / 6)).toFixed(1)}px ${(r * Math.sin(i * Math.PI / 6)).toFixed(1)}px 0 ${c}`).join(', ');
@@ -54,9 +54,9 @@ export const RegionC: React.FC<{it: Extract<Item, {k: 'region'}>; t: number; P: 
   </g>;
 };
 
-export const RouteC: React.FC<{it: Extract<Item, {k: 'route'}>; t: number; P: Projector}> = ({it, t, P}) => {
+export const RouteC: React.FC<{it: Extract<Item, {k: 'route'}>; t: number; P: Projector; pts?: XY[]}> = ({it, t, P, pts: given}) => {
   const a = life(it, t, 0.3, 0.3); if (a <= 0) return null;
-  const pts = it.path.map(([lo, la]) => P(lo, la)), d = pathOf(pts, false), col = TONE_C[it.color ?? 'gold'], w = it.width ?? 10;
+  const pts = given ?? it.path.map(([lo, la]) => P(lo, la)), d = pathOf(pts, false), col = TONE_C[it.color ?? 'gold'], w = it.width ?? 10;
   const trace = smooth((t - it.from) / 0.9), done = trace >= 0.999;
   const dash = {pathLength: 1, strokeDasharray: `${trace} 1`, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const, fill: 'none'};
   return <g opacity={a}>
@@ -66,7 +66,22 @@ export const RouteC: React.FC<{it: Extract<Item, {k: 'route'}>; t: number; P: Pr
       : <path d={d} {...dash} stroke={col} strokeWidth={w} />}
     {w >= 8 && !it.dash ? <path d={d} {...dash} stroke="#fff" strokeWidth={Math.max(2, w * 0.3)} opacity={0.92} /> : null}
     {!done && w >= 8 ? <Spark p={along(pts, trace)} col={col} r={0.9} /> : null}
+    {it.caps ? <Caps pts={pts} w={w} a={trace} /> : null}
+    {it.flow ? <Flow pts={pts} n={it.flow} t={t - it.from} speed={it.flowSpeed ?? 0.45} col={col} a={smooth((trace - 0.6) / 0.4)} /> : null}
   </g>;
+};
+// C3.1: end ticks across both ends of a route (a ruler)
+const Caps: React.FC<{pts: XY[]; w: number; a: number}> = ({pts, w, a}) => {
+  if (pts.length < 2 || a <= 0) return null;
+  const end = (p: XY, q: XY, key: string) => { const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L * 26, ny = dx / L * 26;
+    return <path key={key} d={`M${p.x + nx} ${p.y + ny} L${p.x - nx} ${p.y - ny}`} stroke="#fff" strokeWidth={Math.max(4, w * 0.6)} strokeLinecap="round" opacity={a} />; };
+  return <>{end(pts[0], pts[1], 'a')}{a > 0.98 ? end(pts[pts.length - 1], pts[pts.length - 2], 'b') : null}</>;
+};
+// C3.1: glowing dots running along a route (water in a channel)
+const Flow: React.FC<{pts: XY[]; n: number; t: number; speed: number; col: string; a: number}> = ({pts, n, t, speed, col, a}) => {
+  if (a <= 0) return null;
+  return <>{Array.from({length: n}, (_, k) => { const u = (((t * speed + k / n) % 1) + 1) % 1, p = along(pts, u), e = Math.sin(Math.PI * u);
+    return <g key={k} opacity={a * Math.min(1, e * 2.2)}><circle cx={p.x} cy={p.y} r={17} fill={col} opacity={0.75} filter="url(#spark)" /><circle cx={p.x} cy={p.y} r={6.5} fill="#fff" /></g>; })}</>;
 };
 
 export const PinC: React.FC<{it: Extract<Item, {k: 'pin'}>; t: number; f: number; P: Projector}> = ({it, t, f, P}) => {
@@ -94,15 +109,15 @@ export const LabelC: React.FC<{x: number; y: number; text: string; size?: number
   </div>;
 };
 
-const Badge: React.FC<{name: IconName; tone: Tone; d: number; square?: boolean}> = ({name, tone, d, square}) => {
-  const darkIcon = tone === 'white' || tone === 'gold';
+export const Badge: React.FC<{name: IconName; tone: Tone; d: number; square?: boolean}> = ({name, tone, d, square}) => {
+  const darkIcon = tone === 'white' || tone === 'gold' || tone === 'cyan';
   return <div style={{width: d, height: d, borderRadius: square ? d * 0.28 : '50%', border: `${Math.max(4, d * 0.035)}px solid #fff`,
     background: `radial-gradient(circle at 32% 26%, ${LIGHT[tone]} 0%, ${TONE_C[tone]} 50%, ${DARK[tone]} 100%)`,
     boxShadow: `0 12px 28px rgba(0,0,0,.5), 0 0 34px ${TONE_C[tone]}55, inset 0 -${d * 0.05}px 0 rgba(0,0,0,.16)`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
     <Icon name={name} size={d * 0.58} color={darkIcon ? '#1f2733' : '#fff'} style={{filter: darkIcon ? undefined : 'drop-shadow(0 3px 2px rgba(0,0,0,.25))'}} />
   </div>;
 };
-const Ripple: React.FC<{d: number; age: number; tone: Tone; square?: boolean}> = ({d, age, tone, square}) => {
+export const Ripple: React.FC<{d: number; age: number; tone: Tone; square?: boolean}> = ({d, age, tone, square}) => {
   const u = clamp(age / 0.7); if (u >= 1) return null;
   return <div style={{position: 'absolute', left: '50%', top: '50%', width: d, height: d, borderRadius: square ? d * 0.28 : '50%', border: `5px solid ${TONE_C[tone]}`,
     transform: `translate(-50%,-50%) scale(${1 + 0.7 * smooth(u)})`, opacity: (1 - u) * 0.9}} />;

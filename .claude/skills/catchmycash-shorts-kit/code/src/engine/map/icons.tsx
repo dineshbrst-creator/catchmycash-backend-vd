@@ -28,6 +28,21 @@ const P: Record<string, React.ReactNode> = {
   tree: <path d="M50 4 C70 4 84 18 82 36 C93 44 90 64 74 68 H56 V95 H44 V68 H26 C10 64 7 44 18 36 C16 18 30 4 50 4 Z" />,
   flower: <><circle cx="50" cy="20" r="14" /><circle cx="68" cy="33" r="14" /><circle cx="61" cy="54" r="14" /><circle cx="39" cy="54" r="14" /><circle cx="32" cy="33" r="14" /><circle cx="50" cy="38" r="8" fill="#000" opacity="0.3" /><path d="M48 60 H52 V96 H48 Z M52 80 Q64 68 74 72 Q66 84 52 84 Z" /></>,
   moon: <path d="M62 8 A42 42 0 1 0 92 66 A34 34 0 1 1 62 8 Z" />,
+  // ---- C3.1 (Morni twin lakes) ----
+  // the two lakes as lettered badges (the owner's KMZ icon idea: a letter over waves), redrawn as vectors
+  lake1: <><text x="50" y="60" textAnchor="middle" fontFamily='"Archivo Black", sans-serif' fontSize="62">1</text>
+    <path d="M14 74 Q23 66 32 74 T50 74 T68 74 T86 74 M14 88 Q23 80 32 88 T50 88 T68 88 T86 88" fill="none" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" /></>,
+  lake2: <><text x="50" y="60" textAnchor="middle" fontFamily='"Archivo Black", sans-serif' fontSize="62">2</text>
+    <path d="M14 74 Q23 66 32 74 T50 74 T68 74 T86 74 M14 88 Q23 80 32 88 T50 88 T68 88 T86 88" fill="none" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" /></>,
+  mountain: <path d="M2 86 L34 28 L48 52 L64 30 L98 86 Z M34 28 L26 43 L31 40 L35 46 L40 40 Z M64 30 L57 42 L62 39 L66 45 L71 41 Z" fillRule="evenodd" />,
+  question: <text x="50" y="88" textAnchor="middle" fontFamily='"Archivo Black", sans-serif' fontSize="96">?</text>,
+  boat: <><path d="M6 58 H94 Q88 80 72 82 H28 Q12 80 6 58 Z" /><path d="M30 58 V30 Q50 22 70 30 V58 H62 V36 Q50 31 38 36 V58 Z" />
+    <path d="M78 46 L96 92" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /><ellipse cx="93" cy="88" rx="5" ry="8" transform="rotate(-22 93 88)" /></>,
+  drop: <path d="M50 4 C50 4 16 46 16 66 A34 34 0 0 0 84 66 C84 46 50 4 50 4 Z M32 64 Q30 78 42 86 Q30 84 27 70 Z" fillRule="evenodd" />,
+  eye: <path d="M2 50 Q50 2 98 50 Q50 98 2 50 Z M50 26 A24 24 0 1 0 50.01 26 Z M50 38 A12 12 0 1 1 49.99 38 Z" fillRule="evenodd" />,
+  chat: <path d="M10 12 H90 Q96 12 96 18 V64 Q96 70 90 70 H44 L22 90 L26 70 H10 Q4 70 4 64 V18 Q4 12 10 12 Z M28 34 A7 7 0 1 0 28.01 34 Z M50 34 A7 7 0 1 0 50.01 34 Z M72 34 A7 7 0 1 0 72.01 34 Z" fillRule="evenodd" />,
+  doc: <path d="M18 4 H62 L84 26 V96 H18 Z M62 4 V26 H84 Z M30 42 H72 V50 H30 Z M30 58 H72 V66 H30 Z M30 74 H58 V82 H30 Z" fillRule="evenodd" />,
+  arrowdown: <path d="M40 6 H60 V56 H82 L50 94 L18 56 H40 Z" />,
 };
 export type IconName = keyof typeof P;
 export const ICONS = Object.keys(P) as IconName[];

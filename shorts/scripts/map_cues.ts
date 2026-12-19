@@ -42,7 +42,19 @@ if (!process.env.STORY_DIR) {
     if (it.k === 'counter') add('sfx_tick.mp3', it.from, G(-17, -20), {dur: it.run ?? 0.9, fade_out: 0.15});
     if (SOFT && it.k === 'route' && it.color === 'white') add('sfx_shimmer.mp3', it.from, -21);
     if (it.k === 'people') add('sfx_tick.mp3', it.from, -19, {dur: 0.7, fade_out: 0.15});
-    if (it.k === 'route' && it.movers) for (const m of it.movers) add(m.icon === 'train' ? 'sfx_train.mp3' : m.icon === 'car' ? 'sfx_car.mp3' : 'sfx_pop.mp3', m.from, m.icon === 'train' ? -14 : -15, {fade_out: 0.4});
+    if (it.k === 'route' && it.movers) for (const m of it.movers) {
+      // C3: a boat paddles, an eye glides (whoosh); other icons as before
+      if (m.icon === 'boat') { add('sfx_paddle.mp3', m.from, -17, {fade_out: 0.4}); continue; }
+      if (m.icon === 'eye') { add(F.whoosh, m.from - 0.1, G(-14, -16)); continue; }
+      add(m.icon === 'train' ? 'sfx_train.mp3' : m.icon === 'car' ? 'sfx_car.mp3' : 'sfx_pop.mp3', m.from, m.icon === 'train' ? -14 : -15, {fade_out: 0.4}); }
+    // C3 overlay kinds (extras.tsx): a drip on each ripple, water filling the gauges and a hit on the "=" line, a rumble
+    // under the cross-section and a trickle while water runs through its cracks, a stamp, a pop on a note card
+    if (it.k === 'ripple') add('sfx_drip.mp3', it.from, -19);
+    if (it.k === 'gauge') { add('sfx_fill.mp3', it.from + 0.3, -18, {fade_out: 0.4}); if (it.eqAt != null) add(F.slam, it.eqAt + 0.25, G(-14, -17)); }
+    if (it.k === 'section') { add(F.pop, it.from, -20); add('sfx_rumble.mp3', it.crackAt, -18, {fade_out: 0.6});
+      add('sfx_flow.mp3', it.flowAt, -20, {loop: true, dur: Math.max(0.5, Math.min(it.to, END_REAL) - it.flowAt), fade_in: 0.3, fade_out: 0.6}); }
+    if (it.k === 'stamp') add('sfx_stamp.mp3', it.from + 0.12, -12);
+    if (it.k === 'note') add(F.pop, it.from, -20);
   }
   // a heartbeat on every beat of a pulsing region (MapVideo's beat(): the first peak is at 8% of each beat)
   for (const it of MAP.items) if (it.k === 'region' && it.pulse && (!SOFT || it.dim)) {   // soft set: only the regions in focus (dimmed around)

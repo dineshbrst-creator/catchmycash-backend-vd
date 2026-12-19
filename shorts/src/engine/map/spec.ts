@@ -3,13 +3,17 @@
 import type {CamKey, Ground, LonLat, Track} from './geo';
 import type {IconName} from './icons';
 
-export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange';
+export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange' | 'cyan';   // cyan: C3.1
 type Span = {from: number; to: number};
 export type Item = Span & (
   | {k: 'region'; ring: LonLat[]; color: Tone; label?: string; labelAt?: LonLat; dim?: number; opacity?: number; pulse?: number}   // pulse: heartbeats per second
   | {k: 'pin'; at: LonLat; label?: string}
   | {k: 'route'; path: LonLat[]; color?: Tone; label?: string; labelAt?: LonLat; width?: number; dash?: boolean;
-      movers?: {icon: IconName; from: number; to: number; reverse?: boolean}[]}
+      movers?: {icon: IconName; from: number; to: number; reverse?: boolean}[];
+      // C3.1 (all optional): arc = metres above (+, a hop over a hill) or below (-, an underground channel) the ground,
+      // sin-shaped along the path; flow = glowing dots running along the path (speed in path lengths per second, default
+      // 0.45); caps = end ticks (a ruler)
+      arc?: number; flow?: number; flowSpeed?: number; caps?: boolean}
   | {k: 'label'; at: LonLat; text: string; size?: number; dy?: number}
   | {k: 'title'; lines: {t: string; c: Tone; strikeAt?: number}[]; y?: number; size?: number}
   | {k: 'year'; text: string; y?: number}
@@ -20,6 +24,20 @@ export type Item = Span & (
   | {k: 'night'}
   | {k: 'sign'; text: string; at: LonLat; dy?: number}
   | {k: 'icon'; name: IconName; at: LonLat; size?: number; dx?: number; dy?: number; pulse?: number; color?: Tone}
+  // ---- C3.1 (extras.tsx) ----
+  // rings on the ground spreading out from `at` (radius r metres), like a drop on still water
+  | {k: 'ripple'; at: LonLat; r: number; n?: number; period?: number; color?: Tone}
+  // water-level gauges: glass tubes that fill to `level` (0-1); `eqAt` draws the equal-level line and the "=" badge;
+  // a bar with `at` gets a leader line to that place on the map; x = the tubes' centres (px), y / h = the tubes' top / height
+  | {k: 'gauge'; bars: {label: string; tone: Tone; at?: LonLat}[]; level: number; eqAt?: number; eqText?: string; x?: number[]; y?: number; h?: number}
+  // an animated cross-section card: two lake basins with the same water level, a hill between, soil and rock layers;
+  // cracks draw at `crackAt`, water drops run through them from `flowAt`, a "?" at `askAt`; layer labels at their words
+  | {k: 'section'; left: {label: string; tone: Tone}; right: {label: string; tone: Tone}; title?: string; crackAt: number; flowAt: number; askAt?: number;
+      soilAt?: number; rockAt?: number; labels?: {soil: string; rock: string; crack: string}; y?: number}
+  // a rubber stamp that slams onto the screen
+  | {k: 'stamp'; text: string; y?: number; tone?: Tone; rot?: number}
+  // a glass card: a badge icon + a line of text (+ a smaller line), optionally a bouncing arrow under it
+  | {k: 'note'; icon: IconName; text: string; sub?: string; y?: number; tone?: Tone; arrow?: boolean}
 );
 
 // Re-timing the Earth Studio footage without re-rendering it (needs ges.track): from `from` to `to` (s), show source frames

@@ -85,3 +85,23 @@ The complete context and history of the map videos (both videos, every version, 
   soft whooshes, heartbeats only on focus regions, one shimmer on the outline reveal; `MAP.bed` names the music bed.
 - Stills without copying the 3–5 GB footage: bundle with `--public-dir` pointing at a folder that holds a symlink
   `ges/<dir>` to the real frames (46 MB bundle, ~20 s for 13 stills).
+
+## The owner's own Earth Studio project, explainer graphics (C3.1, D62–D64, example `aroundtricity/02_morni_twin_lakes`)
+- **The owner may send their own `.esp` + render zip with their KML burned in** (outlines, labels, markers). Then: decode the
+  `.esp` for the camera beats, `map_track.ts` + `ges_motion.py` as usual, fit `ground` on the burned-in outlines (Morni 660 m,
+  median 0.4–0.6 px), lay the voice on their camera with `ges.clock` word anchors, and **complement** what is burned in: no
+  second outline fill, labels and badges where the KML has none, big words. Blank the KML file references (`"url"`) in the
+  committed `.esp` copy (they point at the owner's files; the repo is public).
+- **Explainer kinds** (`src/engine/map/extras.tsx`, each with a sound in `map_cues.ts`):
+  - `ripple` {at, r (m), n, period, color}: rings on the ground (a target, still water, "look here");
+  - `gauge` {bars [{label, tone, at}], level, eqAt, eqText, x, y, h}: glass tubes fill to one level, "=" badge, leader lines;
+  - `section` {left, right, title, soilAt, rockAt, crackAt, flowAt, askAt, labels, y}: an underground cross-section card;
+  - `stamp` {text, tone, rot, y}: a rubber stamp slam (the font sizes itself to the text);
+  - `note` {icon, text, sub, tone, y}: a source or call-to-action card;
+  - `route` `arc` (m up; negative = under the ground), `flow` (glowing dots), `caps` (ruler ends); icons `lake1`, `lake2`,
+    `mountain`, `question`, `boat`, `eye`, `drop`, `chat`, `doc`, `arrowdown`; tone `cyan`.
+- **Layout lessons:** keep labels and badges off the caption line (y ≈ 1,250); number badges in story order (a letter can
+  read as the other name: a gold "B" on Chhota read as "Bada"); an anchor that passes a frame corner in a fast move fails
+  the gates: start the overlay once it swings in.
+- **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
+  subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

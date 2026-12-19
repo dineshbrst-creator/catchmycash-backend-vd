@@ -121,10 +121,13 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
     (−14 LUFS). Example: `widecreators/01_jet_landed_itself/audio/`.
 - **Map videos (C2.10):** `MAP.look = 'clean'` for the polished overlays; a new voice on existing Earth Studio footage uses
   `ges.clock` + `contentClock` (no new export); `src/engine/tools/tighten.py` shortens a natural-speed voice's pauses.
+- **Map videos (C3.1):** explainer overlay kinds `ripple`, `gauge`, `section`, `stamp`, `note` and route `arc` / `flow` / `caps`
+  (`engine/map/extras.tsx`, sounds in `scripts/map_cues.ts`). When the owner sends their **own** Earth Studio project with
+  their KML burned in, complement it (no second outline) and blank the KML file references in the committed `.esp` (D62).
 - **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
   `widecreators/01_jet_landed_itself/world.tsx`).
 - **Git:** session 1 work is on `claude/determined-fermi-sv7xkc` (also the GitHub default branch); session 2 work is on
-  `claude/modest-maxwell-0rmhhy`.
+  `claude/modest-maxwell-0rmhhy`; session 3 work is on `claude/eager-faraday-obnjq9`.
 
 ## Open items (details in HANDOFF.md)
 1. The owner to confirm the 4 channel briefs (topic, language, audience).
@@ -138,6 +141,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    Earth Studio footage (1080×1920). The owner approved v3 apart from the name; in v4 the voice says चंडीगढ़ in Hindi (only the first sentence
    re-voiced; v3, v2 and v1 kept). It waits for the owner's check of the name. The footage (3.1 GB) is gitignored in
    `shorts/public/ges/chandigarh_v1/`. Inland cities need `ground` in `map.ts` (D59: Chandigarh ~380 m).
+9. **Map short on the owner's own Earth Studio project** `aroundtricity/02_morni_twin_lakes` **v2** ("Morni Hills: do lakes, ek pahadi
+   aur ek mystery", Hinglish, 56.8 s, 1080×1920; v1 kept) waits for the owner's verdict. The footage (3.1 GB) is gitignored in
+   `shorts/public/ges/morni_v1/`; ground 660 m.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

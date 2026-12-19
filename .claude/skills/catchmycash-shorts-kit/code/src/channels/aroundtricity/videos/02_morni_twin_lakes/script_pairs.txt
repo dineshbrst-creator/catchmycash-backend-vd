@@ -1,0 +1,28 @@
+# The narration, one beat per block: line 1 = what the captions show (Roman Hinglish), line 2 = what the voice reads
+# (Hindi words and Indian names in Devanagari, English words in Latin: D56, D61). Token i of line 1 shows while token i of
+# line 2 is spoken; "_" joins several spoken words into one caption token. engine/tools/hinglish.py builds tts_text.txt and
+# script.txt from this file. The beats follow the owner's Earth Studio camera (ges/morni_twin_lakes_owner.esp).
+[hook]
+Ek pahadi ke dono taraf do lakes... phir bhi dono ka water level ek jaisa? Aakhir kaise?
+एक पहाड़ी के दोनों तरफ़ दो lakes... फिर भी दोनों का water level एक जैसा? आख़िर कैसे?
+[where]
+Chandigarh se lagbhag 45 kilometre door, Panchkula ke Morni Hills mein chhupi hai yeh mystery.
+चंडीगढ़ से लगभग पैंतालीस किलोमीटर दूर, पंचकूला के मोरनी Hills में छुपी है ये mystery.
+[bada]
+Yeh hai Bada Tikkar Taal. Chaaron taraf pahad, beech mein shaant paani, jahan aapne shayad boating bhi ki hogi.
+ये है बड़ा टिक्कर ताल। चारों तरफ़ पहाड़, बीच में शांत पानी, जहाँ आपने शायद boating भी की होगी।
+[chhota]
+Lekin isi pahadi ke doosri taraf hai ek aur lake: Chhota Tikkar Taal. Dono ke beech bas kuch sau metre ki pahadi.
+लेकिन इसी पहाड़ी के दूसरी तरफ़ है एक और lake: छोटा टिक्कर ताल। दोनों के बीच बस कुछ सौ मीटर की पहाड़ी।
+[level]
+Hairani ki baat yeh hai ki Haryana Tourism ke mutabik, dono lakes ka water level ek jaisa bataya gaya hai.
+हैरानी की बात ये है कि हरियाणा Tourism के मुताबिक़, दोनों lakes का water level एक जैसा बताया गया है।
+[theory]
+Ek possibility yeh hai ki pahadi ke neeche, mitti aur chattanon ki daraaron se, paani ek lake se doosri lake tak pahunchta ho.
+एक possibility ये है कि पहाड़ी के नीचे, मिट्टी और चट्टानों की दरारों से, पानी एक lake से दूसरी lake तक पहुँचता हो।
+[unconfirmed]
+Lekin is connection ka exact underground raasta abhi confirm nahi hai. Yaani mystery abhi baaki hai.
+लेकिन इस connection का exact underground रास्ता अभी confirm नहीं है। यानी mystery अभी बाक़ी है।
+[loop]
+Agli baar Morni Hills jao, toh is pahadi ko dhyan se dekhna. Waise, kya aapne dono lakes dekhi hain? Comment mein batao.
+अगली बार मोरनी Hills जाओ, तो इस पहाड़ी को ध्यान से देखना। वैसे, क्या आपने दोनों lakes देखी हैं? Comment में बताओ।
