@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-19, session 3, entry C3.1 (third map video `aroundtricity/02_morni_twin_lakes` v2, Hinglish, on the owner's own Earth Studio project; new explainer overlay kinds in the map engine).
+> - **Last updated:** 2026-12-19, session 3, entry C3.2 (Morni twin lakes v3: the owner's new Sukhna Lake hook; only the first sentence re-voiced).
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -67,7 +67,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **First real short** `widecreators/01_jet_landed_itself` ("The jet that landed itself") | **v2 rendered** (C1.20): 58.8 s, 28 lines / 32 camera takes, ElevenLabs voice + SFX + music, psychology beat sheet `PSYCH.md`; v1 (C1.19) kept; **waiting for the owner's verdict** |
 | **Map engine + first map short** `widecreators/02_whittier_one_building` ("The town that lives in one building") | **v3 rendered on the real Google Earth Studio footage** (C2.6): 1080×1920, 60.1 s, 1,804 frames, 0 glitch frames, −14.0 LUFS; overlays locked to Earth Studio's own camera (`ges/track.json`); places traced on the frames; v2 (stand-in, C2.5) kept; **approved by the owner (C2.7: "Yes")** |
 | **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v4** (C2.11): v3 with only the first sentence re-voiced, so "Chandigarh" is said in Hindi (चंडीगढ़, "Chun-dee-garh"); the owner said everything else in v3 is fine; every later word, the footage and the overlays are as in v3; **waiting for the owner's check of the name**. v3 (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v3, v2 (C2.9) and v1 kept |
-| **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v2 rendered** (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
+| **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v3 rendered** (C3.2): the owner's new hook "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula." (only the first sentence re-voiced and its graphics redone; from 9.3 s the video is v2's); **waiting for the owner's verdict on v3**. v2 (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -174,6 +174,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     **C2.11:** the owner: "rest everything is fine", only the voice should say Chandigarh in Hindi (चंडीगढ़) → v4.
     Now asked: *"Does चंडीगढ़ sound right now?"* (a before/after clip of the first sentence sent too).
 13. **Morni twin lakes `aroundtricity/02_morni_twin_lakes` v2** (C3.1). Asked: *"Does v2 hold you to the end?"*
+    **C3.2:** the owner asked for hook ideas, then chose the Sukhna Lake hook → v3. Now asked: *"Does the new hook work for you?"*
     Also open: the owner's plan had real photographs of Bada Tikkar Taal at 11–19 s; none with a usable licence were found,
     so the Earth Studio close-up is used. If the owner sends their own photos, they can be added (a photo card item would be
     new engine work).
@@ -227,7 +228,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     real lens moves, render the 1080×1920 `Video`, mix (`cues_v1.json`), VERSION v2. Only if asked: a Hindi-script or
     English version, a second take of the voice.
 10. Optional: a SessionStart / Stop hook that reminds each session to append to Part C. Only if the owner asks for it.
-13. **Morni twin lakes v2** (C3.1): wait for the owner's verdict. Possible follow-ups, only if asked: the owner's own lake
+13. **Morni twin lakes v3** (C3.2, new hook; v2 of C3.1 kept): wait for the owner's verdict. Other hook options offered in C3.2
+    ("Morni toh aap gaye honge…", "Is weekend Morni ja rahe ho?", "Chandigarh se sirf 45 km door…", "Tricity waalo, guess karo…") can be
+    made the same way (one sentence re-voiced, ~15 min) for a hook test. *(superseded by C3.2: v3)* Morni twin lakes v2 (C3.1): wait for the owner's verdict. Possible follow-ups, only if asked: the owner's own lake
     photos at 11–19 s (needs a new `photo` item), a second voice take, a different end card. The footage lives only in this
     container (`shorts/public/ges/morni_v1/`); a new container needs the owner's zip again (`ges/README.md` in the video).
 
@@ -245,7 +248,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `widecreators/01_jet_landed_itself` (v2) | 0 | 8 (OFFC: fast jets slightly off centre for 1–2 frames; v1 had 7, the extra one is the wingman for 1 frame at f776 before the new radio cut) |
 | `widecreators/02_whittier_one_building` (v3, map gates) | 0 | 1 (one `EST` coordinate: the Bear Valley tunnel portal, off screen in every frame) |
 | `aroundtricity/01_city_human_body` (v4, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
-| `aroundtricity/02_morni_twin_lakes` (v2, map gates, the owner's camera + footage clock) | 0 | 0 |
+| `aroundtricity/02_morni_twin_lakes` (v3, map gates, the owner's camera + footage clock) | 0 | 0 |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
@@ -265,6 +268,7 @@ C3.1 changed shared map-engine files (`spec.ts`, `icons.tsx`, `clean.tsx`, `MapV
 (their footage is not in this container; the frame check runs last). Pixels: 10 stills of Chandigarh 01 (frames 30–1800, on
 a placeholder background) with the old and the new engine differ by at most 2/255, 0 pixels over 8/255. Both old map videos'
 `cues.json` are byte-identical with the old and the new `map_cues.ts`. Catalogue after C3.1: PASS (30 / 4 / 0 / 11).
+C3.2 changed only files in the Morni folder (no engine file), so only that video was re-checked: 0 / 0 (61 items).
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -1398,6 +1402,37 @@ attribution is mandatory; online entertainment/education video needs no permissi
   `morni_twin_lakes_v2.mp4`: 1,705 frames, 0 glitch; mix −14.0 LUFS, true peak −1.5 dBFS. v1 vs v2 same frames: 30.0 s
   identical (0 px over 24/255); 14.5 s 1,703 px changed (the ripple); 0.1 / 0.2 s 33,806 / 86,601 px (the title).
 
+### B19.8 v3: the owner's Sukhna Lake hook (C3.2)
+- **Request:** "is there any idea about the hook… so tricity people can be interested" → 5 options offered (listed in C3.2);
+  the owner chose: "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi
+  khula." (v1/v2 hook: "Ek pahadi ke dono taraf do lakes… phir bhi dono ka water level ek jaisa? Aakhir kaise?")
+- **Voice:** spoken line `सुखना Lake तो सब जानते हैं। पर पंचकूला की पहाड़ियों में दो lakes हैं, जिनका राज़ अभी तक नहीं खुला।` (D61); 4 takes of the
+  hook alone (Rudra, the same settings, `next_text` = the next sentence for a natural lead-in); all 4 right in speech-to-text.
+  Tightened with the default caps:
+
+  | Take | Tightened | Speech ends | Pitch sd | Pitch range |
+  |---|---|---|---|---|
+  | 1 | 7.04 s | 7.00 s | 3.24 st | 7.94 st |
+  | **2 (chosen)** | 7.18 s | **6.02 s** | **4.18 st** | **11.23 st** |
+  | 3 | 7.04 s | 5.86 s | 3.28 st | 7.30 st |
+  | 4 | 6.81 s | 6.10 s | 3.85 st | 9.65 st |
+  | v2 hook / next beat | — | 6.20 s | 4.15 / 4.24 st | 10.44 / 11.35 st |
+
+  The alignment ran the last word into the trailing silence (`khula.` to 7.20 s); its real end is 6.02 s, so the new hook fits
+  the old slot: **"Chandigarh" stays at 6.907 s, no shift**. Splice: take 2 (+0.3 dB to match the v2 hook's −15.6 LUFS) in
+  0–6.85 s (faded in the silence after 6.3 s), then v2's `voice.wav` from 6.85 s (−49 dBFS there). Kept:
+  `voice_rudra_v3_hook.mp3`, `alignment_rudra_v3_hook.json`, `words_rudra_v3_hook.json`, `stt_rudra_v3_hook.json`; v2's
+  `voice.wav` / `words.json` are in git `3735024`. `words.json` 154 → 157 words; `timeline.ts` beats and END_REAL (56.82)
+  unchanged.
+- **Graphics (0–6.9 s):** "SUKHNA LAKE / SAB JAANTE HAIN" from frame 0 → at "Par" "PANCHKULA KI / PAHADIYON MEIN" + a mountain
+  on the hill → on "do lakes" both lake glows draw in, badges 1 / 2, "DO LAKES" (soft hit) → "RAAZ / NAHI KHULA" + a pulsing
+  **lock** on the hill (replaces the "?"). The pull-out starts on "raaz" (4.94 s; v2 5.30 s). `w('panchkula')` → `w('panchkula', 6)`
+  (the name is now also in the hook). Checked: every overlay and camera time after the hook is the same as v2 (8 hook items
+  out, 10 in); cues after 7 s identical (58 cues, `cues_v3.json`).
+- **Render:** `out/morni_twin_lakes_v3.mp4` (1,705 frames, 0 glitch, ~6 min); mix −14.0 LUFS, true peak −1.5 dBFS. v2 vs v3,
+  same frames: 20 / 40 / 55 s identical (0 px over 24/255); 9.4–12 s ≤ 107 px (the clock's curve near the changed anchor);
+  0.5–8 s new hook. The mix after 7 s matches v2 (gain 0.03 dB, difference 49.7 dB below the mix).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1569,6 +1604,8 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-19 | Morni v1 / v2 renders | 1,705 frames each, 0 glitch, ~6 min (4 processes); mix −14.0 LUFS, true peak −1.5 dBFS; cues 54 / 56; gates hard 0 / warnings 0 (59 items, 13 keys) |
 | 12-19 | Engine change check (C3.1) | Chandigarh 01 stills old vs new engine: max 2/255, 0 px over 8/255 (10 frames); old map cues byte-identical |
 | 12-19 | ElevenLabs characters | 20,603 at C2.12 → 24,473 after C3.1 (limit 40,000, starter) |
+| 12-19 | Morni v3 hook (4 takes) | chosen take 2: speech 6.02 s, pitch sd 4.18 st, range 11.23 st (v2 hook 4.15 / 10.44); "Chandigarh" stays at 6.907 s |
+| 12-19 | Morni v3 render | 1,705 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS; 58 cues; frames from 20 s identical to v2; ElevenLabs 24,473 → 24,637 |
 ---
 
 # PART C: SESSION LOG (append-only, oldest first)
@@ -1984,6 +2021,17 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Decisions:** D62, D63, D64.
 - **Asked the owner / open:** *"Does v2 hold you to the end?"*; the lake photos (A4.13); still open: Chandigarh v4 name check,
   briefs, ElevenLabs key rotation, earlier verdicts. The Morni frames and renders live only in this container.
+
+### C3.2 · 2026-12-19 · "is there any idea about the hook what are the other options so tricity people can be interested" → "kindly update the hook to this: Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula."
+- **Done:** offered 5 local hooks (you've been there / Sukhna contrast / weekend plan / 45 km / guess the place); the owner chose
+  the Sukhna contrast. `script_pairs.txt` hook replaced (v1/v2 hook kept in a comment); 4 hook takes, take 2 spliced into
+  `voice.wav` in the old slot (B19.8); `words.json`, `timeline.ts`; the hook's graphics in `map.ts` (titles, lake glows on
+  "do lakes", a lock on the hill; pull-out on "raaz"); `facts.md` claim 10; `PSYCH.md` hook row; VERSION v3; render + mix.
+- **Result / numbers:** gates 0 / 0 (61 items); 1,705 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS; after the hook the overlays,
+  camera times and cues equal v2's, frames from 20 s pixel-identical; ElevenLabs 24,637 / 40,000.
+- **Commits:** this entry's commit "aroundtricity 02: Morni v3, the Sukhna Lake hook (C3.2)".
+- **Decisions:** none new (D61's one-sentence re-voice, used for a whole hook).
+- **Asked the owner / open:** *"Does the new hook work for you?"*; v2's question and the lake photos still open.
 
 ---
 

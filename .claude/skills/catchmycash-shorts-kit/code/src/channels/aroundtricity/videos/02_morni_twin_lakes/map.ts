@@ -20,8 +20,8 @@ const TR = TRACK as Track;
 // round the hill 31.5-42.0 (the hill stays at the same pixel from 34.5); back to straight down 42.0-49.5; settle onto the
 // first frame (a loop) 49.5-58.0
 const ANCHORS: [number, number][] = [[0, 0],
-  [w('aakhir') - 0.05, 4.5],           // the pull-out starts on "Aakhir kaise?"
-  [w('panchkula') - 0.1, 9.5],         // the whole region by "Panchkula" (Chandigarh is on screen from "kilometre")
+  [w('raaz') - 0.05, 4.5],             // v3: the pull-out starts on "...raaz abhi tak nahi khula" (v1/v2: on "Aakhir kaise?")
+  [w('panchkula', 6) - 0.1, 9.5],      // the whole region by "Panchkula" (Chandigarh is on screen from "kilometre")
   [w('mystery') + 0.05, 11.5],         // "...yeh mystery." -> the dive
   [15.3, 15.5],                        // over Bada
   [w('hogi') + 0.55, 19.1],            // after "boating bhi ki hogi." -> the hop over the hill
@@ -59,21 +59,25 @@ const tb = w('taal', 23);   // "Chhota Tikkar Taal."
 
 // ---- overlays ----
 const items: Item[] = [
-  // HOOK: both lakes glow, the hill between them, the question
-  {k: 'region', ring: BADA, color: 'cyan', opacity: 0.06, from: 0, to: 6.9},
-  {k: 'region', ring: CHHOTA, color: 'gold', opacity: 0.06, from: 0.25, to: 6.9},
-  {k: 'icon', name: 'mountain', at: HILL, from: w('pahadi') - 0.05, to: w('aakhir') - 0.05, size: 118, color: 'green'},
-  {k: 'icon', name: 'lake1', at: BADA_LOW, from: w('do') - 0.08, to: w('aakhir') + 0.3, size: 128, color: 'cyan'},
-  {k: 'icon', name: 'lake2', at: CHHOTA_C, from: w('do') + 0.1, to: w('aakhir') + 0.3, size: 128, color: 'gold'},
-  {k: 'title', from: 0, to: w('phir') - 0.1, y: 230, size: 112, lines: [{t: 'EK PAHADI', c: 'white'}, {t: 'DO LAKES', c: 'cyan'}]},   // v2: from frame 0 (thumbnail, loop)
-  {k: 'title', from: w('water') - 0.05, to: w('aakhir') - 0.08, y: 230, size: 112, lines: [{t: 'WATER LEVEL', c: 'white'}, {t: 'EK JAISA?', c: 'gold'}]},
-  {k: 'icon', name: 'question', at: HILL, from: w('aakhir') - 0.05, to: 6.95, size: 170, color: 'purple', pulse: 1.3},
+  // HOOK (v3, the owner's line): "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz
+  // abhi tak nahi khula." Sukhna (every Tricity viewer knows it) on frame 0; at "Par" the hills, then the two lakes light up
+  // on "do lakes", and a lock on the hill for the secret that "nahi khula"
+  {k: 'title', from: 0, to: w('par') - 0.1, y: 230, size: 112, lines: [{t: 'SUKHNA LAKE', c: 'cyan'}, {t: 'SAB JAANTE HAIN', c: 'white'}]},
+  {k: 'title', from: w('par') - 0.05, to: w('do') - 0.1, y: 230, size: 108, lines: [{t: 'PANCHKULA KI', c: 'white'}, {t: 'PAHADIYON MEIN', c: 'green'}]},
+  {k: 'icon', name: 'mountain', at: HILL, from: w('pahadiyon') - 0.05, to: w('raaz') - 0.05, size: 118, color: 'green'},
+  {k: 'region', ring: BADA, color: 'cyan', opacity: 0.06, from: w('do') - 0.1, to: 6.9},
+  {k: 'region', ring: CHHOTA, color: 'gold', opacity: 0.06, from: w('lakes') - 0.1, to: 6.9},
+  {k: 'icon', name: 'lake1', at: BADA_LOW, from: w('do') - 0.05, to: w('raaz') + 0.3, size: 128, color: 'cyan'},
+  {k: 'icon', name: 'lake2', at: CHHOTA_C, from: w('lakes') - 0.05, to: w('raaz') + 0.3, size: 128, color: 'gold'},
+  {k: 'title', from: w('do') - 0.05, to: w('jinka') - 0.1, y: 230, size: 130, lines: [{t: 'DO LAKES', c: 'cyan'}]},
+  {k: 'title', from: w('jinka') - 0.05, to: 6.85, y: 230, size: 120, lines: [{t: 'RAAZ', c: 'purple'}, {t: 'NAHI KHULA', c: 'white'}]},
+  {k: 'icon', name: 'lock', at: HILL, from: w('raaz') - 0.05, to: 6.95, size: 170, color: 'purple', pulse: 1.3},
   // WHERE: Chandigarh -> Morni Hills, about 45 km
-  {k: 'counter', a: 0, b: 45, prefix: '~', suffix: 'km', from: w('45') - 0.1, to: w('panchkula') - 0.1, y: 230, run: 0.7},
+  {k: 'counter', a: 0, b: 45, prefix: '~', suffix: 'km', from: w('45') - 0.1, to: w('panchkula', 6) - 0.1, y: 230, run: 0.7},
   {k: 'route', path: DRIVE, color: 'gold', width: 9, dash: true, from: w('kilometre') - 0.1, to: w('mystery') + 0.05,
     movers: [{icon: 'car', from: w('kilometre') + 0.1, to: w('hills') + 0.2}]},
   {k: 'label', at: CHANDIGARH, text: 'Chandigarh', from: w('kilometre') + 0.4, to: w('mystery') - 0.05, size: 50, dy: -46},
-  {k: 'label', at: PANCHKULA, text: 'Panchkula', from: w('panchkula') - 0.05, to: w('mystery') - 0.05, size: 50, dy: 46},
+  {k: 'label', at: PANCHKULA, text: 'Panchkula', from: w('panchkula', 6) - 0.05, to: w('mystery') - 0.05, size: 50, dy: 46},
   {k: 'pin', at: MORNI, label: 'Morni Hills', from: w('morni') - 0.1, to: w('mystery') + 0.1},
   {k: 'title', from: w('morni') - 0.05, to: w('mystery') - 0.1, y: 230, size: 112, lines: [{t: 'MORNI HILLS', c: 'green'}]},
   {k: 'ripple', at: HILL, r: 4200, n: 3, period: 1.4, color: 'purple', from: w('chhupi') - 0.1, to: w('yeh', 12) - 0.2},

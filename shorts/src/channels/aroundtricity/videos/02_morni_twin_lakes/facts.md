@@ -14,6 +14,7 @@ are used for places; nothing is marked `EST` (every place was checked on the Ear
 | 7 | Seepage through soil and rock cracks is the possible mechanism | General hydrogeology (groundwater moves through soil pores and rock fractures); not studied for these lakes | said as a possibility ("pahunchta ho", subjunctive) |
 | 8 | Boating at Bada Tikkar Taal | Haryana Tourism runs a resort and boating there; water sports opened on 2021-09-29 (Tribune, Drishti IAS) | "shayad aapne boating bhi ki hogi" |
 | 9 | Only a few hundred metres of hill between the shores | Measured on the owner's KML (OSM ways 644457750 / 644457749): 291 m shore to shore | "bas kuch sau metre"; on screen "≈ 300 m" |
+| 10 | (v3 hook) Sukhna Lake is the lake everyone (in Tricity) knows; the two Morni lakes' secret "abhi tak nahi khula" | Sukhna Lake, Chandigarh's best-known landmark lake (common knowledge for the audience); "nahi khula" = no confirmed explanation (claims 5 and 6) | "Sukhna Lake toh sab jaante hain. Par… jinka raaz abhi tak nahi khula." (the owner's line, C3.2) |
 
 ## Measured from the owner's KML (OSM shorelines, "historical; seasonal extent may differ")
 - Bada Tikkar Taal: 14.0 ha, 496 m east–west × 448 m north–south (Wikipedia: about 550 × 460 m).

@@ -32,7 +32,7 @@
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12, C3.1
+16. History: session log C2.1–C2.12, C3.1–C3.2
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -57,7 +57,7 @@
   - The owner: about 10 minutes in Earth Studio (import, render, upload the zip).
 - **Videos made so far:** three. Whittier (English, widecreators) is approved. Chandigarh (Hinglish, aroundtricity) is at v4,
   waiting for the owner's check of one word. Morni Hills twin lakes (Hinglish, aroundtricity, the owner's own Earth Studio
-  camera) is at v2, waiting for the owner's verdict.
+  camera) is at v3 (the owner's Sukhna Lake hook), waiting for the owner's verdict.
 
 ## 2. Status at a glance
 
@@ -65,13 +65,13 @@
 |---|---|---|---|---|
 | **"The town that lives in one building"** `widecreators/02_whittier_one_building` | widecreators (global) | English (voice "Brian") | **v3** on the owner's Earth Studio footage, 1080×1920, 1,804 frames (60.1 s), classic look | **Approved by the owner** (C2.7: "Yes" to "Does v3 hold you to the end?") |
 | **"Chandigarh, a city drawn as a human body"** `aroundtricity/01_city_human_body` | aroundtricity (Chandigarh / Tricity) | Hinglish (voice "Rudra") | **v4**, 1080×1920, 1,896 frames (63.2 s), clean look | The owner said v3 is fine apart from how the voice said "Chandigarh". v4 says चंडीगढ़ ("Chun-dee-garh"). **Waiting for the owner's answer to "Does चंडीगढ़ sound right now?"** |
-| **"Morni Hills: do lakes, ek pahadi aur ek mystery"** `aroundtricity/02_morni_twin_lakes` | aroundtricity | Hinglish (voice "Rudra") | **v2** on the **owner's own** Earth Studio project and footage (their KML burned in), 1080×1920, 1,705 frames (56.8 s), clean look + explainer overlays | **Waiting for the owner's answer to "Does v2 hold you to the end?"** |
+| **"Morni Hills: do lakes, ek pahadi aur ek mystery"** `aroundtricity/02_morni_twin_lakes` | aroundtricity | Hinglish (voice "Rudra") | **v3** on the **owner's own** Earth Studio project and footage (their KML burned in), 1080×1920, 1,705 frames (56.8 s), clean look + explainer overlays; v3 = the owner's Sukhna Lake hook (C3.2) | **Waiting for the owner's answer to "Does the new hook work for you?"** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
 - Chandigarh v1 (stand-in), v2, v3 and v4.
 
-Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v2`; Morni v1 is kept in `out/`).
+Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v3`; Morni v1 and v2 are kept in `out/`).
 
 **Checks at close:**
 - Map gates: Whittier hard 0 / warnings 1; Chandigarh hard 0 / warnings 1. In both, the warning is one `EST` coordinate.
@@ -94,7 +94,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    name). One Earth Studio project covers all three cities.
 3. **Rotate the ElevenLabs key.** It was pasted in chat on 12-15 and is stored only as the environment's network secret.
    Rotate it in ElevenLabs, then update the secret in the environment settings.
-4. **Morni twin lakes v2:** "Does v2 hold you to the end?" The owner's plan had real lake photos at 11–19 s; none with a
+4. **Morni twin lakes v3** (C3.2, the owner's Sukhna Lake hook): "Does the new hook work for you?" (v2's question was "Does v2 hold you to the end?") The owner's plan had real lake photos at 11–19 s; none with a
    usable licence were found, so the Earth Studio close-up is used. If the owner sends their own photos, add them (a `photo`
    overlay item would be new engine work).
 
@@ -597,6 +597,12 @@ Full details: `HANDOFF.md` B19. In short:
   swings in; the first title from frame 0). Both 1,705 frames, 0 glitch, −14.0 LUFS. The committed `.esp` copy has the KML
   file references blanked (public repo).
 - **Not used:** real lake photographs (the owner's plan for 11–19 s): none with a usable licence.
+- **v3 (C3.2), the owner's hook:** "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz
+  abhi tak nahi khula." (Tricity's best-known lake as the anchor). Only the first sentence re-voiced (4 takes; take 2: speech
+  6.02 s, so "Chandigarh" stays at 6.907 s and nothing after moves), its graphics redone (SUKHNA LAKE → PANCHKULA KI PAHADIYON
+  MEIN → DO LAKES with the glows drawing in → RAAZ / NAHI KHULA with a lock on the hill). Frames from 20 s are pixel-identical
+  to v2. Other hooks offered for a later test: "Morni toh aap gaye honge…", "Is weekend Morni ja rahe ho?", "Chandigarh se
+  sirf 45 km door…", "Tricity waalo, guess karo…".
 
 ## 12. Decisions D49–D64
 
@@ -683,6 +689,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-19 | Morni v1 / v2 | 1,705 frames Video each, 0 glitch, ~6 min; −14.0 LUFS, −1.5 dBFS; cues 54 / 56; gates 0 / 0 |
 | 12-19 | Engine check (C3.1) | Chandigarh 01 stills old vs new engine: max 2/255; old cues byte-identical; 3D counts unchanged |
 | 12-19 | ElevenLabs characters | 24,473 of 40,000 |
+| 12-19 | Morni v3 (new hook) | take 2 of 4: pitch sd 4.18 st, range 11.23 st, speech 6.02 s; 1,705 frames, 0 glitch, −14.0 LUFS; ElevenLabs 24,637 of 40,000 |
 
 ## 15. Research and topic shortlists
 
@@ -744,6 +751,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | Entry | Owner's request (short) | What was done | Commit |
 |---|---|---|---|
 | C3.1 | Their own `.esp`, KML, footage zip and script: "create the video for the aroundcity channel… hinglish… very creative icons and visuals" | `aroundtricity/02_morni_twin_lakes`: facts, Hinglish voice, music, 6 SFX, 59 overlays on their camera, explainer kinds (D62–D64); **v2** 1080×1920 | this entry's commit |
+| C3.2 | Hook ideas for Tricity viewers → "update the hook to this: Sukhna Lake toh sab jaante hain…" | 5 hook options; the chosen one re-voiced (one sentence) and its graphics redone; **v3** | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

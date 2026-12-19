@@ -2,9 +2,11 @@
 # (Hindi words and Indian names in Devanagari, English words in Latin: D56, D61). Token i of line 1 shows while token i of
 # line 2 is spoken; "_" joins several spoken words into one caption token. engine/tools/hinglish.py builds tts_text.txt and
 # script.txt from this file. The beats follow the owner's Earth Studio camera (ges/morni_twin_lakes_owner.esp).
+# v3 (C3.2): the owner's new hook (Sukhna Lake contrast); v1/v2 hook: "Ek pahadi ke dono taraf do lakes... phir bhi dono ka
+# water level ek jaisa? Aakhir kaise?"
 [hook]
-Ek pahadi ke dono taraf do lakes... phir bhi dono ka water level ek jaisa? Aakhir kaise?
-एक पहाड़ी के दोनों तरफ़ दो lakes... फिर भी दोनों का water level एक जैसा? आख़िर कैसे?
+Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula.
+सुखना Lake तो सब जानते हैं। पर पंचकूला की पहाड़ियों में दो lakes हैं, जिनका राज़ अभी तक नहीं खुला।
 [where]
 Chandigarh se lagbhag 45 kilometre door, Panchkula ke Morni Hills mein chhupi hai yeh mystery.
 चंडीगढ़ से लगभग पैंतालीस किलोमीटर दूर, पंचकूला के मोरनी Hills में छुपी है ये mystery.

@@ -141,8 +141,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    Earth Studio footage (1080×1920). The owner approved v3 apart from the name; in v4 the voice says चंडीगढ़ in Hindi (only the first sentence
    re-voiced; v3, v2 and v1 kept). It waits for the owner's check of the name. The footage (3.1 GB) is gitignored in
    `shorts/public/ges/chandigarh_v1/`. Inland cities need `ground` in `map.ts` (D59: Chandigarh ~380 m).
-9. **Map short on the owner's own Earth Studio project** `aroundtricity/02_morni_twin_lakes` **v2** ("Morni Hills: do lakes, ek pahadi
-   aur ek mystery", Hinglish, 56.8 s, 1080×1920; v1 kept) waits for the owner's verdict. The footage (3.1 GB) is gitignored in
+9. **Map short on the owner's own Earth Studio project** `aroundtricity/02_morni_twin_lakes` **v3** ("Morni Hills: do lakes, ek pahadi
+   aur ek mystery", Hinglish, 56.8 s, 1080×1920; v3 = the owner's Sukhna Lake hook; v2 and v1 kept) waits for the owner's verdict. The footage (3.1 GB) is gitignored in
    `shorts/public/ges/morni_v1/`; ground 660 m.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
