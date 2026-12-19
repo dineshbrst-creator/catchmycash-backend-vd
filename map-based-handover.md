@@ -32,7 +32,7 @@
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12, C3.1–C3.2
+16. History: session log C2.1–C2.12, C3.1–C3.3
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -725,6 +725,16 @@ Bend · Big & Little Diomede · ~~Whittier~~ (made) · the Oklahoma Panhandle.
 **India / global shortlist:** Delhi vs New Delhi vs NCR · Chenab Bridge · Atal Tunnel (Himachal) · the Cooch Behar enclaves ·
 Puducherry in 3 states · the Chicken's Neck · Madhapar · Himachal Section 118 (Himachal).
 
+**Refresh (C3.3, 2026-12-19): all 143 of their Shorts ranked by views** (`research/MAP_VIDEOS.md` §9).
+- The most reliable patterns, by median: borders 178k, record 147k, land nobody owns 147k (best 4.1M, "The Land That Nobody
+  Owns"). "What's the difference?" has a median of only 35k: one 10M hit.
+- They have since made Diomede (556k), Bir Tawil (4.1M) and Point Roberts, so those are off our lists.
+
+**New shortlist (C3.3, §10):** 1. **Pheasant Island**, the island that changes country every 6 months (recommended) ·
+2. Marie Byrd Land, the biggest land no country claims · 3. Baarle, the border through front doors · 4. Hong Kong–Zhuhai–Macau,
+the bridge that dives under the sea · 5. UK vs Great Britain vs England · 6. Atal Setu · 7. Tricity PIN codes (aroundtricity,
+Hinglish) · 8–10 from the lists above.
+
 Facts marked ✱ in `research/MAP_VIDEOS.md` must be checked before scripting.
 
 ## 16. History: session log C2.1–C2.12
@@ -750,8 +760,9 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 
 | Entry | Owner's request (short) | What was done | Commit |
 |---|---|---|---|
-| C3.1 | Their own `.esp`, KML, footage zip and script: "create the video for the aroundcity channel… hinglish… very creative icons and visuals" | `aroundtricity/02_morni_twin_lakes`: facts, Hinglish voice, music, 6 SFX, 59 overlays on their camera, explainer kinds (D62–D64); **v2** 1080×1920 | this entry's commit |
-| C3.2 | Hook ideas for Tricity viewers → "update the hook to this: Sukhna Lake toh sab jaante hain…" | 5 hook options; the chosen one re-voiced (one sentence) and its graphics redone; **v3** | this entry's commit |
+| C3.1 | Their own `.esp`, KML, footage zip and script: "create the video for the aroundcity channel… hinglish… very creative icons and visuals" | `aroundtricity/02_morni_twin_lakes`: facts, Hinglish voice, music, 6 SFX, 59 overlays on their camera, explainer kinds (D62–D64); **v2** 1080×1920 | `3735024` |
+| C3.2 | Hook ideas for Tricity viewers → "update the hook to this: Sukhna Lake toh sab jaante hain…" | 5 hook options; the chosen one re-voiced (one sentence) and its graphics redone; **v3** | `da69975` |
+| C3.3 | "Create the video similar to thetopquest… deep research and share some topics… voice crisp" | All 143 of their Shorts ranked; medians by pattern; 10 new topics with checked facts (`research/MAP_VIDEOS.md` §9–10); waiting for the topic pick | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

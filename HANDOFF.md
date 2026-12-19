@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-19, session 3, entry C3.2 (Morni twin lakes v3: the owner's new Sukhna Lake hook; only the first sentence re-voiced).
+> - **Last updated:** 2026-12-19, session 3, entry C3.3 (thetopquest research refresh: all 143 of their Shorts ranked by views, a new 10-topic shortlist; waiting for the owner's topic pick).
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -178,6 +178,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     Also open: the owner's plan had real photographs of Bada Tikkar Taal at 11–19 s; none with a usable licence were found,
     so the Earth Studio close-up is used. If the owner sends their own photos, they can be added (a photo card item would be
     new engine work).
+14. **A new thetopquest-style video** (C3.3): the owner asked for research, topics and a similar video with the same crisp voice.
+    10 topics are in `research/MAP_VIDEOS.md` §10 (recommended: #1 Pheasant Island). Now asked: *"Which topic should I make first?"*
 
 ## A5. Next steps (suggested order)
 
@@ -233,6 +235,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     made the same way (one sentence re-voiced, ~15 min) for a hook test. *(superseded by C3.2: v3)* Morni twin lakes v2 (C3.1): wait for the owner's verdict. Possible follow-ups, only if asked: the owner's own lake
     photos at 11–19 s (needs a new `photo` item), a second voice take, a different end card. The footage lives only in this
     container (`shorts/public/ges/morni_v1/`); a new container needs the owner's zip again (`ges/README.md` in the video).
+14. **New thetopquest-style video** (C3.3): once the owner picks a topic from `research/MAP_VIDEOS.md` §10, follow
+    map-based-handover §18. Claude does the facts, script, voice, `.esp` and stand-in preview; then the owner renders in Earth
+    Studio (1080×1920, 30 fps, attribution, 3D tracking data) and uploads the zip. English topics use the voice Brian (as
+    Whittier), Hinglish topics use Rudra (as Morni), with the same `tighten.py` pass.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
@@ -1117,6 +1123,13 @@ Costs (C2.2):
 
 The tool chain (Google Earth Studio + After Effects) is inferred, not confirmed. Google Earth Studio terms: on-screen
 attribution is mandatory; online entertainment/education video needs no permission; promotional use needs approval.
+
+**Refresh (C3.3, 2026-12-19):** all 143 of their YouTube Shorts were ranked with the Popular sort (public browse endpoint).
+- Median 47k views; 8 passed 1M; 48 passed 100k.
+- Medians by pattern: borders 178k (n 5), record 147k (n 18), land nobody owns 147k (n 7, best 4.1M "The Land That Nobody Owns"),
+  route 142k, wealth 83k, why 47k, country lists 39k, difference 35k (n 5, one 10M hit).
+- Taken by them since our lists: Diomede (556k), Bir Tawil (4.1M), Point Roberts, possibly the Overseas Highway.
+- New shortlist: `research/MAP_VIDEOS.md` §10.
 
 ## B17. Video `widecreators/02_whittier_one_building` ("The town that lives in one building"), v1 + v2 (C2.5)
 
@@ -2032,6 +2045,18 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Commits:** this entry's commit "aroundtricity 02: Morni v3, the Sukhna Lake hook (C3.2)".
 - **Decisions:** none new (D61's one-sentence re-voice, used for a whole hook).
 - **Asked the owner / open:** *"Does the new hook work for you?"*; v2's question and the lake photos still open.
+
+### C3.3 · 2026-12-19 · "can you create now the video for similar to videos of channel: https://www.instagram.com/thetopquest Please deep research and share the some topics & create the similar video of this channel voice should be crisp same as you created previously"
+- **Done:** Instagram is blocked, so the research used their YouTube channel (42.2k subscribers, 144 videos). All 143 Shorts were
+  ranked by views (Popular sort through the public browse endpoint), titles were grouped into patterns, and the key facts of
+  the new topics were checked on the web. Written to `research/MAP_VIDEOS.md` §9 (ranking, medians by pattern, topics they
+  have made since our lists) and §10 (10 topics with channel, voice, fact status and sources).
+- **Result / numbers:** median 47k; 8 Shorts ≥ 1M, 48 ≥ 100k; medians by pattern: borders 178k, record 147k, land nobody
+  owns 147k (best 4.1M), route 142k, wealth 83k, why 47k, lists 39k, difference 35k (one 10M hit). Recommended first topic:
+  #1 Pheasant Island (Spain 1 Feb–31 Jul, France the rest; Treaty of the Pyrenees 1659). No code or render changed.
+- **Commits:** this entry's commit "research: thetopquest refresh, 143 Shorts ranked, new topic shortlist (C3.3)".
+- **Decisions:** none new.
+- **Asked the owner / open:** *"Which topic should I make first?"*; Morni v3's hook question still open.
 
 ---
 

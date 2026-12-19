@@ -1,4 +1,4 @@
-# Map-based geography shorts: research (2026-12-16, C2.1)
+# Map-based geography shorts: research (2026-12-16, C2.1; refreshed 2026-12-19, C3.3)
 
 The owner asked: how do we make map videos like the channel `thetopquest` (Instagram; also YouTube @theTopQuest,
 "videos about Geography, Geopolitics and Maps"), at the same quality.
@@ -161,3 +161,82 @@ Patterns are those of their best Shorts (§4). Fact status: ✓ checked in C2.7 
 
 Recommended first: **#1** (their 10M pattern, and it is the channel's own name). One Earth Studio project covers all three
 cities; the overlays are three coloured regions on the real borders.
+
+## 9. Refresh: all 143 of their Shorts ranked by views (C3.3, 2026-12-19)
+
+**Method.** YouTube's "Popular" sort on `@theTopQuest/shorts`, read through the public browse endpoint (no sign-in). That gave
+143 Shorts with view counts on 2026-12-19. §4 had only the latest 48.
+
+**Overall.** Median 47k views; 8 Shorts passed 1M; 48 passed 100k.
+
+| Views | Title (theirs) | Pattern |
+|---|---|---|
+| 10M | New York, NYC, Manhattan & Long Island: What's the Difference? | difference |
+| **4.1M** | **The Land That Nobody Owns** | **land nobody owns** (new in this refresh) |
+| 3.0M | The World's Longest Continuous Bridge Over Water | record |
+| 2.7M | Inside One of America's Largest Private Mansions | wealth |
+| 1.7M | Longest Continuous Bridge Over Water (a second cut) | record |
+| 1.4M | The Mansion Where Airplanes Taxi to the Front Door | wealth |
+| 1.3M | America's Richest Beach Town | wealth |
+| 1.2M | The Richest Place in America | wealth |
+| 988k | The Largest Outlet Mall in America | record |
+| 798k | Country Where word "War" is Banned | country fact |
+| 781k | The Loneliest City in the World | record |
+| 563k | Why Australia's North Is Almost Empty | why |
+| 556k | The USA & Russia are Closer than Most People Think | border |
+| 417k | Shortest Borders Between U.S. States | border |
+| 401k | A Man Created His Own Country in His Backyard | land nobody owns |
+| 359k | How U.S. Interstate Numbers Really Work | how it works |
+
+**Median by pattern** (keyword match on the titles; a title can count in two patterns):
+
+| Pattern | n | Median | Best |
+|---|---|---|---|
+| Borders | 5 | **178k** | 556k |
+| Record (longest / largest / deepest…) | 18 | **147k** | 3.0M |
+| Land nobody owns / own country / free land | 7 | **147k** | 4.1M |
+| Route / walk / cruise | 12 | 142k | 356k |
+| Wealth seen from above | 11 | 83k | 2.7M |
+| Why / strange | 25 | 47k | 563k |
+| Countries lists | 18 | 39k | 798k |
+| Difference / explained | 5 | 35k | 10M |
+
+**What the numbers say:**
+1. "What's the difference?" is a lottery. It has one 10M hit, but its median is 35k (UAE 58k, Netherlands/Holland 35k).
+2. The most reliable patterns are borders, records and land that nobody owns (medians 147k–178k).
+3. Country lists and broad "why is…" titles are the weakest (39k–47k).
+4. Topics they have made since our earlier lists (don't make these):
+   - Big & Little Diomede (§7 #10): "The USA & Russia are Closer than Most People Think", 556k.
+   - Bir Tawil: "The Land That Nobody Owns", 4.1M, and "The Man Who Claimed Desert Land for His Daughter", 51k.
+   - Point Roberts: "This U.S. Town Is Trapped Behind Canada", 8.1k.
+   - Possibly the Overseas Highway (§7 #6): "The Bridge That Feels Like Driving Over the Ocean", 22k.
+
+## 10. New topic shortlist (C3.3; ours, not among their 143 titles)
+
+Fact status: ✓ checked in C3.3 (sources below) · ✱ to check before scripting.
+
+| # | Topic | Pattern (their median / best) | Channel · voice | Facts |
+|---|---|---|---|---|
+| 1 | **Pheasant Island: the island that changes country every 6 months.** Spain runs it from 1 Feb to 31 Jul, France the rest of the year, under the Treaty of the Pyrenees (1659). It is a tiny island in the Bidasoa river between Hendaye and Irun, closed to visitors. | land nobody owns 147k / 4.1M + border 178k | widecreators · English (Brian, Whittier's voice) | ✓ dates and treaty (Wikipedia, Euronews 2024-07-30, idealista 2025-05-21); area: sources disagree (Wikipedia 0.682 ha; others 3,000–8,400 m²), so say "smaller than a football pitch" ✱ |
+| 2 | **Marie Byrd Land: the biggest land on Earth that no country claims.** About 1.61 million km², more than twice the size of Texas. | land nobody owns 147k / 4.1M | widecreators · English | ✓ area (Wikipedia). Earth Studio imagery of Antarctica is soft, so this one needs world-scale shots and flat-map graphics |
+| 3 | **Baarle: the town where the border runs through front doors.** Belgian enclaves inside the Netherlands, with Dutch enclaves inside some of those; one house has two house numbers. | borders 178k | widecreators · English | ✓ border through houses (Wikipedia, Atlas Obscura); enclave count differs by source (22 Belgian + 8 Dutch is the most common) ✱ |
+| 4 | **The bridge that dives under the sea: Hong Kong–Zhuhai–Macau, 55 km.** It sinks into a 6.7 km undersea tunnel between two man-made islands. | record 147k / 3.0M | widecreators · English | ✓ 55 km and 6.7 km (Guinness, China Daily); the main-bridge length differs by source (29.6 vs 35.5 km), so leave it out |
+| 5 | **UK, Great Britain & England: what's the difference?** | difference 35k / 10M | widecreators · English | ✱ well known; check the wording on Northern Ireland and the Crown Dependencies |
+| 6 | **Atal Setu: India's longest sea bridge.** 21.8 km in total, 16.5 km of it over the sea, opened 12 Jan 2024. | record 147k / 3.0M | widecreators · English, or Hinglish | ✓ PIB (Prime Minister's Office) |
+| 7 | **Tricity PIN codes: why Mohali (Punjab) has a "160" code like Chandigarh, and Panchkula has "134".** The first two digits follow the postal circle (12–13 Haryana, 14–16 Punjab), not the city. | how it works 359k + Local Recognition | aroundtricity · Hinglish (Rudra, Morni's voice) | ✓ 12–13 / 14–16 (Wikipedia "Postal Index Number"); ✓ Mohali Phase 7 = 160062; ✱ Panchkula 134xxx and Chandigarh 160xxx (check with the India Post locator) |
+| 8 | Chandigarh, Mohali, Panchkula & "Tricity": what's the difference? (§8 #1, still not made) | difference 35k / 10M | aroundtricity · Hinglish | ✱ borders to trace |
+| 9 | Washington, Washington D.C. & Washington State (§7 #1, still not made) | difference 35k / 10M | widecreators · English | ✱ |
+| 10 | The Kentucky Bend: the part of Kentucky you can't drive to from Kentucky (§7 #9, still not made) | borders 178k | widecreators · English | ✱ |
+
+**Recommended first: #1 Pheasant Island.**
+- It fits two of their most reliable patterns at once: land nobody owns (median 147k, best 4.1M) and borders (median 178k).
+- The hook is one sentence, and it is not among their 143 titles.
+- Earth Studio shows the island between two towns, with a short zoom from the France–Spain border (to be confirmed in Earth Studio).
+
+**Sources (C3.3):**
+- Pheasant Island: [Wikipedia](https://en.wikipedia.org/wiki/Pheasant_Island), [Euronews](https://www.euronews.com/2024/07/30/spanish-or-french-pheasant-island-is-about-to-swap-nationalities-again), [idealista](https://www.idealista.com/en/news/lifestyle-in-spain/2025/05/21/843905-the-island-between-spain-and-france-that-changes-countries-every-six-months).
+- Marie Byrd Land: [Wikipedia](https://en.wikipedia.org/wiki/Marie_Byrd_Land).
+- Baarle: [Wikipedia](https://www.wikipedia.org/wiki/Baarle_Hertog), [Atlas Obscura](https://atlasobscura.com/places/house-with-two-numbers).
+- Hong Kong–Zhuhai–Macau Bridge: [Guinness](https://www.guinnessworldrecords.com/world-records/68953-longest-bridge-tunnel), [China Daily](https://www.chinadaily.com.cn/a/201810/23/WS5bceca56a310eff3032840c0_5.html).
+- Atal Setu: [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=1995650).
+- PIN codes: [Wikipedia](https://en.wikipedia.com/wiki/Postal_Index_Code), [pincode.net.in (Mohali Phase 7)](https://pincode.net.in/community-centre-ph-7-mhl-chandigarh-sector-62-s-a-nagar-mohali-rupnagar-punjab-160062).
