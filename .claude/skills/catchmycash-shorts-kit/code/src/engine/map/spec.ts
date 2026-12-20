@@ -6,7 +6,7 @@ import type {IconName} from './icons';
 export type Tone = 'red' | 'white' | 'gold' | 'blue' | 'green' | 'purple' | 'orange' | 'cyan';   // cyan: C3.1
 type Span = {from: number; to: number};
 export type Item = Span & (
-  | {k: 'region'; ring: LonLat[]; color: Tone; label?: string; labelAt?: LonLat; dim?: number; opacity?: number; pulse?: number}   // pulse: heartbeats per second
+  | {k: 'region'; ring: LonLat[]; color: Tone; label?: string; labelAt?: LonLat; dim?: number; dimTo?: number; opacity?: number; pulse?: number}   // pulse: heartbeats per second; dimTo (C3.5): the dim fades out from this time (0.6 s)
   | {k: 'pin'; at: LonLat; label?: string}
   | {k: 'route'; path: LonLat[]; color?: Tone; label?: string; labelAt?: LonLat; width?: number; dash?: boolean;
       movers?: {icon: IconName; from: number; to: number; reverse?: boolean}[];
@@ -35,7 +35,7 @@ export type Item = Span & (
   | {k: 'section'; left: {label: string; tone: Tone}; right: {label: string; tone: Tone}; title?: string; crackAt: number; flowAt: number; askAt?: number;
       soilAt?: number; rockAt?: number; labels?: {soil: string; rock: string; crack: string}; y?: number}
   // a rubber stamp that slams onto the screen
-  | {k: 'stamp'; text: string; y?: number; tone?: Tone; rot?: number}
+  | {k: 'stamp'; text: string; y?: number; tone?: Tone; rot?: number; plate?: boolean}   // plate (C3.5): a cream backing, for busy imagery
   // a glass card: a badge icon + a line of text (+ a smaller line), optionally a bouncing arrow under it
   | {k: 'note'; icon: IconName; text: string; sub?: string; y?: number; tone?: Tone; arrow?: boolean}
   // ---- C3.4 (extras.tsx) ----

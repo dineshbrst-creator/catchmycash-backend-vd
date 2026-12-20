@@ -109,5 +109,10 @@ The complete context and history of the map videos (both videos, every version, 
   + pop); icons
   `flagFR`, `flagES` (own colours), `crown`, `ring`, `swords`. Borders from OSM: the shared edge of the two sides' town
   boundaries (Nominatim polygons), tinted per side with the far corners off screen.
+- **C3.5 (Pheasant Island on the footage):** check every overlay on real frames (`map_trace_sheet.py`) before rendering: guessed
+  river-bank points sat on roofs (trace water paths with `map_trace.ts`), and a red stamp vanished on red roofs (`plate: true`
+  gives it a cream backing). Tints need ~0.34 opacity on real imagery. A region's `dim` darkens the whole frame: give it `dimTo`
+  so it lifts when the camera pulls out (v4 ran 40 % darker than the footage there). For US viewers (D66): an American football field
+  (120 × 53⅓ yd) instead of a soccer pitch, US dates; icon `football`.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

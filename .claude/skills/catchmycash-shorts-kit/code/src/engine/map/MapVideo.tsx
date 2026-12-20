@@ -38,7 +38,7 @@ const Region: React.FC<{it: Extract<Item, {k: 'region'}>; t: number; P: Projecto
   const id = `g${Math.abs(Math.round(it.from * 1000))}${it.color}`;
   return <g opacity={clamp((it.to - t) / 0.3)}>
     {it.dim ? <><defs><mask id={`m${id}`}><rect x={-2000} y={-2000} width={W + 4000} height={H + 4000} fill="#fff" /><path d={d} fill="#000" /></mask></defs>
-      <rect x={-50} y={-50} width={W + 100} height={H + 100} fill="#000" opacity={it.dim * smooth((t - it.from) / 0.5)} mask={`url(#m${id})`} /></> : null}
+      <rect x={-50} y={-50} width={W + 100} height={H + 100} fill="#000" opacity={it.dim * smooth((t - it.from) / 0.5) * (it.dimTo === undefined ? 1 : 1 - smooth((t - it.dimTo) / 0.6))} mask={`url(#m${id})`} /></> : null}
     <path d={d} fill="#000" opacity={0.35 * fill} transform="translate(0 10)" filter="url(#soft)" />
     <path d={d} fill={col} opacity={fill} />
     <path d={d} fill="none" stroke={col} strokeWidth={14 + 26 * bt} opacity={(0.55 + 0.4 * bt) * a} filter="url(#glow)" pathLength={1} strokeDasharray={`${trace} 1`} />

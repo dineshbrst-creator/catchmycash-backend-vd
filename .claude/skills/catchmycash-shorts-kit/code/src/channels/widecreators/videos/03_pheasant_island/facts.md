@@ -10,7 +10,7 @@ Where sources disagree, the script says only what they all support.
 | Spanish from February to July, French from 1 August to the end of January | Wikipedia (1 Feb–31 Jul Spain, 1 Aug–31 Jan France); Tripoto; idealista | |
 | Nobody lives here | islands.com; Guide du Pays Basque | Uninhabited |
 | Closed to the public almost all year | Guide du Pays Basque ("ne se visite pas"); idealista; occasional guided heritage-day visits (Guide du Pays Basque agenda, 19 Sep 2026) | Hence "almost all year" |
-| About the size of a football field | Wikipedia 0.682 ha; OSM way 177945817 measured 6,451 m², 218 m long; a FIFA pitch 105 × 68 m = 7,140 m² | Connexion France: 210 × 40 m. Other figures (3,000 m²) are outliers |
+| About the size of a football field | Wikipedia 0.682 ha; OSM way 177945817 measured 6,451 m², 218 m long; a FIFA pitch 105 × 68 m = 7,140 m²; **an American football field** (NFL rules: 120 × 53⅓ yd with the end zones = 109.7 × 48.8 m) = **5,351 m²** | Connexion France: 210 × 40 m. Other figures (3,000 m²) are outliers. C3.5, for US viewers: the drawn field is American and the tag says "≈ 1.2 football fields" (6,451 / 5,351 = 1.21; with Wikipedia's area 1.27) |
 | 1659: ending a war that had lasted 24 years | Wikipedia "Treaty of the Pyrenees": signed 7 Nov 1659, ended the Franco-Spanish War begun in 1635 | 1635 → 1659 = 24 years |
 | They needed neutral ground, so they met on the island | EBSCO research starter; Wikipedia | "a neutral, symbolic location … directly between the two countries' territories" |
 | Their chief ministers held 24 meetings here | Wikipedia "Treaty of the Pyrenees": 24 conferences between Luis de Haro and Cardinal Mazarin, 13 Aug – 7 Nov 1659 | Mazarin = chief minister of France; de Haro = Philip IV's chief minister (valido) |
@@ -30,6 +30,9 @@ Where sources disagree, the script says only what they all support.
 | Bidasoa river centre line | line | OSM relation 17020687 |
 | Hendaye | −1.7616, 43.3642 | OSM relation 166738 |
 | Irun | −1.7888, 43.3383 | OSM relation 346782 |
-| San Sebastián (naval command) | about −1.98, 43.32 | EST (city centre) |
-| Bayonne (naval command) | about −1.475, 43.49 | EST (city centre) |
-| River width at the island | about 110–140 m | EST, to be traced on the Earth Studio frames |
+| San Sebastián (naval command) | −1.9812, 43.3183 | city centre; on the coast at La Concha in footage frame 1340 (C3.5) |
+| Bayonne (naval command) | −1.4750, 43.4929 | city centre; by the Adour, inland of its mouth, in footage frame 1340 (C3.5) |
+| River width at the island | about 110–140 m; north channel ~40 m, south channel ~30 m beside the island | measured on footage frame 60 (3.65 px/m) |
+| The boats' and crowns' water paths | France: −1.763048, 43.343884 → −1.763968, 43.343512 → the island's north side; Spain: −1.767903, 43.342285 → −1.766523, 43.342397 → its south side | traced on footage frame 330 (`scripts/map_trace.ts`), C3.5 |
+
+On-screen dates use the US format (FEB 1 – JUL 31, Nov 7, 1659) since C3.5: the video is for US viewers.

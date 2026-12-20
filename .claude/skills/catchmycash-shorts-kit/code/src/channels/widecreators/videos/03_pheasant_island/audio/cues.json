@@ -122,19 +122,14 @@
    "gain": -23
   },
   {
-   "file": "sfx_pop_soft.mp3",
-   "at": 19.01,
-   "gain": -23
-  },
-  {
    "file": "sfx_shimmer.mp3",
-   "at": 19.06,
+   "at": 18.96,
    "gain": -21
   },
   {
    "file": "sfx_pop_soft.mp3",
-   "at": 19.19,
-   "gain": -20
+   "at": 19.01,
+   "gain": -23
   },
   {
    "file": "sfx_pop_soft.mp3",

@@ -53,6 +53,9 @@ const P: Record<string, React.ReactNode> = {
   ring: <><path d="M50 30 A32 32 0 1 0 50.01 30 Z M50 42 A20 20 0 1 1 49.99 42 Z" fillRule="evenodd" /><path d="M36 6 H64 L72 16 L50 34 L28 16 Z" /></>,
   swords: <><path d="M14 6 L24 4 L76 64 L70 70 Z" /><path d="M86 6 L76 4 L24 64 L30 70 Z" /><path d="M62 66 L78 82 L74 86 L58 70 Z M38 66 L22 82 L26 86 L42 70 Z" />
     <circle cx="80" cy="88" r="7" /><circle cx="20" cy="88" r="7" /></>,
+  // ---- C3.5 (Pheasant Island on the footage, for US viewers) ----
+  // an American football: a tilted ball with the lace cut out and a stripe near each tip
+  football: <path transform="rotate(-35 50 50)" fillRule="evenodd" d="M4 50 C18 16 82 16 96 50 C82 84 18 84 4 50 Z M30 48 H70 V53 H30 Z M37 42 H41 V59 H37 Z M45 42 H49 V59 H45 Z M53 42 H57 V59 H53 Z M61 42 H65 V59 H61 Z M17 33 L21 31 L21 69 L17 67 Z M83 33 L79 31 L79 69 L83 67 Z" />,
 };
 export type IconName = keyof typeof P;
 export const ICONS = Object.keys(P) as IconName[];

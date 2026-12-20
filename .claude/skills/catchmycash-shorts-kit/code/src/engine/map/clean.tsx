@@ -42,7 +42,7 @@ export const RegionC: React.FC<{it: Extract<Item, {k: 'region'}>; t: number; P: 
   const dash = {pathLength: 1, strokeDasharray: `${trace} 1`, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const, fill: 'none'};
   return <g opacity={out}>
     {it.dim ? <><defs><mask id={`m${id}`}><rect x={-2000} y={-2000} width={W + 4000} height={H + 4000} fill="#fff" /><path d={d} fill="#000" /></mask></defs>
-      <rect x={-50} y={-50} width={W + 100} height={H + 100} fill="#050a12" opacity={it.dim * smooth((t - it.from) / 0.5)} mask={`url(#m${id})`} /></> : null}
+      <rect x={-50} y={-50} width={W + 100} height={H + 100} fill="#050a12" opacity={it.dim * smooth((t - it.from) / 0.5) * (it.dimTo === undefined ? 1 : 1 - smooth((t - it.dimTo) / 0.6))} mask={`url(#m${id})`} /></> : null}
     <defs><clipPath id={`c${id}`}><path d={d} /></clipPath></defs>
     <path d={d} fill={col} opacity={fillA} />
     <g clipPath={`url(#c${id})`}><path d={d} fill="none" stroke={col} strokeWidth={64 + 30 * bt} opacity={(0.5 + 0.35 * bt) * fin} filter="url(#glowL)" /></g>

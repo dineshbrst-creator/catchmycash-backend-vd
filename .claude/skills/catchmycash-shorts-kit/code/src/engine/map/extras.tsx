@@ -174,7 +174,7 @@ export const StampC: React.FC<{it: Extract<Item, {k: 'stamp'}>; t: number; f: nu
   return <div style={{position: 'absolute', left: 0, right: 0, top: it.y ?? 560, display: 'flex', justifyContent: 'center', opacity: a * clamp(u * 3),
     transform: `translateX(${shake}px)`}}>
     <div style={{transform: `rotate(${it.rot ?? -9}deg) scale(${sc})`, padding: '18px 42px 22px', border: `10px solid ${col}`, borderRadius: 26,
-      outline: `4px solid ${col}`, outlineOffset: -24, background: 'rgba(255,255,255,0.06)', boxShadow: u >= 1 ? '0 0 0 4px rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.45)' : 'none',
+      outline: `4px solid ${col}`, outlineOffset: -24, background: it.plate ? 'rgba(252,248,240,0.93)' : 'rgba(255,255,255,0.06)', boxShadow: u >= 1 ? '0 0 0 4px rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.45)' : 'none',
       WebkitMaskImage: 'repeating-linear-gradient(115deg, #000 0 9px, rgba(0,0,0,.78) 9px 12px, #000 12px 23px, rgba(0,0,0,.86) 23px 25px)'}}>
       <div style={{fontFamily: TITLE_FONT, fontSize: Math.min(104, Math.round(760 / (0.72 * it.text.length))), lineHeight: 1, letterSpacing: 3, color: col, whiteSpace: 'nowrap',
         textShadow: '0 2px 0 rgba(0,0,0,.25)'}}>{it.text}</div>

@@ -126,6 +126,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
   their KML burned in, complement it (no second outline) and blank the KML file references in the committed `.esp` (D62).
 - **Map videos (C3.4):** overlay kind `calendar` (a 12-month wheel with two owners, eased hand waypoints, a flag that flips at
   each change of owner, timed by `engine/map/calendar.ts`; example `widecreators/03_pheasant_island`); icons `flagFR`, `flagES`, `crown`, `ring`, `swords`.
+- **Map videos (C3.5):** icon `football`; stamp `plate: true` (a cream backing) on busy imagery; region `dimTo` (lift a hook's dim
+  when the camera pulls out); for US viewers use US units
+  and dates on screen (D66). Check overlays on the footage with `map_trace_sheet.py`: first-guess points can sit on roofs.
 - **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
   `widecreators/01_jet_landed_itself/world.tsx`).
 - **Git:** session 1 work is on `claude/determined-fermi-sv7xkc` (also the GitHub default branch); session 2 work is on
@@ -146,9 +149,10 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 9. **Map short on the owner's own Earth Studio project** `aroundtricity/02_morni_twin_lakes` **v3** ("Morni Hills: do lakes, ek pahadi
    aur ek mystery", Hinglish, 56.8 s, 1080×1920; v3 = the owner's Sukhna Lake hook; v2 and v1 kept) waits for the owner's verdict. The footage (3.1 GB) is gitignored in
    `shorts/public/ges/morni_v1/`; ground 660 m.
-10. **thetopquest-style map short** `widecreators/03_pheasant_island` **v3** ("The island that changes country every six months",
-   English, Brian, 50.6 s; stand-in map; v1 and v2 kept) waits for the owner's **Earth Studio render** of `ges/pheasant_island_v1.esp`
-   (zip → `shorts/public/ges/pheasant_v1/`) and verdict. Its last line "Right now, it's French" is true only until 31 Jan 2027
+10. **thetopquest-style map short** `widecreators/03_pheasant_island` **v5** ("The island that changes country every six months",
+   English, Brian, 50.6 s, **for US viewers**: an American football field, US dates, D66) is rendered on the owner's Earth Studio
+   footage (1080×1920; v4 and v1–v3 stand-in kept) and waits for the owner's verdict. The footage (2.9 GB) is gitignored in
+   `shorts/public/ges/pheasant_v1/`. Its last line "Right now, it's French" is true only until 31 Jan 2027
    (D65: re-voice that sentence after then).
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

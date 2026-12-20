@@ -1,9 +1,12 @@
 // "The island that changes country every six months" (Pheasant Island, France / Spain): camera path + overlays. Every
 // time comes from a word of the real voice (timeline.ts), so a new voice take re-times the whole video. Places are
-// [lon, lat]; the outlines come from OpenStreetMap (places.ts), the rest is noted in facts.md (EST = estimate, to be
-// traced on the Earth Studio frames).
+// [lon, lat]; the outlines come from OpenStreetMap (places.ts), the rest is noted in facts.md. C3.5: the estimated points
+// were re-traced on the owner's Earth Studio frames (scripts/map_trace.ts).
 import {aim, wordAt, offset, type CamKey, type LonLat} from '../../../../engine/map/geo';
 import type {Item, MapSpec} from '../../../../engine/map/spec';
+import type {Track} from '../../../../engine/map/geo';
+import TRACK from './ges/track.json';    // Earth Studio's camera for every frame (scripts/map_track.ts), C3.5
+import MOTION from './ges/motion.json';  // per-frame change of the footage (engine/tools/ges_motion.py)
 import {WORDS, SHOT_REAL as B, END_REAL} from './timeline';
 import {ISLAND, BORDER_E, BORDER_W, FRANCE_SIDE, SPAIN_SIDE, BAY, RIVER, RIVER_N} from './places';
 
@@ -13,19 +16,26 @@ const w = wordAt(WORDS);
 const C: LonLat = [-1.76545, 43.34285];                       // the island's middle (OSM outline)
 const AXIS = 75;                                               // the island's long axis (bearing, deg), from its outline
 const ISLAND_N: LonLat = ISLAND[8], ISLAND_S: LonLat = ISLAND[3];
-const FR_BANK: LonLat = offset(C, 345, 175);                   // EST: the French (Hendaye) bank across the main channel
-const ES_BANK: LonLat = offset(C, 168, 120);                   // EST: the Spanish (Irun, Behobia) bank
+// C3.5: the boats (1659) and the crowns (1660) come along the border river, on the water: France upstream in the north
+// channel, Spain downstream in the south channel (points traced on footage frame 330; the first guesses, 175 m and 120 m
+// off the island, lay on roofs in Hendaye and Irun)
+const FR_WATER: LonLat[] = [[-1.763048, 43.343884], [-1.763968, 43.343512], ISLAND_N];
+const ES_WATER: LonLat[] = [[-1.767903, 43.342285], [-1.766523, 43.342397], ISLAND_S];
 const RIVER_LBL: LonLat = offset(ISLAND[0], 250, 110);         // on the river just downstream of the island
 const FRANCE_LBL: LonLat = [-1.7610, 43.3530];                 // Hendaye
 const SPAIN_LBL: LonLat = [-1.7720, 43.3380];                  // Irun
-const SAN_SEB: LonLat = [-1.9812, 43.3183];                    // San Sebastián (city centre, EST)
-const BAYONNE: LonLat = [-1.4750, 43.4929];                    // Bayonne (city centre, EST)
-// a football pitch (105 × 68 m) at the same scale, on the Spanish bank just south of the island, along its axis
+const SAN_SEB: LonLat = [-1.9812, 43.3183];                    // San Sebastián (city centre; on the coast in footage frame 1340)
+const BAYONNE: LonLat = [-1.4750, 43.4929];                    // Bayonne (city centre; by the Adour in footage frame 1340)
+// C3.5, for US viewers: an American football field (120 × 53 1/3 yd with the end zones = 109.7 × 48.8 m) at the same scale,
+// on the Spanish bank just south of the island, along its axis (v1–v4 drew a soccer pitch, 105 × 68 m)
+const YD = 0.9144, HL = 60 * YD, HW = 80 / 3 * YD, GL = 50 * YD;   // half length, half width, goal line from the middle
 const PITCH_C = offset(C, AXIS + 90, 98);
 const corner = (a: number, b: number) => offset(offset(PITCH_C, AXIS, a), AXIS + 90, b);
-const PITCH: LonLat[] = [corner(-52.5, -34), corner(52.5, -34), corner(52.5, 34), corner(-52.5, 34)];
-const HALFWAY: LonLat[] = [corner(0, -34), corner(0, 34)];
-const CIRCLE: LonLat[] = Array.from({length: 25}, (_, k) => offset(PITCH_C, k * 15, 9.15));
+const FIELD: LonLat[] = [corner(-HL, -HW), corner(HL, -HW), corner(HL, HW), corner(-HL, HW)];
+const END_W: LonLat[] = [corner(-HL, -HW), corner(-GL, -HW), corner(-GL, HW), corner(-HL, HW)];
+const END_E: LonLat[] = [corner(GL, -HW), corner(HL, -HW), corner(HL, HW), corner(GL, HW)];
+// the goal lines and every 10-yard line, drawn as one zig-zag so they trace in one stroke
+const YARD_LINES: LonLat[] = Array.from({length: 11}, (_, k) => { const a = -GL + k * 10 * YD, s = k % 2 ? 1 : -1; return [corner(a, s * HW), corner(a, -s * HW)]; }).flat();
 const PAIR_MID = offset(C, AXIS + 90, 80);                     // between the island and the pitch (both clear the captions)
 
 // ---- camera (look-at keys; heading 0 = north up; plan with Earth Studio's lens, fovV 20) ----
@@ -61,12 +71,12 @@ const keys: CamKey[] = [
 ];
 
 // ---- overlays ----
-const ES = {label: 'SPAIN', sub: '1 FEB – 31 JUL', tone: 'gold' as const, icon: 'flagES' as const};
-const FR = {label: 'FRANCE', sub: '1 AUG – 31 JAN', tone: 'blue' as const, icon: 'flagFR' as const};
+const ES = {label: 'SPAIN', sub: 'FEB 1 – JUL 31', tone: 'gold' as const, icon: 'flagES' as const};
+const FR = {label: 'FRANCE', sub: 'AUG 1 – JAN 31', tone: 'blue' as const, icon: 'flagFR' as const};
 const aug = w('august'), feb = w('february'), feb2 = w('february', B.loop);
 const items: Item[] = [
   // hook
-  {k: 'region', ring: ISLAND, color: 'red', from: 1.2, to: w('border') + 0.3, dim: 0.35},
+  {k: 'region', ring: ISLAND, color: 'red', from: 1.2, to: w('border') + 0.3, dim: 0.35, dimTo: B.where + 0.2},   // C3.5: the dim lifts as the camera pulls out
   {k: 'pin', at: C, from: 1.05, to: B.where + 0.1},
   {k: 'title', from: 1.5, to: B.where - 0.05, y: 290, size: 84, lines: [{t: 'THIS ISLAND', c: 'white'}, {t: 'CHANGES COUNTRY', c: 'gold'}, {t: 'EVERY 6 MONTHS', c: 'red'}]},
   {k: 'icon', name: 'flagES', at: C, from: w('six') - 0.05, to: w('without'), size: 120, dy: -150},
@@ -75,8 +85,8 @@ const items: Item[] = [
   {k: 'label', at: RIVER_LBL, text: 'Bidasoa River', from: w('river', B.where) - 0.1, to: w('border') + 0.3},
   {k: 'route', path: BORDER_E, color: 'white', width: 9, dash: true, from: w('border') - 0.1, to: B.swap + 0.2},
   {k: 'route', path: BORDER_W, color: 'white', width: 9, dash: true, from: w('border') - 0.1, to: B.swap + 0.2},
-  {k: 'region', ring: FRANCE_SIDE, color: 'blue', opacity: 0.22, from: w('france') - 0.05, to: B.swap + 0.2, label: 'FRANCE', labelAt: FRANCE_LBL},
-  {k: 'region', ring: SPAIN_SIDE, color: 'gold', opacity: 0.22, from: w('spain') - 0.05, to: B.swap + 0.2, label: 'SPAIN', labelAt: SPAIN_LBL},
+  {k: 'region', ring: FRANCE_SIDE, color: 'blue', opacity: 0.34, from: w('france') - 0.05, to: B.swap + 0.2, label: 'FRANCE', labelAt: FRANCE_LBL},
+  {k: 'region', ring: SPAIN_SIDE, color: 'gold', opacity: 0.34, from: w('spain') - 0.05, to: B.swap + 0.2, label: 'SPAIN', labelAt: SPAIN_LBL},
   {k: 'icon', name: 'flagFR', at: FRANCE_LBL, from: w('france') + 0.25, to: B.swap + 0.2, size: 110, dy: -110},
   {k: 'icon', name: 'flagES', at: SPAIN_LBL, from: w('spain') + 0.25, to: B.swap + 0.2, size: 110, dy: -110},
   {k: 'region', ring: ISLAND, color: 'red', from: w('border') + 0.2, to: B.swap + 0.3, pulse: 1.4},
@@ -87,13 +97,17 @@ const items: Item[] = [
   {k: 'region', ring: ISLAND, color: 'blue', from: aug + 0.55, to: B.closed + 0.3, opacity: 0.45},
   // closed
   {k: 'note', icon: 'person', text: 'Population: 0', sub: 'nobody lives here', from: w('nobody') - 0.05, to: w('closed') - 0.1, y: 300, tone: 'red'},
-  {k: 'stamp', text: 'CLOSED TO THE PUBLIC', from: w('closed') - 0.05, to: w('whole') - 0.1, y: 430},
+  {k: 'stamp', text: 'CLOSED TO THE PUBLIC', from: w('closed') - 0.05, to: w('whole') - 0.1, y: 430, plate: true},
   {k: 'icon', name: 'lock', at: C, from: w('closed') + 0.1, to: w('whole') - 0.1, size: 120, dy: -120},
-  {k: 'region', ring: ISLAND, color: 'green', from: w('whole') - 0.1, to: B.why + 0.3, label: 'Pheasant Island', labelAt: offset(C, 0, 62)},
-  {k: 'region', ring: PITCH, color: 'white', opacity: 0.12, from: w('football') - 0.1, to: B.why + 0.3, label: 'Football pitch', labelAt: offset(PITCH_C, AXIS + 180, 100)},
-  {k: 'route', path: HALFWAY, color: 'white', width: 4, from: w('football') + 0.3, to: B.why + 0.3},
-  {k: 'route', path: CIRCLE, color: 'white', width: 4, from: w('football') + 0.3, to: B.why + 0.3},
-  {k: 'tag', text: '≈ same size', from: w('field') + 0.05, to: B.why + 0.3, y: 230},
+  // C3.5: the island red (as in the hook) beside a turf-green American football field; the end zones in the two countries'
+  // colours; the yard lines trace in one stroke; a football on the 50
+  {k: 'region', ring: ISLAND, color: 'red', from: w('whole') - 0.1, to: B.why + 0.3, label: 'Pheasant Island', labelAt: offset(C, 0, 62)},
+  {k: 'region', ring: FIELD, color: 'green', opacity: 0.55, from: w('football') - 0.1, to: B.why + 0.3, label: 'Football field', labelAt: offset(PITCH_C, AXIS + 180, 100)},
+  {k: 'region', ring: END_W, color: 'gold', opacity: 0.7, from: w('football') + 0.15, to: B.why + 0.3},
+  {k: 'region', ring: END_E, color: 'blue', opacity: 0.7, from: w('football') + 0.15, to: B.why + 0.3},
+  {k: 'route', path: YARD_LINES, color: 'white', width: 3, from: w('football') + 0.2, to: B.why + 0.3},
+  {k: 'icon', name: 'football', at: PITCH_C, from: w('field') - 0.05, to: B.why + 0.3, size: 74, color: 'orange'},
+  {k: 'tag', text: '≈ 1.2 football fields', from: w('field') + 0.05, to: B.why + 0.3, y: 230},
   // why
   {k: 'title', from: B.why + 0.05, to: B.war - 0.05, y: 360, size: 130, lines: [{t: 'BUT', c: 'white'}, {t: 'WHY?', c: 'red'}]},
   // war
@@ -103,19 +117,19 @@ const items: Item[] = [
   {k: 'title', from: w('neutral') - 0.05, to: w('met') - 0.1, y: 320, size: 96, lines: [{t: 'NEUTRAL', c: 'gold'}, {t: 'GROUND', c: 'white'}]},
   {k: 'route', path: BORDER_E.slice(-4), color: 'white', width: 8, dash: true, from: w('border', B.war) - 0.2, to: B.talks + 0.3},
   {k: 'route', path: BORDER_W.slice(0, 3), color: 'white', width: 8, dash: true, from: w('border', B.war) - 0.2, to: B.talks + 0.3},
-  {k: 'route', path: [FR_BANK, ISLAND_N], color: 'blue', width: 10, from: w('met') - 0.2, to: B.talks + 0.3,
+  {k: 'route', path: FR_WATER, color: 'blue', width: 10, flow: 4, from: w('met') - 0.2, to: B.talks + 0.3,
     movers: [{icon: 'boat', from: w('met'), to: w('island', B.war) + 0.2}]},
-  {k: 'route', path: [ES_BANK, ISLAND_S], color: 'gold', width: 10, from: w('met') - 0.2, to: B.talks + 0.3,
+  {k: 'route', path: ES_WATER, color: 'gold', width: 10, flow: 4, from: w('met') - 0.2, to: B.talks + 0.3,
     movers: [{icon: 'boat', from: w('met') + 0.1, to: w('island', B.war) + 0.3}]},
   {k: 'region', ring: ISLAND, color: 'white', from: w('island', B.war) - 0.1, to: B.wedding + 0.2, pulse: 1.2},
   // talks
   {k: 'counter', a: 0, b: 24, suffix: 'meetings', from: w('twentyfour', B.talks) - 0.15, to: w('signed') - 0.1, y: 330, run: 0.8},
-  {k: 'note', icon: 'doc', text: 'Treaty of the Pyrenees', sub: 'signed here · 7 Nov 1659', from: w('signed') - 0.1, to: B.wedding - 0.05, y: 300, tone: 'gold'},
+  {k: 'note', icon: 'doc', text: 'Treaty of the Pyrenees', sub: 'signed here · Nov 7, 1659', from: w('signed') - 0.1, to: B.wedding - 0.05, y: 300, tone: 'gold'},
   // wedding
   {k: 'year', text: '1660', from: w('year', B.wedding) - 0.1, to: w('kings') + 0.4, y: 520},
-  {k: 'route', path: [FR_BANK, ISLAND_N], color: 'blue', width: 8, from: w('kings') - 0.1, to: B.today,
+  {k: 'route', path: FR_WATER, color: 'blue', width: 8, flow: 4, from: w('kings') - 0.1, to: B.today,
     movers: [{icon: 'crown', from: w('kings') + 0.1, to: w('met', B.wedding) + 0.4}]},
-  {k: 'route', path: [ES_BANK, ISLAND_S], color: 'gold', width: 8, from: w('kings') - 0.1, to: B.today,
+  {k: 'route', path: ES_WATER, color: 'gold', width: 8, flow: 4, from: w('kings') - 0.1, to: B.today,
     movers: [{icon: 'crown', from: w('kings') + 0.2, to: w('met', B.wedding) + 0.5}]},
   {k: 'icon', name: 'ring', at: C, from: w('seal') - 0.05, to: B.today + 0.2, size: 130, dy: -120, pulse: 1.2, color: 'gold'},
   {k: 'title', from: w('royal') - 0.1, to: B.today - 0.05, y: 320, size: 104, lines: [{t: 'ROYAL', c: 'gold'}, {t: 'WEDDING', c: 'white'}]},
@@ -133,11 +147,12 @@ const items: Item[] = [
   {k: 'calendar', from: B.loop - 0.05, to: END_REAL + 1, y: 470, paint: [B.loop - 5, B.loop - 5], a: ES, b: FR, pills: false,
     hand: [[w('now'), 11.58], [feb2, 11.58], [feb2 + 1.0, 13.25]], now: {pos: 11.58, at: w('now') + 0.05, text: 'TODAY'}},
   {k: 'region', ring: ISLAND, color: 'blue', from: w('french', B.loop) - 0.1, to: feb2 + 0.85, opacity: 0.45, label: 'FRANCE now', labelAt: offset(C, 0, 80)},
-  {k: 'region', ring: ISLAND, color: 'gold', from: feb2 + 0.85, to: END_REAL + 1, opacity: 0.45, label: 'SPAIN from 1 Feb', labelAt: offset(C, 0, 80)},
+  {k: 'region', ring: ISLAND, color: 'gold', from: feb2 + 0.85, to: END_REAL + 1, opacity: 0.45, label: 'SPAIN from Feb 1', labelAt: offset(C, 0, 80)},
 ];
 
-// Until the owner's Earth Studio render arrives the video uses the stand-in map: Natural Earth land, plus Txingudi Bay and
-// the river from OSM so the close shots read as a river with an island.
+// v1–v3 ran on the stand-in map (Natural Earth land, plus Txingudi Bay and the river from OSM). C3.5: the owner's Earth Studio
+// render of ges/pheasant_island_v1.esp (1,520 frames, same timing as our keys, so no clock) is the background from v4.
 export const MAP: MapSpec = {fovV: 20, keys, items, title: 'pheasant_island_v1', look: 'clean', bed: {file: 'music_v1.mp3', gain: -11},
   standin: {box: [-12, 34, 8, 52],
-    areas: [{ring: BAY, color: '#2f86a8'}, {ring: RIVER, color: '#2f86a8'}, {ring: RIVER_N, color: '#2f86a8'}, {ring: ISLAND, color: '#5e7d3d'}]}};
+    areas: [{ring: BAY, color: '#2f86a8'}, {ring: RIVER, color: '#2f86a8'}, {ring: RIVER_N, color: '#2f86a8'}, {ring: ISLAND, color: '#5e7d3d'}]},
+  ges: {dir: 'ges/pheasant_v1', prefix: 'pheasant_island_v1_', digits: 4, ext: 'jpeg', track: TRACK as Track, motion: MOTION as number[]}};
