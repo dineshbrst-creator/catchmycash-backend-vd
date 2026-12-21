@@ -7,7 +7,7 @@ import {Icon} from './icons';
 import type {Item, Tone} from './spec';
 import type {Projector, LonLat} from './geo';
 import {offset} from './geo';
-import {TONE_C, LIGHT, DARK, OUTLINE, Badge} from './clean';
+import {TONE_C, LIGHT, DARK, OUTLINE, Badge, Ripple} from './clean';
 import {FPS, W, clamp, smooth, life, pop, pathOf, along, type XY} from './ui';
 import {handAt, ownerA, ownerSwaps, flipAt} from './calendar';
 
@@ -257,5 +257,74 @@ export const CalendarC: React.FC<{it: Extract<Item, {k: 'calendar'}>; t: number;
           </div>
         </div>; })}
     </div>}
+  </div>;
+};
+
+// ---------- C3.7: a journey progress bar (stops light up in turn; a water drop rides above the bar) ----------
+export const JourneyC: React.FC<{it: Extract<Item, {k: 'journey'}>; t: number; f: number}> = ({it, t, f}) => {
+  const a = clamp((it.to - t) / 0.3); if (t < it.from || a <= 0) return null;
+  const s = pop(f, it.from, FPS), n = it.stops.length, w = it.w ?? 840, y = it.y ?? 1428, d = 76, run = it.run ?? 0.9;
+  const x0 = (W - w) / 2 + 74, x1 = (W + w) / 2 - 74, cy = y + 56, X = (q: number) => x0 + (x1 - x0) * q / (n - 1);
+  // the drop rests at the last stop reached and runs to the next one in the `run` s before that stop lights
+  let pos = 0;
+  it.stops.forEach((st, i) => { if (i) pos = Math.max(pos, i - 1 + smooth((t - (st.at - run)) / run)); });
+  const cur = it.stops.reduce((c, st, i) => (t >= st.at ? i : c), -1);
+  const dn = it.done != null ? smooth((t - it.done) / 0.6) : 0, glow = dn > 0 ? 0.5 + 0.5 * Math.sin((t - (it.done ?? 0)) * 6) : 0;
+  const bob = 5 * Math.sin(t * 5), fill = dn > 0 ? n - 1 : pos;
+  return <div style={{position: 'absolute', inset: 0, opacity: a * clamp(s * 1.5), transform: `translateY(${(1 - s) * 50}px)`}}>
+    <div style={{position: 'absolute', left: (W - w) / 2, top: y - 8, width: w, height: 152, borderRadius: 44,
+      background: 'linear-gradient(180deg, rgba(14,20,30,.74), rgba(6,10,18,.78))', border: '2px solid rgba(255,255,255,.22)', boxShadow: '0 10px 26px rgba(0,0,0,.45)'}} />
+    <svg width={W} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+      <line x1={x0} y1={cy} x2={x1} y2={cy} stroke="rgba(255,255,255,.22)" strokeWidth={10} strokeLinecap="round" />
+      <line x1={x0} y1={cy} x2={X(fill)} y2={cy} stroke={dn > 0 ? TONE_C.gold : TONE_C.cyan} strokeWidth={10} strokeLinecap="round" style={{filter: `drop-shadow(0 0 10px ${dn > 0 ? TONE_C.gold : TONE_C.cyan})`}} />
+    </svg>
+    {it.stops.map((st, i) => {
+      const lit = t >= st.at, now = i === cur && dn === 0, k = lit ? (now ? 1.16 : 1) : 0.82, g = dn > 0 ? 1 + 0.06 * glow : 1;
+      return <div key={i} style={{position: 'absolute', left: X(i), top: cy, transform: `translate(-50%,-50%) scale(${k * g})`, width: d, height: d}}>
+        {lit ? <><Badge name={st.icon} tone={dn > 0 ? 'gold' : st.tone} d={d} /><Ripple d={d} age={t - st.at} tone={st.tone} /></>
+          : <div style={{width: d, height: d, borderRadius: '50%', border: '4px solid rgba(255,255,255,.35)', background: 'rgba(40,48,60,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            <Icon name={st.icon} size={d * 0.56} color="rgba(255,255,255,.42)" /></div>}
+      </div>;
+    })}
+    {it.stops.map((st, i) => <div key={`l${i}`} style={{position: 'absolute', left: X(i), top: cy + d / 2 + 8, transform: 'translateX(-50%)', whiteSpace: 'nowrap',
+      fontFamily: UI_FONT, fontWeight: 800, fontSize: 25, letterSpacing: 0.3, color: t >= st.at ? (i === cur && dn === 0 ? TONE_C.gold : '#fff') : 'rgba(255,255,255,.45)'}}>{st.label}</div>)}
+    {dn < 1 ? <div style={{position: 'absolute', left: X(pos), top: cy - d / 2 - 34 + bob, transform: 'translate(-50%,-50%)', opacity: 1 - dn}}>
+      <Icon name="drop" size={50} color={TONE_C.cyan} style={{filter: 'drop-shadow(0 0 8px rgba(78,230,236,.9)) drop-shadow(0 3px 3px rgba(0,0,0,.6))'}} /></div> : null}
+  </div>;
+};
+
+// ---------- C3.7: the follow card (a finger taps the Follow button) ----------
+export const FollowC: React.FC<{it: Extract<Item, {k: 'follow'}>; t: number; f: number}> = ({it, t, f}) => {
+  const a = clamp((it.to - t) / 0.3); if (t < it.from || a <= 0) return null;
+  const s = pop(f, it.from, FPS), tone = it.tone ?? 'red', y = it.y ?? 420, cw = 900, cx = W / 2, tap = t - it.tapAt, on = tap >= 0;
+  const press = tap > -0.08 && tap < 0.16 ? 1 - 0.08 * Math.sin(clamp((tap + 0.08) / 0.24) * Math.PI) : 1, ok = pop(f, it.tapAt, FPS);
+  // the finger glides in from the lower right, taps, then leaves
+  const fin = smooth((tap + 0.7) / 0.6), fout = smooth((tap - 0.35) / 0.4), bx = cx + 150, by = y + 262;
+  const fx = bx + (1 - fin) * 260 + fout * 200, fy = by + 20 + (1 - fin) * 260 + fout * 160 + (tap > -0.08 && tap < 0.16 ? 12 : 0);
+  const ring = on && tap < 0.6 ? tap / 0.6 : -1, bell = on ? Math.sin(tap * 30) * Math.exp(-tap * 4) * 18 : 0;
+  return <div style={{position: 'absolute', inset: 0, opacity: a * clamp(s * 1.5)}}>
+    <div style={{position: 'absolute', left: cx - cw / 2, top: y, width: cw, transform: `translateY(${(1 - s) * 40}px) scale(${0.88 + 0.12 * s})`, transformOrigin: '50% 0',
+      borderRadius: 46, padding: '28px 34px 32px', boxSizing: 'border-box', background: 'linear-gradient(180deg, rgba(22,28,40,.9), rgba(8,12,20,.9))',
+      border: '3px solid rgba(255,255,255,.3)', boxShadow: '0 16px 40px rgba(0,0,0,.55)'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 26}}>
+        <Badge name={it.icon} tone="blue" d={118} />
+        <div style={{display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0}}>
+          <span style={{fontFamily: UI_FONT, fontWeight: 800, fontSize: 52, color: '#fff', lineHeight: 1.05, whiteSpace: 'nowrap'}}>{it.handle}</span>
+          <span style={{fontFamily: UI_FONT, fontWeight: 700, fontSize: 33, color: TONE_C.gold, lineHeight: 1.2, whiteSpace: 'nowrap'}}>{it.text}</span>
+          {it.sub ? <span style={{fontFamily: UI_FONT, fontWeight: 600, fontSize: 30, color: 'rgba(255,255,255,.85)', lineHeight: 1.2, whiteSpace: 'nowrap'}}>{it.sub}</span> : null}
+        </div>
+        <div style={{transform: `rotate(${bell}deg)`, transformOrigin: '50% 10%'}}><Icon name="bell" size={64} color={on ? TONE_C.gold : 'rgba(255,255,255,.55)'} /></div>
+      </div>
+      <div style={{marginTop: 24, height: 108, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, position: 'relative',
+        transform: `scale(${press * (on ? 0.96 + 0.04 * ok : 1)})`, background: on ? 'linear-gradient(180deg, #ffffff, #dfe6ee)' : `linear-gradient(180deg, ${LIGHT[tone]}, ${TONE_C[tone]} 45%, ${DARK[tone]})`,
+        border: '4px solid #fff', boxShadow: on ? '0 8px 20px rgba(0,0,0,.4)' : `0 10px 26px rgba(0,0,0,.45), 0 0 34px ${TONE_C[tone]}88`}}>
+        <span style={{fontFamily: TITLE_FONT, fontSize: 52, letterSpacing: 1, color: on ? DARK[tone] : '#fff', textShadow: on ? 'none' : '0 3px 0 rgba(0,0,0,.25)'}}>
+          {on ? it.done ?? 'FOLLOWING ✓' : `+ ${it.button ?? 'FOLLOW'}`}</span>
+      </div>
+    </div>
+    {ring >= 0 ? <div style={{position: 'absolute', left: bx, top: by, width: 140, height: 140, borderRadius: '50%', border: `6px solid ${TONE_C.gold}`,
+      transform: `translate(-50%,-50%) scale(${0.4 + 1.4 * smooth(ring)})`, opacity: 1 - ring}} /> : null}
+    {fin > 0 && fout < 1 ? <div style={{position: 'absolute', left: fx, top: fy, transform: 'translate(-30%,-8%)', opacity: fin * (1 - fout)}}>
+      <Icon name="pointer" size={150} color="#fff" style={{filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.6))'}} /></div> : null}
   </div>;
 };

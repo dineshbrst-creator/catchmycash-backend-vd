@@ -1,0 +1,20 @@
+{
+ "composition_plan": {
+  "positive_global_styles": ["inspiring documentary underscore", "curious, warm and hopeful", "Indian instrumental colour",
+   "santoor, bansuri, soft tabla, warm strings, felt piano, deep warm drone", "flowing water feeling", "clean modern mix", "instrumental",
+   "background music for narration", "88 bpm"],
+  "negative_global_styles": ["vocals", "singing", "choir", "horror", "harsh", "distorted", "EDM drop", "heavy drums", "loud brass"],
+  "sections": [
+   {"section_name": "Question", "positive_local_styles": ["curious and suspended", "low warm drone", "sparse plucked notes like water drops", "a questioning motif", "no drums"], "negative_local_styles": [], "duration_ms": 5100, "lines": []},
+   {"section_name": "Mountains", "positive_local_styles": ["opening up wide and grand", "airy pad", "rising string swell", "sense of flying over Himalayan hills", "bansuri call"], "negative_local_styles": [], "duration_ms": 6660, "lines": []},
+   {"section_name": "Canal", "positive_local_styles": ["flowing and moving forward", "rippling santoor arpeggios", "light shaker", "steady pulse like running water"], "negative_local_styles": [], "duration_ms": 5760, "lines": []},
+   {"section_name": "Waterworks", "positive_local_styles": ["purposeful", "light tabla enters", "plucked strings ostinato", "machinery-like gentle rhythm"], "negative_local_styles": [], "duration_ms": 5690, "lines": []},
+   {"section_name": "Underground", "positive_local_styles": ["deeper and mysterious", "low cello", "soft sub pulses", "dripping pizzicato"], "negative_local_styles": [], "duration_ms": 3720, "lines": []},
+   {"section_name": "Clean", "positive_local_styles": ["bright and sparkling", "glassy bells", "clean shimmering pad"], "negative_local_styles": [], "duration_ms": 3850, "lines": []},
+   {"section_name": "Home", "positive_local_styles": ["warm and homely", "gentle bansuri melody", "soft tabla groove", "a feeling of arriving home"], "negative_local_styles": [], "duration_ms": 7500, "lines": []},
+   {"section_name": "Reveal", "positive_local_styles": ["a surprise reveal", "suspended chord then a lift", "building strings", "wonder"], "negative_local_styles": [], "duration_ms": 5950, "lines": []},
+   {"section_name": "Outro", "positive_local_styles": ["uplifting and proud", "full warm strings and bansuri", "gentle groove", "ends softly on an open chord that can loop"], "negative_local_styles": [], "duration_ms": 9830, "lines": []}
+  ]
+ },
+ "model_id": "music_v1"
+}

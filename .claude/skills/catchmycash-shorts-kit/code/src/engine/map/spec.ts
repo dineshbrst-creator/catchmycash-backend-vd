@@ -46,6 +46,13 @@ export type Item = Span & (
   | {k: 'calendar'; a: {label: string; sub?: string; tone: Tone; icon: IconName}; b: {label: string; sub?: string; tone: Tone; icon: IconName};
       split?: [number, number]; paint: [number, number]; dur?: number; hand: [number, number][]; now?: {pos: number; at: number; text: string};
       y?: number; r?: number; pills?: boolean}
+  // ---- C3.7 (extras.tsx) ----
+  // a journey progress bar under the captions: the stops (badge icon + label) light up in turn at their `at`; a water drop
+  // rides above the bar and runs to each stop in the `run` s before it lights; at `done` every stop glows together
+  | {k: 'journey'; stops: {icon: IconName; label: string; tone: Tone; at: number}[]; y?: number; w?: number; run?: number; done?: number}
+  // a follow card: the channel's badge, handle and two lines, and a big Follow button that a finger taps at `tapAt` (a ripple,
+  // the button turns into "FOLLOWING ✓", the bell rings)
+  | {k: 'follow'; handle: string; text: string; sub?: string; icon: IconName; tone?: Tone; button?: string; done?: string; tapAt: number; y?: number}
 );
 
 // Re-timing the Earth Studio footage without re-rendering it (needs ges.track): from `from` to `to` (s), show source frames
@@ -66,6 +73,9 @@ export type MapSpec = {
   // `motion` (C2.10): per-frame change from engine/tools/ges_motion.py; with it, fast frames are never blended (and
   // contentClock in geo.ts can put a clock's stretch on the slow frames only)
   ges?: {dir: string; prefix: string; digits: number; ext: 'jpeg' | 'jpg' | 'png'; track?: Track; retime?: Retime[]; clock?: [number, number][]; motion?: number[]};
+  // C3.7: 'footage' = the camera keys are in footage time (they describe what Earth Studio rendered, before a longer voice
+  // was mapped onto it with ges.clock); scripts/map_cues.ts then moves its camera sounds through the clock. Default: voice time
+  keysIn?: 'footage';
   title: string;                      // the Earth Studio project name
   // the stand-in map (before the footage): the lon/lat box of Natural Earth land to draw ([west, south, east, north]), plus
   // optional street lines and coloured areas (e.g. from OpenStreetMap) so a city reads as a city

@@ -4,14 +4,16 @@
 // WARN: a caption window longer than 2.5 s, overlapping titles, an EST coordinate still in map.ts (re-trace on the frames).
 import fs from 'fs';
 import path from 'path';
-import {viewAt, viewProjector, type LonLat} from './geo';
+import {viewAt, viewProjector, clockAt, type LonLat} from './geo';
 import type {Item} from './spec';
 import {MAP} from '@story/map';
 import {WORDS, CAPS, END_REAL} from '@story/timeline';
 const W = 1080, H = 1920, FPS = 30, hard: string[] = [], warn: string[] = [];
 const k = MAP.keys;
 k.forEach((x, i) => { if (i && x.t <= k[i - 1].t) hard.push(`camera key ${i} at ${x.t.toFixed(2)}s is not after key ${i - 1}`); if (x.alt < 50) hard.push(`camera key ${i}: altitude ${x.alt} m`); });
-if (k[k.length - 1].t < END_REAL - 0.05) warn.push(`camera keys end at ${k[k.length - 1].t.toFixed(2)}s, before the voice end ${END_REAL}`);
+// C3.7: keys in footage time end with the footage, not the voice
+const keyEnd = MAP.keysIn === 'footage' && MAP.ges?.clock ? clockAt(MAP.ges.clock, END_REAL) : END_REAL;
+if (k[k.length - 1].t < keyEnd - 0.05) warn.push(`camera keys end at ${k[k.length - 1].t.toFixed(2)}s, before the ${MAP.keysIn === 'footage' ? 'footage' : 'voice'} end ${keyEnd.toFixed(2)}`);
 const anchor = (it: Item): LonLat | null => it.k === 'pin' || it.k === 'label' || it.k === 'sign' || it.k === 'icon' || it.k === 'chips' || it.k === 'ripple' ? it.at
   : it.k === 'region' ? (it.labelAt ?? [it.ring.reduce((s, p) => s + p[0], 0) / it.ring.length, it.ring.reduce((s, p) => s + p[1], 0) / it.ring.length])
   : it.k === 'route' ? (it.labelAt ?? it.path[Math.floor(it.path.length / 2)]) : it.k === 'tag' && it.at ? it.at : null;

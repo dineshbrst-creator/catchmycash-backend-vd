@@ -120,5 +120,13 @@ The complete context and history of the map videos (both videos, every version, 
   gates while any part of its line is on screen (D67). Icons `dam`, `pump`, `filter`, `house`, `tap`, `well`. Places not in
   OSM (water works) stay `EST` until traced on the footage. A pin's label sits 205 px above the point: check it against a
   counter or title at the top; a `label` with `dy` can sit under the pin instead.
+- **C3.7 (the water journey on the owner's footage; engagement + CTA):** a journey story gets a **progress bar** under the
+  captions (`journey` {stops [{icon, label, tone, at}], done}: stops light up as the voice reaches them, gold at `done`), and
+  a follow CTA is **shown as an action** (`follow` {handle, text, sub, icon, button, tapAt}: a finger taps the button, it
+  turns to FOLLOWING ✓; the handle from the channel's `profile.ts`); both leave 0.35 s before the end so the loop frame is
+  clean (D70). A guess prompt ("Andaza lagao: kitne km?") holds the eye through a fast camera swing; the counter answers it.
+  When the owner has rendered our `.esp`, freeze its keys (`keysIn: 'footage'`) and change only `ges.clock` when the voice
+  changes; never run `map_esp.ts` again (D69). Places only visible for a moment (the real water works) get a pin while on
+  screen; the symbols stay where the camera holds. Icons `canal`, `bell`, `pointer`.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

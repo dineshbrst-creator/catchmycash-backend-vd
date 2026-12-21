@@ -70,6 +70,11 @@ const P: Record<string, React.ReactNode> = {
   // a tube well: the pump head on its pipe, the ground, the water far below
   well: <><path d="M32 6 H68 V28 H32 Z M68 12 H90 V20 H68 Z M45 28 H55 V80 H45 Z" /><path d="M4 46 H40 V52 H4 Z M60 46 H96 V52 H60 Z" opacity="0.6" />
     <path d="M8 88 Q19 81 30 88 T52 88 T74 88 T96 88" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></>,
+  // C3.7: a canal in cross-section (two sloped banks, the water with waves); a bell (updates); a finger that taps
+  canal: <><path d="M2 26 H20 L32 74 H68 L80 26 H98 V34 H86 L74 84 H26 L14 34 H2 Z" />
+    <path d="M24 48 Q31 42 38 48 T52 48 T66 48 T78 48 L70 72 H30 Z" opacity="0.65" /></>,
+  bell: <path fillRule="evenodd" d="M50 4 A7 7 0 0 1 57 11 V15 C71 19 79 31 79 46 V64 L90 77 V82 H10 V77 L21 64 V46 C21 31 29 19 43 15 V11 A7 7 0 0 1 50 4 Z M38 86 H62 A12 12 0 0 1 38 86 Z" />,
+  pointer: <path d="M38 10 A9 9 0 0 1 56 10 V46 L58 45 A8 8 0 0 1 70 51 L72 50 A8 8 0 0 1 84 57 L86 56 A8 8 0 0 1 96 63 V80 C96 91 88 98 76 98 H56 C46 98 40 94 34 86 L14 60 A8 8 0 0 1 27 50 L38 62 Z" />,
 };
 export type IconName = keyof typeof P;
 export const ICONS = Object.keys(P) as IconName[];

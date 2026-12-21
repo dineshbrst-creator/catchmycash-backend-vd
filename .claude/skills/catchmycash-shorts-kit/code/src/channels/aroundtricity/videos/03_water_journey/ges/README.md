@@ -33,3 +33,10 @@ Then Claude:
 3. fits the ground height (the dam, the Punjab plains and Chandigarh sit at different heights) and re-traces the `EST`
    places on the frames: the Kajauli waterworks, the Sector 39 water works, the Sutlej below the dam, the home;
 4. renders the 1080×1920 `Video` with `cloud_render.sh` and mixes the voice, music and sound effects at −14 LUFS.
+
+## Done (C3.7)
+The owner's zip arrived (1,588 frames, 1080×1920, imagery Airbus, Landsat / Copernicus, Maxar Technologies). The frames
+are in `shorts/public/ges/water_v1/` (2.8 GB, gitignored); `track.json` (1,588 frames, fov 20.000°) and `motion.json` are
+committed. The camera keys in `map.ts` are those the owner rendered (`keysIn: 'footage'`): **do not run `map_esp.ts`
+again**, it would overwrite this `.esp`. The voice is 1.16 s longer than the footage (the new CTA), so `ges.clock` slows
+the last beat on the footage's slow frames (`contentClock`).

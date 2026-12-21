@@ -1,0 +1,15 @@
+[
+ ["sfx_drip", "(C3.1) a single water drop falling into a still lake, clean plop with a soft ripple, close, no music", 1.0],
+ ["sfx_flow", "(C3.1) water trickling through cracks in rock underground, soft dripping and gentle gurgling in a small cave, calm, no music", 6.0],
+ ["sfx_stamp", "(C3.1) a rubber stamp slammed hard on paper on a wooden desk, one single thud, clean, no music", 0.8],
+ ["sfx_paddle", "(C3.1) a small paddle boat on a calm lake, gentle paddle strokes and soft water lapping, no music", 3.0],
+ ["sfx_fill", "(C3.1) water filling a glass tube with gentle bubbling, pitch rising as it fills, clean, no music", 1.6],
+ ["sfx_rumble", "(C3.1) deep soft earth rumble, low underground resonance, subtle and short, no music", 2.0],
+ ["sfx_hit_soft", "(copied from aroundtricity/01, C2.10) soft cinematic impact for a title appearing", 1.5],
+ ["sfx_pop_soft", "(copied, C2.10) soft warm round bubble pop", 0.5],
+ ["sfx_whoosh_soft", "(copied, C2.10) smooth soft airy cinematic whoosh", 1.5],
+ ["sfx_shimmer", "(copied, C2.10) magical soft sparkle shimmer", 1.8],
+ ["sfx_wind", "(copied) soft high altitude wind with a faint distant city hum far below", 6.0],
+ ["sfx_tick", "(copied) fast mechanical counter ticking up", 1.0],
+ ["sfx_car", "(copied) a single car passing", 2.5]
+]

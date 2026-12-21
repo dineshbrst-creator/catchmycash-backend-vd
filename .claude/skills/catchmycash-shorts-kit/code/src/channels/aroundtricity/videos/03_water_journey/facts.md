@@ -16,6 +16,7 @@ Every claim the video makes, with its source. Coordinates are [lon, lat]. The ow
 | 9 | The water is treated at the Sector 39 water treatment plant | CPCB Chandigarh action plan (2019): "treated at the water treatment plant Water Works-39"; Tribune: a 15 MGD treatment plant, raw-water tanks and an underground reservoir at the Sector 39 waterworks | stated |
 | 10 | It reaches homes through the city's network; tube wells also supply water | Sector 39 feeds the works in Sectors 52, 37, 32, 26, 12 and Mani Majra (CPCB); tube wells: ~80 feed Sector 39 (CPCB), 112 in one city document, ~200 in an older presentation; Tribune 2019: 87 MGD in all, 68 MGD from Kajauli, the rest from tube wells | stated without a number (the sources disagree) |
 | 11 | The water pipeline network is more than 1,000 km long | AMRUT service-level plan for Chandigarh: 1,202 km of distribution pipes; Tribune (1999): "more than 1,300 km". The owner's figure (about 1,100 km, MC budget 2025–26) was not found in a public source, so the line says "1,000 se bhi zyada", true for every source | "1,000 kilometre se bhi zyada"; counter 0 → 1,000 "KM SE ZYADA" |
+| 11b | (C3.7, the rise) Bhakra is about 80 km from the city | Measured: Bhakra Dam [76.43264, 31.41159] → Sector 39's middle 79.1 km, → Sukhna Lake's centre 82.6 km, in a straight line | on screen only: "≈ 80 km door" |
 | 12 | The water travels more than 100 km | Bhakra Dam → Nangal Dam ~7 km down the Sutlej, canal 86 km (claim 6), pipeline ~27 km (claim 7): ≥ 120 km | "100 kilometre se zyada ka safar" |
 
 Not used: phase-by-phase MGD figures (they change with each phase and report), the tube-well count, Sukhna's top-ups.
@@ -27,16 +28,16 @@ Not used: phase-by-phase MGD figures (they change with each phase and report), t
 | Bhakra Dam (outline, crest 565 m at bearing 156°) | [76.43264, 31.41159] | OSM way 120587569 |
 | Gobind Sagar (cropped round the dam) | — | OSM relation 1601368 |
 | Nangal Dam | [76.36592, 31.38039] | OSM way 120587466 |
-| The Sutlej, dam → Nangal | 5 points | **EST**: re-trace on the footage |
+| The Sutlej, dam → Nangal | 17 points + Nangal Dam | traced on the owner's footage, frame 375 (C3.7) |
 | The canal, Nangal → Kajauli | 162 points, 86.1 km | OSM relation 9233697 (first 346 points, simplified 20 m) |
 | Kajauli village | [76.44766, 30.78791] | OSM node 1836823665 |
-| Kajauli Waterworks | the canal point nearest the village, [76.44271, 30.78703] | **EST**: not in OSM; trace on the footage |
+| Kajauli Waterworks | the canal point nearest the village, [76.44271, 30.78703] | **EST**: not in OSM; on the footage (C3.7) no compound is clearly visible, so the pin stays on the canal by the village |
 | Sector 39 (outline) | centre [76.73028, 30.74374] | OSM relation 7896569 |
-| Sector 39 water works | Sector 39's middle | **EST**: not in OSM; trace on the footage (treatment plants show round clarifier tanks) |
+| Sector 39 water works | [76.7285, 30.7497] | traced on the owner's footage, frame 812 (C3.7): raw-water tanks covered with solar panels and filter beds, just west of OSM's Sector 39 outline. The pin, ripple and "Water Works" label sit here while the camera sees it (26.8–27.7 s); the plant's symbols stay at the sector's middle |
 | A home | Sector 40, 120 m east of its middle | **EST** (any home: a symbol) |
 | Sectors, UT boundary | — | OSM, from aroundtricity/01 (C2.8) |
 
-## Ground heights (D59), first guesses until fitted on the footage
+## Ground heights (D59), first guesses (C3.7: checked on 35 footage stills: the overlays sit on the dam, the canal, Sector 39 and Sukhna, so they were kept)
 Chandigarh: aroundtricity/01's fit (376 m at Sector 17, +5 m per km up the grid). Bhakra (all guesses, not from a source):
 the crest ~515 m, the reservoir ~500 m (its real level changes through the year), the valley below the dam ~340 m. The
 Punjab plains by the canal ~285 m. Every camera key sits at least ~900 m above these.

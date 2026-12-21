@@ -23,7 +23,8 @@ if (!process.env.STORY_DIR) {
   const vt = (ft: number) => { const c = MAP.ges?.clock; if (!c) return ft; let a = 0, b = END_REAL + 5;
     for (let k = 0; k < 50; k++) { const m = (a + b) / 2; if (clockAt(c, m) < ft) a = m; else b = m; } return (a + b) / 2; };
   const RT = (MAP.ges?.retime ?? []).map((r: any) => ({...r, from: vt(r.from), to: vt(r.to)}));
-  const K = MAP.keys;
+  // C3.7: keys in footage time (MAP.keysIn = 'footage') are moved into voice time through the footage clock
+  const K = MAP.keysIn === 'footage' ? MAP.keys.map((k: any) => ({...k, t: vt(k.t)})) : MAP.keys;
   for (let i = 1; i < K.length; i++) { const r = Math.abs(Math.log(K[i].alt / K[i - 1].alt)), turn = Math.abs((K[i].head ?? 0) - (K[i - 1].head ?? 0));
     const at = K[i - 1].t + (K[i].t - K[i - 1].t) * 0.35 - 0.3;
     // a Retime segment holds the picture: no whoosh for the camera moves it replaces
@@ -49,6 +50,7 @@ if (!process.env.STORY_DIR) {
       if (m.icon === 'boat') { add('sfx_paddle.mp3', m.from, -17, {fade_out: 0.4}); continue; }
       if (m.icon === 'eye') { add(F.whoosh, m.from - 0.1, G(-14, -16)); continue; }
       if (m.icon === 'crown') { add('sfx_chime.mp3', m.from, -18); continue; }   // C3.4
+      if (m.icon === 'drop') { add('sfx_drip.mp3', m.from, -19); continue; }      // C3.7
       add(m.icon === 'train' ? 'sfx_train.mp3' : m.icon === 'car' ? 'sfx_car.mp3' : 'sfx_pop.mp3', m.from, m.icon === 'train' ? -14 : -15, {fade_out: 0.4}); }
     // C3 overlay kinds (extras.tsx): a drip on each ripple, water filling the gauges and a hit on the "=" line, a rumble
     // under the cross-section and a trickle while water runs through its cracks, a stamp, a pop on a note card
@@ -67,6 +69,11 @@ if (!process.env.STORY_DIR) {
       // a pop where the hub flag changes owner (the same times as the picture, engine/map/calendar.ts)
       for (const u of ownerSwaps(it.hand, s0, s1 - s0, 30)) add(F.pop, u - 1 / 60, -18);
     }
+    // C3.7: the journey bar: a pop as it appears, a drip as each stop lights, a chime when the whole journey glows; the
+    // follow card: a pop, then a chime on the tap
+    if (it.k === 'journey') { add(F.pop, it.from, -22); for (const st of it.stops) if (st.at > it.from + 0.1) add('sfx_drip.mp3', st.at, -17);
+      if (it.done != null) add('sfx_chime.mp3', it.done, -19); }
+    if (it.k === 'follow') { add(F.pop, it.from, -19); add('sfx_chime.mp3', it.tapAt, -15); }
   }
   // a heartbeat on every beat of a pulsing region (MapVideo's beat(): the first peak is at 8% of each beat)
   for (const it of MAP.items) if (it.k === 'region' && it.pulse && (!SOFT || it.dim)) {   // soft set: only the regions in focus (dimmed around)

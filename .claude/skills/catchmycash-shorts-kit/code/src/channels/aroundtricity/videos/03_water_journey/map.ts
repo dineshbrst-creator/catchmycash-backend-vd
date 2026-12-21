@@ -2,10 +2,12 @@
 // from a word of the real voice (timeline.ts), so a new voice take re-times the whole video. Places are [lon, lat]; the
 // outlines come from OpenStreetMap (places.ts), the rest is noted in facts.md. Points marked EST are first guesses, to be
 // re-traced on the owner's Earth Studio frames (scripts/map_trace.ts) when the footage arrives.
-import {aim, wordAt, offset, metres, type CamKey, type LonLat} from '../../../../engine/map/geo';
+import {aim, wordAt, offset, metres, contentClock, type CamKey, type LonLat, type Track} from '../../../../engine/map/geo';
 import type {Item, MapSpec} from '../../../../engine/map/spec';
 import {WORDS, SHOT_REAL as B, END_REAL} from './timeline';
 import {BHAKRA_DAM, GOBIND_SAGAR, CANAL, SECTOR_39, SUKHNA_LAKE, UT_BOUNDARY, SECTORS} from './places';
+import TRACK from './ges/track.json';     // v2: Earth Studio's own camera for each footage frame (scripts/map_track.ts)
+import MOTION from './ges/motion.json';   // v2: per-frame change of the footage (engine/tools/ges_motion.py)
 
 const w = wordAt(WORDS);
 
@@ -25,15 +27,20 @@ const SUKHNA: LonLat = mid(SUKHNA_LAKE);
 const DAM: LonLat = [76.43264, 31.41159];                      // Bhakra Dam's middle (OSM way 120587569)
 const UPSTREAM = 66;                                           // the dam's crest runs at 156°: the reservoir lies at 66°
 const NANGAL: LonLat = [76.36592, 31.38039];                   // Nangal Dam (OSM way 120587466), where the canal begins
-// the Sutlej from the dam's foot down to Nangal Dam: EST (no OSM line fetched; re-trace on the footage)
-const SUTLEJ: LonLat[] = [offset(DAM, UPSTREAM + 180, 250), [76.4180, 31.4045], [76.3990, 31.3950], [76.3800, 31.3860], NANGAL];
+// the Sutlej from the dam's foot down to Nangal Dam, traced on footage frame 375 (scripts/map_trace.ts; C3.7)
+const SUTLEJ: LonLat[] = [[76.43296, 31.41063], [76.42720, 31.40835], [76.42156, 31.40878], [76.41596, 31.41334], [76.41021, 31.41832],
+  [76.40407, 31.42416], [76.39837, 31.42721], [76.39396, 31.42567], [76.39406, 31.41952], [76.39632, 31.41229], [76.39226, 31.40760],
+  [76.38559, 31.40386], [76.37826, 31.40152], [76.37149, 31.40031], [76.36816, 31.39597], [76.36605, 31.38988], [76.36619, 31.38330], NANGAL];
 const KAJAULI_VILLAGE: LonLat = [76.44766, 30.78791];          // OSM node 1836823665
 const KI = near(CANAL, KAJAULI_VILLAGE);
 const KAJAULI: LonLat = CANAL[KI];                             // the waterworks on the canal by the village: EST (trace on footage)
 const CANAL_K = CANAL.slice(0, KI + 1);                        // Nangal → Kajauli, 86 km along the water
 const ROPAR = CANAL[near(CANAL, [76.5358, 30.9712])];          // where the canal passes Ropar (Rupnagar)
 const S39: LonLat = mid(SECTOR_39);
-const PLANT: LonLat = S39;                                     // the Sector 39 water works inside the sector: EST (trace on footage)
+// the Sector 39 water works: raw-water tanks (with floating solar panels) and filter beds just west of the sector's OSM
+// outline, traced on footage frame 812 (C3.7). PLANT_V1 = the v1 guess (the sector's middle), kept for the camera keys
+const PLANT: LonLat = [76.7285, 30.7497];
+const PLANT_V1: LonLat = S39;
 const HOME: LonLat = offset(mid(SECTORS[40]), HEAD + 90, 120); // a home in Sector 40 (any home; the house is a symbol): EST
 const HOOK_C: LonLat = offset(SUKHNA, HEAD + 180, 1000);       // Sukhna in the upper middle, the sectors below it
 const CITY_PT: LonLat = mid(SECTORS[5]);                       // the homes in the hook's question (Sector 5, beside the lake)
@@ -67,9 +74,10 @@ const DAM_C = offset(DAM, UPSTREAM, 250);                      // the wall in th
 const NANGAL_C = lerpP(DAM, NANGAL, 0.5);
 const KCHD_C: LonLat = [76.54, 30.775];                        // Kajauli low in the frame, Chandigarh high (27 km apart)
 const CANAL_PB: LonLat = lerpP(ROPAR, KAJAULI, 0.5);            // the canal between Ropar and Kajauli
-const NET_C = lerpP(PLANT, HOME, 0.5);
+const NET_C = lerpP(PLANT_V1, HOME, 0.5);
 const PIPE_C = offset(KAJAULI, 98, 600);                       // Kajauli low in the frame, the pipeline running away east
 const CITY_ALL = mid(Object.values(SECTORS).flat());
+const V1_COMMENT = 48.879, V1_END = 52.91;                     // v1 voice: "Comment" and the end (the .esp's times)
 const keys: CamKey[] = [
   aimG(0, HOOK_C, 15_000, HEAD, 25),                                                 // Sukhna Lake and the sectors beside it
   aimG(w('asli') + 1.0, HOOK_C, 12_900, HEAD, 30),                                   // slow push through the hook
@@ -95,8 +103,10 @@ const keys: CamKey[] = [
   aimG(w('chandigarh', B.network) + 0.5, CITY_ALL, 44_000, HEAD, 0),                 // the whole city: the network
   aimG(B.loop - 0.2, CITY_ALL, 41_800, HEAD, 0),
   aimG(w('100') + 0.1, JOURNEY_C, 420_000, 6, 38),                                   // the whole journey again
-  aimG(w('comment') + 0.2, JOURNEY_C, 403_000, 6, 38),
-  aimG(END_REAL, HOOK_C, 15_000, HEAD, 25),                                          // back to Sukhna Lake (loop)
+  // the last two keys keep the v1 voice's times: they describe the footage the owner rendered from the v1 .esp (the v2
+  // follow line is 1.15 s longer; the footage clock below absorbs it)
+  aimG(V1_COMMENT + 0.2, JOURNEY_C, 403_000, 6, 38),
+  aimG(V1_END, HOOK_C, 15_000, HEAD, 25),                                            // back to Sukhna Lake (loop)
 ];
 
 // ---- overlays ----
@@ -112,6 +122,22 @@ const items: Item[] = [
   {k: 'icon', name: 'house', at: CITY_PT, from: w('gharon') - 0.05, to: w('asli') + 0.7, size: 110, color: 'white'},
   {k: 'title', from: 0.15, to: w('jawab') + 0.05, y: 250, size: 92, lines: [{t: 'GHAR KA PAANI', c: 'white'}, {t: 'SUKHNA SE?', c: 'cyan', strikeAt: w('asli')}]},
   {k: 'title', from: w('jawab') - 0.05, to: w('hota') - 0.2, y: 250, size: 92, lines: [{t: 'ASLI JAWAB:', c: 'gold'}, {t: 'KUCH AUR!', c: 'white'}]},
+  // C3.7 the rise: for a second the whole way is on screen: the route from the dam to the city draws itself (a preview)
+  {k: 'route', path: JOURNEY, color: 'cyan', width: 8, flow: 3, from: w('safar') - 0.05, to: w('himachal') + 0.05},
+  {k: 'label', at: DAM, text: 'Bhakra Dam', dy: 60, from: w('shuru') - 0.05, to: w('himachal') + 0.05},
+  {k: 'icon', name: 'house', at: S39, from: w('shuru') + 0.05, to: w('himachal') + 0.05, size: 90, dy: -70, color: 'white'},
+  {k: 'label', at: S39, text: 'Aapka shehar', dy: -165, from: w('shuru') + 0.15, to: w('himachal') + 0.05},
+  {k: 'tag', text: '≈ 80 km door', from: w('hota') - 0.05, to: w('himachal') + 0.05, y: 760},
+  // C3.7 the journey bar under the captions: 5 stops light up as the water reaches them (hidden for the network beat;
+  // back, all lit, for the loop)
+  {k: 'journey', from: w('bhakra') - 0.25, to: B.network - 0.1, stops: [
+    {icon: 'dam', label: 'Bhakra Dam', tone: 'gold', at: w('dam') + 0.05}, {icon: 'canal', label: 'Nehar', tone: 'cyan', at: w('nehar')},
+    {icon: 'pump', label: 'Kajauli', tone: 'cyan', at: w('kajauli')}, {icon: 'filter', label: 'Plant', tone: 'blue', at: w('sector', B.plant)},
+    {icon: 'tap', label: 'Aapka ghar', tone: 'green', at: w('nal')}]},
+  {k: 'journey', from: w('paani', B.loop) - 0.1, to: w('comment') - 0.1, done: w('100'), stops: [
+    {icon: 'dam', label: 'Bhakra Dam', tone: 'gold', at: 0}, {icon: 'canal', label: 'Nehar', tone: 'cyan', at: 0},
+    {icon: 'pump', label: 'Kajauli', tone: 'cyan', at: 0}, {icon: 'filter', label: 'Plant', tone: 'blue', at: 0},
+    {icon: 'tap', label: 'Aapka ghar', tone: 'green', at: 0}]},
   // dam: Himachal, the Sutlej, 226 m
   {k: 'title', from: w('himachal') - 0.15, to: w('sutlej') - 0.1, y: 250, size: 104, lines: [{t: 'BHAKRA DAM', c: 'gold'}, {t: 'HIMACHAL', c: 'white'}]},
   {k: 'region', ring: GOBIND_SAGAR, color: 'cyan', opacity: 0.22, from: w('dam') - 0.05, to: B.canal + 0.3, label: 'Sutlej · Gobind Sagar', labelAt: GS_LBL},
@@ -134,18 +160,23 @@ const items: Item[] = [
   {k: 'ripple', at: KAJAULI, r: 120, from: w('nehar', B.kajauli) - 0.1, to: B.pipeline + 0.5, color: 'cyan'},
   {k: 'icon', name: 'pump', at: KAJAULI, from: w('uthaya') - 0.1, to: w('pump') + 0.4, size: 120, dy: -150, pulse: 1.5, color: 'cyan'},
   // pipeline: underground to Chandigarh
-  {k: 'route', path: [KAJAULI, PLANT], color: 'cyan', width: 10, arc: -180, flow: 5, from: w('underground') - 0.15, to: B.plant + 0.6},
+  {k: 'route', path: [KAJAULI, PLANT], color: 'cyan', width: 10, arc: -180, flow: 5, from: w('underground') - 0.15, to: B.plant + 0.6,
+    movers: [{icon: 'drop', from: w('pump'), to: B.plant + 0.3}]},   // C3.7: a drop travels the pipeline
   {k: 'title', from: w('underground') - 0.1, to: w('chandigarh', B.pipeline) + 0.2, y: 250, size: 100, lines: [{t: 'UNDERGROUND', c: 'white'}, {t: 'PIPELINE', c: 'cyan'}]},
   // plant: Sector 39 cleans the water
-  {k: 'region', ring: SECTOR_39, color: 'blue', from: w('sector') - 0.1, to: B.home + 0.5, label: 'Sector 39', labelAt: offset(S39, HEAD + 180, 380)},
-  {k: 'icon', name: 'filter', at: PLANT, from: w('plant') - 0.1, to: B.home + 0.4, size: 120, dy: -140, color: 'cyan'},
-  {k: 'note', icon: 'filter', text: 'Water Treatment Plant', sub: 'Sector 39 · yahan paani saaf hota hai', from: w('water', B.plant) - 0.05, to: B.home - 0.05, y: 250, tone: 'cyan'},
-  {k: 'chips', icons: ['drop', 'filter', 'tap'], labels: ['Nehar', 'Plant', 'Saaf'], at: PLANT, dy: 150,
+  // C3.7: the real water works (west of the sector's outline) while the camera still sees them, then the sector itself
+  {k: 'pin', at: PLANT, from: w('sector') - 0.1, to: w('39') + 0.4},
+  {k: 'ripple', at: PLANT, r: 150, from: w('sector') - 0.1, to: w('39') + 0.45, color: 'cyan'},
+  {k: 'label', at: offset(PLANT, 180, 330), text: 'Water Works', from: w('sector') + 0.1, to: w('39') + 0.4},
+  {k: 'region', ring: SECTOR_39, color: 'blue', from: w('sector') - 0.1, to: B.home + 0.5, label: 'Sector 39', labelAt: offset(S39, HEAD, 380)},   // C3.7: north, clear of the captions
+  {k: 'icon', name: 'filter', at: S39, from: w('plant') - 0.1, to: B.home + 0.4, size: 120, dy: -205, color: 'cyan'},
+  {k: 'note', icon: 'filter', text: 'Water Treatment Plant', sub: 'Sector 39 Water Works · paani saaf hota hai', from: w('water', B.plant) - 0.05, to: B.home - 0.05, y: 250, tone: 'cyan'},
+  {k: 'chips', icons: ['drop', 'filter', 'tap'], labels: ['Nehar', 'Plant', 'Saaf'], at: S39, dy: 40,
     times: [w('is', B.plant), w('ko', B.plant), w('saaf')], from: w('is', B.plant) - 0.05, to: B.home + 0.2},
-  {k: 'ripple', at: PLANT, r: 160, from: w('saaf') - 0.1, to: B.home + 0.4, color: 'cyan'},
+  {k: 'ripple', at: S39, r: 160, from: w('saaf') - 0.1, to: B.home + 0.4, color: 'cyan'},
   // home: the pipe network to one tap; the tube wells
   ...sectorLines(NEAR_39, w('pipe') - 0.1, w('paani', B.home + 2), 2),
-  {k: 'route', path: [PLANT, offset(PLANT, HEAD + 90, 900), HOME], color: 'cyan', width: 9, flow: 4, from: w('yeh', B.home) - 0.15, to: B.network - 0.2,
+  {k: 'route', path: [S39, offset(S39, HEAD + 90, 900), HOME], color: 'cyan', width: 9, flow: 4, from: w('yeh', B.home) - 0.15, to: B.network - 0.2,
     movers: [{icon: 'drop', from: w('paani', B.home + 2), to: w('nal') + 0.1}]},
   {k: 'icon', name: 'house', at: HOME, from: w('ghar') - 0.1, to: w('dete') + 0.2, size: 130, dy: -80, color: 'white'},
   {k: 'icon', name: 'tap', at: HOME, from: w('nal') - 0.05, to: w('dete') + 0.2, size: 110, dx: 120, dy: -200, pulse: 1.2, color: 'cyan'},
@@ -161,18 +192,29 @@ const items: Item[] = [
   {k: 'tag', text: 'sab zameen ke neeche', from: w('lamba') - 0.1, to: B.loop - 0.05, y: 470},
   // loop: the whole journey, 100+ km; comment, follow
   {k: 'route', path: JOURNEY, color: 'gold', width: 9, flow: 6, from: w('kya', B.loop) + 0.6, to: w('batao') + 0.2},
+  // C3.7: the camera swings for 1.5 s; a guess prompt holds the eye, and the counter answers it on "100"
+  {k: 'tag', text: 'Andaza lagao: kitne km?', from: w('kya', B.loop) + 0.15, to: w('100') - 0.2, y: 250},
   // the dam's label goes under its pin: above it, it would sit behind the 100 km counter
   {k: 'pin', at: DAM, from: w('paani', B.loop) - 0.1, to: w('batao') + 0.2},
   {k: 'label', at: DAM, text: 'Bhakra Dam', dy: 60, from: w('paani', B.loop) + 0.15, to: w('batao') + 0.2},
   {k: 'pin', at: KAJAULI, label: 'Kajauli', from: w('paani', B.loop), to: w('batao') + 0.2},
   {k: 'pin', at: PLANT, label: 'Chandigarh', from: w('paani', B.loop) + 0.1, to: w('batao') + 0.2},
   {k: 'counter', a: 0, b: 100, suffix: 'KM SE ZYADA', from: w('100') - 0.15, to: w('comment') - 0.05, y: 190, size: 120, run: 0.8},
-  {k: 'note', icon: 'chat', text: 'Comment mein batao', sub: 'aapko pata tha? haan ya na', from: w('comment') - 0.05, to: END_REAL + 1, y: 230, tone: 'gold'},
-  {k: 'note', icon: 'heart', text: 'Follow karo', sub: 'Tricity ki aisi aur kahaniyan', from: w('follow') - 0.1, to: END_REAL + 1, y: 400, tone: 'red'},
+  {k: 'note', icon: 'chat', text: 'Comment mein batao', sub: 'aapko pata tha? haan ya na', from: w('comment') - 0.05, to: END_REAL - 0.35, y: 230, tone: 'gold'},
+  // C3.7 the owner's CTA: follow for Tricity's interesting facts and updates; a finger taps the button on "follow". Both cards
+  // leave before the end, so the last frame (Sukhna Lake) matches the first and the video loops
+  {k: 'follow', handle: '@aroundtricity', text: 'Tricity ke interesting facts', sub: 'aur updates, sabse pehle', icon: 'bell', button: 'FOLLOW KARO',
+    tapAt: w('follow') + 0.1, from: w('apne') - 0.15, to: END_REAL - 0.35, y: 410},
   {k: 'region', ring: SUKHNA_LAKE, color: 'blue', from: END_REAL - 0.9, to: END_REAL + 1, pulse: 0.8},
 ];
 
 // Before the footage: a stand-in map (Natural Earth land, the reservoir, Sukhna Lake, the canal and the sectors from OSM).
-export const MAP: MapSpec = {fovV: 20, keys, items, title: 'chandigarh_water_journey_v1', look: 'clean', ground,
+// v2 (C3.7): the owner's footage (1,588 frames from chandigarh_water_journey_v1.esp). The v2 voice is 1.15 s longer at the
+// end (the owner's Tricity follow line); the footage clock maps voice time → footage time, with the stretch put on the slow
+// high-altitude frames of the loop (contentClock), so fast flies stay 1×.
+const CLOCK: [number, number][] = [[0, 0], [B.loop, B.loop], [END_REAL, 52.9]];
+export const MAP: MapSpec = {fovV: 20, keys, keysIn: 'footage', items, title: 'chandigarh_water_journey_v1', look: 'clean', ground,
+  ges: {dir: 'ges/water_v1', prefix: 'chandigarh_water_journey_v1_', digits: 4, ext: 'jpeg', track: TRACK as Track,
+    clock: contentClock(CLOCK, MOTION as number[], 30), motion: MOTION as number[]},
   standin: {box: [74, 29, 79, 33], lines: [CANAL, ...ALL_SECTORS.map((n) => [...SECTORS[n], SECTORS[n][0]])],
     areas: [{ring: GOBIND_SAGAR, color: '#2f86a8'}, {ring: SUKHNA_LAKE, color: '#2f86a8'}]}};

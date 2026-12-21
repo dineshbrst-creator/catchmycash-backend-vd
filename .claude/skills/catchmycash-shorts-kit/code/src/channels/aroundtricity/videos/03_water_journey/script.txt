@@ -6,4 +6,4 @@
 [plant] Sector 39 ke water treatment plant mein is paani ko saaf kiya jaata hai.
 [home] Aur phir shehar ke pipe network se, yeh paani aapke ghar ke nal tak pahunchta hai. Saath mein, shehar ke tube wells bhi paani dete hain.
 [network] Aur interesting baat? Chandigarh ka water pipeline network 1,000 kilometre se bhi zyada lamba hai!
-[loop] Kya aapko pata tha, aapke nal ka paani 100 kilometre se zyada ka safar karke aata hai? Comment mein batao, aur Tricity ki aisi kahaniyon ke liye follow karo!
+[loop] Kya aapko pata tha, aapke nal ka paani 100 kilometre se zyada ka safar karke aata hai? Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!

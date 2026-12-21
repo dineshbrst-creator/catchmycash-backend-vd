@@ -133,6 +133,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
   part of its line is on screen (D67); a long flight over hills plans every key over the terrain (`aimG` in
   `aroundtricity/03_water_journey/map.ts`); a number the owner gives that no source confirms is rounded to what every source
   supports, and the owner is told (D68).
+- **Map videos (C3.7):** screen kinds `journey` (a progress bar whose stops light up) and `follow` (a follow card a finger taps;
+  the handle from the channel's `profile.ts`), icons `canal`, `bell`, `pointer` (D70). Once the owner has rendered our `.esp`,
+  set `keysIn: 'footage'` and never run `map_esp.ts` again: a voice change moves only `ges.clock` (D69).
 - **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
   `widecreators/01_jet_landed_itself/world.tsx`).
 - **Git:** session 1 work is on `claude/determined-fermi-sv7xkc` (also the GitHub default branch); session 2 work is on
@@ -158,11 +161,12 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    footage (1080×1920; v4 and v1–v3 stand-in kept) and waits for the owner's verdict. The footage (2.9 GB) is gitignored in
    `shorts/public/ges/pheasant_v1/`. Its last line "Right now, it's French" is true only until 31 Jan 2027
    (D65: re-voice that sentence after then).
-11. **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` **v1 planned** ("Chandigarh ke nal ka paani kahan se
-   aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap; Rudra, 52.9 s): facts, voice, camera and
-   `ges/chandigarh_water_journey_v1.esp` are done, nothing rendered. It waits for the owner's Earth Studio zip (steps in its
-   `ges/README.md`) and their answer on the channel (aroundtricity was assumed). The network line says "1,000 se bhi zyada"
-   (the owner's 1,100 km was not found in a source, D68).
+11. **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` **v2** ("Chandigarh ke nal ka paani kahan se
+   aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap; Rudra, 54.1 s, 1080×1920) is rendered on the
+   owner's Earth Studio footage with a journey bar and the owner's Tricity follow CTA (a follow card showing @aroundtricity)
+   and waits for the owner's verdict (v1, planned and never rendered, kept). The footage (2.8 GB) is gitignored in
+   `shorts/public/ges/water_v1/`. The network line says "1,000 se bhi zyada" (the owner's 1,100 km was not found in a
+   source, D68).
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

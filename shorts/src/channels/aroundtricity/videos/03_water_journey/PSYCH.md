@@ -19,3 +19,22 @@ Formula: **Local recognition + a myth to bust + a journey you can follow**, endi
 Sound (to add with the footage): the soft set (C2.10) plus a water flow under the flowing routes and a drip on each ripple
 (`scripts/map_cues.ts`); music with one section per beat (question, the dam, the canal, Kajauli, the pipeline, the plant,
 home, the network, outro).
+
+## v2 on the owner's footage (C3.7): what was added to keep viewers to the end
+
+The owner asked for "visuals and icons creative above the map, so users watch with interest till the end", and a follow CTA
+for "interesting facts and updates about our Tricity". Times are the v2 voice (54.06 s: v1 up to 48.75 s, then the new CTA).
+
+| Time | Added | Principle | Why |
+|---|---|---|---|
+| 5.2–6.4 | The rise shows the whole way for a second: the route from Bhakra Dam to the city draws itself, "Bhakra Dam", a house "Aapka shehar", "≈ 80 km door" | Preview of the payoff | The viewer sees where the story is going before the dive, so they wait for it. |
+| 7.0–38.2 | **The journey bar** under the captions: five stops (Bhakra Dam, Nehar, Kajauli, Plant, Aapka ghar), each lights up with a drip as the water reaches it; a drop sits on the bar's fill | Progress + completion urge (Zeigarnik) | A visible "4 of 5" pulls the viewer on to the last stop, their own tap; it also fills any frame where the map is empty. |
+| 23.4–27.2 | A drop travels the underground pipeline | Show the motion | The hidden pipe becomes a moving thing to follow. |
+| 26.8–27.7 | A pin and a ripple on the **real** Sector 39 water works (its tanks are visible), "Water Works" | Truth you can check | A viewer who knows the place sees it on the real image. |
+| 44.4–46.4 | "Andaza lagao: kitne km?" while the camera swings | A guess before the answer | A question to answer in the head holds the eye through a fast move; the counter answers it. |
+| 46.3–48.8 | The journey bar returns with all five stops lit, then turns gold on "100" | Completion | The finished bar is the reward for watching to the end. |
+| 50.0–53.7 | **The follow card**: @aroundtricity, "Tricity ke interesting facts / aur updates, sabse pehle", a red FOLLOW KARO button; a finger taps it on "follow" and it turns to FOLLOWING ✓, the bell rings | Show the action (modelling) | Seeing the tap makes the step obvious and small. The cards leave 0.35 s before the end, so the last frame is Sukhna again and the loop restarts on the hook. |
+
+Sound: the soft set (C2.10) plus a drip at each lit stop, a chime when the bar turns gold and a chime on the tap
+(`scripts/map_cues.ts`); music `audio/music_v1.mp3` with one section per beat (question, mountains, canal, waterworks,
+underground, clean, home, reveal, outro), `audio/music_v1_plan.json`.
