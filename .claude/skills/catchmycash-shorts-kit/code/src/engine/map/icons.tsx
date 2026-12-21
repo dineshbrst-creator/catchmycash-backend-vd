@@ -56,6 +56,20 @@ const P: Record<string, React.ReactNode> = {
   // ---- C3.5 (Pheasant Island on the footage, for US viewers) ----
   // an American football: a tilted ball with the lace cut out and a stripe near each tip
   football: <path transform="rotate(-35 50 50)" fillRule="evenodd" d="M4 50 C18 16 82 16 96 50 C82 84 18 84 4 50 Z M30 48 H70 V53 H30 Z M37 42 H41 V59 H37 Z M45 42 H49 V59 H45 Z M53 42 H57 V59 H53 Z M61 42 H65 V59 H61 Z M17 33 L21 31 L21 69 L17 67 Z M83 33 L79 31 L79 69 L83 67 Z" />,
+  // ---- C3.6 (Chandigarh's drinking-water journey) ----
+  // a dam seen from the side: the reservoir against the upright face, the sloped wall, a little water below it
+  dam: <><path d="M40 14 H56 L76 92 H40 Z" /><path d="M4 36 Q10 31 16 36 T28 36 T38 36 V92 H4 Z" opacity="0.6" /><path d="M78 86 Q84 81 90 86 T98 86 V92 H78 Z" opacity="0.6" /></>,
+  // a pump: the round casing with its eye, the outlet pipe on top, a base
+  pump: <><path fillRule="evenodd" d="M40 32 A26 26 0 1 0 40.01 32 Z M40 49 A9 9 0 1 1 39.99 49 Z" /><path d="M40 22 H92 V36 H62 Q56 30 40 32 Z" /><path d="M8 88 H92 V96 H8 Z M24 78 H56 V90 H24 Z" /></>,
+  // a water-treatment filter: a funnel with filter layers cut out, a drop coming out of it
+  filter: <><path fillRule="evenodd" d="M6 8 H94 L62 46 V66 H38 V46 Z M22 18 H78 L74 23 H26 Z M30 29 H70 L66 34 H34 Z" /><path d="M50 72 C50 72 40 84 40 89 A10 10 0 0 0 60 89 C60 84 50 72 50 72 Z" /></>,
+  // a house with a door and two windows
+  house: <path fillRule="evenodd" d="M50 6 L96 46 H84 V94 H16 V46 H4 Z M42 64 H58 V94 H42 Z M24 52 H36 V64 H24 Z M64 52 H76 V64 H64 Z" />,
+  // a kitchen tap with a drop falling from the spout
+  tap: <><path d="M4 26 H14 V50 H4 Z M14 30 H54 Q74 30 74 50 V60 H60 V52 Q60 44 52 44 H14 Z M30 18 H42 V30 H30 Z M20 10 H52 V18 H20 Z" /><path d="M67 68 C67 68 58 80 58 85 A9 9 0 0 0 76 85 C76 80 67 68 67 68 Z" /></>,
+  // a tube well: the pump head on its pipe, the ground, the water far below
+  well: <><path d="M32 6 H68 V28 H32 Z M68 12 H90 V20 H68 Z M45 28 H55 V80 H45 Z" /><path d="M4 46 H40 V52 H4 Z M60 46 H96 V52 H60 Z" opacity="0.6" />
+    <path d="M8 88 Q19 81 30 88 T52 88 T74 88 T96 88" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></>,
 };
 export type IconName = keyof typeof P;
 export const ICONS = Object.keys(P) as IconName[];

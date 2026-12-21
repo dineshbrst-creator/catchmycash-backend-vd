@@ -129,6 +129,10 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Map videos (C3.5):** icon `football`; stamp `plate: true` (a cream backing) on busy imagery; region `dimTo` (lift a hook's dim
   when the camera pulls out); for US viewers use US units
   and dates on screen (D66). Check overlays on the footage with `map_trace_sheet.py`: first-guess points can sit on roofs.
+- **Map videos (C3.6):** icons `dam`, `pump`, `filter`, `house`, `tap`, `well`; an unlabelled route passes the gates while any
+  part of its line is on screen (D67); a long flight over hills plans every key over the terrain (`aimG` in
+  `aroundtricity/03_water_journey/map.ts`); a number the owner gives that no source confirms is rounded to what every source
+  supports, and the owner is told (D68).
 - **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
   `widecreators/01_jet_landed_itself/world.tsx`).
 - **Git:** session 1 work is on `claude/determined-fermi-sv7xkc` (also the GitHub default branch); session 2 work is on
@@ -154,6 +158,11 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    footage (1080×1920; v4 and v1–v3 stand-in kept) and waits for the owner's verdict. The footage (2.9 GB) is gitignored in
    `shorts/public/ges/pheasant_v1/`. Its last line "Right now, it's French" is true only until 31 Jan 2027
    (D65: re-voice that sentence after then).
+11. **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` **v1 planned** ("Chandigarh ke nal ka paani kahan se
+   aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap; Rudra, 52.9 s): facts, voice, camera and
+   `ges/chandigarh_water_journey_v1.esp` are done, nothing rendered. It waits for the owner's Earth Studio zip (steps in its
+   `ges/README.md`) and their answer on the channel (aroundtricity was assumed). The network line says "1,000 se bhi zyada"
+   (the owner's 1,100 km was not found in a source, D68).
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

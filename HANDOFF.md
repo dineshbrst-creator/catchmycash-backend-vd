@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-20, session 3, entry C3.5 (the owner's Earth Studio footage for Pheasant Island → **v5** on the real footage, tuned for US viewers: an American football field, US dates, boats on the water).
+> - **Last updated:** 2026-12-21, session 3, entry C3.6 (new Hinglish map video **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey`: facts, script, Rudra voice, camera path and the **Earth Studio project** for the owner to render).
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -69,6 +69,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v4** (C2.11): v3 with only the first sentence re-voiced, so "Chandigarh" is said in Hindi (चंडीगढ़, "Chun-dee-garh"); the owner said everything else in v3 is fine; every later word, the footage and the overlays are as in v3; **waiting for the owner's check of the name**. v3 (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v3, v2 (C2.9) and v1 kept |
 | **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v3 rendered** (C3.2): the owner's new hook "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula." (only the first sentence re-voiced and its graphics redone; from 9.3 s the video is v2's); **waiting for the owner's verdict on v3**. v2 (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
 | **thetopquest-style map short** `widecreators/03_pheasant_island` ("The island that changes country every six months") | **v5 rendered on the owner's Earth Studio footage** (C3.5; v4 the same minus a dim fix): 1080×1920, 50.6 s, 1,519 frames, 0 glitch frames, −14.0 LUFS; English (Brian), for US viewers (an American football field at true scale, US dates); 55 overlays on Earth Studio's own camera (`ges/track.json`), every estimate re-traced on the frames (gates 0 / 0); v4 and v1–v3 (stand-in, C3.4) kept; **waiting for the owner's verdict**. "Right now, it's French" is true only until 31 Jan 2027 (D65) |
+| **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v1 planned, not rendered** (C3.6): facts checked (`facts.md`; the owner's "1,100 km" network was not found in a source, so the line says "1,000 kilometre se bhi zyada", D68), Hinglish script on the owner's hook and end line, Rudra voice (52.9 s, speech-to-text all correct), 26 camera keys over terrain, 128 clean-look overlays, gates 0 / 1 (6 `EST` points); **`ges/chandigarh_water_journey_v1.esp` sent: waiting for the owner's Earth Studio zip**. No music or sound effects yet (made with the footage) |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -188,6 +189,12 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     ("Right now, it's French") is true only until **31 Jan 2027**: post before then, or re-voice that sentence (D65).
     **C3.5: received** (Drive link, 2.9 GB) with "visuals very stunning, voice real and crisp same as the old English video,
     icons creative; English voice for USA viewers" → v4 on the footage, v5 after the review. Now asked: *"Does v5 hold you to the end?"*
+16. **Google Earth Studio export for `aroundtricity/03_water_journey`** (C3.6). The owner gave the full story and asked first
+    for the Earth Studio file to export. Steps in the video's `ges/README.md`: import `chandigarh_water_journey_v1.esp`, render
+    1080×1920 at 30 fps with attribution (bottom left) and 3D tracking data, upload the zip, share the link. The channel was
+    not named: **aroundtricity was assumed** (Chandigarh, Hinglish, like 01 and 02); the owner was told. Also told: the
+    network line says "1,000 se bhi zyada" (the 1,100 km figure was not found; D68). Asked: *"Is aroundtricity the right
+    channel for it?"*
 
 ## A5. Next steps (suggested order)
 
@@ -257,6 +264,13 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     `map_cues.ts` (`cues_v4.json`), mix, VERSION v4. If the video will be posted after 31 Jan 2027, re-voice the last sentence
     first ("Right now, it's Spanish. On August first, it changes country again.", D65). Other topics from
     `research/MAP_VIDEOS.md` §10 follow the same path.
+16. **Chandigarh water journey** `aroundtricity/03_water_journey` (C3.6, v1 planned): when the owner's Earth Studio zip arrives
+    (A4.16): frames → `shorts/public/ges/water_v1/`, `scripts/map_track.ts` → `ges/track.json`, `ges_motion.py` →
+    `ges/motion.json`, set `ges` in `map.ts`; fit `ground` on the frames (three areas: Bhakra ~515 / 500 / 340 m, the plains
+    ~285 m, Chandigarh as 01); re-trace the 6 `EST` points on the frames (`map_trace_sheet.py`): the Sutlej below the dam,
+    the Kajauli waterworks, the Sector 39 water works (round clarifier tanks), the home; check the canal and dam outlines;
+    music (one section per beat) + SFX (water flow, drips; `map_cues.ts`); gates; render `Video`; mix; VERSION v2 (v1 is
+    the planned, unrendered version). If the owner sends a source for 1,100 km, re-voice that one sentence (D61 method).
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
@@ -274,6 +288,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `aroundtricity/01_city_human_body` (v4, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
 | `aroundtricity/02_morni_twin_lakes` (v3, map gates, the owner's camera + footage clock) | 0 | 0 |
 | `widecreators/03_pheasant_island` (v5, map gates, tracked camera on the owner's footage) | 0 | 0 (C3.5: every estimate re-traced; v3 stand-in had 1: 5 `EST` marks) |
+| `aroundtricity/03_water_journey` (v1, map gates, our camera, stand-in) | 0 | 1 (6 `EST` coordinates: re-trace them on the footage) |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
@@ -306,6 +321,10 @@ Chandigarh 01 warnings 1, hard 1 = footage missing only); Chandigarh 01 and Morn
 C3.5 changed `icons.tsx` (+ `football`), `spec.ts`, `extras.tsx` (the stamp's optional `plate`) and `clean.tsx` / `MapVideo.tsx`
 (the region's optional `dimTo`); without the new fields everything is drawn exactly as before, all additive; all 17 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; Morni 0 / 0; Whittier and
 Chandigarh 01 warnings 1, hard 1 = footage missing only); Chandigarh 01 and Morni cues byte-identical.
+C3.6 changed `icons.tsx` (+ 6 icons: `dam`, `pump`, `filter`, `house`, `tap`, `well`; additive) and `check.ts` (an unlabelled
+route passes if any part of its line is on screen, D67; only looser, so no old pass can become a failure); all 17 other videos
+re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; Morni 0 / 0; Pheasant 0 / 0; Whittier and Chandigarh 01 warnings 1, hard 1 =
+footage missing only). `scripts/map_cues.ts` was not changed.
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -446,6 +465,8 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D64 | A claim from one source that science has not confirmed is **said as attributed** ("Haryana Tourism ke mutabik… bataya gaya hai") and a theory **in the subjunctive** ("pahunchta ho"), followed by an on-screen "not confirmed" beat (stamp) and an open question | The owner asked to present the underground link as a mystery, not a discovery; the open question is also the comment hook. |
 | D65 | A line that is **true only for a time** ("Right now, it's French") may close a video, but `facts.md` records the date it stops being true and the fix (re-voice that one sentence, D61 method), and the owner is told when the video is delivered | C3.4: a present-tense loop line is the strongest ending for an alternating-country story; Pheasant Island is French until 31 Jan 2027. |
 | D66 | A video **for US viewers** uses US references on screen: comparisons in their own units (an American football field, not a soccer pitch), US date format (FEB 1, Nov 7, 1659) | C3.5: the owner said the Pheasant Island video is "for usa viewers"; "football field" means the American one to them, and 6,451 m² vs 5,351 m² is still "about the size" (≈ 1.2). |
+| D67 | The map gate checks an **unlabelled route** by its whole line: it passes while any part of the line (12 samples per segment) is on screen; labelled routes and every other item keep the anchor rule | C3.6: a canal or pipeline the camera travels along has no single point that stays in frame, so the anchor rule failed a correct shot; a label still needs its anchor in view. |
+| D68 | A number the owner gives that **no public source confirms** is not said as fact: the line is rounded to what **every** source supports ("1,000 kilometre se bhi zyada" for the owner's 1,100 km; sources give 1,202 and 1,300+), `facts.md` records why, and the owner is told and can send their source to restore the figure (one sentence re-voiced, D61) | C3.6: the MC 2025–26 budget figure could not be found; a wrong exact number on a local channel invites "galat hai" comments, while the rounded claim is true for every source. |
 
 ---
 
@@ -1609,6 +1630,61 @@ attribution is mandatory; online entertainment/education video needs no permissi
   pull-out: 74 / 75 / 89, the overlays' usual ~16 % below the footage). v4 vs v5 differ only from 4.2 s to 6.4 s (mean pixel
   difference 13–29 there, ≤ 0.6 elsewhere).
 
+## B21. Video `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?"), v1 planned (C3.6)
+
+### B21.1 What the owner sent
+The full story: Bhakra Dam (HP) → Bhakra Main Canal → Kajauli Waterworks (collected, pumped through underground pipelines) →
+Sector 39 Water Treatment Plant → your home; canal water tapped ~27 km from Chandigarh; "the MC 2025–26 budget describes a
+distribution network of roughly 1,100 km"; tube wells too. The hook ("Kya Chandigarh ke gharon mein Sukhna Lake ka paani aata
+hai? Asli jawab kuch aur hi hai!"), the end line (the 1,100 km network), then a question and a follow request. "For now share
+the google earth studio file so i can export the rendered files." No channel named → aroundtricity assumed (told).
+
+### B21.2 Facts and places (`facts.md`, `places.ts`)
+- 12 claims, each with its source (web-search summaries; the sandbox cannot open Wikipedia). Kajauli: on the BML near Morinda,
+  ~27.4 km from Chandigarh (MoHUA Chandigarh water presentation); treated at the Sector 39 works (CPCB action plan 2019),
+  which also takes ~80 tube wells and feeds Sectors 52, 37, 32, 26, 12 and Mani Majra. 87 MGD in all, 68 from Kajauli (Tribune
+  2019). Bhakra 226 m (Wikipedia; 225.55 m tourism page; one 207 m outlier). Qutub Minar 72.5 m → "≈ 3". Sukhna is rain-fed.
+- Network length: 1,202 km (AMRUT service-level plan), > 1,300 km (Tribune 1999); 1,100 km not found → "1,000 se bhi zyada" (D68).
+- OSM (Nominatim; Overpass dropped again): Bhakra Dam way 120587569 (crest 565 m at 156°), Gobind Sagar relation 1601368
+  (cropped to 76.40–76.56 E / 31.38–31.50 N, 590 points), the canal relation 9233697 "Nangal Hydel Channel" (first 346 points,
+  simplified 20 m → 162; Nangal → Ropar 60.4 km → Kajauli 25.8 km = 86.1 km), Nangal Dam way 120587466, Kajauli village node
+  1836823665, Sector 39 relation 7896569; Sukhna, the UT boundary and 54 sectors copied from 01. Not in OSM: both water
+  works (EST). The Sutlej below the dam is a 5-point EST line (7.2 km).
+- Hand-written clipping and Douglas–Peucker (no shapely in the sandbox).
+
+### B21.3 Script and voice
+- `script_pairs.txt`: 9 beats (hook, dam, canal, kajauli, pipeline, plant, home, network, loop), 163 tokens; numbers spoken in
+  Hindi (226 → दो_सौ_छब्बीस, 27 → सत्ताईस, 1,000 → एक_हज़ार) except "39" (thirty-nine, as people say it); Indian names in Devanagari (D61).
+- Rudra (`vIdhHAZdn1bGjKe1dFw8`, multilingual v2, stability 0.4, similarity 0.8, style 0.35, speed 1.15), 1 take: 55.07 s;
+  speech-to-text (scribe, `hin`): every word right ("कजोली" is spelling). `tighten.py`: 11 pauses, 55.03 → 52.16 s, + 0.75 s
+  tail = **52.91 s**. ElevenLabs 27,823 / 40,000 afterwards.
+
+### B21.4 Camera and the `.esp`
+- Our own camera (`aim` keys, fovV 20), 26 keys, every one planned **over the terrain** (`aimG` adds `ground` to the key's
+  altitude, D59): Sukhna (15 km) → a rise to 331 km (heading 6, tilt 38) → Bhakra Dam looking upstream (5.6 → 3.9 km, heading
+  66 → 76) → pull back over Nangal (55 km) → south along the canal past Ropar → a 140 km view Kajauli → Chandigarh → dive to
+  Kajauli (3.3 km) → rise / move / descend into Sector 39 → a home in Sector 40 (1.35 km, tilt 52) → the whole city (44 km,
+  tilt 0) → the whole route again → back to Sukhna (loop).
+- Headings never cross north (56 → 6 → 66 → 76 → 160 → 172 → 140 → 98 → 104 → 98 → 90 → 56 → 66 → 56 → 62 → 56 → 6 → 56).
+- `ges/chandigarh_water_journey_v1.esp`: 1,587 frames (52.90 s), 794 keys every 2 frames, altitude 1,187–331,249 m.
+- `ground` (EST): above 31.33° N: the reservoir 500, the crest 515, below the dam 340; east of 76.62° E: 01's Chandigarh fit
+  (376 m + 5 m per km up the grid); else the plains 285.
+
+### B21.5 Overlays (`map.ts`, 128 items, clean look)
+Hook: Sukhna glows, a dashed "?" route to Sector 5's homes, "GHAR KA PAANI / SUKHNA SE?" struck out on "Asli", "ASLI JAWAB:
+KUCH AUR!". Dam: the wall in gold, Gobind Sagar, a counter to 226 "METRE OONCHA", "≈ 3 Qutub Minar jitna". Canal: the Sutlej
+then the canal flowing (`flow`), "BHAKRA / MAIN LINE", PUNJAB, "Nangal → Kajauli: 86 km". Kajauli: a ruler with "27 KM DOOR",
+a pin, a ripple, a pump icon. Pipeline: a glowing arc Kajauli → Sector 39. Plant: Sector 39 lit, a note card, chips Nehar →
+Plant → Saaf. Home: the nearby sector pipes flow, a drop runs to a house, a tap; "Tube wells bhi". Network: every sector
+outline as pipes, a counter to 1,000 "KM SE ZYADA". Loop: the whole route in gold with 3 pins, "100 KM SE ZYADA", "Comment mein
+batao (haan ya na)", "Follow karo". New icons (original): `dam`, `pump`, `filter`, `house`, `tap`, `well` (47 in all).
+
+### B21.6 Stand-in review (stills, not a render)
+16 stills over two passes on the stand-in map. Fixes: the Gobind Sagar label lowered to 650 m from the wall (it sat on the
+counter); long tags shortened; the 27 km counter moved onto the ruler (y 640); chip labels shortened; the journey counter y 190,
+size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin label moved under the pin (it was behind the
+100 km counter). No video is rendered: the owner renders the footage first (the owner asked only for the `.esp` now).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1715,6 +1791,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | Pheasant 03 footage | The first-guess bank points (175 m / 120 m off the island) lay on roofs in Hendaye and Irun: the boats and crowns sailed over houses | Water paths traced on footage frame 330 (France upstream in the north channel, Spain downstream in the south channel) |
 | Pheasant 03 footage | The red "CLOSED TO THE PUBLIC" stamp could not be read on red roofs; the France / Spain tints (0.22) barely showed on real imagery | The stamp's new `plate` (cream backing); tints 0.34 |
 | Pheasant 03 v4 | The pull-out (5–6.4 s) ran ~40 % darker than the footage: the hook's dim (0.35) stayed on after the island became a sliver | Region field `dimTo` (the dim fades out from that time); `dimTo: B.where + 0.2` (v5) |
+| Water 03 | Nominatim found no "Bhakra Main Line" and no water works; Overpass dropped | The canal from the "Nangal Hydel Channel" relation (it runs on as the BML); both water works `EST` |
+| Water 03 | Gates hard 62 at first: the hook lake off screen, fast low flights, the canal and pipeline routes failing the anchor rule, labels off screen | A wider hook (15 km); rise / move / descend keys; a 420 km journey view; the unlabelled-route rule (D67); labels moved or shortened in time |
+| Water 03 | The Bhakra Dam pin label sat behind the "100 KM SE ZYADA" counter (pin labels go 205 px above the point) | A separate label 60 px under the pin |
 | Map cues check (C3.4) | Whittier's regenerated `cues.json` differed from the committed one | The committed file predates the current script; the old and the new script give the same output, so it was restored (`git checkout`) |
 
 ## B11. Numbers log (every measurement so far)
@@ -1806,6 +1885,9 @@ attribution is mandatory; online entertainment/education video needs no permissi
 | 12-20 | Pheasant v4 render (footage) | 1,519 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS; 50 cues; 12 POPs, 0 CUT; pull-out 40 % darker than the footage (5.5 s: 53 vs 94) |
 | 12-20 | Pheasant v5 render (footage) | 1,519 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS; 11 POPs, 0 CUT; brightness at 5.5 s 77 (v4 53, footage 94); only 4.2–6.4 s differ from v4 |
 | 12-19 | ElevenLabs characters | 24,637 (C3.2) → 25,434 (read after the Pheasant voice takes) → 26,117 (after its music and 2 SFX); limit 40,000 |
+| 12-21 | Water journey distances (OSM) | canal Nangal → Ropar 60.4 km, → Kajauli 25.8 km (86.1 km); Kajauli village → Sector 39 27.3 km; Bhakra → Nangal 7.2 km; route ≥ 120 km; Gobind Sagar crop 55.1 km² |
+| 12-21 | Water journey voice (Rudra, 1 take) | 55.07 s → 52.16 s tightened (11 pauses) + 0.75 s = 52.91 s; 163 tokens, 61 captions; STT all words right; ElevenLabs 27,823 / 40,000 |
+| 12-21 | Water journey gates / `.esp` | hard 0 / warnings 1 (6 EST); 128 items, 26 keys, 1,587 frames (first pass hard 62); `.esp` 794 keys, altitude 1,187–331,249 m |
 ---
 
 # PART C: SESSION LOG (append-only, oldest first)
@@ -2288,6 +2370,25 @@ attribution is mandatory; online entertainment/education video needs no permissi
 - **Decisions:** D66 (US viewers: US units and dates on screen).
 - **Asked the owner / open:** *"Does v5 hold you to the end?"*; the date line (31 Jan 2027). Still open: Morni v3 hook,
   Chandigarh v4 name, briefs, ElevenLabs key rotation.
+
+### C3.6 · 2026-12-21 · "I would like to create the video for: Chandigarh's Drinking Water Journey… Bhakra Dam… Bhakra Main Canal… Kajauli Waterworks… Sector 39 Water Treatment Plant… Your home… hook: Kya Chandigarh ke gharon mein Sukhna Lake ka paani aata hai? Asli jawab kuch aur hi hai!… end: Aur interesting baat? Chandigarh ka water pipeline network lagbhag 1,100 kilometre lamba hai!… ask a question and ask for follow… for now share the google earth studio file so i can export the rendered files."
+- **Done:**
+  - Channel not named → aroundtricity (Chandigarh, Hinglish). `npm run new-video -- aroundtricity 03_water_journey`; 3D story
+    files removed; `KIND` map; VERSION v1.
+  - Facts checked (`facts.md`, 12 claims); the 1,100 km figure not found → "1,000 kilometre se bhi zyada" (D68).
+  - `places.ts` from OSM (dam, reservoir, canal, Sector 39 + 01's city shapes); `script_pairs.txt` (9 beats) → `hinglish.py`;
+    Rudra voice, STT check, `tighten.py`, `words.json`, `timeline.ts`.
+  - `map.ts`: 26 keys over the terrain, 128 clean-look items; `ges/chandigarh_water_journey_v1.esp`; `ges/README.md` (the
+    owner's steps and the path to check); `PSYCH.md`.
+  - Engine (additive): 6 icons in `icons.tsx`; `check.ts` unlabelled-route rule (D67).
+  - 16 stand-in stills → layout fixes (B21.6). No render (the footage comes first).
+- **Result / numbers:** gates hard 0 / warnings 1 (6 EST; first pass hard 62); 52.91 s, 1,587 frames; `.esp` 794 keys,
+  1,187–331,249 m; all 17 other videos re-gated, counts unchanged; catalogue PASS (30 / 4 / 0 / 11); ElevenLabs 27,823 / 40,000.
+- **Commits:** this entry's commit "aroundtricity 03: Chandigarh water journey: script, Rudra voice, camera + Earth Studio project (C3.6)".
+- **Decisions:** D67 (unlabelled-route gate), D68 (an unsourced number is rounded to what every source supports).
+- **Asked the owner / open:** render `chandigarh_water_journey_v1.esp` and share the zip; *"Is aroundtricity the right channel
+  for it?"*; the 1,000+ line (send a source for 1,100 km to restore it). Still open: Pheasant v5, Morni v3 hook, Chandigarh v4
+  name, briefs, ElevenLabs key rotation.
 
 ---
 

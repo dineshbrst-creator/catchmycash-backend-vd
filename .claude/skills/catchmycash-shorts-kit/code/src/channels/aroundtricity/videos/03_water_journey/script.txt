@@ -1,0 +1,9 @@
+[hook] Kya Chandigarh ke gharon mein Sukhna Lake ka paani aata hai? Asli jawab kuch aur hi hai!
+[dam] Yeh safar shuru hota hai Himachal ke Bhakra Dam se, Sutlej nadi par bana 226 metre ooncha dam.
+[canal] Yahan se paani Nangal hote hue nehar mein behta hai: Bhakra Main Line, seedha Punjab ki taraf.
+[kajauli] Chandigarh se lagbhag 27 kilometre door, Kajauli Waterworks mein yeh paani nehar se uthaya jaata hai.
+[pipeline] Phir underground pipelines se ise pump karke Chandigarh bheja jaata hai.
+[plant] Sector 39 ke water treatment plant mein is paani ko saaf kiya jaata hai.
+[home] Aur phir shehar ke pipe network se, yeh paani aapke ghar ke nal tak pahunchta hai. Saath mein, shehar ke tube wells bhi paani dete hain.
+[network] Aur interesting baat? Chandigarh ka water pipeline network 1,000 kilometre se bhi zyada lamba hai!
+[loop] Kya aapko pata tha, aapke nal ka paani 100 kilometre se zyada ka safar karke aata hai? Comment mein batao, aur Tricity ki aisi kahaniyon ke liye follow karo!

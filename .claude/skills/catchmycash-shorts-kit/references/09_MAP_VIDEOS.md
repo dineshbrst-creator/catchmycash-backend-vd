@@ -114,5 +114,11 @@ The complete context and history of the map videos (both videos, every version, 
   gives it a cream backing). Tints need ~0.34 opacity on real imagery. A region's `dim` darkens the whole frame: give it `dimTo`
   so it lifts when the camera pulls out (v4 ran 40 % darker than the footage there). For US viewers (D66): an American football field
   (120 × 53⅓ yd) instead of a soccer pitch, US dates; icon `football`.
+- **C3.6 (example `aroundtricity/03_water_journey`, a journey across two states):** one continuous flight, every key over the
+  terrain (`aimG`: `aim` + `ground` at the target, D59); rise / move / descend keys for long moves (a fast low flight makes
+  the ground whiz past); headings planned so they never cross north. An unlabelled route (a canal, a pipeline) passes the
+  gates while any part of its line is on screen (D67). Icons `dam`, `pump`, `filter`, `house`, `tap`, `well`. Places not in
+  OSM (water works) stay `EST` until traced on the footage. A pin's label sits 205 px above the point: check it against a
+  counter or title at the top; a `label` with `dy` can sit under the pin instead.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

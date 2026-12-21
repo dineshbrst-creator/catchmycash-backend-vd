@@ -20,7 +20,13 @@ MAP.items.forEach((it, i) => {
   if (it.to <= it.from) hard.push(`${name}: to ${it.to} <= from ${it.from}`);
   if (it.from < 0 || it.from > END_REAL) hard.push(`${name}: starts outside the video (${it.from.toFixed(2)}s)`);
   const a = anchor(it); if (!a) return;
+  // C3.6: a route with no label only needs some of its line on screen (a long canal or pipeline the camera travels along
+  // has no single point that stays in frame); labelled routes keep the anchor rule
+  const line = it.k === 'route' && !it.label ? it.path.flatMap((p, j) => j ? Array.from({length: 12}, (_, s) => [it.path[j - 1][0] + (p[0] - it.path[j - 1][0]) * (s + 1) / 12, it.path[j - 1][1] + (p[1] - it.path[j - 1][1]) * (s + 1) / 12] as LonLat) : [p]) : null;
   for (let t = Math.max(it.from + 0.4, 0); t < Math.min(it.to, END_REAL) - 0.1; t += 0.25) {
+    if (line) { const pr = viewProjector(viewAt(MAP, t, FPS, W, H), W, H);
+      if (!line.some((q) => { const p = pr(q[0], q[1]); return p.vis && p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H; })) { hard.push(`${name}: no part of the line on screen at ${t.toFixed(2)}s`); break; }
+      continue; }
     const p = viewProjector(viewAt(MAP, t, FPS, W, H), W, H)(a[0], a[1]);
     const half = it.k === 'sign' ? 240 : it.k === 'chips' ? ((Math.min(it.icons.length, 3) - 1) / 2) * 240 + 105 : 40;   // half the drawn width
     if (!p.vis || p.x < half || p.x > W - half || p.y < 40 || p.y > H - 40) { hard.push(`${name}: anchor off screen at ${t.toFixed(2)}s (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`); break; }

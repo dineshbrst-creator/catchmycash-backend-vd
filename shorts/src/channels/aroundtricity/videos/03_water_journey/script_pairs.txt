@@ -1,0 +1,31 @@
+# The narration, one beat per block: line 1 = what the captions show (Roman Hinglish), line 2 = what the voice reads
+# (Hindi words and Indian names in Devanagari, English words in Latin: D56, D61). Token i of line 1 shows while token i of
+# line 2 is spoken; "_" joins several spoken words into one caption token. engine/tools/hinglish.py builds tts_text.txt and
+# script.txt from this file. The hook and the 1,000 km line are the owner's (C3.6); see facts.md for every claim.
+[hook]
+Kya Chandigarh ke gharon mein Sukhna Lake ka paani aata hai? Asli jawab kuch aur hi hai!
+क्या चंडीगढ़ के घरों में सुखना Lake का पानी आता है? असली जवाब कुछ और ही है!
+[dam]
+Yeh safar shuru hota hai Himachal ke Bhakra Dam se, Sutlej nadi par bana 226 metre ooncha dam.
+ये सफ़र शुरू होता है हिमाचल के भाखड़ा Dam से, सतलुज नदी पर बना दो_सौ_छब्बीस मीटर ऊँचा dam.
+[canal]
+Yahan se paani Nangal hote hue nehar mein behta hai: Bhakra Main Line, seedha Punjab ki taraf.
+यहाँ से पानी नंगल होते हुए नहर में बहता है: भाखड़ा Main Line, सीधा पंजाब की तरफ़।
+[kajauli]
+Chandigarh se lagbhag 27 kilometre door, Kajauli Waterworks mein yeh paani nehar se uthaya jaata hai.
+चंडीगढ़ से लगभग सत्ताईस किलोमीटर दूर, कजौली Waterworks में ये पानी नहर से उठाया जाता है।
+[pipeline]
+Phir underground pipelines se ise pump karke Chandigarh bheja jaata hai.
+फिर underground pipelines से इसे pump करके चंडीगढ़ भेजा जाता है।
+[plant]
+Sector 39 ke water treatment plant mein is paani ko saaf kiya jaata hai.
+Sector thirty-nine के water treatment plant में इस पानी को साफ़ किया जाता है।
+[home]
+Aur phir shehar ke pipe network se, yeh paani aapke ghar ke nal tak pahunchta hai. Saath mein, shehar ke tube wells bhi paani dete hain.
+और फिर शहर के pipe network से, ये पानी आपके घर के नल तक पहुँचता है। साथ में, शहर के tube wells भी पानी देते हैं।
+[network]
+Aur interesting baat? Chandigarh ka water pipeline network 1,000 kilometre se bhi zyada lamba hai!
+और interesting बात? चंडीगढ़ का water pipeline network एक_हज़ार किलोमीटर से भी ज़्यादा लंबा है!
+[loop]
+Kya aapko pata tha, aapke nal ka paani 100 kilometre se zyada ka safar karke aata hai? Comment mein batao, aur Tricity ki aisi kahaniyon ke liye follow karo!
+क्या आपको पता था, आपके नल का पानी सौ किलोमीटर से ज़्यादा का सफ़र करके आता है? Comment में बताओ, और Tricity की ऐसी कहानियों के लिए follow करो!
