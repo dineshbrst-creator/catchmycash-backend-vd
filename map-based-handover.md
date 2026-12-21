@@ -15,7 +15,8 @@
 >   viewers (§11B), D66. Then C3.6 (2026-12-21): the fifth, `aroundtricity/03_water_journey` (§11C, the owner's story; facts,
 >   Rudra voice, our camera and the `.esp`; waiting for the owner's Earth Studio render), 6 icons and the unlabelled-route gate
 >   rule (§7), D67–D68. Then C3.7 (2026-12-21): the owner's footage → water journey **v2** (§11C): the new kinds `journey` and
->   `follow` and `keysIn` (§7), a new Tricity follow CTA in the voice, D69–D70.
+>   `follow` and `keysIn` (§7), a new Tricity follow CTA in the voice, D69–D70. Then C3.8: v3, "Tricity" said "trai-si-tee"
+>   (ट्राई-सिटी, chosen by formant measurement), D71.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -36,11 +37,11 @@
 11A. Video 3: Morni Hills twin lakes (`aroundtricity/02_morni_twin_lakes`)
 11B. Video 4: Pheasant Island (`widecreators/03_pheasant_island`)
 11C. Video 5: Chandigarh's drinking water journey (`aroundtricity/03_water_journey`)
-12. Decisions D49–D70
+12. Decisions D49–D71
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12, C3.1–C3.7
+16. History: session log C2.1–C2.12, C3.1–C3.8
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -75,7 +76,7 @@
 | **"Chandigarh, a city drawn as a human body"** `aroundtricity/01_city_human_body` | aroundtricity (Chandigarh / Tricity) | Hinglish (voice "Rudra") | **v4**, 1080×1920, 1,896 frames (63.2 s), clean look | The owner said v3 is fine apart from how the voice said "Chandigarh". v4 says चंडीगढ़ ("Chun-dee-garh"). **Waiting for the owner's answer to "Does चंडीगढ़ sound right now?"** |
 | **"Morni Hills: do lakes, ek pahadi aur ek mystery"** `aroundtricity/02_morni_twin_lakes` | aroundtricity | Hinglish (voice "Rudra") | **v3** on the **owner's own** Earth Studio project and footage (their KML burned in), 1080×1920, 1,705 frames (56.8 s), clean look + explainer overlays; v3 = the owner's Sukhna Lake hook (C3.2) | **Waiting for the owner's answer to "Does the new hook work for you?"** |
 | **"The island that changes country every six months"** `widecreators/03_pheasant_island` | widecreators (global), **for US viewers** | English (voice "Brian") | **v5 on the owner's Earth Studio footage**, 1080×1920, 1,519 frames (50.6 s), clean look, a calendar wheel, an American football field (D66) | **Waiting for the owner's answer to "Does v5 hold you to the end?"** "Right now, it's French" holds until 31 Jan 2027 (D65) |
-| **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v2 rendered on the owner's footage** (C3.7): 54.06 s, 1080×1920, 0 glitch, −14.0 LUFS; a journey bar, a follow card with a tap, the owner's new CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's verdict** (*"Does v2 hold you to the end?"*); the card's handle @aroundtricity |
+| **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -83,7 +84,7 @@ All versions are kept:
 - Morni v1, v2 and v3;
 - Pheasant Island v1, v2, v3 (stand-in), v4 and v5 (footage).
 
-Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v3`, Pheasant `v5`, water journey `v2`; older renders are kept in `out/`).
+Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v3`, Pheasant `v5`, water journey `v3`; older renders are kept in `out/`).
 
 **Checks at close:**
 - Map gates: Whittier hard 0 / warnings 1; Chandigarh hard 0 / warnings 1. In both, the warning is one `EST` coordinate.
@@ -116,7 +117,8 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    `pheasant_island_v3.mp4`. Then: frames → `public/ges/pheasant_v1/`, `map_track.ts`, re-trace the 4 `EST` points, check the
    outlines, `ges_motion.py`, gates, render, mix, v4. **Date:** "Right now, it's French" is true only until 31 Jan 2027; after
    that, re-voice the last sentence ("Right now, it's Spanish. On August first, it changes country again.") first (D65).
-6. **Water journey v2** (C3.7): wait for the owner's verdict (*"Does v2 hold you to the end?"*). The follow card shows
+6. **Water journey v3** (C3.8): the owner approved v2 apart from "Tricity"; v3 says "trai-si-tee". Wait for *"Does Tricity
+   sound right now?"* The follow card shows
    @aroundtricity (from the channel's `profile.ts`; one field in `map.ts` if the real handle differs). The network line says
    "1,000 kilometre se bhi zyada" (D68): a source for 1,100 km → re-voice that sentence. Never run `map_esp.ts` on it (D69).
    *(C3.6 version, done: render the `.esp`, share the zip, frames, track, re-trace, music + SFX, render, mix, v2.)*
@@ -699,8 +701,13 @@ Full details: `HANDOFF.md` B21. In short:
     camera swing; the bar again, all lit, gold on "100"; a **follow card** (@aroundtricity, FOLLOW KARO, a finger taps it on
     "follow", FOLLOWING ✓, the bell rings). Both cards leave 0.35 s before the end (the loop frame is Sukhna, clean).
   - Music: 9 sections, one per beat. 72 cues. 1,622 frames, 0 glitch, −14.0 LUFS, 18 POPs.
+- **v3 (C3.8, `HANDOFF.md` B21.8):** "everything is good just make small change": "Tricity" as *trai-si-tee* (try + city).
+  The Roman "Tricity" had been read "tri-si-TEE" (a 65 ms "i", F1 ~280 Hz, pitch rising to the end). 3 spellings × 2 takes;
+  speech-to-text writes "Tricity" for all, so the vowel was measured: every new take says "trai" (115–155 ms, F1 ~500 → 220 Hz,
+  F2 ~1,200 → 2,000 Hz, 5–9 dB over "si"). Chosen ट्राई-सिटी take b2 (155 ms, the liveliest delivery). The voice grew to
+  54.66 s, so the music bed is a 1.1 % slower copy (`music_v1_slow.mp3`). 1,640 frames, 0 glitch, −14.0 LUFS.
 
-## 12. Decisions D49–D70
+## 12. Decisions D49–D71
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -728,6 +735,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D68 | A number the owner gives that no source confirms is rounded to what every source supports, recorded in `facts.md`, and the owner is told | C3.6: the 1,100 km network → "1,000 se bhi zyada" (1,202 and 1,300+ in the sources) |
 | D69 | Once the owner has rendered our `.esp`, its keys are frozen in `map.ts` (`keysIn: 'footage'`); a voice change moves only `ges.clock`; `map_esp.ts` is not run again | C3.7: the new CTA made the voice 1.16 s longer; new keys would have moved every overlay off the footage |
 | D70 | A journey story gets a progress bar (`journey`), and a follow CTA is shown as a tap on a follow card (`follow`, the handle from `profile.ts`); both leave 0.35 s before the end | C3.7: "creative… so users will watch till the end" + the follow CTA; completion urge, and the action made visible |
+| D71 | "Tricity" is spoken ट्राई-सिटी ("trai-si-tee"), the caption keeps "Tricity"; a pronunciation fix is chosen by measuring the vowel (formants, length, loudness) over several spellings and takes | C3.8: the owner's correction; speech-to-text cannot hear the difference, the formants can |
 
 ## 13. Errors met and their fixes
 
@@ -818,6 +826,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-21 | Water journey gates / `.esp` | 0 / 1 (128 items, 26 keys; first pass hard 62); `.esp` 1,587 frames, 794 keys, 1,187 m–331 km |
 | 12-21 | ElevenLabs characters | 27,823 of 40,000 |
 | 12-21 | Water journey CTA takes | take 1 4.46 s, 133 Hz, sd 4.17 st (chosen); takes 2–4 4.75–4.83 s, sd 3.52–3.75 st; old CTA 124 Hz, 4.50 st; spliced voice 54.058 s, region −15.3 LUFS |
+| 12-21 | Water journey "Tricity" | v2 "tri" 65 ms; v3 "trai" 155 ms, F1 502 → 243 Hz, F2 1,171 → 2,122 Hz, 7.4 dB over "si"; v3 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; ElevenLabs 28,854 / 40,000 |
 | 12-21 | Water journey v2 | gates 0 / 1, 139 items; 1,622 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS; 72 cues; 18 POPs; 212 MB; ElevenLabs 28,639 / 40,000 |
 
 ## 15. Research and topic shortlists
@@ -896,6 +905,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.5 | Drive link to the Pheasant footage: "visuals very stunning… voice real and crisp… for usa viewers" | Footage, track, water paths traced, an American football field + US dates (D66), stamp plate, region `dimTo`; **v5** 1080×1920 (v4 kept) | `d0b9558` |
 | C3.6 | "Chandigarh's Drinking Water Journey": the story, the hook and end line; "for now share the google earth studio file" | `aroundtricity/03_water_journey`: facts (1,100 → 1,000+ km, D68), Rudra voice, 26 keys over the terrain, 128 overlays, 6 icons, unlabelled-route gate (D67), `.esp` + README; waiting for the owner's render | this entry's commit |
 | C3.7 | Drive link to the water footage: "visuals and icons creative above the map so users will watch… till the end… add the CTA to follow for interesting facts and updates about our tricity" | Footage → track, motion, clock (keys frozen, D69); Sutlej and the real water works traced; the CTA re-voiced; `journey` bar + `follow` card (D70), 3 icons; music + SFX; v2 rendered, 0 glitch, −14.0 LUFS | this entry's commit |
+| C3.8 | "everything is good just make small change… pronounce the Tricity… trai-si-tee… try + city" | 6 takes in 3 spellings, the vowel measured (formants, length, loudness), ट्राई-सिटी take b2; spliced; the bed 1.1 % slower; v3 rendered, 0 glitch, −14.0 LUFS; D71 | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

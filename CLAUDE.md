@@ -51,7 +51,8 @@ names (Instagram is blocked in the cloud sandbox) until the owner confirms them.
   - **The owner is the final judge.**
 - **Language:** English (code, file names and voice-over scripts in English). Exception (D56): a **Hinglish** voice-over when the
   owner asks for it (Roman captions, mixed-script TTS via `src/engine/tools/hinglish.py`; example `aroundtricity/01_city_human_body`).
-  In the spoken line, Hindi words **and Indian names** are in Devanagari (चंडीगढ़, not Chandigarh: D61).
+  In the spoken line, Hindi words **and Indian names** are in Devanagari (चंडीगढ़, not Chandigarh: D61; **Tricity →
+  ट्राई-सिटी**, said "trai-si-tee": D71).
 - **Channel first:** for any new video, ask which channel it is for, unless the owner already said. Then read
   `channels/<id>/README.md` in the skill.
   - Use the channel's MAIN kit first. Take GLOBAL assets only when the story needs them.
@@ -161,10 +162,10 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    footage (1080×1920; v4 and v1–v3 stand-in kept) and waits for the owner's verdict. The footage (2.9 GB) is gitignored in
    `shorts/public/ges/pheasant_v1/`. Its last line "Right now, it's French" is true only until 31 Jan 2027
    (D65: re-voice that sentence after then).
-11. **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` **v2** ("Chandigarh ke nal ka paani kahan se
-   aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap; Rudra, 54.1 s, 1080×1920) is rendered on the
-   owner's Earth Studio footage with a journey bar and the owner's Tricity follow CTA (a follow card showing @aroundtricity)
-   and waits for the owner's verdict (v1, planned and never rendered, kept). The footage (2.8 GB) is gitignored in
+11. **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` **v3** ("Chandigarh ke nal ka paani kahan se
+   aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap; Rudra, 54.7 s, 1080×1920) is rendered on the
+   owner's Earth Studio footage with a journey bar and the owner's Tricity follow CTA (a follow card showing @aroundtricity).
+   The owner approved v2 apart from "Tricity"; v3 says "trai-si-tee" (D71) and waits for the owner's check (v2 and v1 kept). The footage (2.8 GB) is gitignored in
    `shorts/public/ges/water_v1/`. The network line says "1,000 se bhi zyada" (the owner's 1,100 km was not found in a
    source, D68).
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).

@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-21, session 3, entry C3.7 (**"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` **v2 rendered on the owner's Earth Studio footage**: a journey bar, a follow card with a tap, a new Tricity follow CTA in the voice, music and sound).
+> - **Last updated:** 2026-12-21, session 3, entry C3.8 (water journey **v3**: "Tricity" said "trai-si-tee" as the owner asked; before that C3.7, v2 on the owner's Earth Studio footage with a journey bar and a follow card).
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -69,7 +69,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **First Hinglish map short** `aroundtricity/01_city_human_body` ("Chandigarh, a city drawn as a human body") | **v4** (C2.11): v3 with only the first sentence re-voiced, so "Chandigarh" is said in Hindi (चंडीगढ़, "Chun-dee-garh"); the owner said everything else in v3 is fine; every later word, the footage and the overlays are as in v3; **waiting for the owner's check of the name**. v3 (C2.10, the owner asked for better voice, music, captions, icons and borders): voice "Rudra" (natural pace, pauses tightened), a new music bed with one section per beat, a soft sound set, the **clean look** (glow borders, pill labels, badge icons, karaoke captions); 1080×1920, 63.2 s, 1,896 frames, 0 glitch frames, −14.0 LUFS; same footage, re-timed by a content-aware clock; v3, v2 (C2.9) and v1 kept |
 | **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v3 rendered** (C3.2): the owner's new hook "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula." (only the first sentence re-voiced and its graphics redone; from 9.3 s the video is v2's); **waiting for the owner's verdict on v3**. v2 (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
 | **thetopquest-style map short** `widecreators/03_pheasant_island` ("The island that changes country every six months") | **v5 rendered on the owner's Earth Studio footage** (C3.5; v4 the same minus a dim fix): 1080×1920, 50.6 s, 1,519 frames, 0 glitch frames, −14.0 LUFS; English (Brian), for US viewers (an American football field at true scale, US dates); 55 overlays on Earth Studio's own camera (`ges/track.json`), every estimate re-traced on the frames (gates 0 / 0); v4 and v1–v3 (stand-in, C3.4) kept; **waiting for the owner's verdict**. "Right now, it's French" is true only until 31 Jan 2027 (D65) |
-| **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v2 rendered on the owner's Earth Studio footage** (C3.7): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
+| **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v3** (C3.8): v2 with "Tricity" said **"trai-si-tee"** (the owner's correction; spoken as ट्राई-सिटी, D71): 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; **waiting for the owner's verdict**; v2 kept. **v2 rendered on the owner's Earth Studio footage** (C3.7; the owner: "everything is good" apart from the pronunciation): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -189,8 +189,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     ("Right now, it's French") is true only until **31 Jan 2027**: post before then, or re-voice that sentence (D65).
     **C3.5: received** (Drive link, 2.9 GB) with "visuals very stunning, voice real and crisp same as the old English video,
     icons creative; English voice for USA viewers" → v4 on the footage, v5 after the review. Now asked: *"Does v5 hold you to the end?"*
-16. **Water journey `aroundtricity/03_water_journey` v2** (C3.7, on the owner's footage). Asked: *"Does v2 hold you to the
-    end?"* Told: the follow card shows **@aroundtricity** (the handle in `channels/aroundtricity/profile.ts`): if the real
+16. **Water journey `aroundtricity/03_water_journey` v3** (C3.8). The owner approved v2 apart from how "Tricity" was said
+    ("everything is good just make small change"); v3 says "trai-si-tee". Asked: *"Does Tricity sound right now?"*
+    *(C3.7 question, answered: "Does v2 hold you to the end?")* Told: the follow card shows **@aroundtricity** (the handle in `channels/aroundtricity/profile.ts`): if the real
     handle differs, it is one field in `map.ts`. Still told (C3.6): the network line says "1,000 se bhi zyada" (D68). The
     channel was assumed (C3.6); the owner's CTA "about our tricity" fits aroundtricity, so it was kept.
     *(C3.6 version of this item, superseded: "Google Earth Studio export … Is aroundtricity the right channel for it?")*
@@ -263,7 +264,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     `map_cues.ts` (`cues_v4.json`), mix, VERSION v4. If the video will be posted after 31 Jan 2027, re-voice the last sentence
     first ("Right now, it's Spanish. On August first, it changes country again.", D65). Other topics from
     `research/MAP_VIDEOS.md` §10 follow the same path.
-16. **Chandigarh water journey** `aroundtricity/03_water_journey` **v2** (C3.7): wait for the owner's verdict. Possible
+16. **Chandigarh water journey** `aroundtricity/03_water_journey` **v3** (C3.8, "Tricity" as "trai-si-tee"; v2 of C3.7
+    approved apart from that): wait for the owner's check of the word. Possible
     follow-ups, only if asked: a different handle on the follow card (`map.ts`, one field); a source for 1,100 km → re-voice
     that one sentence (D61 method, `ges.clock` absorbs a length change); hide the journey bar if the owner finds it busy
     (two items in `map.ts`). Do **not** run `map_esp.ts` on this video (the keys are the rendered ones, D69). The footage
@@ -286,7 +288,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | `aroundtricity/01_city_human_body` (v4, map gates, tracked camera + footage clock) | 0 | 1 (one `EST`: the walking path drawn through Sector 22) |
 | `aroundtricity/02_morni_twin_lakes` (v3, map gates, the owner's camera + footage clock) | 0 | 0 |
 | `widecreators/03_pheasant_island` (v5, map gates, tracked camera on the owner's footage) | 0 | 0 (C3.5: every estimate re-traced; v3 stand-in had 1: 5 `EST` marks) |
-| `aroundtricity/03_water_journey` (v2, map gates, tracked camera on the owner's footage + footage clock) | 0 | 1 (4 `EST`: Kajauli waterworks and the home are symbols on no visible compound; the ground guesses, checked on 35 stills) |
+| `aroundtricity/03_water_journey` (v3, map gates, tracked camera on the owner's footage + footage clock; 1,640 frames) | 0 | 1 (4 `EST`: Kajauli waterworks and the home are symbols on no visible compound; the ground guesses, checked on 35 stills) |
 
 C2.8 changed shared map-engine files (`spec.ts`, `MapVideo.tsx`, `icons.tsx`, `standin.tsx`, all additive) and
 `scripts/map_cues.ts`; all 14 other videos were re-run and are unchanged (75, 18, 22, 2, 8, 0 × 8; Whittier map 0 / 1).
@@ -328,6 +330,8 @@ C3.7 changed `spec.ts` (new kinds `journey` and `follow`, `MapSpec.keysIn`), `ic
 `keysIn: 'footage'`) and `scripts/map_cues.ts` (sounds for the new kinds and drop movers; keys mapped only with `keysIn`):
 all additive; all 17 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; Morni 0 / 0; Pheasant 0 / 0; Whittier and
 Chandigarh 01 warnings 1, hard 1 = footage missing only); Chandigarh 01, Morni and Pheasant cues byte-identical.
+C3.8 changed only the water journey's own files and the docstring of `engine/tools/hinglish.py` (no code); all 18 videos
+re-run anyway: unchanged.
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -472,6 +476,7 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D68 | A number the owner gives that **no public source confirms** is not said as fact: the line is rounded to what **every** source supports ("1,000 kilometre se bhi zyada" for the owner's 1,100 km; sources give 1,202 and 1,300+), `facts.md` records why, and the owner is told and can send their source to restore the figure (one sentence re-voiced, D61) | C3.6: the MC 2025–26 budget figure could not be found; a wrong exact number on a local channel invites "galat hai" comments, while the rounded claim is true for every source. |
 | D69 | When the owner has rendered **our** `.esp`, the camera keys in `map.ts` are frozen as rendered (`keysIn: 'footage'`: they are in footage time); a later voice change moves only the voice clock (`ges.clock` + `contentClock`), and `map_esp.ts` is never run again for that footage | C3.7: the new CTA made the voice 1.16 s longer than the footage; re-planning the keys would have overwritten the `.esp` the footage came from and moved every overlay off the imagery. |
 | D70 | A **journey story** (A → B → C → home) gets a progress bar under the captions (`journey`: a stop lights up as the voice reaches it), and a **follow CTA** is shown as an action (`follow`: a card, a finger taps the button, it turns to FOLLOWING ✓) with the handle from the channel's `profile.ts`; both leave 0.35 s before the end so the last frame matches the hook for the loop | C3.7: the owner asked for "creative" visuals "so users will watch till the end" and a follow CTA; a visible "4 of 5" pulls the viewer to the last stop (completion urge), and seeing the tap makes the step small. |
+| D71 | **"Tricity"** is spoken **ट्राई-सिटी** ("trai-si-tee", like try + city, stress on "trai"), the owner's pronunciation; the caption keeps "Tricity". A pronunciation fix is chosen by measurement, not by ear alone: the vowel's formants (a diphthong "ai" = F1 falling, F2 rising) and the syllable's length and loudness, over several takes and spellings | C3.8: the Roman "Tricity" was read "tri-si-TEE" (a 65 ms "i", stress on the end); all three new spellings gave "trai" (115–155 ms, F1 ~500 → 220 Hz, F2 ~1,200 → 2,000 Hz, 5–9 dB louder than "si"). Extends D61 (Indian names in Devanagari). |
 
 ---
 
@@ -1729,6 +1734,38 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
   footage folders): it took ~6 minutes before the parts started.
 - **ElevenLabs:** 27,823 → 28,639 / 40,000 (4 CTA takes, 1 music bed).
 
+### B21.8 v3: "Tricity" said "trai-si-tee" (C3.8)
+- **The owner:** "everything is good just make small change": "Tricity" should be *trai-si-tee* (try + city): "Trai" with a
+  little stress, "si" between see and sit, "tee" like tea.
+- **Takes:** the same sentence, Rudra, same settings, `previous_text` the loop question; 3 spellings × 2 takes: ट्राइसिटी (a),
+  ट्राई-सिटी (b), "Try-city" (c). Speech-to-text writes "Tricity" for all, so it cannot tell them apart; measured instead
+  (`praat-parselmouth`, the word window from speech-to-text, the first voiced run):
+
+  | Take | Word | First vowel | F1 15 / 50 / 85 % (Hz) | F2 15 / 50 / 85 % (Hz) | Take length (tightened) | Pitch sd / range |
+  |---|---|---|---|---|---|---|
+  | v2 (Roman "Tricity") | 0.32 s | 65 ms | 256 / 304 / – | 1,527 / 1,569 / – | 4.46 s | 4.17 / 14.07 st |
+  | a1 | 0.40 s | 120 ms | 522 / 558 / 225 | 1,249 / 1,451 / 1,772 | 4.84 s | 3.24 / 12.25 st |
+  | a2 | 0.40 s | 115 ms | 518 / 510 / – | 1,231 / 1,540 / 2,121 | 4.97 s | 3.62 / 11.67 st |
+  | b1 | 0.42 s | 145 ms | 496 / 505 / 213 | 1,191 / 1,499 / 1,935 | 5.11 s | 3.57 / 12.62 st |
+  | **b2 (chosen)** | 0.44 s | 155 ms | 502 / 473 / 243 | 1,171 / 1,511 / 2,122 | 5.06 s | 4.33 / 15.89 st |
+  | c1 | 0.38 s | 145 ms | 471 / 441 / 207 | 1,198 / 1,609 / 1,978 | 4.88 s | 3.77 / 15.19 st |
+  | c2 | 0.42 s | 140 ms | 503 / 443 / 221 | 1,200 / 1,628 / 1,947 | 5.02 s | 2.52 / 8.04 st |
+
+  (– = the measurement ran into the "s".) Stress: in v2 the three syllables were equal in length (65 / 65 / 70 ms) with the
+  pitch rising to the last (125 → 154 → 196 Hz): "tri-si-TEE". In b2 "trai" is 155 ms against 60 / 65 ms and 7.4 dB louder
+  than "si". b2: the longest "trai", the widest glide, the liveliest delivery; F0 123 Hz, −16.1 LUFS before the splice.
+- **Splice:** as C3.7 (the voice to 48.75 s, a 30 ms fade, b2 at 48.85 s with +0.8 dB, a 0.75 s tail) → 54.66 s, peak
+  −0.68 dBFS; the spliced region −15.3 LUFS (v2 −15.3). `words.json`: only the 15 CTA words changed (30 lines);
+  `script_pairs.txt` spoken line ट्राई-सिटी; `timeline.ts` END_REAL 54.66 (SHOT_REAL unchanged). Files
+  `audio/*_rudra_v3_tricity.*`.
+- **Music:** the voice outran the bed (54.66 vs 54.10 s): the 2 s fade would have been cut at 54.10 s at about −11 dB →
+  `audio/music_v1_slow.mp3` (atempo 0.98867, 54.75 s; `music_v1.mp3` kept for v2), `MAP.bed`. The last second of the mix
+  fades −46 → −97 dB (v2 −47 → −98 dB).
+- **Render:** gates 0 / 1, 1,640 frames, 0 glitch; mix −14.0 LUFS, −1.5 dBFS (mp4 −1.3), LRA 2.2 LU; 72 cues (`cues_v3.json`);
+  18 POPs; `out/water_journey_v3.mp4` 54.66 s, 214 MB. Same moment v2 / v3 at 30.0 s: detail 21.7 / 21.7, brightness 76.4 /
+  76.4 (identical before the change).
+- **ElevenLabs:** 28,639 → 28,854 / 40,000 (6 takes and 7 speech-to-text checks).
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1936,6 +1973,8 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
 | 12-21 | Water journey voice (Rudra, 1 take) | 55.07 s → 52.16 s tightened (11 pauses) + 0.75 s = 52.91 s; 163 tokens, 61 captions; STT all words right; ElevenLabs 27,823 / 40,000 |
 | 12-21 | Water journey gates / `.esp` | hard 0 / warnings 1 (6 EST); 128 items, 26 keys, 1,587 frames (first pass hard 62); `.esp` 794 keys, altitude 1,187–331,249 m |
 | 12-21 | Water journey CTA takes (Rudra) | take 1 4.46 s, F0 133 Hz, sd 4.17 st, range 14.07 st (chosen); takes 2–4 4.75–4.83 s, 110–126 Hz, sd 3.52–3.75 st; old CTA 124 Hz, 4.50 st, 14.8 st; spliced voice 54.058 s, peak −0.69 dBFS, region −15.3 LUFS |
+| 12-21 | Water journey "Tricity" takes | v2 "tri" 65 ms, F1 ~280 Hz; new takes "trai" 115–155 ms, F1 ~500 → 220 Hz, F2 ~1,200 → 1,950–2,120 Hz, 5–9 dB over "si"; b2 chosen (155 ms, pitch sd 4.33 st) |
+| 12-21 | Water journey v3 render (footage) | gates 0 / 1, 1,640 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS, LRA 2.2 LU; 54.66 s; 18 POPs; 214 MB |
 | 12-21 | Water journey v2 render (footage) | gates 0 / 1 (4 EST), 139 items, 1,622 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS, LRA 2.3 LU; 72 cues; 18 POPs (1.1–2.3 %), 0 CUT; 212 MB; ElevenLabs 28,639 / 40,000 |
 ---
 
@@ -2460,6 +2499,20 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
 - **Decisions:** D69 (rendered keys are frozen; the voice moves only the clock), D70 (journey bar + follow card).
 - **Asked the owner / open:** *"Does v2 hold you to the end?"*; the follow card's handle (@aroundtricity). Still open: Pheasant
   v5, Morni v3 hook, Chandigarh v4 name, briefs, ElevenLabs key rotation, a source for 1,100 km (D68).
+
+### C3.8 · 2026-12-21 · "everything is good just make small change. change the way to pronounce the Tricity… trai-si-tee (ya trai-si-ti)… jaise English mein try + city. Trai (try jaisa, thoda zor dekar), Si (see ya sit ke beech ka halka sound), Tee (tea jaisa end)"
+- **Done:**
+  - The CTA sentence re-voiced (Rudra, same settings): 3 spellings × 2 takes; measured the first vowel (formants, length,
+    loudness) because speech-to-text writes "Tricity" for all; take b2 (ट्राई-सिटी) chosen (B21.8).
+  - Spliced at 48.75 s; `words.json` (15 words), `script_pairs.txt`, `script.txt`, `audio/tts_text.txt`, `timeline.ts`.
+  - The music bed slowed 1.1 % (`music_v1_slow.mp3`) so it outlasts the voice; cues; VERSION v3; render; mix; review.
+  - `hinglish.py` docstring: the spellings that gave the owner's pronunciation (चंडीगढ़, ट्राई-सिटी).
+- **Result / numbers:** v2 "tri" 65 ms → v3 "trai" 155 ms, F1 502 → 243 Hz, F2 1,171 → 2,122 Hz, 7.4 dB over "si"; gates
+  0 / 1; 1,640 frames, 0 glitch; −14.0 LUFS; all 18 videos re-gated, unchanged; catalogue PASS (30 / 4 / 0 / 11).
+- **Commits:** this entry's commit "aroundtricity 03: water journey v3, Tricity said trai-si-tee (C3.8)".
+- **Decisions:** D71 ("Tricity" → ट्राई-सिटी; a pronunciation fix is chosen by measurement).
+- **Asked the owner / open:** *"Does Tricity sound right now?"* Still open: the card's handle (@aroundtricity), Pheasant v5,
+  Morni v3 hook, Chandigarh v4 name, briefs, ElevenLabs key rotation, a source for 1,100 km (D68).
 
 ---
 

@@ -10,7 +10,8 @@ usage:
 script_pairs.txt: blocks of 3 lines: [beat] / Roman caption line / spoken line; '#' lines are comments; '_' joins several
 spoken words into one caption token (1951 <-> nineteen_fifty-one).
 Indian names (places, people) go in Devanagari in the spoken line too: the Roman "Chandigarh" was read the English way
-(C2.11, D61); the caption line keeps the Roman spelling."""
+(C2.11, D61); the caption line keeps the Roman spelling. Spellings that gave the owner's pronunciation:
+चंडीगढ़ (Chandigarh, C2.11), ट्राई-सिटी (Tricity = "trai-si-tee", like try + city; C3.8, D71)."""
 import json, sys, os
 
 def pairs(fn):

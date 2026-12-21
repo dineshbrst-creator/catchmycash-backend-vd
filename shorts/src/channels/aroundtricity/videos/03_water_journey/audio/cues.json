@@ -1,5 +1,5 @@
 {
- "length": 54.06,
+ "length": 54.66,
  "lufs": -14,
  "voice": {
   "file": "voice.wav",
@@ -9,7 +9,7 @@
   "offset": 0,
   "duck": true,
   "fade_out": 2,
-  "file": "music_v1.mp3",
+  "file": "music_v1_slow.mp3",
   "gain": -10
  },
  "sfx": [
@@ -121,7 +121,7 @@
    "at": 12.23,
    "gain": -25,
    "loop": true,
-   "dur": 9.344999999999972,
+   "dur": 9.344999999999965,
    "fade_in": 0.4,
    "fade_out": 0.8
   },
@@ -332,7 +332,7 @@
    "at": 39.71,
    "gain": -25,
    "loop": true,
-   "dur": 11.727273789459204,
+   "dur": 12.171208508144815,
    "fade_in": 0.4,
    "fade_out": 0.8
   },
@@ -355,7 +355,7 @@
   },
   {
    "file": "sfx_whoosh_soft.mp3",
-   "at": 44.7,
+   "at": 44.73,
    "gain": -15
   },
   {
@@ -382,17 +382,17 @@
   },
   {
    "file": "sfx_pop_soft.mp3",
-   "at": 49.98,
+   "at": 50.02,
    "gain": -19
   },
   {
    "file": "sfx_whoosh_soft.mp3",
-   "at": 51.08,
+   "at": 51.58,
    "gain": -11
   },
   {
    "file": "sfx_chime.mp3",
-   "at": 52.57,
+   "at": 53.22,
    "gain": -15
   }
  ]

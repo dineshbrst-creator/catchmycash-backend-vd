@@ -214,6 +214,8 @@ const items: Item[] = [
 // high-altitude frames of the loop (contentClock), so fast flies stay 1×.
 const CLOCK: [number, number][] = [[0, 0], [B.loop, B.loop], [END_REAL, 52.9]];
 export const MAP: MapSpec = {fovV: 20, keys, keysIn: 'footage', items, title: 'chandigarh_water_journey_v1', look: 'clean', ground,
+  // v3: the bed 1.1 % slower (music_v1.mp3 54.10 s → 54.75 s) so it outlasts the longer voice (54.66 s); v2 used music_v1.mp3
+  bed: {file: 'music_v1_slow.mp3', gain: -10},
   ges: {dir: 'ges/water_v1', prefix: 'chandigarh_water_journey_v1_', digits: 4, ext: 'jpeg', track: TRACK as Track,
     clock: contentClock(CLOCK, MOTION as number[], 30), motion: MOTION as number[]},
   standin: {box: [74, 29, 79, 33], lines: [CANAL, ...ALL_SECTORS.map((n) => [...SECTORS[n], SECTORS[n][0]])],

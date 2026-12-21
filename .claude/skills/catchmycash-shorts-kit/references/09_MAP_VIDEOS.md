@@ -128,5 +128,9 @@ The complete context and history of the map videos (both videos, every version, 
   When the owner has rendered our `.esp`, freeze its keys (`keysIn: 'footage'`) and change only `ges.clock` when the voice
   changes; never run `map_esp.ts` again (D69). Places only visible for a moment (the real water works) get a pin while on
   screen; the symbols stay where the camera holds. Icons `canal`, `bell`, `pointer`.
+- **C3.8 (pronunciation):** "Tricity" is spoken ट्राई-सिटी ("trai-si-tee"; the Roman word was read "tri-si-TEE"), the
+  caption keeps "Tricity" (D71). Speech-to-text cannot tell such variants apart: make a few takes in a few spellings and
+  measure the vowel (a diphthong "ai" = F1 falling, F2 rising; length and loudness for the stress). If the new voice outruns
+  the music bed, use a slightly slower copy of the bed (`atempo`, ~1 %) via `MAP.bed`, or the fade is cut.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).
