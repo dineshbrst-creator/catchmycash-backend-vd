@@ -183,9 +183,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    the owner's Earth Studio renders + three CC BY flower photos + a Blender miniature market street (HANDOFF B24). **v1** (final and
    clean version) is rendered and waits for the owner's verdict (`REPORT.md`). `KIND` = `edit`; the footage and model frames (gitignored) are in `shorts/public/ges/flower_v1/`; the `.esp` files
    are frozen. Nothing is drawn on Sector 16's market road (confirmed later, C3.13: its central street). The photo credits in `POST_CAPTION.md` must go into the post.
-13. **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (an 86 s Hinglish quiz Reel from the owner's kit, HANDOFF B26): the owner's Earth Studio
-   renders arrived; edit, voice, sound and eight Blender scenes are built. The **test stills and a timing draft wait for the owner's approval**; then render the
-   1,309 model frames on the owner's GPU server (about 3–3.5 h), the final and the clean version. Open: the Carmel Convent line (`facts.md`). Footage, photos and
+13. **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (86 s, Hinglish, HANDOFF B26) **v2** ("Kya aapko pata hai?", then sector by sector with
+   new facts; v1, the quiz, is kept): edit, voice, sound and eight Blender scenes are built. The **timing draft waits for the owner's go-ahead**; then render the
+   1,286 model frames on the owner's GPU server (about 3–3.5 h), the final and the clean version. Footage, photos and
    model frames are gitignored in `shorts/public/ges/trees_v1/`.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

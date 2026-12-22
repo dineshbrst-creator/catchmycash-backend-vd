@@ -147,5 +147,8 @@ The complete context and history of the map videos (both videos, every version, 
 - **C3.15 (the edit of that reel):** keep the edit's data in `edit.ts` and let `check.ts` compare every on-screen name with its spoken word; put a sign on a pole only
   where the place is confirmed (D79); fade the map tint out above the logo; show a timing draft with held model frames and full-size stills before a long
   GPU render (D78).
+- **C3.16 (v2 of that reel, a new story on the same material):** one shot table (`SEGS`) drives maps, photos and models; Blender scenes are re-timed by pairs of frames, never
+  rebuilt (D80, `blender/times.ts`, `render.py times:…`). A score with baked-in transition sounds is cleaned by its own loop (`audio/score_v2.py`). Numbers on plates: lower value,
+  year of the count, past tense for a plan (D81).
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

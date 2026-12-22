@@ -64,7 +64,7 @@ export const NAMES: {f: number; t: string | null; c?: string}[] = [
 ];
 // small fact plates, lower right: a, b = frames; each number has its source in facts.md
 export const FACTS: {a: number; b: number; t: string; s: string; heart?: boolean; y?: number}[] = [      // y 1284 on a photo: clear of the photographer's credit
-  {a: 642, b: 696, t: 'April–June', s: 'phool ka mausam'}, {a: 952, b: 998, t: '82 Arjun ped', s: '2007 ki ginti', y: 1284}, {a: 1080, b: 1147, t: 'Arjun ki chhaal', s: 'Ayurveda mein dil ke liye', heart: true, y: 1284},
+  {a: 642, b: 696, t: 'April–June', s: 'phool ka mausam'}, {a: 963, b: 1013, t: '82 Arjun ped', s: '2007 ki ginti', y: 1284}, {a: 1080, b: 1147, t: 'Arjun ki chhaal', s: 'Ayurveda mein dil ke liye', heart: true, y: 1284},
   {a: 1262, b: 1338, t: '150+ saal purana', s: 'Heritage guide ke mutabik'}, {a: 1558, b: 1652, t: 'Kareeb 300 saal', s: 'Heritage guide ke mutabik'}, {a: 2272, b: 2330, t: 'Kareeb 250 saal', s: 'sabse bada Peepal'},
 ];
 // the eight stops on the last map: a place in or on the named sector or road, never the position of a tree (facts.md)

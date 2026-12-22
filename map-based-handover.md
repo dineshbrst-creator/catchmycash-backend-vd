@@ -735,8 +735,10 @@ show both Sector 9 parks that fit the guide's description (C3.13).
 - **The edit (C3.15, `HANDOFF.md` B26):** the renders arrived complete and track within 6.7 px. `edit.ts` lists the excerpt of every shot; each ends in the still
   part. Planted signs, a dotted hop from 35-D to 35-A, road lines on Chandi Path, Jan Marg and Udyan Path, and eight pins on the last map; the tint fades
   out above the Google Earth logo. Signs without a pole mark an unclear place (D79). Timing draft shown; the full model render waits for approval.
+- **v2 (C3.16):** the owner's new story, "Kya aapko pata hai?", then sector by sector. The same renders with other excerpts (`SEGS` in `edit.ts`), plus the flower reel's city shot for
+  the plan (sector outlines, 16 yellow and 27 pink: the two colours our sources name). The Blender scenes are re-timed by a table (D80).
 
-## 12. Decisions D49–D79
+## 12. Decisions D49–D81
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -948,6 +950,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.13 | (same request) | The tree guide and detailed map data read; `09_Peepal_9C_v2`, `04_Chandigarh_8stops_v2` | this commit |
 | C3.14 | (the C3.11 request) | Flower reel v1 final and clean: 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean | this commit |
 | C3.15 | "Build and render the finished vertical Hinglish Reel…" (the rendered map frames) | `aroundtricity/05_chandigarh_8_ped`: nine shots tracked, the whole 86 s edit, eight Blender scenes on the owner's server, timing draft and test stills (§11E); D78, D79 | this commit |
+| C3.16 | "Make this video with starting like did you know about chandigarh… sectors… by their tree and it's flowers… one by one… added new information… in hinglish" | `aroundtricity/05_chandigarh_8_ped` v2: new script, voice, edit and sound; timing draft (§11E); D80, D81 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
