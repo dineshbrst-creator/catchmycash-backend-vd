@@ -726,7 +726,8 @@ A 45 s Reel cut together from four Earth Studio shots, three real flower photos 
 
 An 86 s quiz Reel (the owner's kit) with nine short map shots (C3.12, full detail in `HANDOFF.md` B25). `shots.ts` + `map_shots.ts` made five
 new projects (05 Bargad 29-D, 06 Aam 35-A, 07 Jan Marg, 08 Udyan Path, 09 Peepal) and three recommended versions of the old shots
-(`01_Sector16_close`, `02_Sector27_close`, `04_Chandigarh_8stops`); the old 03 render is reused.
+(`01_Sector16_close`, `02_Sector27_close`, `04_Chandigarh_8stops`); the old 03 render is reused. Shot 09 and the city shot are now `_v2`: they
+show both Sector 9 parks that fit the guide's description (C3.13).
 
 - **Look helper:** `look(place, width in metres, up)` puts the place a little above the middle, so captions and the logo stay clear.
 - **Check before Earth Studio:** warp frames of earlier renders into the planned camera (4 corner points per frame) and draw the map data on top.
@@ -942,6 +943,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.10 | "Create the Google Earth Studio projects for a 45-second… Chandigarh ka flower colour code… Build the actual camera files and handoff now" | `aroundtricity/04_flower_colour_code`: 4 `.esp` files, keyframe sheet, manifest, steps (§11D); D72, D73 | this entry's commit |
 | C3.11 | "Create and render the finished 45-second vertical documentary… photographs… Blender animations… Google Earth Studio footage… very attractive and creative" | `aroundtricity/04_flower_colour_code`: footage tracked (≤ 4.3 px), a Blender market street, three CC BY photos, Rudra voice, original music; 1,350 frames, 0 glitch in the draft; the full-size render is running (§11D) | `b9bd963`, `df21e63` |
 | C3.12 | A kit ZIP for the 86 s reel "Chandigarh ke 8 ped": "Build the proposed Google Earth Studio projects and camera handoff now" | `aroundtricity/05_chandigarh_8_ped`: 5 new `.esp` + 3 recommended, location report, manifest, steps (§11E) | this commit |
+| C3.13 | (same request) | The tree guide and detailed map data read; `09_Peepal_9C_v2`, `04_Chandigarh_8stops_v2` | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

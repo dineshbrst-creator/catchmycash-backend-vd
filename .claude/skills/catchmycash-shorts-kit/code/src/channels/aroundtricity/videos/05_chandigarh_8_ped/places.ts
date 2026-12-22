@@ -31,4 +31,9 @@ export const U_SW: LonLat = [76.76928, 30.74583], U_MID: LonLat = [76.77438, 30.
 export const CARMEL: LonLat = [76.79560, 30.74625];
 export const PARK_9: LonLat[] = [[76.79644, 30.74642], [76.79670, 30.74602], [76.79723, 30.74639], [76.79820, 30.74729], [76.79883, 30.74780], [76.79992, 30.74849], [76.79957, 30.74890], [76.79838, 30.74802], [76.79736, 30.74728], [76.79650, 30.74677]];
 export const PARK_9_NEAR: LonLat = [76.79732, 30.74686], PARK_9_MID: LonLat = [76.79812, 30.74755];
+// the other candidate: a park on the 9-C side, across the central street from the school (way 129722955)
+export const PARK_9C: LonLat[] = [[76.78972, 30.74407], [76.78943, 30.74442], [76.79075, 30.74519], [76.79146, 30.74555], [76.79234, 30.74593], [76.79309, 30.74620], [76.79329, 30.74579], [76.79274, 30.74559], [76.79187, 30.74526], [76.79109, 30.74489], [76.79059, 30.74462]];
+export const PARK_9C_NEAR: LonLat = [76.79262, 30.74580], PARK_9C_MID: LonLat = [76.79134, 30.74513];
+// 01: OSM "Shop No: 40, Sector-16D" (node 6907693437): Sector 16's market stands on its central street
+export const SHOP_16D: LonLat = [76.77461, 30.74806];
 export const X_9_HIMALAYA: LonLat = [76.79097, 30.74047];

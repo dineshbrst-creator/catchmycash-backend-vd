@@ -4,10 +4,13 @@ Your renders of 01 to 04 already work, so you only render what is new. Nothing i
 
 | Render | Files | Why |
 |---|---|---|
-| **Needed** | `05_Bargad_29D`, `06_Aam_35A`, `07_JanMarg`, `08_UdyanPath`, `09_Peepal_9C` | New places |
-| **Recommended** | `04_Chandigarh_8stops` | Your old 04 works as a city view, but the 35-A and Jan Marg stops are outside its frame. Here all eight are inside, so each tree can light up at the end |
+| **Needed** | `05_Bargad_29D`, `06_Aam_35A`, `07_JanMarg`, `08_UdyanPath`, `09_Peepal_9C_v2` | New places |
+| **Recommended** | `04_Chandigarh_8stops_v2` | Your old 04 works as a city view, but the 35-A and Jan Marg stops are outside its frame. Here all eight are inside, so each tree can light up at the end |
 | **Recommended** | `01_Sector16_close`, `02_Sector27_close` | Twice as close as the old ones, to match the new shots. The old 02 also shows part of Sector 29 (12 % of the frame) |
 | Keep | your old `03_DividingRoad` render | Same place, same length, starts on the old 02's last view |
+
+**Use the `_v2` files of 09 and 04_8stops.** The first versions (in the earlier ZIP) showed only one of the two parks in Sector 9 that
+could be the Peepal park.
 
 If you skip the recommended ones, the old 01, 02 and 04 renders fit the edit as they are.
 

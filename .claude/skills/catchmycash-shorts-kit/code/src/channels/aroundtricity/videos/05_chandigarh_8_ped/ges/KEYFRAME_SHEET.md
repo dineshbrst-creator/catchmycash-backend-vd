@@ -21,17 +21,17 @@ You only need this if an `.esp` does not import. Each shot is one move between t
 | 08_UdyanPath | 0 | Sectors 15 and 16 | 30.746765 | 76.774380 | 10,458 | 10,082 | 2,000 × 3,556 |
 | 08_UdyanPath | 108 | Udyan Path at the central street | 30.748725 | 76.775600 | 5,115 | 4,739 | 940 × 1,671 |
 | 08_UdyanPath | 120 | same as 108 | 30.748725 | 76.775600 | 5,115 | 4,739 | 940 × 1,671 |
-| 09_Peepal_9C | 0 | Sector 9 | 30.744867 | 76.793900 | 9,954 | 9,578 | 1,900 × 3,378 |
-| 09_Peepal_9C | 138 | Carmel Convent and the park behind it | 30.745685 | 76.796400 | 4,711 | 4,335 | 860 × 1,529 |
-| 09_Peepal_9C | 150 | same as 138 | 30.745685 | 76.796400 | 4,711 | 4,335 | 860 × 1,529 |
+| 09_Peepal_9C_v2 | 0 | Sector 9 | 30.744755 | 76.794200 | 10,458 | 10,082 | 2,000 × 3,556 |
+| 09_Peepal_9C_v2 | 138 | Carmel Convent, with a park on each side | 30.745075 | 76.794680 | 6,325 | 5,949 | 1,180 × 2,098 |
+| 09_Peepal_9C_v2 | 150 | same as 138 | 30.745075 | 76.794680 | 6,325 | 5,949 | 1,180 × 2,098 |
 | 01_Sector16_close | 0 | The 16/17 edge | 30.740879 | 76.778100 | 9,450 | 9,074 | 1,800 × 3,200 |
 | 01_Sector16_close | 108 | Sector 16's central street | 30.745890 | 76.775900 | 4,913 | 4,537 | 900 × 1,600 |
 | 01_Sector16_close | 120 | same as 108 | 30.745890 | 76.775900 | 4,913 | 4,537 | 900 × 1,600 |
 | 02_Sector27_close | 0 | The 27/28 edge | 30.719300 | 76.801100 | 9,450 | 9,074 | 1,800 × 3,200 |
 | 02_Sector27_close | 108 | Sector 27's market street | 30.723300 | 76.798900 | 4,913 | 4,537 | 900 × 1,600 |
 | 02_Sector27_close | 120 | same as 108 | 30.723300 | 76.798900 | 4,913 | 4,537 | 900 × 1,600 |
-| 04_Chandigarh_8stops | 0 | **09's last view** | 30.745685 | 76.796400 | 4,711 | 4,335 | 860 × 1,529 |
-| 04_Chandigarh_8stops | 150 | The city, all eight stops | 30.725208 | 76.781800 | 30,623 | 30,247 | 6,000 × 10,667 |
-| 04_Chandigarh_8stops | 180 | same as 150 | 30.725208 | 76.781800 | 30,623 | 30,247 | 6,000 × 10,667 |
+| 04_Chandigarh_8stops_v2 | 0 | **09_v2's last view** | 30.745075 | 76.794680 | 6,325 | 5,949 | 1,180 × 2,098 |
+| 04_Chandigarh_8stops_v2 | 150 | The city, all eight stops | 30.725208 | 76.781800 | 30,623 | 30,247 | 6,000 × 10,667 |
+| 04_Chandigarh_8stops_v2 | 180 | same as 150 | 30.725208 | 76.781800 | 30,623 | 30,247 | 6,000 × 10,667 |
 
 The same numbers are in `KEYFRAMES.csv`.

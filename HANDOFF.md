@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-22, session 3, entry C3.12 (Earth Studio projects for the new 86 s reel `aroundtricity/05_chandigarh_8_ped`; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-22, session 3, entry C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -207,10 +207,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     16's market road (nothing is drawn on it; only the sector is outlined), and the three Tribune articles, which nobody has
     opened in full yet (`facts.md`).
 
-19. **Google Earth Studio renders for `aroundtricity/05_chandigarh_8_ped`** (C3.12, B25). Test `05_Bargad_29D.esp`, then 05–09 and, if wanted,
-    `04_Chandigarh_8stops`, `01_Sector16_close`, `02_Sector27_close`. Before the voice: the Carmel Convent line (a student died there in
-    2022 when a heritage Peepal fell), "9-C" against 9-B, and one reading of the tree guide (three Peepals, 62 feet). The kit's photos (45 MB)
-    are not in the repository: the owner should keep the ZIP `Chandigarh_8_Trees_Kit.zip`.
+19. **Google Earth Studio renders for `aroundtricity/05_chandigarh_8_ped`** (C3.12, C3.13, B25). Test `05_Bargad_29D.esp`, then 05–08 and
+    `09_Peepal_9C_v2`; if wanted, `04_Chandigarh_8stops_v2`, `01_Sector16_close`, `02_Sector27_close`. Before the voice: the Carmel Convent
+    line (a student died there in 2022 when the school's heritage Peepal fell). The kit's photos (45 MB) are not in the repository: the owner
+    should keep the ZIP `Chandigarh_8_Trees_Kit.zip`.
 
 ## A5. Next steps (suggested order)
 
@@ -1852,7 +1852,7 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
   frame, heading / tilt / roll 0, still holds identical, 02 → 03 → 04 joined exactly, sectors inside the frame. The fastest
   zoom is 1.2 % per frame. **Not checked:** the import into Earth Studio (only the owner can).
 - **Geography:** the 27/28 road is **Chandi Path** (1.3 km; Udyog Path → the market street's crossing → Madhya Marg). Sector
-  27's market street is its only through street. Sector 16's central street has no mapped shops: **not confirmed**, so shot 01
+  27's market street is its only through street. Sector 16's central street has no mapped shops: **not confirmed** *(superseded by C3.13: a 16-D shop address is mapped on it)*, so shot 01
   frames the whole sector.
 - **Sources:** Tribune search extracts (Sector 16 amaltas, Sector 27 pink cassias, 82 Arjun trees on the 27/28 road in 2007,
   shopping streets with flowering trees); the articles are blocked in the sandbox, so read them before the voice (`facts.md`).
@@ -1896,11 +1896,16 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
   imported 01, frames, north up, hold, speed, landmarks clear of captions and logo); `facts.md` (location report); `ges/` README, manifest, sheet.
 - **Reuse:** the rendered 03 stays. The old 01 / 02 / 04 fit, but 02 shows Sector 29 on 12 % of its frame, and 04 misses 35-A and Jan Marg.
   Better versions are supplied under new names: `01_Sector16_close`, `02_Sector27_close` (900 m wide; Sector 29 falls from 8 % to 0.1 %),
-  `04_Chandigarh_8stops` (6 km wide, all eight stops in frame, 96 % inside Chandigarh).
+  `04_Chandigarh_8stops` (6 km wide, all eight stops in frame, 96 % inside Chandigarh) *(superseded by `_v2`, C3.13)*.
+- **v2 (C3.13):** `09_Peepal_9C_v2` (2,000 → 1,180 m) and `04_Chandigarh_8stops_v2` show both Sector 9 parks; the first versions are in
+  `ges/superseded/`.
+- **The tree guide** (`chandigarhtourism.gov.in`, PDF of December 2021, opened after the owner allowed the host): confirms three huge Peepals
+  and the pond of Kalibard (entry 2), the Kanthala Banyan in the 29-D market parking (24), and the 62 ft canopy of the 35-A Mango (26).
 - **Sector quarters:** A north, B east, C south, D west, split by the central (V4) street; it fits the addresses of a 9C shop, a 9D shop,
   Carmel Convent (9-B) and the JW Marriott (35-B).
-- **Open:** Sector 16's market street (market-like blocks, no name on the map); which 35-A park has the mango; the Sector 9 park lies on the 9-B
-  side although the order and the guide say 9-C; Baba Balaknath Temple is not on OpenStreetMap.
+- **Sector 16's market street:** its central street; OpenStreetMap has "Shop No 40, Sector 16-D" there (30.74806, 76.77461).
+- **Open:** which 35-A park has the mango; which Sector 9 park has the Peepals (one lies directly behind the school on the 9-B side, one across
+  the central street on the 9-C side; the guide says "behind" and "9-C"); Baba Balaknath Temple is not on OpenStreetMap.
 - **Sensitive:** on 8 July 2022 a heritage Peepal fell at Carmel Convent and killed a student (The Tribune). Suggested to the owner: do not
   name the school in a playful quiz line.
 
@@ -2023,7 +2028,7 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | Flower 04 | The denoiser took a third of every model frame | `denoising_prefilter = 'FAST'`: 25 % faster, mean difference 1.3 / 255 |
 | 8 ped (C3.12) | `unproject` (`map/geo.ts`) returned a latitude 0.17° off for a planned camera | It is only right on Earth Studio's sphere (tracked frames). For a keyed camera, invert `projector` (a few Newton steps); the engine is unchanged |
 | 8 ped (C3.12) | `KEYFRAMES.csv` had commas inside the note column | `map_shots.ts` now quotes the note (the `.esp` output is unchanged) |
-| 8 ped (C3.12) | Overpass, the OSM API and OSM tiles are blocked in the sandbox | Nominatim: outlines with `lookup`, streets with `reverse` at zoom 17 on a 120 m grid with `polygon_geojson=1`, 1 request a second |
+| 8 ped (C3.12) | Overpass, the OSM API and OSM tiles are blocked in the sandbox *(since C3.13 the owner's environment allows `api.openstreetmap.org` and `chandigarhtourism.gov.in`: `/api/0.6/map?bbox=` gives every mapped object of a sector)* | Nominatim: outlines with `lookup`, streets with `reverse` at zoom 17 on a 120 m grid with `polygon_geojson=1`, 1 request a second |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -2709,6 +2714,17 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Decisions:** D77 (check places on map data and on our own frames first).
 - **Asked the owner / open:** *does `05_Bargad_29D.esp` import?*; whether to drop the school's name from the Peepal line; "9-C" or "Sector 9";
   the tree guide to be read once. The background render of the 45 s reel (C3.11) went on meanwhile.
+
+### C3.13 · 2026-12-22 · (same request as C3.12) the open locations checked in the tree guide and in detailed map data
+- **Done:** the owner allowed `chandigarhtourism.gov.in` and `api.openstreetmap.org` on the approval card. The guide confirms four script lines
+  (three Peepals, the pond of Kalibard, Kanthala, 62 ft). Correction to C3.12: Sector 9 has a **second** park, on the 9-C side, which the first shot 09
+  cut off; `09_Peepal_9C_v2` and `04_Chandigarh_8stops_v2` show both, the first versions moved to `ges/superseded/`. Sector 16's market
+  street is its central street (a mapped 16-D shop address).
+- **Result / numbers:** gates hard 0 / warnings 0 (8 files, 1,050 frames); 09_v2: 2,000 → 1,180 m, fastest 5.8 px a frame.
+- **Commits:** this entry's commit "aroundtricity 05: Sector 9 shot v2, tree guide checked (C3.13)".
+- **Decisions:** none new (D77 applied).
+- **Asked the owner / open:** *does `05_Bargad_29D.esp` import?*; the school's name in the Peepal line; the flower reel's Sector 16 shot could now
+  label the market street (not changed).
 
 ---
 

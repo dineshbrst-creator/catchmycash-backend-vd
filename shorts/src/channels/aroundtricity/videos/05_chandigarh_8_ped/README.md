@@ -11,6 +11,7 @@ An 86 s Hinglish quiz Reel: eight stops in Chandigarh, one tree each. **Only the
 | `facts.md` | What was checked for each place, and what is still open |
 | `places.ts`, `shots.ts` | Coordinates (OpenStreetMap) and the camera plan |
 | `check.ts` | The gates: `VIDEO=aroundtricity/05_chandigarh_8_ped npm run gates` |
+| `ges/superseded/` | The first 09 and 04_8stops (only one of Sector 9's two parks in frame). Not used |
 | `story/` | The owner's script, timing, camera plan, credits and research notes |
 
 Next: ingest the owner's renders (`map_track.ts <export>.jsx track_<shot>.json`), then the creative edit from the kit's

@@ -33,7 +33,7 @@ for (const s of SHOTS) {
   const w0 = (al[0] - GROUND) * W, w1 = (al[end] - GROUND) * W; info(`${s.name}: ${N} frames, ${Math.round(w0)} m -> ${Math.round(w1)} m wide, fastest ${slide.toFixed(1)} px a frame, hold ${s.hold}`);
   if (![...c].every((x) => metres([x.lon, x.lat], [76.775, 30.735]) < 9000)) bad(`${s.name}: the camera leaves Chandigarh`);
   // the plan: the excerpt fits the render and ends in the hold
-  const p = PLAN.find((x) => x.name === s.name); if (p) { if (p.srcOut !== N || p.srcOut - p.srcIn !== p.use || p.editOut - p.editIn !== p.use) bad(`${s.name}: the excerpt ${p.srcIn}-${p.srcOut} does not match the edit ${p.editIn}-${p.editOut}`); }
+  const p = PLAN.find((x) => x.name === s.name.replace(/_v\d+$/, '')); if (p) { if (p.srcOut !== N || p.srcOut - p.srcIn !== p.use || p.editOut - p.editIn !== p.use) bad(`${s.name}: the excerpt ${p.srcIn}-${p.srcOut} does not match the edit ${p.editIn}-${p.editOut}`); }
   // landmarks on the last view, clear of the caption band, the buttons and the Google Earth logo
   const P = projector(c[N], V); for (const [name, pt, box] of (LANDS[s.name] ?? []) as [string, LonLat, [number, number, number, number]?][]) { const r = P(pt[0], pt[1], GROUND), b = box ?? [40, 200, 1040, 1700]; info(`   ${name}: ${r.x.toFixed(0)}, ${r.y.toFixed(0)}`); if (r.x < b[0] || r.x > b[2] || r.y < b[1] || r.y > b[3]) bad(`${s.name}: ${name} lands at ${r.x.toFixed(0)}, ${r.y.toFixed(0)}`); }
   for (const [name, pt] of KEEP_OUT[s.name] ?? []) { for (const i of [p?.srcIn ?? 0, N]) { const r = projector(c[i], V)(pt[0], pt[1], GROUND); if (r.x > 0 && r.x < 1080 && r.y > 0 && r.y < 1920) bad(`${s.name}: ${name} is in frame ${i} at ${r.x.toFixed(0)}, ${r.y.toFixed(0)}`); } }
