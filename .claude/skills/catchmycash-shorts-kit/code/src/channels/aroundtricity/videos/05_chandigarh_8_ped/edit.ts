@@ -1,8 +1,8 @@
-// The edit's data, v2 (C3.16, "did you know"): one table for the whole reel. All numbers are global frames (30 fps, 0-2579).
+// The edit's data, v3 (C3.17: v2's "did you know" plus the follow card at the end; no credit text on the picture). One table for the whole reel. All numbers are global frames (30 fps, 0-2699).
 // map: src = first frame of the render used, played 1:1 and held on its last frame. model: keys = [frame of the reel, frame of the Blender scene].
 import type {LonLat} from '../../../../engine/map/geo';
 export type Seg = {id: string; a: number; b: number; kind: 'map' | 'model' | 'photo' | 'card'; map?: string; src?: number; last?: number; scene?: string; keys?: [number, number][]};
-export const END = 2580;
+export const END = 2700;
 export const SEGS: Seg[] = [
   {id: 'open', a: 0, b: 39, kind: 'photo'},
   {id: 'city', a: 39, b: 108, kind: 'map', map: '04_Chandigarh_8stops_v2', src: 92, last: 179},
@@ -36,7 +36,7 @@ export const SEGS: Seg[] = [
   {id: 'm9', a: 2086, b: 2200, kind: 'map', map: '09_Peepal_9C_v2', src: 36, last: 149},
   {id: 'pond', a: 2200, b: 2442, kind: 'model', scene: 'peepal', keys: [[2200, 2128], [2246, 2176], [2372, 2246], [2384, 2259], [2414, 2296], [2442, 2336]]},
   // the end
-  {id: 'eight', a: 2442, b: 2490, kind: 'map', map: '04_Chandigarh_8stops_v2', src: 132, last: 179}, {id: 'recall', a: 2490, b: 2573, kind: 'card'}, {id: 'close', a: 2573, b: 2580, kind: 'photo'},
+  {id: 'eight', a: 2442, b: 2490, kind: 'map', map: '04_Chandigarh_8stops_v2', src: 132, last: 179}, {id: 'recall', a: 2490, b: 2546, kind: 'card'}, {id: 'follow', a: 2546, b: 2693, kind: 'card'}, {id: 'close', a: 2693, b: 2700, kind: 'photo'},
 ];
 export const seg = (id: string) => SEGS.find((s) => s.id === id)!;
 export const segAt = (g: number) => SEGS.find((s) => g >= s.a && g < s.b) ?? SEGS[SEGS.length - 1];
@@ -63,8 +63,8 @@ export const NAMES: {f: number; t: string | null; c?: string}[] = [
   {f: 2222, t: '3 PEEPAL'}, {f: 2333, t: '?'}, {f: 2402, t: 'EK TALAAB', c: '#17657A'}, {f: 2434, t: null},
 ];
 // small fact plates, lower right: a, b = frames; each number has its source in facts.md
-export const FACTS: {a: number; b: number; t: string; s: string; heart?: boolean; y?: number}[] = [      // y 1284 on a photo: clear of the photographer's credit
-  {a: 642, b: 696, t: 'April–June', s: 'phool ka mausam'}, {a: 963, b: 1013, t: '82 Arjun ped', s: '2007 ki ginti', y: 1284}, {a: 1080, b: 1147, t: 'Arjun ki chhaal', s: 'Ayurveda mein dil ke liye', heart: true, y: 1284},
+export const FACTS: {a: number; b: number; t: string; s: string; heart?: boolean; y?: number}[] = [
+  {a: 642, b: 696, t: 'April–June', s: 'phool ka mausam'}, {a: 963, b: 1013, t: '82 Arjun ped', s: '2007 ki ginti'}, {a: 1080, b: 1147, t: 'Arjun ki chhaal', s: 'Ayurveda mein dil ke liye', heart: true},
   {a: 1262, b: 1338, t: '150+ saal purana', s: 'Heritage guide ke mutabik'}, {a: 1558, b: 1652, t: 'Kareeb 300 saal', s: 'Heritage guide ke mutabik'}, {a: 2272, b: 2330, t: 'Kareeb 250 saal', s: 'sabse bada Peepal'},
 ];
 // the eight stops on the last map: a place in or on the named sector or road, never the position of a tree (facts.md)

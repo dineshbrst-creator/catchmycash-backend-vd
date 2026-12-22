@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-22, session 3, entry C3.16 (`aroundtricity/05_chandigarh_8_ped` **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each; timing draft shown, the full GPU render waits for the owner's go-ahead). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-22, session 3, entry C3.17 (`aroundtricity/05_chandigarh_8_ped` **v3**: a follow card at the end, no credit text on the picture, 90 s; the approved full 3D render runs on the owner's GPU server). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -71,7 +71,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **thetopquest-style map short** `widecreators/03_pheasant_island` ("The island that changes country every six months") | **v5 rendered on the owner's Earth Studio footage** (C3.5; v4 the same minus a dim fix): 1080×1920, 50.6 s, 1,519 frames, 0 glitch frames, −14.0 LUFS; English (Brian), for US viewers (an American football field at true scale, US dates); 55 overlays on Earth Studio's own camera (`ges/track.json`), every estimate re-traced on the frames (gates 0 / 0); v4 and v1–v3 (stand-in, C3.4) kept; **waiting for the owner's verdict**. "Right now, it's French" is true only until 31 Jan 2027 (D65) |
 | **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v3** (C3.8): v2 with "Tricity" said **"trai-si-tee"** (the owner's correction; spoken as ट्राई-सिटी, D71): 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; **waiting for the owner's verdict**; v2 kept. **v2 rendered on the owner's Earth Studio footage** (C3.7; the owner: "everything is good" apart from the pronunciation): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
 | **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **v1 rendered** (C3.14): 1080×1920, 1,350 frames, plus a clean version without captions, `.blend`, voice and music tracks, SRT, credits. **Waiting for the owner's verdict** (B24) |
-| **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (86 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v2 edit built, timing draft shown** (C3.16, B26): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. **Waiting for the owner's go-ahead for the full model render** on their GPU server (1,286 frames, about 3–3.5 h), then the final. v1 (the quiz, C3.15) is kept |
+| **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v3 edit built, full 3D render running** (C3.17, B26): v2 plus the follow card, no credit text on the picture. v2 (C3.16): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. The owner approved the full model render on their GPU server (1,286 frames, about 4 h, started 16:43 UTC on 12-22); then the final. v2 and v1 (the quiz, C3.15) are kept |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -207,8 +207,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     16's market road (nothing is drawn on it; only the sector is outlined), and the three Tribune articles, which nobody has
     opened in full yet (`facts.md`).
 
-19. **Go-ahead for the full GPU render of `aroundtricity/05_chandigarh_8_ped` v2** (C3.16, B26). The owner answered the v1 stills with a new
-    story and did not object to the scenes. The Carmel Convent question is settled: v2 does not name the school. The kit's photos (45 MB) are not in the repository: the owner
+19. **`aroundtricity/05_chandigarh_8_ped` v3** (C3.17, B26): the full GPU render is approved ("Start full render") and running. Open: should "Airbus" stand small beside
+    the Google Earth logo (Google's rule, D82)? The Carmel Convent question is settled: v2 does not name the school. The kit's photos (45 MB) are not in the repository: the owner
     should keep the ZIP `Chandigarh_8_Trees_Kit.zip`.
 
 ## A5. Next steps (suggested order)
@@ -286,8 +286,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     (two items in `map.ts`). Do **not** run `map_esp.ts` on this video (the keys are the rendered ones, D69). The footage
     (2.8 GB) is only in this container (`shorts/public/ges/water_v1/`); a new container needs the owner's zip again.
     *(C3.6 plan, done in C3.7: frames, track, motion, ground check, re-trace, music + SFX, render, mix, VERSION v2.)*
-17. **Chandigarh ke 8 ped v2** (after the go-ahead): `gpu_status`; upload `model_times.json` and `render.py`; render `model_v2` at 1080 × 1920, 96 samples
-    (README of the video folder); download between jobs into `shorts/public/ges/trees_v1/model_v2/` as JPEG; gates without the "draft size" warning; final and clean
+17. **Chandigarh ke 8 ped v3**: the render runs in six parts (`model_v2`, 1080 × 1920, 96 samples; finished frames are skipped, so it can be started again
+    with the command in the video's README); download between jobs into `shorts/public/ges/trees_v1/model_v2/` as JPEG; gates without the "draft size" warning; final and clean
     render; checks (cuts, last frame = opening crop, five ridges, 62-foot line, three Peepals, sync, phone size); SRT, thumbnail, stems, `REPORT.md`, project ZIP with the `.blend`.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
@@ -512,6 +512,7 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D79 | On a map, a sign stands on a pole only where the place itself is confirmed; an unclear place gets a neighbourhood sign without a pole; no pin is called a tree's position | The kit: "Never paint an invented historic waterline on the contemporary map" and "tree positions are unverified" (C3.15) |
 | D80 | A new story re-uses finished Blender scenes through a time table: `edit.ts` pairs frames of the reel with frames of a scene (`keys`), a monotone curve fills in between, `render.py times:model_times.json` renders exactly those (fractions too), and the gates cap the speed at 1.8 × | C3.16: a new voice moved every cut; rebuilding eight scenes or squeezing the voice into old times were both worse |
 | D81 | When a source contradicts itself, the plate shows the lower number with a plus ("150+ saal"), an old count carries its year ("2007 ki ginti"), and a plan is told in the past tense ("diya gaya tha") | C3.16: the tree guide gives the 29-D Banyan 250 years in its text and 150 in its table; the sector colours were a plan and are mostly gone |
+| D82 | The owner wants no credit text on the picture ("google earth is already there"). The Earth Studio logo stays uncovered; photographers, licences, Airbus and OpenStreetMap stand in the post caption, in a version that fits Instagram (2,200 characters) and a full one with links. The gates check both | C3.17. **Every post needs the caption**: CC BY and OpenStreetMap ask for the names. Google's guidance also asks for the imagery provider on screen; the owner was told |
 
 ---
 
@@ -1940,6 +1941,10 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **v2 sound:** the kit's score has transition sounds baked in at v1's cuts. The music loops every 5.12 s (bars of 2.56 s), so `score_v2.py` replaces 39 short places with the
   same beat from a clean loop (frames 5 dB over the loop: 20.1 % → 0.0 %). 93 inputs, −14.0 LUFS, −1.5 dBFS.
 - **v2 model frames:** 1,286, from `model_times.json` (D80); only the times changed, not the scenes.
+- **v3 (C3.17):** 2,700 frames (90 s). After "comment karo!" a new Rudra sentence (take `voice_rudra_v3_follow_a`, 4.3 s): "Aur apne Tricity ke aise hi interesting facts aur updates ke liye, follow
+  karo!", "Tricity" said "trai-si-tee" (D71). `Follow` in `art.tsx`: the channel's enamel sign drops in on chains, a finger taps "+ FOLLOW KARO" on the word "follow", 46 Amaltas and
+  Pink Cassia petals burst out, and the blurred background clears into the opening photo (loop). The bed is made longer with its own loop (`score_v3.py`). The 3D frames are the same as v2's.
+- **Credits in v3:** none on the picture (D82); `POST_CAPTION.md` has the Instagram caption (1,519 characters) and the full one.
 
 ## B10. Errors met and how they were fixed (all phases)
 
@@ -2784,6 +2789,15 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Commits:** `5327d93` (work in progress) and this entry's commit "aroundtricity 05: v2 timing draft and project history (C3.16)".
 - **Decisions:** D80, D81.
 - **Asked the owner / open:** *go-ahead for the full 3D render on their GPU server (about 3–3.5 h)*.
+
+### C3.17 · 2026-12-22 · "Start full render", then "before Startng the full render please add the follow CTS at the end once remove the copyright credit text from the video Since google earth is already there"
+- **Done:** `aroundtricity/05_chandigarh_8_ped` **v3**: follow sentence and follow card, 90 s, all credit lines off the picture, two post captions, gates for both. The full 3D render had been
+  started on "Start full render" and went on in the background when the owner interrupted to ask for the two changes; it was left running, because its frames hold no text and the
+  frame table did not change.
+- **Result / numbers:** preview 540 × 960, 2,700 frames, 0 glitch frames, 90.000 s; mix −14.0 LUFS, −1.5 dBFS, 100 inputs; voice offset 0.0 ms at 2, 40 and 82 s; gates hard 0 / warnings 1 (model frames still draft size). Speech-to-text gives the follow line back word for word. The 3D render needs 10–13 s a frame (hook scenes), so about 4 h.
+- **Commits:** this entry's commit "aroundtricity 05: v3, follow card, no credit text on the picture (C3.17)".
+- **Decisions:** D82.
+- **Asked the owner / open:** *"Airbus" small beside the Google Earth logo?*; the final and the clean version follow the 3D render.
 
 ---
 

@@ -1,0 +1,3 @@
+#!/bin/bash
+# score_v3.sh <Original_score.wav>: v2's bed, 90 s long; the level, the stereo and the quiet beat (78.45-79.12) as in v2
+cd "$(dirname "$0")"; T=$(mktemp -d); python3 -I score_v2.py "$1" $T/s.wav > /dev/null && python3 -I score_v3.py $T/s.wav $T/l.wav 90 && ffmpeg -v error -y -i $T/l.wav -filter_complex "[0:a]aresample=48000:resampler=soxr,highpass=f=45,volume=17dB,asplit=2[a][b];[a]aecho=1:0.9:31|67:0.20|0.12[l];[b]aecho=1:0.9:41|83:0.20|0.12[r];[l][r]join=inputs=2:channel_layout=stereo,alimiter=limit=0.8:level=disabled,apad=whole_dur=90,atrim=0:90,volume='if(between(t,78.45,79.12),0.10,if(between(t,78.25,78.45),1-0.9*(t-78.25)/0.2,1))':eval=frame[o]" -map "[o]" -c:a libmp3lame -b:a 256k score_v3.mp3

@@ -1,9 +1,10 @@
 # Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`)
 
-**v2** (`VERSION`): "Kya aapko pata hai?", then one sector after another with a new fact each. v1, the quiz, is kept in `superseded/v1/` and in
-commit `84df25b`.
+**v3** (`VERSION`): v2 ("Kya aapko pata hai?", then one sector after another with a new fact each) plus the follow card at the end, and no credit text on the
+picture. Kept: v2 in `superseded/v2/` and commit `79f3967`; v1, the quiz, in `superseded/v1/` and commit `84df25b`. **Every post needs one of the two captions in
+`POST_CAPTION.md`**: the photo, imagery and map credits are only there.
 
-An 86 s Hinglish Reel, 1080×1920, 30 fps, 2,580 frames: eight stops in Chandigarh, one tree each. `KIND` = `edit`: `remotion.config.ts`
+A 90 s Hinglish Reel, 1080×1920, 30 fps, 2,700 frames: eight stops in Chandigarh, one tree each. `KIND` = `edit`: `remotion.config.ts`
 loads this folder's `Root.tsx`.
 
 | File | What it is |
@@ -14,8 +15,10 @@ loads this folder's `Root.tsx`.
 | `check.ts` | The gates: camera files, no gaps in the edit, signs against the voice, captions, sound cues, pins, the 62-foot line, footage and model frames |
 | `audio/script_pairs_v2.txt` | The script: Roman caption, spoken line |
 | `audio/place_voice_v2.py` | Sets the silences between the sentences of the take; writes `voice_v2.wav`, `words_v2.json`, `captions_v2.json`, `captions_v2.srt` |
+| `audio/place_voice_v3.py` | v2's voice unchanged, plus the follow line; writes `voice_v3.wav`, `words_v3.json`, `captions_v3.json`, `captions_v3.srt` |
+| `audio/score_v3.py`, `.sh` | v2's bed made 90 s long with its own loop |
 | `audio/score_v2.py`, `.sh` | The kit's score without the transition sounds of v1's cuts, quiet before the pond answer |
-| `audio/cues_v2.json` (from `cues_v2.py`) | The mix (voice, the kit's score, sound effects) for `src/engine/tools/mix.py` |
+| `audio/cues_v3.json` (from `cues_v3.py`) | The mix (voice, the kit's score, sound effects) for `src/engine/tools/mix.py` |
 | `blender/build_trees.py`, `lib.py` | Build the eight 3D scenes (original geometry) in named collections and save `trees.blend` and `model_anchors.json` |
 | `blender/times.ts` | Writes `model_times.json` (frame of the reel → frame of the Blender scene) from `edit.ts`. Run it after every change to `SEGS` |
 | `blender/render.py` | Renders frames of `trees.blend` with Cycles on CUDA; frames that exist are skipped, so a stopped render continues |
@@ -47,7 +50,7 @@ export PUBLIC_DIR=public/ges/trees_v1
 VIDEO=aroundtricity/05_chandigarh_8_ped npm run gates                        # hard=0, and no "draft size" warning for the final
 bash scripts/cloud_render.sh aroundtricity/05_chandigarh_8_ped out/trees8_silent.mp4 Video lite 4
 bash scripts/cloud_render.sh aroundtricity/05_chandigarh_8_ped out/trees8_clean_silent.mp4 VideoClean lite 4
-python3 src/engine/tools/mix.py src/channels/aroundtricity/videos/05_chandigarh_8_ped/audio/cues_v2.json out/trees8_mix.wav --mux out/trees8_silent.mp4 out/trees8.mp4
+python3 src/engine/tools/mix.py src/channels/aroundtricity/videos/05_chandigarh_8_ped/audio/cues_v3.json out/trees8_mix.wav --mux out/trees8_silent.mp4 out/trees8.mp4
 ```
 
 ## Use your own voice

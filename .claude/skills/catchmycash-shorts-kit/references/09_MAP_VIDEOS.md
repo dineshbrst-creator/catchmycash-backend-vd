@@ -150,5 +150,7 @@ The complete context and history of the map videos (both videos, every version, 
 - **C3.16 (v2 of that reel, a new story on the same material):** one shot table (`SEGS`) drives maps, photos and models; Blender scenes are re-timed by pairs of frames, never
   rebuilt (D80, `blender/times.ts`, `render.py times:…`). A score with baked-in transition sounds is cleaned by its own loop (`audio/score_v2.py`). Numbers on plates: lower value,
   year of the count, past tense for a plan (D81).
+- **C3.17 (credits off the picture, D82):** only when the owner asks. Never cover Earth Studio's own logo; put every credit in the post caption and let `check.ts` compare it with
+  `photo_credits.json` and Instagram's 2,200 characters. The follow card for edited reels is `Follow` in that video's `art.tsx`.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).
