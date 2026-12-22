@@ -722,7 +722,7 @@ A 45 s Reel cut together from four Earth Studio shots, three real flower photos 
 - **Credits on screen:** the Google Earth logo is never covered or scaled; "Imagery: Google Earth, Airbus • Map lines © OpenStreetMap" is repeated above the captions.
 - v1 rendered (C3.14): 1080 × 1920 final and clean version. Waiting for: the owner's verdict. For a later version: Sector 16's market road is its central street (C3.13); v1 draws nothing on it.
 
-## 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`), camera files only
+## 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`)
 
 An 86 s quiz Reel (the owner's kit) with nine short map shots (C3.12, full detail in `HANDOFF.md` B25). `shots.ts` + `map_shots.ts` made five
 new projects (05 Bargad 29-D, 06 Aam 35-A, 07 Jan Marg, 08 Udyan Path, 09 Peepal) and three recommended versions of the old shots
@@ -732,9 +732,11 @@ show both Sector 9 parks that fit the guide's description (C3.13).
 - **Look helper:** `look(place, width in metres, up)` puts the place a little above the middle, so captions and the logo stay clear.
 - **Check before Earth Studio:** warp frames of earlier renders into the planned camera (4 corner points per frame) and draw the map data on top.
 - **Gates:** the video's `check.ts` reads each `.esp` back and compares its structure with an imported one.
-- Waiting for: the owner's renders with `.jsx` tracking.
+- **The edit (C3.15, `HANDOFF.md` B26):** the renders arrived complete and track within 6.7 px. `edit.ts` lists the excerpt of every shot; each ends in the still
+  part. Planted signs, a dotted hop from 35-D to 35-A, road lines on Chandi Path, Jan Marg and Udyan Path, and eight pins on the last map; the tint fades
+  out above the Google Earth logo. Signs without a pole mark an unclear place (D79). Timing draft shown; the full model render waits for approval.
 
-## 12. Decisions D49–D77
+## 12. Decisions D49–D79
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -945,6 +947,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.12 | A kit ZIP for the 86 s reel "Chandigarh ke 8 ped": "Build the proposed Google Earth Studio projects and camera handoff now" | `aroundtricity/05_chandigarh_8_ped`: 5 new `.esp` + 3 recommended, location report, manifest, steps (§11E) | this commit |
 | C3.13 | (same request) | The tree guide and detailed map data read; `09_Peepal_9C_v2`, `04_Chandigarh_8stops_v2` | this commit |
 | C3.14 | (the C3.11 request) | Flower reel v1 final and clean: 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean | this commit |
+| C3.15 | "Build and render the finished vertical Hinglish Reel…" (the rendered map frames) | `aroundtricity/05_chandigarh_8_ped`: nine shots tracked, the whole 86 s edit, eight Blender scenes on the owner's server, timing draft and test stills (§11E); D78, D79 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

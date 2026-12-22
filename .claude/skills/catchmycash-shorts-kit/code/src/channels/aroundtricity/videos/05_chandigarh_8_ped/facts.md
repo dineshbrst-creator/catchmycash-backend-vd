@@ -31,3 +31,14 @@ By the usual scheme, A is north, B east, C south and D west, split by the centra
 **Carmel Convent:** in July 2022 the heritage Peepal **inside** this school (guide 3) fell on students and a girl died (The Tribune). The reel's
 trees are the ones in the park, but a playful quiz line that names the school beside "old Peepals" can hurt. Suggestion: "Aakhri sawaal.
 Sector 9 ke ek park mein, teen puraane Peepal hain." It also avoids the open question of 9-B or 9-C.
+
+## The 3D scenes (C3.15)
+Illustrations, labelled so on screen. What each one follows:
+- **Arjun fruit:** dry, fibrous-woody, 2.5–5 cm, five hard wings with veins that curve upwards ([ICRAF](https://apps.worldagroforestry.org/treedb/AFTPDFS/Terminalia_arjuna.PDF)).
+- **Chukrasia capsule:** woody, egg-shaped, usually three valves, opens from the tip; flat winged seeds
+  ([Flora Malesiana](https://portal.cybertaxonomy.org/flora-malesiana/cdm_dataportal/taxon/68860c08-3ceb-42a4-bdb6-9f2846e822d4),
+  [ICRAF](https://apps.worldagroforestry.org/treedb2/AFTPDFS/Chukrasia_tabularis.PDF)).
+- **Aam:** the crown is modelled 62 feet (18.9 m) wide and the tape has 62 one-foot marks. 62 feet is the guide's recorded spread, not a height.
+- **Kanthala, Kalibard:** the huts, the pond's shape and its place beside the trees are invented. No old waterline is drawn on a map.
+- **Signs on the maps:** a pole only where the place itself is confirmed (sectors, the 29-D parking, roads). Sector 9-C and the 35-A side carry
+  the neighbourhood's name only; no sign or pin is the position of a tree.

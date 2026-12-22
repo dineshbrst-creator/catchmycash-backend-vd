@@ -1,0 +1,28 @@
+# "Chandigarh ke 8 ped": the owner's 86 s script (story/Hinglish.txt). start | end | Roman caption (/ = line break) | spoken line
+0.00|3.16|Chandigarh waalo, phool dekh ke / sector pehchaan loge?|चंडीगढ़ वालो, फूल देख के sector पहचान लोगे?
+3.16|5.00|16 ya 27?|सोलह या सत्ताइस?
+5.00|7.35|16! Ye hai Amaltas.|सोलह! ये है अमलतास।
+7.35|10.30|Kabhi iski pehchaan the / ye peele jhumke.|कभी इसकी पहचान थे ये पीले झुमके।
+10.30|12.50|Aur Sector 27 ki market?|और Sector सत्ताइस की market?
+12.50|15.35|Pink Cassia ke / gulaabi phool.|Pink Cassia के गुलाबी फूल।
+15.35|18.60|Ab phool chhodo. Paanch pankhon / waala phal dekha hai?|अब फूल छोड़ो। पाँच पंखों वाला फल देखा है?
+18.60|21.10|Ye hai Arjun ka phal.|ये है अर्जुन का फल।
+21.10|25.80|27 aur 28 ki dividing road par / Arjun ke ped lagaaye gaye the.|सत्ताइस और अट्ठाइस की dividing road पर अर्जुन के पेड़ लगाए गए थे।
+25.80|28.85|Ab chalo Sector 29D ki / market parking mein.|अब चलो Sector उनतीस D की market parking में।
+28.85|31.60|Upar se latakti ye jadein / kis ki hain?|ऊपर से लटकती ये जड़ें किस की हैं?
+31.60|35.80|Bargad ki! Ye puraane gaon / Kanthala ki nishaani hai.|बरगद की! ये पुराने गाँव कंथला की निशानी है।
+35.80|39.30|35D ki market ke saamne, / 35A mein,|पैंतीस D की market के सामने, पैंतीस A में,
+39.30|41.50|aam ka ek puraana ped hai.|आम का एक पुराना पेड़ है।
+41.50|43.95|Iski chhatri / kitni chaudi hogi?|इसकी छतरी कितनी चौड़ी होगी?
+43.95|47.35|Heritage guide mein likha hai, / 62 feet!|Heritage guide में लिखा है, बासठ feet!
+47.35|50.25|Ab 35 aur 36 ke beech / Jan Marg par,|अब पैंतीस और छत्तीस के बीच जन मार्ग पर,
+50.25|53.10|ye ped dekha hai? / Naam hai Chukrasia.|ये पेड़ देखा है? नाम है चुक्रेशिया।
+53.10|57.30|Iska phal khulte hi pankh waale / beej hawa mein udte hain.|इसका फल खुलते ही, पंख वाले बीज हवा में उड़ते हैं।
+57.30|61.40|15 aur 16 ke beech Udyan Path / par rang kaun badalta hai?|पंद्रह और सोलह के बीच उद्यान पथ पर, रंग कौन बदलता है?
+61.40|64.30|Pilkhan! Iske naye patte / taambe jaise dikhte hain,|पिलखन! इसके नए पत्ते ताँबे जैसे दिखते हैं,
+64.30|66.80|phir hare ho jaate hain.|फिर हरे हो जाते हैं।
+66.80|70.85|Aakhri sawaal. Sector 9C mein / Carmel Convent ke peechhe,|आख़िरी सवाल। Sector नौ C में Carmel Convent के पीछे,
+70.85|74.75|teen puraane Peepal hain. / Yahaan park se pehle kya tha?|तीन पुराने पीपल हैं। यहाँ park से पहले क्या था?
+75.30|79.40|Ek talaab! / Kalibard gaon ka talaab.|एक तालाब! कालीबड़ गाँव का तालाब।
+79.40|82.20|Aath mein se / kitne pehchaane?|आठ में से कितने पहचाने?
+82.20|86.00|Apne sector ka number aur / uske ped ka naam comment karo!|अपने sector का number, और उसके पेड़ का नाम, comment करो!

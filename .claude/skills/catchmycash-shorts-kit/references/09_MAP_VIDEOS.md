@@ -144,5 +144,8 @@ The complete context and history of the map videos (both videos, every version, 
 - **C3.12 (several real places, example `aroundtricity/05_chandigarh_8_ped`):** check each place on OpenStreetMap (Nominatim) and on earlier
   Earth Studio frames before making the `.esp`; keep every candidate of an unclear place in frame and say so (D77). `look(place, width)` in
   `shots.ts` keeps the subject above the captions. Its `check.ts` reads every `.esp` back.
+- **C3.15 (the edit of that reel):** keep the edit's data in `edit.ts` and let `check.ts` compare every on-screen name with its spoken word; put a sign on a pole only
+  where the place is confirmed (D79); fade the map tint out above the logo; show a timing draft with held model frames and full-size stills before a long
+  GPU render (D78).
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).
