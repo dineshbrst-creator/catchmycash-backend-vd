@@ -1,0 +1,6 @@
+[hook] Chandigarh waalo, phool dekh ke sector pehchaan loge? 16 ya 27?
+[s16] Sector 16! Ek waqt tha jab yahaan ki market road Amaltas ke in peele jhumkon se bhar jaati thi.
+[s27] Aur Sector 27 ki market? Wahaan khilte the Pink Cassia ke gulaabi phool.
+[signs] Ab dono markets ke board hata ke dekho. Phir bhi farq dikh raha hai na? Chandigarh ke original plan mein phoolon ke rang se market roads ko alag pehchaan deni thi.
+[road] Par zara zoom out karo. 27 aur 28 ki dividing road par lagaaye gaye the Arjun ke ped.
+[today] Aaj ye colour code har jagah nahi dikhta. Aap apne sector ko kis ped se pehchaante ho? Sector number bhi batana!

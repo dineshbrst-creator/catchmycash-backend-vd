@@ -4,6 +4,8 @@ import fs from 'fs';
 import webpack from 'webpack';
 // Mac: use the GPU (Metal). Other systems keep Remotion's default.
 if (process.platform === 'darwin') Config.setChromiumOpenGlRenderer('angle');
+// PUBLIC_DIR=public/ges/<name>: bundle only that folder of footage (the whole public/ges can be many GB).
+if (process.env.PUBLIC_DIR) Config.setPublicDir(process.env.PUBLIC_DIR);
 // @story = the VIDEO folder: src/videos/<id> or src/channels/<channel>/videos/<id> for VIDEO=<channel>/<id> (scripts/video_dir.ts).
 // LIGHT: REMOTION_LOOK=lite (default) | full. "full" swaps engine/chars for engine/chars_full (face light + brush line weight).
 Config.overrideWebpackConfig((c) => {
@@ -14,5 +16,8 @@ Config.overrideWebpackConfig((c) => {
   // MAP videos (KIND file = "map"): src/index.ts registers the map engine's Root instead of the 3D one.
   const isMap = fs.existsSync(path.join(dir, 'KIND')) && fs.readFileSync(path.join(dir, 'KIND'), 'utf8').trim() === 'map';
   if (isMap) plugins.push(new webpack.NormalModuleReplacementPlugin(/^\.\/Root$/, path.resolve(process.cwd(), 'src/engine/map/Root.tsx')));
+  // EDIT videos (KIND file = "edit"): the video folder has its own Root.tsx (photos, footage and model renders cut together).
+  const isEdit = fs.existsSync(path.join(dir, 'KIND')) && fs.readFileSync(path.join(dir, 'KIND'), 'utf8').trim() === 'edit';
+  if (isEdit) plugins.push(new webpack.NormalModuleReplacementPlugin(/^\.\/Root$/, (r: any) => { if (path.resolve(r.context) === path.resolve(process.cwd(), 'src')) r.request = path.join(dir, 'Root.tsx'); }));
   return {...c, plugins, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': dir}}};
 });

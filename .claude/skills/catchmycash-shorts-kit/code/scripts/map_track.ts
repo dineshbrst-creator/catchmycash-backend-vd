@@ -1,4 +1,4 @@
-// VIDEO=<channel>/<video> npx tsx scripts/map_track.ts <earth-studio-export>.jsx
+// VIDEO=<channel>/<video> npx tsx scripts/map_track.ts <earth-studio-export>.jsx [track_<shot>.json]
 //   -> <video>/ges/track.json: Earth Studio's own camera for every rendered frame (see Track in src/engine/map/geo.ts).
 // Earth Studio writes the .jsx (After Effects 3D-tracking script) next to the footage when "3D camera tracking (.jsx)" is
 // ticked in the render dialog. With track.json in map.ts (MAP.ges.track), the overlays are projected with the exact camera
@@ -30,6 +30,6 @@ if (zoom.some((z) => Math.abs(z - z0) > 1e-6)) console.warn('warning: the lens z
 // Earth Studio's globe is a sphere of radius 6,371,010 m: |camera| - altitude in the Whittier export, constant to ±1 m
 // over 1,805 frames on the keyed frames (C2.6 in HANDOFF.md).
 const track = {fovV: r(fov(z0), 6), earthR: 6371010, frames};
-const out = path.join(videoDir(), 'ges', 'track.json');
+const out = path.join(videoDir(), 'ges', process.argv[3] ?? 'track.json');   // optional 2nd argument: a file name, for a video with several shots
 fs.writeFileSync(out, JSON.stringify(track));
 console.log(`${out}: ${n} frames, vertical fov ${track.fovV.toFixed(3)}°, ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);

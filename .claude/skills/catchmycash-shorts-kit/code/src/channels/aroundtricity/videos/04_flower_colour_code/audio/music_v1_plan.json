@@ -1,0 +1,16 @@
+{
+ "composition_plan": {
+  "positive_global_styles": ["warm nostalgic documentary underscore", "gentle and playful, like remembering a childhood street", "Indian instrumental colour", "nylon guitar, santoor, soft bansuri, light tabla, felt piano, warm upright bass", "sparse and clean mix", "instrumental", "background music for narration", "92 bpm"],
+  "negative_global_styles": ["vocals", "singing", "choir", "EDM", "heavy drums", "cinematic trailer", "loud brass", "horror", "harsh", "distorted"],
+  "sections": [
+   {"section_name": "Quiz", "positive_local_styles": ["curious and playful", "plucked nylon guitar and pizzicato asking a question", "very sparse", "no drums"], "negative_local_styles": [], "duration_ms": 5000, "lines": []},
+   {"section_name": "Yellow street", "positive_local_styles": ["warm golden morning", "santoor arpeggio opens up", "light shaker", "soft bansuri"], "negative_local_styles": [], "duration_ms": 8000, "lines": []},
+   {"section_name": "Pink street", "positive_local_styles": ["the same theme in a softer, sweeter voicing", "felt piano and bansuri", "light tabla"], "negative_local_styles": [], "duration_ms": 7000, "lines": []},
+   {"section_name": "Signs away", "positive_local_styles": ["suspended held breath", "one soft pad and a single santoor note", "almost silence"], "negative_local_styles": ["drums", "percussion"], "duration_ms": 4000, "lines": []},
+   {"section_name": "Original plan", "positive_local_styles": ["a quiet moment of recognition", "theme returns with warm strings", "gentle groove"], "negative_local_styles": [], "duration_ms": 6000, "lines": []},
+   {"section_name": "Dividing road", "positive_local_styles": ["opening wide from above", "airy pad and flowing guitar", "steady soft pulse"], "negative_local_styles": [], "duration_ms": 7000, "lines": []},
+   {"section_name": "Today", "positive_local_styles": ["reflective and hopeful", "bansuri melody over soft guitar", "ends gently on an open chord that loops to the beginning"], "negative_local_styles": [], "duration_ms": 8000, "lines": []}
+  ]
+ },
+ "model_id": "music_v1"
+}

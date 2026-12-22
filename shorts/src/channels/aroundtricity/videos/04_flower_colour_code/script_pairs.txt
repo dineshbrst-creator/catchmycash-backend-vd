@@ -1,0 +1,19 @@
+# "Chandigarh ka flower colour code": the owner's approved Hinglish script (C3.11). [beat] / Roman caption / spoken line.
+[hook]
+Chandigarh waalo, phool dekh ke sector pehchaan loge? 16 ya 27?
+चंडीगढ़ वालो, फूल देख के sector पहचान लोगे? सोलह या सत्ताइस?
+[s16]
+Sector 16! Ek waqt tha jab yahaan ki market road Amaltas ke in peele jhumkon se bhar jaati thi.
+Sector सोलह! एक वक़्त था जब यहाँ की market road अमलतास के इन पीले झुमकों से भर जाती थी।
+[s27]
+Aur Sector 27 ki market? Wahaan khilte the Pink Cassia ke gulaabi phool.
+और Sector सत्ताइस की market? वहाँ खिलते थे Pink Cassia के गुलाबी फूल।
+[signs]
+Ab dono markets ke board hata ke dekho. Phir bhi farq dikh raha hai na? Chandigarh ke original plan mein phoolon ke rang se market roads ko alag pehchaan deni thi.
+अब दोनों markets के board हटा के देखो। फिर भी फ़र्क़ दिख रहा है ना? चंडीगढ़ के original plan में फूलों के रंग से market roads को अलग पहचान देनी थी।
+[road]
+Par zara zoom out karo. 27 aur 28 ki dividing road par lagaaye gaye the Arjun ke ped.
+पर ज़रा zoom out करो। सत्ताइस और अट्ठाइस की dividing road पर लगाए गए थे अर्जुन के पेड़।
+[today]
+Aaj ye colour code har jagah nahi dikhta. Aap apne sector ko kis ped se pehchaante ho? Sector number bhi batana!
+आज ये colour code हर जगह नहीं दिखता। आप अपने sector को किस पेड़ से पहचानते हो? Sector number भी बताना!
