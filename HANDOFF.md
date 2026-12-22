@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-21, session 3, entry C3.8 (water journey **v3**: "Tricity" said "trai-si-tee" as the owner asked; before that C3.7, v2 on the owner's Earth Studio footage with a journey bar and a follow card).
+> - **Last updated:** 2026-12-22, session 3, entry C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -195,6 +195,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     handle differs, it is one field in `map.ts`. Still told (C3.6): the network line says "1,000 se bhi zyada" (D68). The
     channel was assumed (C3.6); the owner's CTA "about our tricity" fits aroundtricity, so it was kept.
     *(C3.6 version of this item, superseded: "Google Earth Studio export … Is aroundtricity the right channel for it?")*
+17. **A Blender animation** (C3.9). The owner asked whether Blender is available, "I wanted you to create an blender
+    animation for my new…" (the message stopped there). Told: it works here (B22), with render times. Asked: *"What is the
+    animation, and for which channel?"*
 
 ## A5. Next steps (suggested order)
 
@@ -1766,6 +1769,25 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
   76.4 (identical before the change).
 - **ElevenLabs:** 28,639 → 28,854 / 40,000 (6 takes and 7 speech-to-text checks).
 
+## B22. Blender in the cloud sandbox (C3.9)
+- **Install:** not pre-installed; `pip install bpy` (Blender as a Python module) gives **Blender 5.3.1** (Python 3.13) in about
+  a minute: `python3 -m venv <dir>/venv && <dir>/venv/bin/pip install bpy`. It lives in the container only (a new container
+  installs it again). Scripts run headless: `<venv>/bin/python script.py -- <args>` with `import bpy`.
+- **No GPU** (4 CPUs, 15 GB RAM). EEVEE needs Vulkan: without a driver it fails ("Unable to initialize a Vulkan 1.1
+  instance"); with the software driver `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json` it works, slowly.
+- **Measured per 1080×1920 frame** (a sphere on a plane, sun, sky; 6 animated frames):
+
+  | Engine | Seconds per frame | A 60 s short (1,800 frames) |
+  |---|---|---|
+  | Workbench (flat viewport shading) | 1.0 (first frame 3.8) | ~30 min |
+  | Cycles, CPU, 16 samples + denoise | 19–25 (32 samples: 32.5) | ~11 h |
+  | EEVEE on lavapipe | 52–63 | ~27 h |
+  | (our Remotion / Three.js pipeline, for comparison) | ~0.4 with 4 processes | ~12 min |
+
+  A real scene costs more than this test. Ways round it: build the `.blend` here and let the owner render it on a computer
+  with a GPU (EEVEE takes seconds per frame there); render here in Workbench (a flat toon look); or Cycles at 540×960
+  (~4× fewer pixels) for previews.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -1974,6 +1996,7 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
 | 12-21 | Water journey gates / `.esp` | hard 0 / warnings 1 (6 EST); 128 items, 26 keys, 1,587 frames (first pass hard 62); `.esp` 794 keys, altitude 1,187–331,249 m |
 | 12-21 | Water journey CTA takes (Rudra) | take 1 4.46 s, F0 133 Hz, sd 4.17 st, range 14.07 st (chosen); takes 2–4 4.75–4.83 s, 110–126 Hz, sd 3.52–3.75 st; old CTA 124 Hz, 4.50 st, 14.8 st; spliced voice 54.058 s, peak −0.69 dBFS, region −15.3 LUFS |
 | 12-21 | Water journey "Tricity" takes | v2 "tri" 65 ms, F1 ~280 Hz; new takes "trai" 115–155 ms, F1 ~500 → 220 Hz, F2 ~1,200 → 1,950–2,120 Hz, 5–9 dB over "si"; b2 chosen (155 ms, pitch sd 4.33 st) |
+| 12-22 | Blender 5.3.1 (`bpy`) per 1080×1920 frame, no GPU | Workbench 1.0 s; Cycles 16 samples 19–25 s (32 samples 32.5 s); EEVEE on lavapipe 52–63 s (first frame 70 s) |
 | 12-21 | Water journey v3 render (footage) | gates 0 / 1, 1,640 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS, LRA 2.2 LU; 54.66 s; 18 POPs; 214 MB |
 | 12-21 | Water journey v2 render (footage) | gates 0 / 1 (4 EST), 139 items, 1,622 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS, LRA 2.3 LU; 72 cues; 18 POPs (1.1–2.3 %), 0 CUT; 212 MB; ElevenLabs 28,639 / 40,000 |
 ---
@@ -2513,6 +2536,15 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
 - **Decisions:** D71 ("Tricity" → ट्राई-सिटी; a pronunciation fix is chosen by measurement).
 - **Asked the owner / open:** *"Does Tricity sound right now?"* Still open: the card's handle (@aroundtricity), Pheasant v5,
   Morni v3 hook, Chandigarh v4 name, briefs, ElevenLabs key rotation, a source for 1,100 km (D68).
+
+### C3.9 · 2026-12-22 · "I just wanted to check do you have the blender access in your environment I wanted you to create an blender animation for my new" (the message stopped there)
+- **Done:** checked for Blender: not installed; `pip install bpy` works (Blender 5.3.1, headless, in a scratch venv; nothing
+  added to the repo). Timed 1080×1920 test frames in Workbench, Cycles (CPU) and EEVEE (software Vulkan, lavapipe) (B22).
+- **Result / numbers:** Workbench 1.0 s, Cycles 16 samples ~22 s, EEVEE ~55 s per frame → a 60 s short ~30 min / ~11 h /
+  ~27 h (Remotion ~12 min). No repo code changed, so no gates or catalogue run.
+- **Commits:** this entry's commit "HANDOFF: Blender checked in the cloud sandbox (C3.9)".
+- **Decisions:** none.
+- **Asked the owner / open:** *"What is the animation, and for which channel?"*; still *"Does Tricity sound right now?"*
 
 ---
 

@@ -137,6 +137,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Map videos (C3.7):** screen kinds `journey` (a progress bar whose stops light up) and `follow` (a follow card a finger taps;
   the handle from the channel's `profile.ts`), icons `canal`, `bell`, `pointer` (D70). Once the owner has rendered our `.esp`,
   set `keysIn: 'footage'` and never run `map_esp.ts` again: a voice change moves only `ges.clock` (D69).
+- **Blender (C3.9):** not installed, but `pip install bpy` in a venv gives Blender 5.3.1, headless. No GPU: per 1080×1920
+  frame Workbench ~1 s, Cycles (CPU, 16 samples) ~22 s, EEVEE ~55 s (needs `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json`).
+  Details and options in HANDOFF B22.
 - **Many locations in one video:** put them in zones ≥ 6 km apart and mount only the current shot's zone (D43; example
   `widecreators/01_jet_landed_itself/world.tsx`).
 - **Git:** session 1 work is on `claude/determined-fermi-sv7xkc` (also the GitHub default branch); session 2 work is on
