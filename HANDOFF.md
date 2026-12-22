@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-22, session 3, entry C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-22, session 3, entry C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -70,7 +70,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v3 rendered** (C3.2): the owner's new hook "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula." (only the first sentence re-voiced and its graphics redone; from 9.3 s the video is v2's); **waiting for the owner's verdict on v3**. v2 (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
 | **thetopquest-style map short** `widecreators/03_pheasant_island` ("The island that changes country every six months") | **v5 rendered on the owner's Earth Studio footage** (C3.5; v4 the same minus a dim fix): 1080×1920, 50.6 s, 1,519 frames, 0 glitch frames, −14.0 LUFS; English (Brian), for US viewers (an American football field at true scale, US dates); 55 overlays on Earth Studio's own camera (`ges/track.json`), every estimate re-traced on the frames (gates 0 / 0); v4 and v1–v3 (stand-in, C3.4) kept; **waiting for the owner's verdict**. "Right now, it's French" is true only until 31 Jan 2027 (D65) |
 | **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v3** (C3.8): v2 with "Tricity" said **"trai-si-tee"** (the owner's correction; spoken as ट्राई-सिटी, D71): 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; **waiting for the owner's verdict**; v2 kept. **v2 rendered on the owner's Earth Studio footage** (C3.7; the owner: "everything is good" apart from the pronunciation): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
-| **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **Draft delivered** (C3.11): the whole edit at 540×960 with voice, music and captions. The full-size model frames are rendering; then the 1080×1920 master and a clean version (B24) |
+| **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **v1 rendered** (C3.14): 1080×1920, 1,350 frames, plus a clean version without captions, `.blend`, voice and music tracks, SRT, credits. **Waiting for the owner's verdict** (B24) |
 | **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (86 s Hinglish quiz Reel, the owner's kit: script, 12 photos, timing, voice guide, score) | **Camera files done** (C3.12): 5 new `.esp` (05–09) + 3 recommended closer / wider versions, location report, manifest, steps in `ges/`. **Waiting for the owner's Earth Studio renders** (B25) |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
@@ -202,7 +202,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     animation, and for which channel?"*
     **C3.10: answered** by the flower colour code brief: two miniature markets for aroundtricity, rendered later on the owner's
     own GPU Blender server (B22.1).
-18. **`aroundtricity/04_flower_colour_code`** (C3.11, B24): the draft waits for the owner's comments; the full-size render is running. The four Earth Studio projects imported and
+18. **Owner's verdict on `aroundtricity/04_flower_colour_code` v1** (C3.14, B24): final and clean version delivered.
     rendered correctly (planned and real camera agree within 4.3 px), so they are frozen. Still open: which street is Sector
     16's market road (nothing is drawn on it; only the sector is outlined), and the three Tribune articles, which nobody has
     opened in full yet (`facts.md`).
@@ -1881,7 +1881,8 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
   instances with a "Bloom" value for the time-lapse. Cycles on the CPU, 8 samples + denoiser: 7–9 s per 1080 × 720 frame, about 20 s per 1080 × 1920 frame, 722 frames. The owner's GPU server could not be
   reached (its port is not allowed through the sandbox's proxy, and the token is not in this environment); `street.blend` is
   delivered so the owner can render it there with more samples.
-- **Output:** draft 540 × 960 delivered; the 1080 × 1920 master and the clean version follow (`MASTER=1` in `remotion.config.ts`: yuv420p, BT.709, crf 11)
+- **Output (C3.14):** final 1,350 frames, 45.000 s, 98.8 MB; clean 1,350 frames, 45.000 s, 99.6 MB. Master with `MASTER=1` in `remotion.config.ts` (crf 11), delivery encode crf 17.
+- **Final checks (C3.14):** frames: 1,350 decoded in each file, 30 fps, no gaps; glitches: 0 in both; sound: 45.0 s, −13.9 LUFS, −1.5 dBFS true peak; the voice in the export is offset by 0.0 ms against the voice track; attribution: the Google Earth logo compared with the original frame on all 602 Earth frames of each file: mean difference 3.7, worst 5.1 of 255 (compression only); the Airbus and OpenStreetMap line stays on every Earth shot.
 - **Checks:** gates hard 0 / warnings 0 (18 captions, 113 words, 32 cues). The draft re-opened: 1,350 frames, 45.00 s, 0 glitch, cuts at 172, 272, 390, 510, 594–596, 900, 1110, 1170 and 1342; the Google Earth logo unchanged on every Earth frame checked.
 - **Files:** `README.md` in the video folder explains every file, how to render again and how to put in another voice.
 
@@ -2132,6 +2133,7 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 12-22 | Flower reel draft | draft: 1,350 frames, 0 glitch; mix −14.0 LUFS, −1.5 dBFS, 45.00 s |
 | 12-22 | 8 ped camera files | 8 files, 1,050 frames; gates hard 0 / warnings 0; fastest ground motion 18.8 px a frame (street shots), 30.4 (city pull-back) |
 | 12-22 | 8 ped city view | 6,000 × 10,667 m; 96 % inside Chandigarh (the old 04: 94 %) |
+| 12-22 | Flower reel v1 final | 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean |
 
 ---
 
@@ -2725,6 +2727,13 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Decisions:** none new (D77 applied).
 - **Asked the owner / open:** *does `05_Bargad_29D.esp` import?*; the school's name in the Peepal line; the flower reel's Sector 16 shot could now
   label the market street (not changed).
+
+### C3.14 · 2026-12-22 · (same request as C3.11) the flower colour code reel, final render
+- **Done:** 722 model frames at full size (checked for gaps and flicker), the 1080 × 1920 final and the clean version, `REPORT.md`.
+- **Result / numbers:** 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean. Attribution: the Google Earth logo compared with the original frame on all 602 Earth frames of each file: mean difference 3.7, worst 5.1 of 255 (compression only); the Airbus and OpenStreetMap line stays on every Earth shot.
+- **Commits:** this entry's commit "aroundtricity 04: flower colour code reel v1 (C3.14)".
+- **Decisions:** none new.
+- **Asked the owner / open:** *the verdict on v1*; Carmel Convent line for `05_chandigarh_8_ped` (C3.13).
 
 ---
 

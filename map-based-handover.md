@@ -720,7 +720,7 @@ A 45 s Reel cut together from four Earth Studio shots, three real flower photos 
 - **Map to model:** the tracked sector outline opens like a window (`clip-path`) into a model whose road lies at the same angle, then
   the picture cuts to the model before the window reaches the Google Earth logo.
 - **Credits on screen:** the Google Earth logo is never covered or scaled; "Imagery: Google Earth, Airbus • Map lines © OpenStreetMap" is repeated above the captions.
-- Waiting for: the full-size render, the owner's comments on the draft, and which street is Sector 16's market road (nothing is drawn on it).
+- v1 rendered (C3.14): 1080 × 1920 final and clean version. Waiting for: the owner's verdict. For a later version: Sector 16's market road is its central street (C3.13); v1 draws nothing on it.
 
 ## 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`), camera files only
 
@@ -944,6 +944,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.11 | "Create and render the finished 45-second vertical documentary… photographs… Blender animations… Google Earth Studio footage… very attractive and creative" | `aroundtricity/04_flower_colour_code`: footage tracked (≤ 4.3 px), a Blender market street, three CC BY photos, Rudra voice, original music; 1,350 frames, 0 glitch in the draft; the full-size render is running (§11D) | `b9bd963`, `df21e63` |
 | C3.12 | A kit ZIP for the 86 s reel "Chandigarh ke 8 ped": "Build the proposed Google Earth Studio projects and camera handoff now" | `aroundtricity/05_chandigarh_8_ped`: 5 new `.esp` + 3 recommended, location report, manifest, steps (§11E) | this commit |
 | C3.13 | (same request) | The tree guide and detailed map data read; `09_Peepal_9C_v2`, `04_Chandigarh_8stops_v2` | this commit |
+| C3.14 | (the C3.11 request) | Flower reel v1 final and clean: 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

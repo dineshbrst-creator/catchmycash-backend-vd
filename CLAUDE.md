@@ -180,8 +180,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    `shorts/public/ges/water_v1/`. The network line says "1,000 se bhi zyada" (the owner's 1,100 km was not found in a
    source, D68).
 12. **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", Hinglish, Rudra, 45 s, 1080×1920):
-   the owner's Earth Studio renders + three CC BY flower photos + a Blender miniature market street (HANDOFF B24). A draft is
-   delivered; the 1080×1920 render is running (its state is in HANDOFF A4, item 18). `KIND` = `edit`; the footage and model frames (gitignored) are in `shorts/public/ges/flower_v1/`; the `.esp` files
+   the owner's Earth Studio renders + three CC BY flower photos + a Blender miniature market street (HANDOFF B24). **v1** (final and
+   clean version) is rendered and waits for the owner's verdict (`REPORT.md`). `KIND` = `edit`; the footage and model frames (gitignored) are in `shorts/public/ges/flower_v1/`; the `.esp` files
    are frozen. Nothing is drawn on Sector 16's market road (confirmed later, C3.13: its central street). The photo credits in `POST_CAPTION.md` must go into the post.
 13. **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (an 86 s Hinglish quiz Reel from the owner's kit): the Earth Studio projects are
    ready (5 new, 3 recommended; use the `_v2` files of 09 and 04_8stops; HANDOFF B25) and wait for the owner's renders. `facts.md` lists the unconfirmed places and the Carmel Convent
