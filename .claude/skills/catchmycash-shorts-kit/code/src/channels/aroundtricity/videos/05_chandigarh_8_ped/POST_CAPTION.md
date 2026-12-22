@@ -3,16 +3,16 @@
 Copy everything between the lines into the post. The photo, imagery and map credits must stay in the caption (or on a page linked from the post).
 
 ---
-Chandigarh waalo, 8 mein se kitne ped pehchaane?
+Kya aapko pata hai? Chandigarh ke kai sectors ko aap unke ped aur phoolon se pehchaan sakte ho!
 
 1 Sector 16 market: Amaltas
 2 Sector 27 market: Pink Cassia
 3 27/28 dividing road: Arjun
-4 Sector 29-D market parking: Bargad (puraana gaon Kanthala)
-5 Sector 35-A: Aam, 62 feet chaudi chhatri
+4 Sector 29-D market parking: Bargad, Chandigarh se bhi purana (gaon Kanthala)
+5 Sector 35-A: Aam, kareeb 300 saal purana, 62 feet chaudi chhatri
 6 Jan Marg, 35/36: Chukrasia
 7 Udyan Path, 15/16: Pilkhan
-8 Sector 9-C: teen Peepal, jahaan Kalibard gaon ka talaab tha
+8 Sector 9-C: teen Peepal, jahaan kabhi Kalibard gaon ka talaab tha
 
 Apne sector ka number aur uske ped ka naam comment karo!
 
@@ -43,7 +43,7 @@ Licences: CC BY 2.0 https://creativecommons.org/licenses/by/2.0; CC BY 2.0 https
 Changes: cropped for the vertical frame, slow zoom; the Arjun photo turned upright. The adapted CC BY-SA photo shots are shared under the same licence as their photo.
 Aerial imagery: Google Earth, Airbus. Road lines and places: © OpenStreetMap contributors.
 The 3D scenes are illustrations, not surveys or archive footage.
-Sources: "30 Heritage Trees of Chandigarh" (Chandigarh Tourism); The Indian Express on the Greening Action Plan 2020-21; Times of India on the city's colour-coded flowers.
+Sources: "30 Heritage Trees of Chandigarh" (Chandigarh Tourism); The Tribune (2007, 2013) and World Architecture on the city's planned tree streets.
 ---
 
 Notes for the owner

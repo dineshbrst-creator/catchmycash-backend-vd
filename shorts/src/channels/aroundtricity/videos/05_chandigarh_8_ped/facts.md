@@ -1,4 +1,4 @@
-# Location report: Chandigarh ke 8 ped (checked 2026-12-22)
+# Facts: Chandigarh ke 8 ped (locations checked 2026-12-22; the lines of v2 at the end)
 
 Sources: the Chandigarh heritage tree guide ("30 Heritage Trees of Chandigarh", PDF of December 2021, read in full for entries 2, 3, 24
 and 26), OpenStreetMap (© OpenStreetMap contributors, ODbL), the owner's own Earth Studio frames, and web search extracts of the government
@@ -42,3 +42,22 @@ Illustrations, labelled so on screen. What each one follows:
 - **Kanthala, Kalibard:** the huts, the pond's shape and its place beside the trees are invented. No old waterline is drawn on a map.
 - **Signs on the maps:** a pole only where the place itself is confirmed (sectors, the 29-D parking, roads). Sector 9-C and the 35-A side carry
   the neighbourhood's name only; no sign or pin is the position of a tree.
+
+## Version 2: every new line and where it comes from (C3.16)
+| Line or plate | Source |
+|---|---|
+| "har sector ki market ko phoolon ka apna rang diya gaya tha" (a plan, in the past tense) | The inner shopping street of each sector was planned with its own blossom colour ([World Architecture](https://worldarchitecture.org/articles/cvggf/tree_plantation_along_city_roads_chandigarh_is_second_best_after_new_delhi.html), [The Tribune, 2013](https://www.tribuneindia.com/2013/20130310/spectrum/main1.htm)) |
+| "kai sectors", not "har sector ka ek ped" | No source gives one species to a whole sector; the kit forbids the claim too |
+| Sector 16 Amaltas, Sector 27 Pink Cassia (*Cassia javanica*) | The same two articles |
+| "Par aaj ye rang kam hi dikhte hain" | The Tribune: the displays were later replaced by evergreens ([Green aspirations](https://www.tribuneindia.com/news/features/green-aspirations/amp)) |
+| April–June, "peele jhumkon se" | Amaltas flowers from late April to mid June ([The Tribune](https://m.tribuneindia.com/news/schools/amaltas-—-the-golden-shower-tree-106635)) |
+| 82 Arjun ped, "2007 ki ginti" | The Tribune, 30 September 2007. An old count, so the plate carries the year |
+| "Ayurveda mein dil ki dawa maani jaati hai" | A traditional use; the clinical evidence is limited ([review](https://pubmed.ncbi.nlm.nih.gov/17875376/)). The line says "maani jaati hai" (is considered), no health claim |
+| Bargad: older than Chandigarh, 150+ years | The guide's text says about 250 years, its table 150: the plate uses the lower number |
+| "jab yahaan Kanthala gaon hua karta tha" | Guide 24, and The Tribune on the villages moved for the city ([Chandigarh, the revenant](https://tribuneindia.com/news/archive/features/chandigarh-the-revenant-276916)) |
+| Aam: about 300 years, crown 62 feet | Guide 26 |
+| Pilkhan's copper leaves turn green | New leaves of *Ficus virens* come out coppery (World Architecture, the kit's photo) |
+| Peepal: the largest about 250 years; the park was Kalibard's pond | Guide 2 |
+
+The school is no longer named (the open question of C3.13), and the city map at the end marks places in the named sectors, never a tree's position.
+In the opening, the lines on the map are sector borders; only the two colours our sources name (16 yellow, 27 pink) are filled in.

@@ -1,0 +1,33 @@
+# "Chandigarh ke 8 ped" v2: the owner's "did you know" version, one sector after the other, one new fact each (C3.16).
+# Roman caption (/ = line break) | spoken line. One row = one caption; the whole text is spoken as one take.
+Kya aapko pata hai?|क्या आपको पता है?
+Chandigarh ke kai sectors ko aap / unke ped aur phoolon se|चंडीगढ़ के कई sectors को आप, उनके पेड़ और फूलों से
+pehchaan sakte ho!|पहचान सकते हो!
+Kyunki sheher ki planning mein, / har sector ki market ko|क्योंकि शहर की planning में, हर sector की market को
+phoolon ka apna rang / diya gaya tha.|फूलों का अपना रंग दिया गया था।
+Aakhir tak dekhna, / kyunki aakhri teen ped|आख़िर तक देखना, क्योंकि आख़िरी तीन पेड़
+ek khoye hue talaab ka / raaz jaante hain!|एक खोए हुए तालाब का राज़ जानते हैं!
+Sector 16 ki market mein / lagaaye gaye the Amaltas.|Sector सोलह की market में लगाए गए थे अमलतास।
+Garmiyon mein poora ped / peele jhumkon se bhar jaata hai.|गर्मियों में पूरा पेड़ पीले झुमकों से भर जाता है।
+Sector 27 ki market ko mila / gulaabi rang: Pink Cassia.|Sector सत्ताइस की market को मिला गुलाबी रंग, Pink Cassia.
+Par aaj ye rang / kam hi dikhte hain.|पर आज ये रंग कम ही दिखते हैं।
+27 aur 28 ke beech waali road par / lagaaye gaye Arjun ke ped.|सत्ताइस और अट्ठाइस के बीच वाली road पर लगाए गए अर्जुन के पेड़।
+Iske phal mein / paanch pankh hote hain,|इसके फल में पाँच पंख होते हैं,
+aur iski chhaal Ayurveda mein / dil ki dawa maani jaati hai.|और इसकी छाल आयुर्वेद में दिल की दवा मानी जाती है।
+Sector 29D ki market parking mein / khada hai ye Bargad.|Sector उनतीस D की market parking में खड़ा है ये बरगद।
+Ye Chandigarh se bhi purana hai,|ये चंडीगढ़ से भी पुराना है,
+us waqt ka, jab yahaan / Kanthala gaon hua karta tha.|उस वक़्त का, जब यहाँ कंथला गाँव हुआ करता था।
+Sector 35A mein hai / aam ka ek vishaal ped.|Sector पैंतीस A में है आम का एक विशाल पेड़।
+Heritage guide ke mutabik, / kareeb 300 saal purana,|Heritage guide के मुताबिक़, क़रीब तीनसौ साल पुराना,
+aur chhatri 62 feet chaudi!|और छतरी बासठ feet चौड़ी!
+35 aur 36 ke beech Jan Marg par / hain Chukrasia ke ped.|पैंतीस और छत्तीस के बीच जन मार्ग पर हैं चुक्रेशिया के पेड़।
+Iska phal khulte hi pankh waale / beej hawa mein udte hain.|इसका फल खुलते ही पंख वाले बीज हवा में उड़ते हैं।
+15 aur 16 ke beech Udyan Path / par Pilkhan rang badalta hai.|पंद्रह और सोलह के बीच उद्यान पथ पर पिलखन रंग बदलता है।
+Naye patte taambe jaise, / phir ekdum hare!|नए पत्ते ताँबे जैसे, फिर एकदम हरे!
+Aur ab, wo raaz.|और अब, वो राज़।
+Sector 9C ke ek park mein / teen vishaal Peepal hain.|Sector नौ C के एक park में तीन विशाल पीपल हैं।
+Sabse bada, kareeb / 250 saal purana!|सबसे बड़ा, क़रीब ढाईसौ साल पुराना!
+Aur ye park?|और ये park?
+Kabhi Kalibard gaon ka / talaab tha!|कभी कालीबड़ गाँव का तालाब था!
+Toh aapke sector mein / kaunsa ped hai?|तो आपके sector में कौनसा पेड़ है?
+Sector number ke saath / comment karo!|Sector number के साथ comment करो!
