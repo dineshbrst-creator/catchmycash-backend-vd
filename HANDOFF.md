@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-22, session 3, entry C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-22, session 3, entry C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -70,6 +70,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Map short on the owner's own camera** `aroundtricity/02_morni_twin_lakes` ("Morni Hills: do lakes, ek pahadi aur ek mystery") | **v3 rendered** (C3.2): the owner's new hook "Sukhna Lake toh sab jaante hain. Par Panchkula ki pahadiyon mein do lakes hain, jinka raaz abhi tak nahi khula." (only the first sentence re-voiced and its graphics redone; from 9.3 s the video is v2's); **waiting for the owner's verdict on v3**. v2 (C3.1): Hinglish (Rudra), 1080×1920, 56.8 s, 1,705 frames, 0 glitch frames, −14.0 LUFS; the owner designed the Earth Studio camera and burned their KML into the footage; our overlays add the explainer layer (lake badges 1 / 2, a drive Chandigarh → Morni, a boat, an eye hopping the hill, a 300 m ruler, water-level gauges, an underground cross-section, a CONFIRM NAHI stamp, a comment card); v1 kept; **waiting for the owner's verdict** |
 | **thetopquest-style map short** `widecreators/03_pheasant_island` ("The island that changes country every six months") | **v5 rendered on the owner's Earth Studio footage** (C3.5; v4 the same minus a dim fix): 1080×1920, 50.6 s, 1,519 frames, 0 glitch frames, −14.0 LUFS; English (Brian), for US viewers (an American football field at true scale, US dates); 55 overlays on Earth Studio's own camera (`ges/track.json`), every estimate re-traced on the frames (gates 0 / 0); v4 and v1–v3 (stand-in, C3.4) kept; **waiting for the owner's verdict**. "Right now, it's French" is true only until 31 Jan 2027 (D65) |
 | **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v3** (C3.8): v2 with "Tricity" said **"trai-si-tee"** (the owner's correction; spoken as ट्राई-सिटी, D71): 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; **waiting for the owner's verdict**; v2 kept. **v2 rendered on the owner's Earth Studio footage** (C3.7; the owner: "everything is good" apart from the pronunciation): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
+| **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", a 45 s Reel cut from Earth Studio shots, flower photos and Blender markets) | **Camera files done** (C3.10): 4 `.esp` projects, keyframe sheet, shot manifest and steps in `ges/`. No voice, graphics, Blender or edit yet; **waiting for the owner's import test of 01 and the four renders** (B23) |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -198,6 +199,11 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 17. **A Blender animation** (C3.9). The owner asked whether Blender is available, "I wanted you to create an blender
     animation for my new…" (the message stopped there). Told: it works here (B22), with render times. Asked: *"What is the
     animation, and for which channel?"*
+    **C3.10: answered** by the flower colour code brief: two miniature markets for aroundtricity, rendered later on the owner's
+    own GPU Blender server (B22.1).
+18. **Google Earth Studio renders for `aroundtricity/04_flower_colour_code`** (C3.10). Steps in the video's `ges/README.md`:
+    test `01_Sector16.esp` first, then render all four and ZIP each one. Also open: which street is Sector 16's market road
+    (the map shows a central street but no shops). Asked: *"Does 01_Sector16.esp open and move correctly?"*
 
 ## A5. Next steps (suggested order)
 
@@ -333,6 +339,9 @@ C3.7 changed `spec.ts` (new kinds `journey` and `follow`, `MapSpec.keysIn`), `ic
 `keysIn: 'footage'`) and `scripts/map_cues.ts` (sounds for the new kinds and drop movers; keys mapped only with `keysIn`):
 all additive; all 17 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; Morni 0 / 0; Pheasant 0 / 0; Whittier and
 Chandigarh 01 warnings 1, hard 1 = footage missing only); Chandigarh 01, Morni and Pheasant cues byte-identical.
+C3.10 split the `.esp` writer (`esp.ts`) into `espfile.ts` (the builder) + `esp.ts`, and added `shots.ts` and
+`scripts/map_shots.ts`; nothing the gates or renders import. All 18 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8;
+water journey 0 / 1; Morni 0 / 0; Pheasant 0 / 0; Whittier and Chandigarh 01 hard 1 = footage missing only).
 C3.8 changed only the water journey's own files and the docstring of `engine/tools/hinglish.py` (no code); all 18 videos
 re-run anyway: unchanged.
 
@@ -480,6 +489,8 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D69 | When the owner has rendered **our** `.esp`, the camera keys in `map.ts` are frozen as rendered (`keysIn: 'footage'`: they are in footage time); a later voice change moves only the voice clock (`ges.clock` + `contentClock`), and `map_esp.ts` is never run again for that footage | C3.7: the new CTA made the voice 1.16 s longer than the footage; re-planning the keys would have overwritten the `.esp` the footage came from and moved every overlay off the imagery. |
 | D70 | A **journey story** (A → B → C → home) gets a progress bar under the captions (`journey`: a stop lights up as the voice reaches it), and a **follow CTA** is shown as an action (`follow`: a card, a finger taps the button, it turns to FOLLOWING ✓) with the handle from the channel's `profile.ts`; both leave 0.35 s before the end so the last frame matches the hook for the loop | C3.7: the owner asked for "creative" visuals "so users will watch till the end" and a follow CTA; a visible "4 of 5" pulls the viewer to the last stop (completion urge), and seeing the tap makes the step small. |
 | D71 | **"Tricity"** is spoken **ट्राई-सिटी** ("trai-si-tee", like try + city, stress on "trai"), the owner's pronunciation; the caption keeps "Tricity". A pronunciation fix is chosen by measurement, not by ear alone: the vowel's formants (a diphthong "ai" = F1 falling, F2 rising) and the syllable's length and loudness, over several takes and spellings | C3.8: the Roman "Tricity" was read "tri-si-TEE" (a 65 ms "i", stress on the end); all three new spellings gave "trai" (115–155 ms, F1 ~500 → 220 Hz, F2 ~1,200 → 2,000 Hz, 5–9 dB louder than "si"). Extends D61 (Indian names in Devanagari). |
+| D72 | A video **cut together in an editor** gets one short `.esp` per map shot (`shots.ts` + `scripts/map_shots.ts`): one eased move, then an exact still hold, a key on every frame, and each shot starting on the previous shot's last view. The script refuses to change an existing `.esp` unless `FORCE=1`, and `map_esp.ts` refuses when `keysIn: 'footage'` | C3.10: the owner asked for four separate projects; a rendered project is frozen (D69) |
+| D73 | `.esp` key times are **frame / duration**, not frame / (duration − 1) | C3.10: measured on the water journey's rendered camera: the altitude matches within 0.02 % with frame / duration, but is up to 14 % off in the fastest dive with the old base (a drift of up to one frame). Old rendered videos are not affected: they use Earth Studio's own `track.json` |
 
 ---
 
@@ -1788,6 +1799,51 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
   with a GPU (EEVEE takes seconds per frame there); render here in Workbench (a flat toon look); or Cycles at 540×960
   (~4× fewer pixels) for previews.
 
+### B22.1 The owner's own Blender render server (C3.10; for the flower colour code's next step)
+The owner has a GPU server (RTX 4060 Ti, Blender 5.2.3) that Claude can use through an MCP server named "blender". The address
+was given in chat and is **not** written here (this repo is public); ask the owner if it is missing. The token is only in the
+environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
+- **Render:** `new_job` → upload the files with `curl -T` → `start_render` (job, script) → poll `job_status` → download →
+  `delete_job` (only jobs you created). `list_jobs` and `list_files` show what is there.
+- **GPU:** Cycles with **CUDA** (`compute_device_type = "CUDA"`, `cycles.device = "GPU"`). Not OptiX: it fails there.
+- **Extra tools:** a bash script in the job + `start_setup`; Python packages go to `$TOOLS/python`, everything else inside
+  `$TOOLS`; look at `list_tools_folder` first. A newer Blender: pass its path as `blender` to `start_render`.
+- **Don't:** touch any other job folder (the ones already there are the owner's other projects); use apt or system-wide installs;
+  delete or replace installed tools; download inside a render (no network); start a second job while one runs, or stop one you
+  did not start; start, stop or change the server. If it does not answer, ask the owner.
+
+## B23. Video `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code"), camera files (C3.10)
+- **Brief (owner):** a 45 s Hinglish Reel. The viewer guesses a sector from a yellow flower: Sector 16's Amaltas, Sector 27's
+  Pink Cassia, two miniature markets without signs, then the 27/28 road with its Arjun trees; ends on a question and loops
+  into the opening flower. A historic plan for shopping streets, never "one species per sector". This step: only the Earth
+  Studio projects and the handoff. Later: Blender, voice, graphics, edit.
+- **Hinglish script (the owner's, for timing):** "Chandigarh waalo, phool dekh ke sector pehchaan loge? Solah ya sattais?" /
+  "Sector solah! Ek waqt tha jab yahaan ki market road Amaltas ke in peele jhumkon se bhar jaati thi." / "Aur Sector sattais
+  ki market? Wahaan khilte the Pink Cassia ke gulaabi phool." / "Ab dono markets ke board hata ke dekho. Phir bhi farq dikh
+  raha hai na? Chandigarh ke original plan mein phoolon ke rang se market roads ko alag pehchaan deni thi." / "Par zara zoom
+  out karo. Sattais aur atthais ki dividing road par lagaaye gaye the Arjun ke ped." / "Aaj ye colour code har jagah nahi
+  dikhta. Aap apne sector ko kis ped se pehchaante ho? Sector number bhi batana!"
+- **Shots** (all 1080 × 1920, 30 fps, heading 0, tilt 0; heights above the 376 m ground):
+
+  | File | Frames | Edit | From → to | Hold |
+  |---|---|---|---|---|
+  | `01_Sector16.esp` | 120 | 05–09 s | 18 km over 16/17 → 9 km over Sector 16 | 12 |
+  | `02_Sector27.esp` | 120 | 13–17 s | the same move over Sector 27 | 12 |
+  | `03_DividingRoad.esp` | 150 | 30–35 s | 02's last view → 12.5 km over the middle of the 27/28 road | 45 |
+  | `04_Chandigarh.esp` | 180 | 39–45 s | 03's last view → 26 km, 16 + 27 + 28 in frame, y 230–580 free | 30 |
+- **Files:** `shots.ts` (the numbers), `places.ts`, `facts.md`; `ges/`: 4 `.esp`, `KEYFRAMES.csv`, `KEYFRAME_SHEET.md`,
+  `SHOT_MANIFEST.md`, `README.md` (the owner's steps). There is no `map.ts` or `timeline.ts` yet, so the gates do not run on it.
+- **Checked** by a separate Python decoder: format version and fields as the owner's own export, frame counts, one key per
+  frame, heading / tilt / roll 0, still holds identical, 02 → 03 → 04 joined exactly, sectors inside the frame. The fastest
+  zoom is 1.2 % per frame. **Not checked:** the import into Earth Studio (only the owner can).
+- **Geography:** the 27/28 road is **Chandi Path** (1.3 km; Udyog Path → the market street's crossing → Madhya Marg). Sector
+  27's market street is its only through street. Sector 16's central street has no mapped shops: **not confirmed**, so shot 01
+  frames the whole sector.
+- **Sources:** Tribune search extracts (Sector 16 amaltas, Sector 27 pink cassias, 82 Arjun trees on the 27/28 road in 2007,
+  shopping streets with flowering trees); the articles are blocked in the sandbox, so read them before the voice (`facts.md`).
+- **Preview:** `shorts/out/flower_colour_code_framing_v1.jpg` (gitignored): first and last views on the water journey's
+  imagery, with outlines for checking only.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -2545,6 +2601,19 @@ size 120; the comment and follow cards stacked (y 230 / 400); the Bhakra Dam pin
 - **Commits:** this entry's commit "HANDOFF: Blender checked in the cloud sandbox (C3.9)".
 - **Decisions:** none.
 - **Asked the owner / open:** *"What is the animation, and for which channel?"*; still *"Does Tricity sound right now?"*
+
+### C3.10 · 2026-12-22 · "create the google cloud studio files for this new video… Chandigarh ka flower colour code… Build the actual camera files and handoff now. Save Blender, voice, graphics and editing for the next step"
+- **Done:** `aroundtricity/04_flower_colour_code`: four Earth Studio projects, keyframe sheet (+ CSV), shot manifest, owner's
+  steps, places and facts (B23). Engine: `espfile.ts` (the `.esp` builder), `shots.ts`, `scripts/map_shots.ts`; `esp.ts` uses
+  the builder and refuses to overwrite a rendered project. The owner's Blender server rules recorded without the address (B22.1).
+- **Result / numbers:** 120 / 120 / 150 / 180 frames; holds 12 / 12 / 45 / 30; all decoder checks pass. Key time base
+  corrected (altitude error 14 % → 0.02 % on the water journey's rendered camera, D73). Whittier, Pheasant and water journey
+  projects still rebuild byte for byte with the old base; Chandigarh 01 differs with the old writer too (its keys were
+  re-timed in C2.10). 18 other videos re-gated: unchanged. Import into Earth Studio not tested.
+- **Commits:** this entry's commit "aroundtricity 04: Earth Studio projects for the flower colour code (C3.10)".
+- **Decisions:** D72 (one `.esp` per shot for edited videos), D73 (key times = frame / duration).
+- **Asked the owner / open:** *"Does 01_Sector16.esp open and move correctly?"*; which street is Sector 16's market road;
+  still *"Does Tricity sound right now?"*
 
 ---
 

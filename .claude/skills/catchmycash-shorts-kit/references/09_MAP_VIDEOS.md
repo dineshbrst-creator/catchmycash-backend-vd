@@ -132,5 +132,9 @@ The complete context and history of the map videos (both videos, every version, 
   caption keeps "Tricity" (D71). Speech-to-text cannot tell such variants apart: make a few takes in a few spellings and
   measure the vowel (a diphthong "ai" = F1 falling, F2 rising; length and loudness for the stress). If the new voice outruns
   the music bed, use a slightly slower copy of the bed (`atempo`, ~1 %) via `MAP.bed`, or the fade is cut.
+- **C3.10 (separate shots for an edited video):** put the shots in the video's `shots.ts` (`from`, `to`, `frames`, `hold`,
+  `edit`) and run `VIDEO=<channel>/<video> npx tsx scripts/map_shots.ts`: one `.esp` per shot + `ges/KEYFRAMES.csv` (D72;
+  example `aroundtricity/04_flower_colour_code`). Straight down, north up, one move, an exact hold. An `.esp` that exists is
+  not changed without `FORCE=1`. Key times are frame / duration (D73).
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

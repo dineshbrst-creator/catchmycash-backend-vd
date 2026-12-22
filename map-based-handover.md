@@ -707,7 +707,18 @@ Full details: `HANDOFF.md` B21. In short:
   F2 ~1,200 → 2,000 Hz, 5–9 dB over "si"). Chosen ट्राई-सिटी take b2 (155 ms, the liveliest delivery). The voice grew to
   54.66 s, so the music bed is a 1.1 % slower copy (`music_v1_slow.mp3`). 1,640 frames, 0 glitch, −14.0 LUFS.
 
-## 12. Decisions D49–D71
+## 11D. Video 6: Chandigarh ka flower colour code (`aroundtricity/04_flower_colour_code`), camera files only
+
+A 45 s Reel that will be **cut in an editor** from four Earth Studio shots, flower photos and Blender miniature markets
+(C3.10, full detail in `HANDOFF.md` B23). So far: four `.esp` projects made with `shots.ts` + `scripts/map_shots.ts`.
+
+- 01 Sector 16 (120 frames), 02 Sector 27 (120, the same move), 03 the 27/28 dividing road, Chandi Path (150, starts on 02's
+  last view), 04 the three sectors (180, starts on 03's last view, upper middle free). All north up, straight down, exact
+  still holds of 12 / 12 / 45 / 30 frames.
+- `ges/README.md` = the owner's steps, `SHOT_MANIFEST.md`, `KEYFRAME_SHEET.md`.
+- Waiting for: the owner's import test of 01, the four renders, and which street is Sector 16's market road.
+
+## 12. Decisions D49–D73
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -736,6 +747,8 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D69 | Once the owner has rendered our `.esp`, its keys are frozen in `map.ts` (`keysIn: 'footage'`); a voice change moves only `ges.clock`; `map_esp.ts` is not run again | C3.7: the new CTA made the voice 1.16 s longer; new keys would have moved every overlay off the footage |
 | D70 | A journey story gets a progress bar (`journey`), and a follow CTA is shown as a tap on a follow card (`follow`, the handle from `profile.ts`); both leave 0.35 s before the end | C3.7: "creative… so users will watch till the end" + the follow CTA; completion urge, and the action made visible |
 | D71 | "Tricity" is spoken ट्राई-सिटी ("trai-si-tee"), the caption keeps "Tricity"; a pronunciation fix is chosen by measuring the vowel (formants, length, loudness) over several spellings and takes | C3.8: the owner's correction; speech-to-text cannot hear the difference, the formants can |
+| D72 | A video cut in an editor gets one short `.esp` per shot (`shots.ts`, `map_shots.ts`): one move, an exact hold, a key on every frame, joined views; an existing `.esp` is never changed without `FORCE=1` | C3.10: four separate projects, rendered by the owner |
+| D73 | `.esp` key times are frame / duration, not frame / (duration − 1) | C3.10: measured on a rendered camera, 0.02 % altitude error against up to 14 % in the fastest dive |
 
 ## 13. Errors met and their fixes
 
@@ -906,6 +919,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.6 | "Chandigarh's Drinking Water Journey": the story, the hook and end line; "for now share the google earth studio file" | `aroundtricity/03_water_journey`: facts (1,100 → 1,000+ km, D68), Rudra voice, 26 keys over the terrain, 128 overlays, 6 icons, unlabelled-route gate (D67), `.esp` + README; waiting for the owner's render | this entry's commit |
 | C3.7 | Drive link to the water footage: "visuals and icons creative above the map so users will watch… till the end… add the CTA to follow for interesting facts and updates about our tricity" | Footage → track, motion, clock (keys frozen, D69); Sutlej and the real water works traced; the CTA re-voiced; `journey` bar + `follow` card (D70), 3 icons; music + SFX; v2 rendered, 0 glitch, −14.0 LUFS | this entry's commit |
 | C3.8 | "everything is good just make small change… pronounce the Tricity… trai-si-tee… try + city" | 6 takes in 3 spellings, the vowel measured (formants, length, loudness), ट्राई-सिटी take b2; spliced; the bed 1.1 % slower; v3 rendered, 0 glitch, −14.0 LUFS; D71 | this entry's commit |
+| C3.9 | "Do you have the blender access in your environment" | Blender works headless here but has no GPU (`HANDOFF.md` B22) | `3419366` |
+| C3.10 | "Create the Google Earth Studio projects for a 45-second… Chandigarh ka flower colour code… Build the actual camera files and handoff now" | `aroundtricity/04_flower_colour_code`: 4 `.esp` files, keyframe sheet, manifest, steps (§11D); D72, D73 | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

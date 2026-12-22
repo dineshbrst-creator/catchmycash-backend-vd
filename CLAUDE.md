@@ -137,6 +137,11 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Map videos (C3.7):** screen kinds `journey` (a progress bar whose stops light up) and `follow` (a follow card a finger taps;
   the handle from the channel's `profile.ts`), icons `canal`, `bell`, `pointer` (D70). Once the owner has rendered our `.esp`,
   set `keysIn: 'footage'` and never run `map_esp.ts` again: a voice change moves only `ges.clock` (D69).
+- **Map shots for an edited video (C3.10):** one short `.esp` per shot from the video's `shots.ts`:
+  `VIDEO=<channel>/<video> npx tsx scripts/map_shots.ts` (D72; example `aroundtricity/04_flower_colour_code`). `.esp` key times
+  are frame / duration (D73).
+- **The owner's Blender server (C3.10):** a GPU server reached through MCP; rules in HANDOFF B22.1. Its address and token never
+  go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
 - **Blender (C3.9):** not installed, but `pip install bpy` in a venv gives Blender 5.3.1, headless. No GPU: per 1080×1920
   frame Workbench ~1 s, Cycles (CPU, 16 samples) ~22 s, EEVEE ~55 s (needs `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json`).
   Details and options in HANDOFF B22.
@@ -171,6 +176,10 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    The owner approved v2 apart from "Tricity"; v3 says "trai-si-tee" (D71) and waits for the owner's check (v2 and v1 kept). The footage (2.8 GB) is gitignored in
    `shorts/public/ges/water_v1/`. The network line says "1,000 se bhi zyada" (the owner's 1,100 km was not found in a
    source, D68).
+12. **Flower colour code** `aroundtricity/04_flower_colour_code` (a 45 s Hinglish Reel, cut in an editor): the four Earth
+   Studio projects, keyframe sheet, shot manifest and steps are in its `ges/` (HANDOFF B23). It waits for the owner's import
+   test of `01_Sector16.esp`, the four renders, and which street is Sector 16's market road (not confirmed). Blender markets,
+   voice, graphics and the edit come after that.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

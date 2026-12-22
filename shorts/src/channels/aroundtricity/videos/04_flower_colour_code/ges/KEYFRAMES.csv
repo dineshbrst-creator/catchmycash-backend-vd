@@ -1,0 +1,13 @@
+shot,frame,time_s,longitude,latitude,altitude_m_above_sea_level,height_m_above_ground,heading_deg,tilt_deg,fov_vertical_deg,frame_width_m,frame_height_m,note
+01_Sector16,0,0.000,76.780000,30.743200,18376,18000,0,0,20,3571,6348,start, ease out of it
+01_Sector16,108,3.600,76.777000,30.746700,9376,9000,0,0,20,1785,3174,end of the move, ease into it, hold starts
+01_Sector16,119,3.967,76.777000,30.746700,9376,9000,0,0,20,1785,3174,last frame of the edit, same view
+02_Sector27,0,0.000,76.801400,30.719220,18376,18000,0,0,20,3571,6348,start, ease out of it
+02_Sector27,108,3.600,76.798400,30.722720,9376,9000,0,0,20,1785,3174,end of the move, ease into it, hold starts
+02_Sector27,119,3.967,76.798400,30.722720,9376,9000,0,0,20,1785,3174,last frame of the edit, same view
+03_DividingRoad,0,0.000,76.798400,30.722720,9376,9000,0,0,20,1785,3174,start, ease out of it
+03_DividingRoad,105,3.500,76.801200,30.719930,12876,12500,0,0,20,2480,4408,end of the move, ease into it, hold starts
+03_DividingRoad,149,4.967,76.801200,30.719930,12876,12500,0,0,20,2480,4408,last frame of the edit, same view
+04_Chandigarh,0,0.000,76.801200,30.719930,12876,12500,0,0,20,2480,4408,start, ease out of it
+04_Chandigarh,150,5.000,76.790830,30.737210,26376,26000,0,0,20,5158,9169,end of the move, ease into it, hold starts
+04_Chandigarh,179,5.967,76.790830,30.737210,26376,26000,0,0,20,5158,9169,last frame of the edit, same view
