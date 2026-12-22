@@ -1,0 +1,10 @@
+﻿Edit order,Proposed project,Area,Render fps,Render seconds,Render frames,Edit in seconds,Edit out seconds,Edit in frame,Edit out exclusive,Use frames,Suggested source in,Source out exclusive,Camera notes
+1,01_Sector16.esp,Sector 16 market,30,4,120,5,7.35,150,220,70,50,120,Move from the 16 and 17 grid towards the shopping street inside 16. The overhead end should keep adjacent blocks.
+2,02_Sector27.esp,Sector 27 market,30,4,120,10.3,12.5,309,375,66,54,120,Match the direction and scale of 01. Save the last camera transform for 03. Keep the Pink Cassia garden in 29 out of this shot.
+3,03_DividingRoad.esp,Sector 27 and 28,30,5,150,21.1,25.1,633,753,120,30,150,Start on the end of 02. Rise to show both sectors and the dividing road. Record junctions for any later line.
+4,05_Bargad_29D.esp,29D market area,30,4,120,25.8,28.85,774,866,92,28,120,Locate Baba Balaknath Temple and the market opposite. End with the public parking area in its neighbourhood. Keep the whole block if the parking lot is ambiguous.
+5,06_Aam_35A.esp,35A and 35D,30,4,120,35.8,39.3,1074,1179,105,15,120,"Establish the 35D market, then reveal the opposite 35A side by the municipal park. Show both sides. Keep the camera away from individual houses."
+6,07_JanMarg.esp,Jan Marg between 35 and 36,30,4,120,47.35,50.25,1420,1508,88,32,120,Move from the wider 35 area to the stretch shared with 36. Keep both sides legible and retain two junctions.
+7,08_UdyanPath.esp,Udyan Path between 15 and 16,30,4,120,57.3,60.3,1719,1809,90,30,120,Reveal the sector pair and the shared avenue. Verify the road name visually. Retain the wider frame if the line is uncertain.
+8,09_Peepal_9C.esp,9C public park,30,5,150,66.8,70.85,2004,2126,122,28,150,Approach 9C. Use Carmel Convent only as a locator for the public park behind it. Keep the school at neighbourhood scale. No historic pond on modern imagery.
+9,04_Chandigarh.esp,Chandigarh grid,30,6,180,79.4,82.2,2382,2466,84,96,180,Re-use the old closing overview if it reads as a city view. Otherwise pull back from 9C until the Chandigarh grid is recognisable. End steady with breathing room.

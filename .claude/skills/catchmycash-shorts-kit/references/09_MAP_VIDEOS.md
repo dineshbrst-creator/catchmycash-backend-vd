@@ -136,5 +136,13 @@ The complete context and history of the map videos (both videos, every version, 
   `edit`) and run `VIDEO=<channel>/<video> npx tsx scripts/map_shots.ts`: one `.esp` per shot + `ges/KEYFRAMES.csv` (D72;
   example `aroundtricity/04_flower_colour_code`). Straight down, north up, one move, an exact hold. An `.esp` that exists is
   not changed without `FORCE=1`. Key times are frame / duration (D73).
+- **C3.11 (the finished edited reel, example `aroundtricity/04_flower_colour_code`):** `KIND` = `edit` (own `Root.tsx`, `Reel.tsx`,
+  `check.ts`; D74). One track per shot (`map_track.ts <shot>.jsx track_<shot>.json`), drawn with `projector(trackPose(...))`. Cut on the
+  spoken word (keep one object in the same screen position across the cut); let the tracked outline open as a window into the 3D
+  model; label photos as species, models as illustration (D75). Blender: build by script, small preview first, then all frames
+  (Cycles CPU 8 samples, `denoising_prefilter = 'FAST'`). Render with `PUBLIC_DIR=public/ges/<name>`.
+- **C3.12 (several real places, example `aroundtricity/05_chandigarh_8_ped`):** check each place on OpenStreetMap (Nominatim) and on earlier
+  Earth Studio frames before making the `.esp`; keep every candidate of an unclear place in frame and say so (D77). `look(place, width)` in
+  `shots.ts` keeps the subject above the captions. Its `check.ts` reads every `.esp` back.
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).

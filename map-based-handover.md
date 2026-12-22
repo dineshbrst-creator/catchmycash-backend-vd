@@ -707,18 +707,33 @@ Full details: `HANDOFF.md` B21. In short:
   F2 ~1,200 → 2,000 Hz, 5–9 dB over "si"). Chosen ट्राई-सिटी take b2 (155 ms, the liveliest delivery). The voice grew to
   54.66 s, so the music bed is a 1.1 % slower copy (`music_v1_slow.mp3`). 1,640 frames, 0 glitch, −14.0 LUFS.
 
-## 11D. Video 6: Chandigarh ka flower colour code (`aroundtricity/04_flower_colour_code`), camera files only
+## 11D. Video 6: Chandigarh ka flower colour code (`aroundtricity/04_flower_colour_code`)
 
-A 45 s Reel that will be **cut in an editor** from four Earth Studio shots, flower photos and Blender miniature markets
-(C3.10, full detail in `HANDOFF.md` B23). So far: four `.esp` projects made with `shots.ts` + `scripts/map_shots.ts`.
+A 45 s Reel cut together from four Earth Studio shots, three real flower photos and a Blender miniature market street
+(C3.10 camera files, C3.11 the edit; full detail in `HANDOFF.md` B23 and B24). `KIND` = `edit` (D74).
 
-- 01 Sector 16 (120 frames), 02 Sector 27 (120, the same move), 03 the 27/28 dividing road, Chandi Path (150, starts on 02's
+- **Shots:** 01 Sector 16 (120 frames), 02 Sector 27 (120, the same move), 03 the 27/28 dividing road, Chandi Path (150, starts on 02's
   last view), 04 the three sectors (180, starts on 03's last view, upper middle free). All north up, straight down, exact
-  still holds of 12 / 12 / 45 / 30 frames.
-- `ges/README.md` = the owner's steps, `SHOT_MANIFEST.md`, `KEYFRAME_SHEET.md`.
-- Waiting for: the owner's import test of 01, the four renders, and which street is Sector 16's market road.
+  still holds of 12 / 12 / 45 / 30 frames. Made with `shots.ts` + `scripts/map_shots.ts`; the owner has rendered them, so they are frozen.
+- **Tracking for several shots:** `VIDEO=<id> npx tsx scripts/map_track.ts <shot>.jsx track_<shot>.json`, then in the edit
+  `projector(trackPose(track, i), {w: 1080, h: 1920, fovV: track.fovV})(lon, lat, GROUND)`. Worst error 4.3 px.
+- **Map to model:** the tracked sector outline opens like a window (`clip-path`) into a model whose road lies at the same angle, then
+  the picture cuts to the model before the window reaches the Google Earth logo.
+- **Credits on screen:** the Google Earth logo is never covered or scaled; "Imagery: Google Earth, Airbus • Map lines © OpenStreetMap" is repeated above the captions.
+- Waiting for: the full-size render, the owner's comments on the draft, and which street is Sector 16's market road (nothing is drawn on it).
 
-## 12. Decisions D49–D73
+## 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`), camera files only
+
+An 86 s quiz Reel (the owner's kit) with nine short map shots (C3.12, full detail in `HANDOFF.md` B25). `shots.ts` + `map_shots.ts` made five
+new projects (05 Bargad 29-D, 06 Aam 35-A, 07 Jan Marg, 08 Udyan Path, 09 Peepal) and three recommended versions of the old shots
+(`01_Sector16_close`, `02_Sector27_close`, `04_Chandigarh_8stops`); the old 03 render is reused.
+
+- **Look helper:** `look(place, width in metres, up)` puts the place a little above the middle, so captions and the logo stay clear.
+- **Check before Earth Studio:** warp frames of earlier renders into the planned camera (4 corner points per frame) and draw the map data on top.
+- **Gates:** the video's `check.ts` reads each `.esp` back and compares its structure with an imported one.
+- Waiting for: the owner's renders with `.jsx` tracking.
+
+## 12. Decisions D49–D77
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -749,6 +764,10 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D71 | "Tricity" is spoken ट्राई-सिटी ("trai-si-tee"), the caption keeps "Tricity"; a pronunciation fix is chosen by measuring the vowel (formants, length, loudness) over several spellings and takes | C3.8: the owner's correction; speech-to-text cannot hear the difference, the formants can |
 | D72 | A video cut in an editor gets one short `.esp` per shot (`shots.ts`, `map_shots.ts`): one move, an exact hold, a key on every frame, joined views; an existing `.esp` is never changed without `FORCE=1` | C3.10: four separate projects, rendered by the owner |
 | D73 | `.esp` key times are frame / duration, not frame / (duration − 1) | C3.10: measured on a rendered camera, 0.02 % altitude error against up to 14 % in the fastest dive |
+| D74 | A reel cut from photos, map footage and model renders is `KIND` = `edit`, with its own `Root.tsx` and `check.ts` | Neither engine fits an edited documentary |
+| D75 | Photo = species, model = illustration, map = place; each is labelled on screen | An old planting idea must not look like archive footage |
+| D76 | Scripted trees, one shared street, no downloaded models | Original designs; the trees alone tell the streets apart |
+| D77 | Check every place on map data and on our own earlier frames before the `.esp`; ambiguous places stay wide with all candidates in frame | Settles most places without Earth Studio |
 
 ## 13. Errors met and their fixes
 
@@ -921,6 +940,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.8 | "everything is good just make small change… pronounce the Tricity… trai-si-tee… try + city" | 6 takes in 3 spellings, the vowel measured (formants, length, loudness), ट्राई-सिटी take b2; spliced; the bed 1.1 % slower; v3 rendered, 0 glitch, −14.0 LUFS; D71 | this entry's commit |
 | C3.9 | "Do you have the blender access in your environment" | Blender works headless here but has no GPU (`HANDOFF.md` B22) | `3419366` |
 | C3.10 | "Create the Google Earth Studio projects for a 45-second… Chandigarh ka flower colour code… Build the actual camera files and handoff now" | `aroundtricity/04_flower_colour_code`: 4 `.esp` files, keyframe sheet, manifest, steps (§11D); D72, D73 | this entry's commit |
+| C3.11 | "Create and render the finished 45-second vertical documentary… photographs… Blender animations… Google Earth Studio footage… very attractive and creative" | `aroundtricity/04_flower_colour_code`: footage tracked (≤ 4.3 px), a Blender market street, three CC BY photos, Rudra voice, original music; 1,350 frames, 0 glitch in the draft; the full-size render is running (§11D) | `b9bd963`, `df21e63` |
+| C3.12 | A kit ZIP for the 86 s reel "Chandigarh ke 8 ped": "Build the proposed Google Earth Studio projects and camera handoff now" | `aroundtricity/05_chandigarh_8_ped`: 5 new `.esp` + 3 recommended, location report, manifest, steps (§11E) | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

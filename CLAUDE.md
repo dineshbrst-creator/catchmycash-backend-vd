@@ -140,6 +140,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Map shots for an edited video (C3.10):** one short `.esp` per shot from the video's `shots.ts`:
   `VIDEO=<channel>/<video> npx tsx scripts/map_shots.ts` (D72; example `aroundtricity/04_flower_colour_code`). `.esp` key times
   are frame / duration (D73).
+- **Edited reels (C3.11):** `KIND` = `edit`: the video folder has its own `Root.tsx`, `Reel.tsx` and `check.ts` (gates run it).
+  Render with `PUBLIC_DIR=public/ges/<name>` so only that footage is bundled; `VideoClean` = no captions (D74). Several map
+  shots: `map_track.ts <shot>.jsx track_<shot>.json`. Example `aroundtricity/04_flower_colour_code` (its `README.md`).
 - **The owner's Blender server (C3.10):** a GPU server reached through MCP; rules in HANDOFF B22.1. Its address and token never
   go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
 - **Blender (C3.9):** not installed, but `pip install bpy` in a venv gives Blender 5.3.1, headless. No GPU: per 1080×1920
@@ -176,10 +179,13 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    The owner approved v2 apart from "Tricity"; v3 says "trai-si-tee" (D71) and waits for the owner's check (v2 and v1 kept). The footage (2.8 GB) is gitignored in
    `shorts/public/ges/water_v1/`. The network line says "1,000 se bhi zyada" (the owner's 1,100 km was not found in a
    source, D68).
-12. **Flower colour code** `aroundtricity/04_flower_colour_code` (a 45 s Hinglish Reel, cut in an editor): the four Earth
-   Studio projects, keyframe sheet, shot manifest and steps are in its `ges/` (HANDOFF B23). It waits for the owner's import
-   test of `01_Sector16.esp`, the four renders, and which street is Sector 16's market road (not confirmed). Blender markets,
-   voice, graphics and the edit come after that.
+12. **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", Hinglish, Rudra, 45 s, 1080×1920):
+   the owner's Earth Studio renders + three CC BY flower photos + a Blender miniature market street (HANDOFF B24). A draft is
+   delivered; the 1080×1920 render is running (its state is in HANDOFF A4, item 18). `KIND` = `edit`; the footage and model frames (gitignored) are in `shorts/public/ges/flower_v1/`; the `.esp` files
+   are frozen. Sector 16's market road is still not confirmed, so nothing is drawn on it. The photo credits in `POST_CAPTION.md` must go into the post.
+13. **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (an 86 s Hinglish quiz Reel from the owner's kit): the Earth Studio projects are
+   ready (5 new, 3 recommended; HANDOFF B25) and wait for the owner's renders. `facts.md` lists the unconfirmed places and the Carmel Convent
+   warning. The kit's photos are not in the repository; the next brief is `02_After_Earth_Studio.txt` in the owner's ZIP.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

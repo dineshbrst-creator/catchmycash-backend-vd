@@ -16,7 +16,7 @@ const main = async () => {
     files.push([`${s.name}.esp`, JSON.stringify(buildEsp({name: s.name, total: s.frames, cam, step: 1}), null, 1)]);
     for (const [f, note] of [[0, 'start, ease out of it'], [move, 'end of the move, ease into it, hold starts'], [s.frames - 1, 'last frame of the edit, same view']] as [number, string][]) {
       const c = cam(f), h = c.alt - GROUND;
-      rows.push([s.name, f, (f / 30).toFixed(3), c.lon.toFixed(6), c.lat.toFixed(6), c.alt.toFixed(0), h.toFixed(0), 0, 0, 20, (h * W * 1080 / 1920).toFixed(0), (h * W).toFixed(0), note].join(','));
+      rows.push([s.name, f, (f / 30).toFixed(3), c.lon.toFixed(6), c.lat.toFixed(6), c.alt.toFixed(0), h.toFixed(0), 0, 0, 20, (h * W * 1080 / 1920).toFixed(0), (h * W).toFixed(0), `"${note}"`].join(','));
     }
   }
   files.push(['KEYFRAMES.csv', rows.join('\n') + '\n']);

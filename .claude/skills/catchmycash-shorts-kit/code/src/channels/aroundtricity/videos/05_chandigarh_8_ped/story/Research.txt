@@ -1,0 +1,40 @@
+CHANDIGARH   /   Research for the eight stops
+
+Do not claim a one-species rule for sectors. The route combines three different kinds of evidence. An old planting scheme describes shopping streets, a later report describes trees along specific avenues and a heritage inventory describes individual trees. Today's plantings may vary. No exact tree coordinates have been established here.
+
+01 AND 02    SHOPPING STREETS
+“Who stole the blooms from city?” • Times of India
+https://timesofindia.indiatimes.com/city/chandigarh/who-stole-the-blooms-from-city/articleshow/6647365.cms
+“Corbusier’s plan: Colour-coded flowers” • Times of India
+https://timesofindia.indiatimes.com/city/chandigarh/corbusiers-plan-colour-coded-flowers/articleshow/51817262.cms
+The historical examples are Amaltas for the Sector 16 shopping street and Pink Cassia for Sector 27. Pink Cassia here is a common name. The reference pictures illustrate Cassia javanica. The garden in Sector 29 is a different place.
+
+03, 06 AND 07    PLANTED AVENUES
+Chandigarh Greening Action Plan 2020–21 • The Indian Express
+https://indianexpress.com/article/cities/chandigarh/chandigarh-greening-action-plan-2020-21-60k-saplings-planted-parks-villages-7374840/
+The account describes Arjun at the 27/28 boundary, Chukrasia along Jan Marg between 35/36 and 22/23, and Pilkhan along Udyan Path at 15/16 and 10/11. The reel uses the first of each pair to keep the game clear.
+
+04, 05 AND 08    LANDMARKS
+30 Heritage Trees of Chandigarh • Chandigarh Tourism
+https://chandigarhtourism.gov.in/assets-tourism/pdf/30_Heritage_Trees_of_Chandigarh.pdf
+Entry 24    Bargad in 29D market parking across from Baba Balaknath Temple, in an area associated with the former village of Kanthala.
+Entry 26    Mango in 35A near a municipal park wall facing the 35D market. The guide recorded a canopy spread of 62 feet, about 19 metres. The vertical height is a different measurement.
+Entry 2     The guide describes three peepals at the site of the old Kalibard village pond in a public park behind Carmel Convent in 9C. The diagram shows the idea. The historic shoreline and contemporary tree positions are unverified.
+
+BOTANICAL CLUES
+Arjun    Mature dry fruit has five prominent wing-like projections.
+https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/medicinal-and-aromatic-plants/terminalia-arjuna?bhashini=true&lgn=en&target_lgn=sa
+Chukrasia    A woody capsule opens and releases winged seeds.
+https://apps.worldagroforestry.org/treedb/AFTPDFS/Chukrasia_tabularis.PDF
+https://www.aciar.gov.au/sites/default/files/legacy/node/450/mn98.pdf
+Pilkhan    New foliage can appear coppery before it turns green. This seasonal colour clue is reported in northern India. Timing varies.
+https://indianexpress.com/article/explained/saptaparni-amaltas-kaim-pilkhan-delhi-trees-mark-seasons-10942631/lite/
+https://indianexpress.com/article/cities/chandigarh/tree-talk-bask-in-the-shade/
+
+PHOTO AND AUDIO SOURCES
+See Photo_credits.txt and Photos.json for every image. Camera locations outside Chandigarh are intentionally kept separate from the locations of the narrated story.
+
+The preview uses Piper hi_IN-pratham-medium, a synthetic Hindi voice. The model card identifies a CC BY-NC-SA 4.0 training dataset. This kit uses the voice as a pacing guide for non-commercial review. For a sponsored or branded version, record your own voice or select a voice cleared for that purpose.
+https://huggingface.co/rhasspy/piper-voices/blob/main/hi/hi_IN/pratham/medium/MODEL_CARD
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+The accompanying instrumental and sound cues were synthesised for this edit. There are no sampled commercial tracks.
