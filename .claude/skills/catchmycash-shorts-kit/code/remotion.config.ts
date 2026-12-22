@@ -6,6 +6,8 @@ import webpack from 'webpack';
 if (process.platform === 'darwin') Config.setChromiumOpenGlRenderer('angle');
 // PUBLIC_DIR=public/ges/<name>: bundle only that folder of footage (the whole public/ges can be many GB).
 if (process.env.PUBLIC_DIR) Config.setPublicDir(process.env.PUBLIC_DIR);
+// MASTER=1: a high-quality master in the video standard (yuv420p, limited range, BT.709) to encode deliveries from.
+if (process.env.MASTER) { Config.setCrf(11); Config.setJpegQuality(96); Config.setPixelFormat('yuv420p'); Config.setColorSpace('bt709'); }
 // @story = the VIDEO folder: src/videos/<id> or src/channels/<channel>/videos/<id> for VIDEO=<channel>/<id> (scripts/video_dir.ts).
 // LIGHT: REMOTION_LOOK=lite (default) | full. "full" swaps engine/chars for engine/chars_full (face light + brush line weight).
 Config.overrideWebpackConfig((c) => {

@@ -5,7 +5,7 @@ a = sys.argv[sys.argv.index('--') + 1:]
 blend, cam, f0, f1, step, w, h, spp, out = a[0], a[1], *map(int, a[2:8]), a[8]
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
 sc.timeline_markers.clear(); sc.camera = next(o for o in bpy.data.objects if o.type == 'CAMERA' and o.name.startswith(cam))
-sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100; sc.cycles.samples = spp
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100; sc.cycles.samples = spp; sc.cycles.denoising_prefilter = 'FAST'
 if 'GPU' in a:
     p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'CUDA'; p.get_devices()
     for d in p.devices: d.use = d.type == 'CUDA'

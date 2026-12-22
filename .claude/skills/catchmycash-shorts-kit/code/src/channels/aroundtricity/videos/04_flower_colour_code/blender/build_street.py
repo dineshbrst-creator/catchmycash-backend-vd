@@ -404,9 +404,9 @@ if os.path.exists(FONT): bpy.ops.file.pack_all()
 # ------------------------------------------------------------------ bloom: the time-lapse at 09-13 s, full at 20-30 s, fading at 37-39 s
 def keys(s, ks):
     for fr, v in ks: s.default_value = v; s.keyframe_insert('default_value', frame=fr)
-keys(bloom['ama'], [(270, 0.0), (288, 0.02), (352, 1.0), (600, 1.0), (1112, 1.0), (1160, 0.5)])
+keys(bloom['ama'], [(270, 0.0), (288, 0.02), (352, 1.0), (600, 1.0), (1112, 1.0), (1152, 0.36)])
 keys(bloom['fally'], [(270, 0.0), (310, 0.0), (375, 1.0), (600, 1.0), (1112, 1.0), (1165, 0.0)])
-for k in ('pnk', 'fallp'): keys(bloom[k], [(600, 1.0), (1112, 1.0), (1160 if k == 'pnk' else 1165, 0.5 if k == 'pnk' else 0.0)])
+for k in ('pnk', 'fallp'): keys(bloom[k], [(600, 1.0), (1112, 1.0), (1152, 0.36 if k == 'pnk' else 0.0)])
 
 # ------------------------------------------------------------------ studio, light, cameras
 s = Mesh(); s.box((-400, -400, -1.0), (700, 400, -0.9), 'studio'); s.build('Studio floor', STUDIO, M)
