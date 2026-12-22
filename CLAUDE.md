@@ -185,7 +185,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    are frozen. Nothing is drawn on Sector 16's market road (confirmed later, C3.13: its central street). The photo credits in `POST_CAPTION.md` must go into the post.
 13. **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s, Hinglish, HANDOFF B26) **v3** ("Kya aapko pata hai?", then sector by sector with
    new facts, a follow card at the end; v2 and v1 are kept). The owner approved the full render: 1,286 model frames on their GPU server (about 4 h, six parts, resumable), then
-   the final and the clean version. **No credit text on the picture** (D82): one of the two captions in `POST_CAPTION.md` must go into every post. Footage, photos and
+   the final and the clean version. **No credit text on the picture** except a small "Airbus" beside the Google Earth logo (D82, D83): one of the two captions in `POST_CAPTION.md` must go into every post. Footage, photos and
    model frames are gitignored in `shorts/public/ges/trees_v1/`.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

@@ -1,5 +1,5 @@
 // "Chandigarh ke 8 ped" v3: the 90 s edit. Every number is a global frame (30 fps, 0-2699); the cuts are in edit.ts, the words in audio/words_v3.json.
-// No credit text on the picture (the owner, C3.17): Earth Studio's own "Google Earth" logo stays uncovered; the photo, imagery and map credits are in POST_CAPTION.md.
+// No credit text on the picture (the owner, C3.17): Earth Studio's own "Google Earth" logo stays uncovered, with a small "Airbus" beside it; the photo, imagery and map credits are in POST_CAPTION.md.
 // Earth frames are drawn 1:1 and nothing covers their attribution (below y 1700); drawn map parts use Earth Studio's own camera (ges/track_*.json).
 // Blender frames: PUBLIC_DIR/model_v2/fNNNN.jpg, named by the same global frame; edit.ts says which frame of the scene each one shows. Cuts are straight: the hanging sign carries over them.
 import React, {useEffect, useState} from 'react';
@@ -51,7 +51,9 @@ const Spot: React.FC<{c: XY; r: number; o: number; id: string; ring?: number}> =
   <g mask="url(#fade)"><rect width={1080} height={1690} fill={`url(#${id})`} opacity={o} /></g>{ring > 0 ? <circle cx={c.x} cy={c.y} r={r} fill="none" stroke={GOLD} strokeWidth={7} pathLength={1} strokeDasharray={`${ring} 1.2`} transform={`rotate(-90 ${c.x} ${c.y})`} /> : null}</Svg>;
 const Tint: React.FC<{o: number}> = ({o}) => <div style={{...full, height: 1690, background: 'linear-gradient(rgba(11,42,31,.27) 1380px, rgba(11,42,31,0) 1680px)', opacity: o}} />;
 const useMap = (id: string, f: number) => { const s = seg(id), i = Math.round(clamp(f - s.a + s.src!, 0, s.last!)), t = TR[s.map!], p = projector(trackPose(t, i), {w: 1080, h: 1920, fovV: t.fovV}); return {i, name: s.map!, a: s.a, b: s.b, p: (l: LonLat): XY => p(l[0], l[1], GROUND)}; };
-const Earth: React.FC<{name: string; i: number; children?: React.ReactNode}> = ({name, i, children}) => <><Img src={staticFile(`${name}/footage/${name}_${pad(i, 3)}.jpeg`)} style={full} />{children}</>;
+// the imagery provider, small, on the same line as Earth Studio's own logo (logo: x 200-550, baseline y 1785); on every frame of every map shot (D83)
+const Provider: React.FC = () => <div style={{position: 'absolute', left: 572, top: 1750, fontFamily: FONT, fontWeight: 500, fontSize: 34, lineHeight: '44px', color: '#fff', textShadow: '0 0 5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)'}}>Airbus</div>;
+const Earth: React.FC<{name: string; i: number; children?: React.ReactNode}> = ({name, i, children}) => <><Img src={staticFile(`${name}/footage/${name}_${pad(i, 3)}.jpeg`)} style={full} />{children}<Provider /></>;
 const mid = (P: LonLat[]): LonLat => [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
 const ALL = {...SECTORS_04, ...SECTORS} as Record<string, LonLat[]>;
 

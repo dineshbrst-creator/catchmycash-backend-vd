@@ -737,9 +737,9 @@ show both Sector 9 parks that fit the guide's description (C3.13).
   out above the Google Earth logo. Signs without a pole mark an unclear place (D79). Timing draft shown; the full model render waits for approval.
 - **v2 (C3.16):** the owner's new story, "Kya aapko pata hai?", then sector by sector. The same renders with other excerpts (`SEGS` in `edit.ts`), plus the flower reel's city shot for
   the plan (sector outlines, 16 yellow and 27 pink: the two colours our sources name). The Blender scenes are re-timed by a table (D80).
-- **v3 (C3.17):** a follow card at the end (90 s) and no credit text on the picture (D82): the Google Earth logo stays, all other credits are in the post caption.
+- **v3 (C3.17):** a follow card at the end (90 s) and no credit text on the picture (D82): the Google Earth logo stays with a small "Airbus" beside it (D83), all other credits are in the post caption.
 
-## 12. Decisions D49–D82
+## 12. Decisions D49–D83
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 

@@ -82,7 +82,7 @@ Sources: "30 Heritage Trees of Chandigarh" (Chandigarh Tourism); The Tribune (20
 
 Notes for the owner
 - The video itself shows no credit text any more (your wish, v3). **So one of these two captions must go into every post**: the photo licences and OpenStreetMap ask for the names.
-- Google asks for the imagery provider's name (Airbus) next to "Google Earth" on the picture. The footage has only the "Google Earth" logo; Airbus is now named in the caption only. To show it again, ask for a small "Airbus" beside the logo.
+- "Google Earth" and a small "Airbus" (the imagery provider, as Google asks) stay on the picture in every map shot. Do not crop or cover them.
 - Photos 03, 05 and 06 of the kit do not appear in the video.
 - Share-alike: photos 04, 07, 11 (full screen) and 12 (small) are CC BY-SA. Keep their names, licences and links in the caption.
 - Voice (Rudra) and sound effects: made with ElevenLabs on your paid plan. Music: your kit's own score, made louder and stereo. The kit's guide voice (non-commercial licence) is not in the video.
