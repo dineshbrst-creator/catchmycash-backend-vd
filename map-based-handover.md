@@ -18,7 +18,7 @@
 >   `follow` and `keysIn` (§7), a new Tricity follow CTA in the voice, D69–D70. Then C3.8: v3, "Tricity" said "trai-si-tee"
 >   (ट्राई-सिटी, chosen by formant measurement), D71. Then C3.10–C3.19: two edited reels with short map shots (§11D, §11E), D72–D84.
 >   Then C3.20 (2026-12-23): four camera projects for the Sherla Taal reel, `aroundtricity/06_morni_teesri_jheel` (§11F), D85–D88.
->   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92.
+>   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -82,7 +82,7 @@
 | **"Morni Hills: do lakes, ek pahadi aur ek mystery"** `aroundtricity/02_morni_twin_lakes` | aroundtricity | Hinglish (voice "Rudra") | **v3** on the **owner's own** Earth Studio project and footage (their KML burned in), 1080×1920, 1,705 frames (56.8 s), clean look + explainer overlays; v3 = the owner's Sukhna Lake hook (C3.2) | **Waiting for the owner's answer to "Does the new hook work for you?"** |
 | **"The island that changes country every six months"** `widecreators/03_pheasant_island` | widecreators (global), **for US viewers** | English (voice "Brian") | **v5 on the owner's Earth Studio footage**, 1080×1920, 1,519 frames (50.6 s), clean look, a calendar wheel, an American football field (D66) | **Waiting for the owner's answer to "Does v5 hold you to the end?"** "Right now, it's French" holds until 31 Jan 2027 (D65) |
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
-| **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **Timing draft** (C3.21): the owner's four renders (630 frames), voice, music, captions, draft-size 3D scenes (§11F) | **Waiting for the owner's go-ahead** for the full 3D render |
+| **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -129,7 +129,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    "1,000 kilometre se bhi zyada" (D68): a source for 1,100 km → re-voice that sentence. Never run `map_esp.ts` on it (D69).
    *(C3.6 version, done: render the `.esp`, share the zip, frames, track, re-trace, music + SFX, render, mix, v2.)*
 
-7. **Sherla Taal** (C3.21, §11F): the go-ahead for the full 3D render on the owner's server, then the final, the clean version, the 56 s version and the package. The four `.esp` are rendered and frozen.
+7. **Sherla Taal** (C3.22, §11F): the owner's verdict on v1. The four `.esp` are rendered and frozen; changes become v2.
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -750,7 +750,7 @@ show both Sector 9 parks that fit the guide's description (C3.13).
 
 ## 11F. Video 8: Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
 
-A 56 s Hinglish Reel about Sherla Taal, from the owner's kit, plus a 5 s follow card (C3.20, C3.21; full detail in `HANDOFF.md` B27, B28). Four short map shots are 630 of the 1,680 story frames.
+A 56 s Hinglish Reel about Sherla Taal, from the owner's kit, plus a 5 s follow card (C3.20–C3.22; full detail in `HANDOFF.md` B27, B28; checks in the video's `REPORT.md`). Four short map shots are 630 of the 1,680 story frames.
 
 | Project | Frames | In the reel | View |
 |---|---|---|---|
@@ -913,6 +913,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-21 | Water journey "Tricity" | v2 "tri" 65 ms; v3 "trai" 155 ms, F1 502 → 243 Hz, F2 1,171 → 2,122 Hz, 7.4 dB over "si"; v3 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; ElevenLabs 28,854 / 40,000 |
 | 12-21 | Water journey v2 | gates 0 / 1, 139 items; 1,622 frames, 0 glitch; −14.0 LUFS, −1.5 dBFS; 72 cues; 18 POPs; 212 MB; ElevenLabs 28,639 / 40,000 |
 | 12-23 | Sherla camera files | gates 0 / 0; fastest ground motion 13.1 / 24.8 / 36.9 / 36.6 px a frame; 15 of 15 planted faults caught; Tikkar–Sherla 4,106 m |
+| 12-23 | Sherla reel, v1 | 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms; Google Earth logo on 636 map frames, at most 1.2 of 255; gates 0 / 0 |
 | 12-23 | Sherla reel, timing draft | 1,830 frames, 0 glitch, 61.0 s; −14.0 LUFS; gates 0 / 1 (draft-size model frames); four match cuts 0.00 difference |
 
 ## 15. Research and topic shortlists
@@ -1004,7 +1005,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.18 | "Add small Airbus" | A small "Airbus" beside the Google Earth logo on every map frame; D83 | `3e0de01` |
 | C3.19 | "check the 3D render progress" | `aroundtricity/05_chandigarh_8_ped` v3 final and clean version delivered; D84 | this commit |
 | C3.20 | "Build the Google Earth Studio camera projects for my 56-second… Reel 'Morni Hills ki teesri jheel'" (+ a kit ZIP) | `aroundtricity/06_morni_teesri_jheel`: four `.esp` (630 frames), two spares, keyframe sheet, manifest, location report, steps (§11F); D85–D88 | `db0faf0` |
-| C3.21 | "here is the rendered image-sequence ZIp file… Create and render the finished 56-second educational Instagram Reel… add the please Follow us CTA at the end" | `aroundtricity/06_morni_teesri_jheel`: the whole reel as a timing draft, voice, score, sound, five 3D scenes, edit gates (§11F); D89–D92 | this commit |
+| C3.21 | "here is the rendered image-sequence ZIp file… Create and render the finished 56-second educational Instagram Reel… add the please Follow us CTA at the end" | `aroundtricity/06_morni_teesri_jheel`: the whole reel as a timing draft, voice, score, sound, five 3D scenes, edit gates (§11F); D89–D92 | `4dea0ad` |
+| C3.22 | "Start full render" | the same reel, v1: final, clean and exact 56 s version, project ZIP, a sound master at one constant level | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

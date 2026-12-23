@@ -1,7 +1,7 @@
 # Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
 
 A Hinglish Reel about Sherla Taal, the third lake of the Morni Hills: the owner's 56 s story (1,680 frames) + a 5 s follow card (1,830 frames).
-`KIND` = `edit`: this folder has its own Remotion root. What was checked and what is open: `HANDOFF.md` B28 (a `REPORT.md` comes with the full render).
+`KIND` = `edit`: this folder has its own Remotion root. What was rendered and checked: `REPORT.md`. How it was made: `HANDOFF.md` B28.
 
 | File | What |
 |---|---|
@@ -15,6 +15,7 @@ A Hinglish Reel about Sherla Taal, the third lake of the Morni Hills: the owner'
 | `contours.json`, `shore.json`, `model_anchors.json` | Real 10 m height lines, the lake's outline, pixel positions of the model for the drawn lines |
 | `ges/` | The Earth Studio projects (**frozen: rendered**), the camera of the rendered frames (`track_*.json`), keyframe sheet, manifest |
 | `facts.md`, `places.ts`, `shots.ts` | The location report, coordinates, the camera plan |
+| `REPORT.md` | v1: the files, every check, what is real and what is an illustration, open points |
 | `POST_CAPTION.md` | Two captions with every credit: one must go into every post |
 | `story/` | The owner's kit texts |
 
@@ -29,7 +30,7 @@ python3 audio/cues_v1.py
 python3 audio/master_v1.py out_folder      # stems + the two final mixes (-14 LUFS)
 ```
 
-Blender 5.2 with a GPU, in `blender/` (807 frames, 8–16 s each on an RTX 4060 Ti; the scene frame is the reel frame):
+Blender 5.2 with a GPU, in `blender/` (807 frames, 5–17 s each on an RTX 4060 Ti, 2 h 35 min in all; the scene frame is the reel frame):
 
 ```bash
 blender -b --python build_sherla.py

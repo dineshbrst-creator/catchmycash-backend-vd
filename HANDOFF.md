@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-23, session 3, entry C3.21 (`aroundtricity/06_morni_teesri_jheel`: the whole Sherla Taal reel as a timing draft with voice, music, sound and captions; waiting for the owner's go-ahead for the full 3D render). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-23, session 3, entry C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -72,7 +72,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v3** (C3.8): v2 with "Tricity" said **"trai-si-tee"** (the owner's correction; spoken as ट्राई-सिटी, D71): 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; **waiting for the owner's verdict**; v2 kept. **v2 rendered on the owner's Earth Studio footage** (C3.7; the owner: "everything is good" apart from the pronunciation): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
 | **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **v1 rendered** (C3.14): 1080×1920, 1,350 frames, plus a clean version without captions, `.blend`, voice and music tracks, SRT, credits. **Waiting for the owner's verdict** (B24) |
 | **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v3 rendered and delivered** (C3.19, `REPORT.md`, B26): v2 plus the follow card, no credit text on the picture except a small "Airbus"; final and clean version, 1080 × 1920. Waits for the owner's verdict. v2 (C3.16): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. The model frames were rendered on the owner's GPU server (1,286 frames, 3 h 26 min). v2 and v1 (the quiz, C3.15) are kept |
-| **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, the owner's kit) | **Timing draft delivered** (C3.21, B28): the whole reel (56 s story + 5 s follow card) with voice, music, sound, captions and draft-size 3D scenes. **Waiting for the owner's go-ahead for the full 3D render** on their GPU server; then the final, the clean version, the exact 56 s version and the package |
+| **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, the owner's kit) | **v1 finished** (C3.22, B28): the final (61 s with the follow card), the clean version, the exact 56 s version and the project ZIP, 1080 × 1920, all checks passed (`REPORT.md`). **Waiting for the owner's verdict** |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -211,7 +211,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 19. **Owner's verdict on `aroundtricity/05_chandigarh_8_ped` v3** (C3.19, B26): the final and the clean version are delivered. The server's job folder stays until the owner
     approves the result. The Carmel Convent question is settled: v2 does not name the school. The kit's photos (45 MB) are not in the repository: the owner
     should keep the ZIP `Chandigarh_8_Trees_Kit.zip`.
-20. **Sherla Taal: the go-ahead for the full 3D render** (C3.21, B28): the owner has the timing draft and full-size test stills. *(The map renders asked for in C3.20 arrived and are right;
+20. **Sherla Taal: the verdict on v1** (C3.22, B28): the owner has the three videos and the project. After an approval, ask once whether the server's job folder may be deleted. *(The map renders asked for in C3.20 arrived and are right;
     the owner's new brief settles the third line: "Itni khoobsurat jheel…".)*
 
 ## A5. Next steps (suggested order)
@@ -293,10 +293,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     with the command in the video's README); download between jobs into `shorts/public/ges/trees_v1/model_v2/` as JPEG; gates without the "draft size" warning; final and clean
     render; checks (cuts, last frame = opening crop, five ridges, 62-foot line, three Peepals, sync, phone size); SRT, thumbnail, stems, `REPORT.md`, project ZIP with the `.blend`.
 
-18. **Morni Hills ki teesri jheel, the finish** (`aroundtricity/06_morni_teesri_jheel`, B28), after the owner's go-ahead: `build_sherla.py` and `render.py` on the owner's server as **one** job (807 frames,
-    1080 × 1920, 96 samples; `a645-824,b865-1080,c1070-1160,d1177-1306,e1347-1536`; 8–16 s a frame, so about 3 h), download as JPEG into `shorts/public/ges/sherla_v1/model_v1/`, a test for
-    single-frame jumps, gates without the "draft size" warning, then `Video` and `VideoClean` with `MASTER=1`, the sound (`cues_v1.json`; `cues_v1_56.json` for the 1,680-frame version
-    without the follow card), the checks of the brief, `REPORT.md`, SRT, cover, credits, stems and the project ZIP with the `.blend`. A new container needs the owner's two ZIPs again.
+18. **Morni Hills ki teesri jheel** (`aroundtricity/06_morni_teesri_jheel`, B28), after the owner's verdict on v1: changes as v2 (never over v1). A change to words or cuts needs no new 3D frames as long as a scene keeps its reel frames; the
+    807 frames are on the owner's server (job `sherla_taal`, folder `final`) until they approve, and in the owner's `morni_teesri_jheel_v1_3D_frames.zip`. A new container needs the owner's two ZIPs and those frames (`shorts/public/ges/sherla_v1/`).
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
@@ -369,7 +367,7 @@ journey 0 / 1; Morni 0 / 0; Pheasant 0 / 0; flower reel 0 / 0; 8 ped 0 / 0; Whit
 video's own gates: hard 0 / warnings 0 (4 projects, 630 frames, 2 spares). Catalogue PASS (30 / 4 / 0 / 11).
 C3.8 changed only the water journey's own files and the docstring of `engine/tools/hinglish.py` (no code); all 18 videos
 re-run anyway: unchanged.
-C3.21 changed only files in the Sherla Taal folder (no engine file), so only that video was re-checked: hard 0 / warnings 1 (model frames still draft size). Catalogue PASS (30 / 4 / 0 / 11).
+C3.21 and C3.22 changed only files in the Sherla Taal folder (no engine file), so only that video was re-checked: hard 0 / warnings 0 with the full-size model frames. Catalogue PASS (30 / 4 / 0 / 11).
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -2015,6 +2013,9 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Gates (`check.ts`):** the camera files, plus: cuts against the kit's `Timeline.csv`, 15 beats against the spoken word, the hidden name, required labels, no photo credit on the picture but "Airbus", captions
   (D91), rings inside the free picture, the study's field point inside the gold ring, model anchors, both cue lists, credits in both post captions, footage and model frames present.
 - **Not in the repository:** footage, the kit's pictures, model frames (`shorts/public/ges/sherla_v1/`).
+- **v1 finished (C3.22):** 807 frames on the owner's GPU server in one job, 2 h 35 min (11.5 s a frame on average: rain 15–17 s, core 4.6 s). Every frame lies between its two neighbours
+  (no frame out of line in all five scenes). Files: `morni_teesri_jheel_v1.mp4` (1,830 frames, 61.0 s, 107 MB, 0 glitch frames), `_clean.mp4` (1,830 frames, 61.0 s, 107 MB, 0 glitch frames), `_56s.mp4` (1,680 frames, 56.0 s, 104 MB, 0 glitch frames), `_project.zip` (176 MB). Checks in `REPORT.md`.
+- **Sound master (C3.22):** `audio/master_v1.py` makes three stems and both mixes at one constant gain with a true-peak limiter; `mix.py`'s loudness step had made the opening question 1.3 dB too quiet.
 
 ## B10. Errors met and how they were fixed (all phases)
 
@@ -2146,6 +2147,8 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | Sherla (C3.21) | Rain beside the sediment core looked like a white curtain | Short slanted streaks, a few of them in front of the core |
 | Sherla (C3.21) | Short last words ("hai", "is", "tha", "karo") were covered by rain, mud or taps although the line as a whole was clear | Measured word by word in the speech band (300–4,000 Hz) with the name of the covering sound; those sounds step back or are lowered |
 | Sherla (C3.21) | Full-size frames took 15–22 s instead of 9 s although the GPU was free | Cycles' denoiser ran on the server's shared processor (4.7 s a frame, more when it is busy) → `cycles.denoising_use_gpu = True` in `render.py` (0.4 s). Keeping data between frames saves only 0.7 s, 64 instead of 96 samples only 1.4 s: not used |
+| Sherla (C3.22) | The opening question was 1.3 dB quieter than the rest, "Sherla" 1 dB | `mix.py`'s loudnorm leaves its linear mode when a peak would pass −1.5 dBTP, then the level drifts → stems at one constant gain + a true-peak limiter (`audio/master_v1.py`); only 187 samples of 2.9 million touch it |
+| Sherla (C3.22) | My first test for single-frame faults missed planted ones (a flash counts as two jumps) | Each frame is compared with the average of its two neighbours, whole and in 120 px cells; it finds a flash, a patch and a switch |
 | Sherla (C3.21) | One empty reply of the server's status call stopped the download script | The script now treats an unreadable reply as "ask again"; the job itself had gone on |
 
 ## B11. Numbers log (every measurement so far)
@@ -2256,6 +2259,7 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 12-23 | Morni distances and heights | Tikkar–Sherla 4,106 m straight; Sherla 1,054 m, Tikkar lakes 633–635 m (public data); Earth Studio's ground 26–45 m higher |
 | 12-23 | Lens widths | width = height × 0.198367 (20° vertical, 1080 × 1920) or × 0.630598 (35° horizontal) |
 | 12-23 | Sherla reel, timing draft | 540 × 960, 1,830 frames, 0 glitch frames, 61.0 s; mix −14.0 LUFS, −1.4 dBFS (the 56 s mix −1.5); 155 words: median 12 dB over everything else in the speech band, weakest −1 dB ("hai,"); voice offset 0.0 ms; gates hard 0 / warnings 1 |
+| 12-23 | Sherla reel, v1 | 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; clean 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; 56 s 1,680 frames, 56.0 s, 104 MB, 0 glitch frames; −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms; Google Earth logo on 636 map frames, at most 1.2 of 255; loop 0.5 / 0.7 of 255; gates hard 0 / warnings 0 |
 | 12-23 | Sherla model frames on the owner's server | build 16 s; draft 540 px / 16 samples 1.6–4.3 s a frame; 1080 × 1920 / 96 samples 8–16 s a frame with the denoiser on the GPU (20 s with it on the server's shared processor, same picture: 0.06 of 255 apart): 807 frames = about 3 h |
 
 ---
@@ -2921,6 +2925,14 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Commits:** this entry's commit "aroundtricity 06: Sherla Taal reel, edit and timing draft (C3.21)".
 - **Decisions:** D89, D90, D91, D92.
 - **Asked the owner / open:** *go-ahead for the full 3D render on their GPU server (807 frames, about 3 h)*. The verdict on `05_chandigarh_8_ped` v3 is still open.
+
+### C3.22 · 2026-12-23 · "Start full render", then "check the 3D render progress" (twice)
+- **Done:** the full 3D render on the owner's GPU server (807 frames, one job, 2 h 35 min); `aroundtricity/06_morni_teesri_jheel` **v1**: the final, the clean version, the exact 1,680-frame version, stems, SRT, cover, credits, `REPORT.md` and
+  the project ZIP with the `.blend`. New: `audio/master_v1.py` (stems and a master at one constant level).
+- **Result / numbers:** gates hard 0 / warnings 0; final 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; clean 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; 56 s 1,680 frames, 56.0 s, 104 MB, 0 glitch frames; −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms; Google Earth logo on 636 map frames, at most 1.2 of 255; loop 0.5 / 0.7 of 255; model frames: no frame out of line in all five scenes.
+- **Commits:** `4f91eeb` "final sound master at one constant level, with stems", and this entry's commit "aroundtricity 06: v1 final, clean and 56 s version (C3.22)".
+- **Decisions:** none new.
+- **Asked the owner / open:** *the verdict on v1*. The verdict on `05_chandigarh_8_ped` v3 is still open.
 
 ---
 

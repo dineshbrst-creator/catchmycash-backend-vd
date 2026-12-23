@@ -120,6 +120,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
   - `/v1/sound-generation` makes SFX; `/v1/music` makes the bed.
   - Renders are silent; `python3 src/engine/tools/mix.py <cues.json> <mix.wav> --mux <silent.mp4> <final.mp4>` adds the sound
     (−14 LUFS). Example: `widecreators/01_jet_landed_itself/audio/`.
+  - If a peak would pass −1.5 dBTP, `mix.py`'s loudness step lets the level drift (up to 1.3 dB): `aroundtricity/06_morni_teesri_jheel/audio/master_v1.py` makes stems and a constant-level master (C3.22).
 - **Map videos (C2.10):** `MAP.look = 'clean'` for the polished overlays; a new voice on existing Earth Studio footage uses
   `ges.clock` + `contentClock` (no new export); `src/engine/tools/tighten.py` shortens a natural-speed voice's pauses.
 - **Map videos (C3.1):** explainer overlay kinds `ripple`, `gauge`, `section`, `stamp`, `note` and route `arc` / `flow` / `caps`
@@ -188,9 +189,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    new facts, a follow card at the end; v2 and v1 are kept). The final and the clean version are rendered (1,286 model frames on the
    owner's GPU server) and wait for the owner's verdict (`REPORT.md`). **No credit text on the picture** except a small "Airbus" beside the Google Earth logo (D82, D83): one of the two captions in `POST_CAPTION.md` must go into every post. Footage, photos and
    model frames are gitignored in `shorts/public/ges/trees_v1/`.
-14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): the owner's map renders are in, and the
-   whole reel is a **timing draft** (voice, score, sound, captions, draft-size 3D scenes). Waits for the owner's **go-ahead for the full 3D render** on their GPU server (807 frames, one job, about 3 h), then
-   the final, the clean and the exact 1,680-frame version, checks, `REPORT.md` and the project ZIP. The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
+14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): **v1** is rendered (final, clean, exact 56 s, project
+   ZIP; 807 model frames on the owner's GPU server) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
    `shorts/public/ges/sherla_v1/`; one of the two captions in `POST_CAPTION.md` must go into every post.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

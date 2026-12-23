@@ -165,3 +165,5 @@ The complete context and history of the map videos (both videos, every version, 
   Real 10 m height lines (terrain tiles → `contours.json`) can leave the map and become the ridge of a photo. When a map dissolves, keep its lowest 230 px sharp: Earth Studio's logo lives there.
   Sound: measure every **word** against the other sounds in the speech band, not only the whole mix; effects step back under words. Blender water: a finer mesh and a weaker mirror image of the sun stop square glints;
   hide soft lamps from reflections. Let the scene frame be the reel frame, and export the pixels the drawn lines hang on (`model_anchors.json`).
+- **C3.22 (finishing it):** `audio/master_v1.py` of that video makes voice / music / effects stems and a master at one constant level (`mix.py` can drift by 1 dB when peaks are high). Test full-size model frames by
+  comparing each with the average of its two neighbours, whole and in cells: it finds a flash, a pop and a switch.
