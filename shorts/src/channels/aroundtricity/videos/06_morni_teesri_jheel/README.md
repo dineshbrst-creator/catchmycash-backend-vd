@@ -1,18 +1,49 @@
 # Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
 
-A 56 s Hinglish Reel about Sherla Taal, the third lake of the Morni Hills. **Only the map camera files exist so far** (step one, C3.20).
+A Hinglish Reel about Sherla Taal, the third lake of the Morni Hills: the owner's 56 s story (1,680 frames) + a 5 s follow card (1,830 frames).
+`KIND` = `edit`: this folder has its own Remotion root. What was checked and what is open: `HANDOFF.md` B28 (a `REPORT.md` comes with the full render).
 
 | File | What |
 |---|---|
-| `ges/README.md` | The owner's steps in Google Earth Studio: test 01, check Sherla, render, ZIP |
-| `ges/SHOT_MANIFEST.md` | Every shot: length, holds, match cuts, lake positions in pixels, what was checked |
-| `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv` | Every key, for building a shot by hand |
-| `ges/*.esp` | The Earth Studio projects (four, 630 frames, plus two 500 m spares). Frozen once the owner has rendered them |
-| `facts.md` | The location report: what was checked, the ground heights, what changed from the kit's sheet |
-| `places.ts`, `shots.ts` | Coordinates (OpenStreetMap, IUAC) and the camera plan |
-| `check.ts` | The gates: `VIDEO=aroundtricity/06_morni_teesri_jheel npm run gates` |
-| `story/` | The owner's kit texts: both briefs, camera sheet, timeline, voice text, SRT, credits |
+| `edit.ts` | The cuts (`SEGS`) and the beats (`BEAT`): every frame number of the reel, next to the kit's own `Timeline.csv` |
+| `Reel.tsx`, `art.tsx` | The scenes; the drawn parts (title, slots, tags, captions, follow card) |
+| `Root.tsx` | Compositions `Video` / `Preview` (captions burned in), `VideoClean` / `PreviewClean` (without captions) |
+| `check.ts` | The gates: `VIDEO=aroundtricity/06_morni_teesri_jheel npm run gates` (camera files, cuts, words against pictures, the lake's name, captions, attribution, sounds, footage, model frames) |
+| `captions.json`, `captions.srt` | Captions from the final take (made by `audio/place_voice.py`) |
+| `audio/` | Voice takes, `place_voice.py` (each line at its time in the brief), `score_v1.py` (music from the channel's own two scores + santoor notes), `sounds_v1.py` (rain, digger, mud, corer: made in code), `cues_v1.py` → the two cue lists |
+| `blender/` | `build_sherla.py` builds the five scenes (rain, 2023, layers, corer, core), `render.py` renders frames, `kit.py` + `lib.py` are the parts |
+| `contours.json`, `shore.json`, `model_anchors.json` | Real 10 m height lines, the lake's outline, pixel positions of the model for the drawn lines |
+| `ges/` | The Earth Studio projects (**frozen: rendered**), the camera of the rendered frames (`track_*.json`), keyframe sheet, manifest |
+| `facts.md`, `places.ts`, `shots.ts` | The location report, coordinates, the camera plan |
+| `POST_CAPTION.md` | Two captions with every credit: one must go into every post |
+| `story/` | The owner's kit texts |
 
-Step two starts when the owner sends the rendered ZIPs: ingest (`map_track.ts <export>.jsx track_<shot>.json`), then the reel from
-`story/02_Sherla_After_Earth_Studio.txt`, with the follow card at the end "same as previous video". The kit's three photos and five
-illustrations are in the owner's ZIP, not here.
+## Build it again
+The footage, the kit's pictures and the model frames are not in the repository (`shorts/public/ges/sherla_v1/`, gitignored: 4 map folders, `visuals/`, `model_v1/`).
+
+```bash
+python3 audio/place_voice.py          # voice.wav, words.json, captions
+python3 audio/score_v1.py             # needs numpy + scipy
+python3 audio/sounds_v1.py            # needs numpy + scipy
+python3 audio/cues_v1.py
+```
+
+Blender 5.2 with a GPU, in `blender/` (807 frames, 8–16 s each on an RTX 4060 Ti; the scene frame is the reel frame):
+
+```bash
+blender -b --python build_sherla.py
+```
+```bash
+blender -b --python render.py -- sherla.blend final 1080 96 a645-824,b865-1080,c1070-1160,d1177-1306,e1347-1536
+```
+
+```bash
+PUBLIC_DIR=$PWD/public/ges/sherla_v1 MASTER=1 bash scripts/cloud_render.sh aroundtricity/06_morni_teesri_jheel out/sherla_v1_silent.mp4 Video lite 4
+```
+
+## Things worth knowing
+- The lake's name may not appear before frame 555 (18.5 s): in the voice, the captions or the picture. The gates check it.
+- Google Earth frames are drawn 1:1, and nothing covers their logo or "Airbus" (below y 1,700), also not in a transition: the strip stays sharp.
+- Rings and lake names on the map use Earth Studio's own camera (`ges/track_*.json`), not a guessed pin.
+- The soft lamps of the Blender scenes are hidden from reflections; otherwise a white square shows on the first ripple.
+- The follow card starts after the 56 s story, so the story alone can be cut at frame 1,680 without losing a word.

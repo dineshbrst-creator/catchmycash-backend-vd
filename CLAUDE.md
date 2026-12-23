@@ -145,7 +145,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
   Render with `PUBLIC_DIR=public/ges/<name>` so only that footage is bundled; `VideoClean` = no captions (D74). Several map
   shots: `map_track.ts <shot>.jsx track_<shot>.json`. Example `aroundtricity/04_flower_colour_code` (its `README.md`).
 - **The owner's Blender server (C3.10):** a GPU server reached through MCP; rules in HANDOFF B22.1. A long render goes there as one job, because
-  the cloud container can restart between turns (D84). Its address and token never go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
+  the cloud container can restart between turns (D84); set `cycles.denoising_use_gpu = True` (C3.21: 4 s less per 1080×1920 frame, same picture). Its address and token never go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
 - **Blender (C3.9):** not installed, but `pip install bpy` in a venv gives Blender 5.3.1, headless. No GPU: per 1080×1920
   frame Workbench ~1 s, Cycles (CPU, 16 samples) ~22 s, EEVEE ~55 s (needs `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json`).
   Details and options in HANDOFF B22.
@@ -188,9 +188,10 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    new facts, a follow card at the end; v2 and v1 are kept). The final and the clean version are rendered (1,286 model frames on the
    owner's GPU server) and wait for the owner's verdict (`REPORT.md`). **No credit text on the picture** except a small "Airbus" beside the Google Earth logo (D82, D83): one of the two captions in `POST_CAPTION.md` must go into every post. Footage, photos and
    model frames are gitignored in `shorts/public/ges/trees_v1/`.
-14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, HANDOFF B27): step one is done, four `.esp`
-   (630 frames) + two 500 m spares, **import untested**. Waits for the owner's four rendered ZIPs; then step two (`story/02_Sherla_After_Earth_Studio.txt`:
-   Blender cutaways, voice, edit, the follow card at the end). The kit's photos and illustrations are only in the owner's ZIP.
+14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): the owner's map renders are in, and the
+   whole reel is a **timing draft** (voice, score, sound, captions, draft-size 3D scenes). Waits for the owner's **go-ahead for the full 3D render** on their GPU server (807 frames, one job, about 3 h), then
+   the final, the clean and the exact 1,680-frame version, checks, `REPORT.md` and the project ZIP. The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
+   `shorts/public/ges/sherla_v1/`; one of the two captions in `POST_CAPTION.md` must go into every post.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

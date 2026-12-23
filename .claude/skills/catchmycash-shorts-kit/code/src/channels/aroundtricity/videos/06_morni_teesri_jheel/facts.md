@@ -23,8 +23,8 @@ Latitude first, longitude second (WGS84). Checked on 23 December 2026.
    (0.4 ha), inside bare banks. On 4 May almost all of the bed was bare (0.15 ha of water). The photos don't show who worked there or what
    they did.
 
-**What to expect in Google's picture:** your Morni render looks like the March 2023 photos, with a pale green patch and bare banks. So Google may
-show the pond low, not full. I can't see the date of Google's photo from here.
+**What Google's picture shows (corrected after your render):** a **full, jade-green pond** with raised, partly bare banks and a path round it. I had told you to
+expect a low, pale green pond, like the photos of March 2023. That was wrong. Its date isn't visible in the frames, so the video doesn't name one.
 
 The Tikkar and Sherla field points are 4,106 m apart in a straight line. That is not a road, a walk or a channel.
 
@@ -56,7 +56,7 @@ Sherla lies about 420 m higher than the Tikkar lakes. A height worked out for Ti
 
 - Your message starts the third line with "khoobsurat jheel…"; the kit's voice text and SRT say "**Itni** khoobsurat jheel…".
 - The kit's link `mapcarta.com/W644457750` carries Bada Tikkar's map number. Sherla's is 1030859807.
-- The pond may look pale green and low in Google's picture. Don't colour it blue and don't fill it up.
+- The pond in the 3D scenes is jade green like the one in the render, not blue.
 
 ## Sources
 

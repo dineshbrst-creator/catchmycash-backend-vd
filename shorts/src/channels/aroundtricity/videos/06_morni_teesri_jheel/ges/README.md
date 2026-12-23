@@ -1,7 +1,7 @@
 # Morni Hills ki teesri jheel: your Google Earth Studio steps
 
-Four camera projects, 630 frames, no text or lines on the map. **I can't open Earth Studio here, so the import is untested.** The files are
-built exactly like the ones you imported and rendered before.
+Four camera projects, 630 frames, no text or lines on the map. **Imported and rendered by the owner on 23 December 2026: all correct, so the
+`.esp` files are frozen.** The steps below are how it was done.
 
 In the ZIP, `render_these` holds the four projects. `spare_500m` holds two spares that you only need if Sherla looks soft.
 Keep `morni_teesri_jheel_framing_v1.jpg` open while you check. It shows what each view should look like.
@@ -18,7 +18,7 @@ Keep `morni_teesri_jheel_framing_v1.jpg` open while you check. It shows what eac
 
 ## 2. Check Sherla in `03_Sherla_reveal.esp`
 Import it and go to **frame 104**. The pond should be in the middle, with a narrow road reaching its lower left corner. In your last
-Morni render it was a **pale green patch, not blue**, about 120 m wide and 180 m long. The water may be low, with bare banks round it.
+Morni render it was a **pale green patch, not blue**, about 120 m wide and 180 m long. *(Your render of 03 then showed it full and jade green, with raised banks.)*
 - **Sharp:** carry on.
 - **Soft or blurry:** use the two files in `spare_500m` **instead of** 03 and 04. They show Sherla 500 m across, not 300 m.
 - **No pond there:** stop and send me a screenshot.

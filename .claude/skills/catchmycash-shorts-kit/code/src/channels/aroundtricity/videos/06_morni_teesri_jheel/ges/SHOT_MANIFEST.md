@@ -62,8 +62,10 @@ before the name at 18.5 s.
 
 ## Not tested or not certain
 
-- **The import.** I can't open Earth Studio here.
-- **How sharp Sherla is at 300 m.** One screen pixel then covers 28 cm of ground, finer than most satellite photos. That's what the spares are for.
-- **Which photo Google shows there today.** In your last render the patch was pale green, like the low pond on dated
-  photos of March 2023, so expect it low.
+Settled by your renders (23 December 2026):
+- **The import works.** All six projects came back complete: 180 + 5 × 150 frames, no gaps, no duplicates; planned and real camera agree, and all four match cuts are pixel-equal.
+- **Sherla is sharp enough at 300 m**, so the 500 m spares are not used.
+- **Google's photo shows a full, jade-green pond** with raised banks, not the low, pale pond I had expected.
+
+Still open:
 - **The road's name.** The road beside the pond has no name on the map. It fits "near the Morni–Badyal link road", but I couldn't confirm the name.

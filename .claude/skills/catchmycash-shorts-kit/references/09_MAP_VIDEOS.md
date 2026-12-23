@@ -160,3 +160,8 @@ The complete context and history of the map videos (both videos, every version, 
   (speeding up / slowing down; a third number makes the first frame move at once), `focus` (a small subject glides evenly to its place while the camera zooms). Match the frame **widths** of a camera sheet and keep the
   default 20° lens (D85). Unknown sharpness: ship a spare pair that ends farther out (D87). Check a small lake on dated Sentinel-2 photos too (D88; free, `sentinel-cogs` on AWS, 10 m a pixel; heights from
   `elevation-tiles-prod`). Export `SHEET()` for a keyframe table in the owner's own order.
+- **C3.21 (the edit of that reel):** a name that must stay secret until a moment is a gate, not a habit: `check.ts` looks for it in the voice, the captions and every on-screen text before its frame (D90). A follow
+  card on top of a fixed length comes after the story, and both lengths are delivered (D89). Captions: two lines of 30 letters at most, the box ends at x 931 of 1080 (D91; ` // ` in the script starts a new caption).
+  Real 10 m height lines (terrain tiles → `contours.json`) can leave the map and become the ridge of a photo. When a map dissolves, keep its lowest 230 px sharp: Earth Studio's logo lives there.
+  Sound: measure every **word** against the other sounds in the speech band, not only the whole mix; effects step back under words. Blender water: a finer mesh and a weaker mirror image of the sun stop square glints;
+  hide soft lamps from reflections. Let the scene frame be the reel frame, and export the pixels the drawn lines hang on (`model_anchors.json`).

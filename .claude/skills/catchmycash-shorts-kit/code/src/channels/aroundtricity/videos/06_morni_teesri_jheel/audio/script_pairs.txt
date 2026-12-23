@@ -1,0 +1,19 @@
+# "Morni Hills ki teesri jheel" v1: the owner's 17 lines, word for word (story/02_Sherla_After_Earth_Studio.txt).
+# start second in the brief | Roman caption (/ = line break) | spoken line (Hindi words and Indian names in Devanagari: D61). _ joins spoken words that are one caption word
+0.0|Morni Hills ki teesri jheel / kahaan hai?|मोरनी हिल्स की तीसरी झील कहाँ है?
+3.0|Aap mein se bahut log / pooch rahe the.|आप में से बहुत लोग पूछ रहे थे।
+5.8|Itni khoobsurat jheel, // aur shayad aapne iska / naam tak nahi suna.|इतनी ख़ूबसूरत झील, और शायद आपने इसका नाम तक नहीं सुना।
+10.0|Ye hain Bada aur / Chhota Tikkar Taal.|ये हैं बड़ा और छोटा टिक्कर ताल।
+12.8|Ab zara map pe / daayin taraf dekho.|अब ज़रा map पे दाईं तरफ़ देखो।
+15.5|Pahaadiyon ke beech / ye chhoti si jheel dikhi?|पहाड़ियों के बीच ये छोटी सी झील दिखी?
+18.5|Ye hai Sherla Taal.|ये है, शेरला ताल।
+21.5|Ismein baarish ka paani / seedha bhi girta hai,|इसमें बारिश का पानी सीधा भी गिरता है,
+24.3|aur pahaadiyon se / behkar bhi aata hai.|और पहाड़ियों से बहकर भी आता है।
+27.5|2023 mein iski talhati se / mitti nikaali ja rahi thi.|दो_हज़ार_तेईस में इसकी तलहटी से मिट्टी निकाली जा रही थी।
+31.3|Jheel gehri hui, // aur usi mitti se / kinaare oonche kiye gaye.|झील गहरी हुई, और उसी मिट्टी से किनारे ऊँचे किए गए।
+35.1|Par is mitti mein / ek raaz bhi chhupa tha.|पर इस मिट्टी में एक राज़ भी छुपा था।
+38.7|Khudaai se pehle / scientists ne // yahaan se mitti ka / sample liya tha.|खुदाई से पहले scientists ने यहाँ से मिट्टी का sample लिया था।
+43.6|Sirf ek metre lamba!|सिर्फ़ एक मीटर लंबा!
+45.3|Uski paraton ne / kareeb 600 saal ke // monsoon ki kahaani / bata di.|उसकी परतों ने क़रीब छे_सौ साल के मॉनसून की कहानी बता दी।
+49.0|Kab baarish kam hui, / aur kab zyada.|कब बारिश कम हुई, और कब ज़्यादा।
+51.5|In teenon mein se aapne / kitni jheelein dekhi hain?|इन तीनों में से आपने कितनी झीलें देखी हैं?
