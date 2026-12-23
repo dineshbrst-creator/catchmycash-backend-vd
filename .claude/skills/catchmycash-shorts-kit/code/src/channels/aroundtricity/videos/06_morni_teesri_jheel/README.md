@@ -10,7 +10,7 @@ A Hinglish Reel about Sherla Taal, the third lake of the Morni Hills: the owner'
 | `Root.tsx` | Compositions `Video` / `Preview` (captions burned in), `VideoClean` / `PreviewClean` (without captions) |
 | `check.ts` | The gates: `VIDEO=aroundtricity/06_morni_teesri_jheel npm run gates` (camera files, cuts, words against pictures, the lake's name, captions, attribution, sounds, footage, model frames) |
 | `captions.json`, `captions.srt` | Captions from the final take (made by `audio/place_voice.py`) |
-| `audio/` | Voice takes, `place_voice.py` (each line at its time in the brief), `score_v1.py` (music from the channel's own two scores + santoor notes), `sounds_v1.py` (rain, digger, mud, corer: made in code), `cues_v1.py` → the two cue lists |
+| `audio/` | Voice takes, `place_voice.py` (each line at its time in the brief), `score_v1.py` (music from the channel's own two scores + santoor notes), `sounds_v1.py` (rain, digger, mud, corer: made in code), `cues_v1.py` → the two cue lists, `master_v1.py` → the final mixes and the voice / music / effects stems |
 | `blender/` | `build_sherla.py` builds the five scenes (rain, 2023, layers, corer, core), `render.py` renders frames, `kit.py` + `lib.py` are the parts |
 | `contours.json`, `shore.json`, `model_anchors.json` | Real 10 m height lines, the lake's outline, pixel positions of the model for the drawn lines |
 | `ges/` | The Earth Studio projects (**frozen: rendered**), the camera of the rendered frames (`track_*.json`), keyframe sheet, manifest |
@@ -26,6 +26,7 @@ python3 audio/place_voice.py          # voice.wav, words.json, captions
 python3 audio/score_v1.py             # needs numpy + scipy
 python3 audio/sounds_v1.py            # needs numpy + scipy
 python3 audio/cues_v1.py
+python3 audio/master_v1.py out_folder      # stems + the two final mixes (-14 LUFS)
 ```
 
 Blender 5.2 with a GPU, in `blender/` (807 frames, 8–16 s each on an RTX 4060 Ti; the scene frame is the reel frame):
