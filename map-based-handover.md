@@ -737,9 +737,9 @@ show both Sector 9 parks that fit the guide's description (C3.13).
   out above the Google Earth logo. Signs without a pole mark an unclear place (D79). Timing draft shown; the full model render waits for approval.
 - **v2 (C3.16):** the owner's new story, "Kya aapko pata hai?", then sector by sector. The same renders with other excerpts (`SEGS` in `edit.ts`), plus the flower reel's city shot for
   the plan (sector outlines, 16 yellow and 27 pink: the two colours our sources name). The Blender scenes are re-timed by a table (D80).
-- **v3 (C3.17):** a follow card at the end (90 s) and no credit text on the picture (D82): the Google Earth logo stays with a small "Airbus" beside it (D83), all other credits are in the post caption.
+- **v3 (C3.17):** a follow card at the end (90 s) and no credit text on the picture (D82): the Google Earth logo stays with a small "Airbus" beside it (D83), all other credits are in the post caption. **C3.19:** rendered in full (1,286 model frames on the owner's server, final and clean version) and delivered; `REPORT.md`.
 
-## 12. Decisions D49–D83
+## 12. Decisions D49–D84
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -952,7 +952,9 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.14 | (the C3.11 request) | Flower reel v1 final and clean: 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean | this commit |
 | C3.15 | "Build and render the finished vertical Hinglish Reel…" (the rendered map frames) | `aroundtricity/05_chandigarh_8_ped`: nine shots tracked, the whole 86 s edit, eight Blender scenes on the owner's server, timing draft and test stills (§11E); D78, D79 | this commit |
 | C3.16 | "Make this video with starting like did you know about chandigarh… sectors… by their tree and it's flowers… one by one… added new information… in hinglish" | `aroundtricity/05_chandigarh_8_ped` v2: new script, voice, edit and sound; timing draft (§11E); D80, D81 | `79f3967` |
-| C3.17 | "please add the follow CTS at the end once remove the copyright credit text from the video" | `aroundtricity/05_chandigarh_8_ped` v3: follow card, credits only in the caption; the full 3D render runs (§11E); D82 | this commit |
+| C3.17 | "please add the follow CTS at the end once remove the copyright credit text from the video" | `aroundtricity/05_chandigarh_8_ped` v3: follow card, credits only in the caption; the full 3D render runs (§11E); D82 | `fa2f266` |
+| C3.18 | "Add small Airbus" | A small "Airbus" beside the Google Earth logo on every map frame; D83 | `3e0de01` |
+| C3.19 | "check the 3D render progress" | `aroundtricity/05_chandigarh_8_ped` v3 final and clean version delivered; D84 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

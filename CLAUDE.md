@@ -143,8 +143,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Edited reels (C3.11):** `KIND` = `edit`: the video folder has its own `Root.tsx`, `Reel.tsx` and `check.ts` (gates run it).
   Render with `PUBLIC_DIR=public/ges/<name>` so only that footage is bundled; `VideoClean` = no captions (D74). Several map
   shots: `map_track.ts <shot>.jsx track_<shot>.json`. Example `aroundtricity/04_flower_colour_code` (its `README.md`).
-- **The owner's Blender server (C3.10):** a GPU server reached through MCP; rules in HANDOFF B22.1. Its address and token never
-  go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
+- **The owner's Blender server (C3.10):** a GPU server reached through MCP; rules in HANDOFF B22.1. A long render goes there as one job, because
+  the cloud container can restart between turns (D84). Its address and token never go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
 - **Blender (C3.9):** not installed, but `pip install bpy` in a venv gives Blender 5.3.1, headless. No GPU: per 1080×1920
   frame Workbench ~1 s, Cycles (CPU, 16 samples) ~22 s, EEVEE ~55 s (needs `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json`).
   Details and options in HANDOFF B22.
@@ -184,8 +184,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
    clean version) is rendered and waits for the owner's verdict (`REPORT.md`). `KIND` = `edit`; the footage and model frames (gitignored) are in `shorts/public/ges/flower_v1/`; the `.esp` files
    are frozen. Nothing is drawn on Sector 16's market road (confirmed later, C3.13: its central street). The photo credits in `POST_CAPTION.md` must go into the post.
 13. **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s, Hinglish, HANDOFF B26) **v3** ("Kya aapko pata hai?", then sector by sector with
-   new facts, a follow card at the end; v2 and v1 are kept). The owner approved the full render: 1,286 model frames on their GPU server (about 4 h, six parts, resumable), then
-   the final and the clean version. **No credit text on the picture** except a small "Airbus" beside the Google Earth logo (D82, D83): one of the two captions in `POST_CAPTION.md` must go into every post. Footage, photos and
+   new facts, a follow card at the end; v2 and v1 are kept). The final and the clean version are rendered (1,286 model frames on the
+   owner's GPU server) and wait for the owner's verdict (`REPORT.md`). **No credit text on the picture** except a small "Airbus" beside the Google Earth logo (D82, D83): one of the two captions in `POST_CAPTION.md` must go into every post. Footage, photos and
    model frames are gitignored in `shorts/public/ges/trees_v1/`.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

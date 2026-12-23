@@ -152,5 +152,7 @@ The complete context and history of the map videos (both videos, every version, 
   year of the count, past tense for a plan (D81).
 - **C3.17 (credits off the picture, D82):** only when the owner asks. Never cover Earth Studio's own logo; put every credit in the post caption and let `check.ts` compare it with
   `photo_credits.json` and Instagram's 2,200 characters. The follow card for edited reels is `Follow` in that video's `art.tsx`.
+- **C3.19 (full GPU renders):** send all remaining frames as one server job (D84), test the full-size frames for single-frame jumps (a preview with held frames hides them), and
+  soften a hard visibility switch with a short masked fade (`blender/soften.py` in `aroundtricity/05_chandigarh_8_ped`).
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).
