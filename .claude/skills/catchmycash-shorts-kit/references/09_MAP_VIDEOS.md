@@ -156,3 +156,7 @@ The complete context and history of the map videos (both videos, every version, 
   soften a hard visibility switch with a short masked fade (`blender/soften.py` in `aroundtricity/05_chandigarh_8_ped`).
 - **Unconfirmed claims (D64):** attribute them ("Haryana Tourism ke mutabik… bataya gaya hai"), say a theory in the
   subjunctive ("pahunchta ho"), then show "not confirmed" and leave the question open (the comment hook).
+- **C3.20 (short shots in hills, example `aroundtricity/06_morni_teesri_jheel`):** optional shot fields in `shots.ts`: `ground` (this place's own height above sea level, D86), `lead` (a still start), `ramp`
+  (speeding up / slowing down; a third number makes the first frame move at once), `focus` (a small subject glides evenly to its place while the camera zooms). Match the frame **widths** of a camera sheet and keep the
+  default 20° lens (D85). Unknown sharpness: ship a spare pair that ends farther out (D87). Check a small lake on dated Sentinel-2 photos too (D88; free, `sentinel-cogs` on AWS, 10 m a pixel; heights from
+  `elevation-tiles-prod`). Export `SHEET()` for a keyframe table in the owner's own order.

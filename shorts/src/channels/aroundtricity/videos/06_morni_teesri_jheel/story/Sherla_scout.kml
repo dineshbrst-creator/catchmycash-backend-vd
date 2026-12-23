@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Morni Hills • camera scouting only</name>
+<description>Published IUAC sample references in WGS84. Hide both placemarks before rendering. No routes or claimed shoreline.</description>
+<LookAt><longitude>77.099408</longitude><latitude>30.662983</latitude><altitude>0</altitude><heading>0</heading><tilt>0</tilt><range>10600</range><altitudeMode>relativeToGround</altitudeMode></LookAt>
+<Placemark><name>01 • Tikkar area</name><description>Find both lakes and the ridge. This point alone is a field reference in the Tikkar area.</description><Point><coordinates>77.078700,30.658133,0</coordinates></Point></Placemark>
+<Placemark><name>02 • Sherla Taal</name><description>Field reference. Check the water body visually before any close-up. Hide for render.</description><Point><coordinates>77.120117,30.667833,0</coordinates></Point></Placemark>
+</Document>
+</kml>

@@ -1,0 +1,60 @@
+I’ve attached the rendered Google Earth Studio image-sequence ZIPs and the Sherla Taal production kit for @aroundtricity. Create and render the finished 56-second educational Instagram Reel “Morni Hills ki teesri jheel” with Blender, the supplied visuals, a natural Hinglish voice, sound design and subtitles. Execute the edit. Deliver the master and editable project.
+
+The ready-made cover is Visuals/08_Morni_Hills_cover.png. Keep it separate from the first video frame.
+
+THE STORY
+The first question is where a beautiful third lake is. The second is what lies underneath it. Give viewers the pleasure of spotting Sherla on the map before they hear the name. Open directly with the Hinglish question below. Keep this independent of any earlier posts. Do not mention comments, display replies, usernames or screenshots, or attribute the discovery to a viewer. Keep Sherla’s name out of the cover, audio, map graphics and captions until 18.5 s.
+
+INGEST
+Unpack the production kit and the four renders separately. Preserve all source media. Inspect by content, sort on numeric suffix and check every sequence for gaps and duplicates. Expected frame counts at 30 fps are 180, 150, 150 and 150, in that order. Check the seam between 02 and 03 and from 04 back to 01. Match the supplied Edit/Timeline.csv. It uses frames starting at zero and exclusive end frames. In a Blender scene starting at frame one, add one to each in frame and use the out frame as the inclusive last frame. If a render is missing or the target is uncertain, make a labelled review cut and list the issue. Never fill a missing Sherla shot with Tikkar imagery.
+
+VOICE    /    exact Roman Hinglish with timing in seconds
+00.0–03.0    Morni Hills ki teesri jheel kahaan hai?
+03.0–05.8    Aap mein se bahut log pooch rahe the.
+05.8–10.0    Itni khoobsurat jheel, aur shayad aapne iska naam tak nahi suna.
+10.0–12.8    Ye hain Bada aur Chhota Tikkar Taal.
+12.8–15.5    Ab zara map pe daayin taraf dekho.
+15.5–18.5    Pahaadiyon ke beech ye chhoti si jheel dikhi?
+18.5–21.5    Ye hai Sherla Taal.
+21.5–24.3    Ismein baarish ka paani seedha bhi girta hai,
+24.3–27.5    aur pahaadiyon se behkar bhi aata hai.
+27.5–31.3    2023 mein iski talhati se mitti nikaali ja rahi thi.
+31.3–35.1    Jheel gehri hui, aur usi mitti se kinaare oonche kiye gaye.
+35.1–38.7    Par is mitti mein ek raaz bhi chhupa tha.
+38.7–43.6    Khudaai se pehle scientists ne yahaan se mitti ka sample liya tha.
+43.6–45.3    Sirf ek metre lamba!
+45.3–49.0    Uski paraton ne kareeb 600 saal ke monsoon ki kahaani bata di.
+49.0–51.5    Kab baarish kam hui, aur kab zyada.
+51.5–56.0    In teenon mein se aapne kitni jheelein dekhi hain?
+
+Use my recording if present. Otherwise use a cleared natural North Indian voice with a curious, conversational delivery. Read 2023 as “do hazaar teis” and 600 as “chhe sau”. Say “Sher-la Taal”. Leave a short pause just before the name and again after “Sirf ek metre lamba!” Sync captions to the final take. If the environment cannot produce a voice, deliver a timed captioned preview with separate cues for recording. Never describe a silent cut as narrated.
+
+EDIT
+00–06    01_Tikkar_push. Start with immediate map motion. Use the short title “MORNI KI TEESRI JHEEL?” and two small amber circles around the familiar lakes when steady. Let a third question mark appear in screen space. It must not imply a false geographic location. Give each circle a tiny water-drop sound.
+
+06–10    Match the contour of a ridge to photo 01 in Visuals. Use photo 02 only as an optional half-second detail of the familiar red-roofed Tikkar buildings. Photo 03 can introduce a monsoon cloud wipe at 09.2. These are real Tikkar area photos. Use them as landscape inserts at native size in a vertical composition, with one illustration of a contour or a number behind. Never imply the second photograph shows the smaller lake. Keep the name of the third lake secret.
+
+10–15    02_Find_the_third. Hold on the two visible lakes as the narrator names them. Label separately only when their identities are verified. Otherwise label the pair “Tikkar Taal”. Rise and pan right. With north up, Sherla is slightly higher on the right. At 14.5 let one quiet gold ring expand at the verified target. Use camera data or planar tracking, or attach pulses only to still frames. Avoid guessing a moving pin.
+
+15–20    03_Sherla_reveal. Transition smoothly and allow the eye to find the water. Quiet the score. At 18.5 seconds, show “SHERLA TAAL” in warm cream with a small “Morni Hills • Haryana”. Use the real Earth footage for this reveal. Keep all Google Earth and provider credits intact and unobscured, including at transitions.
+
+20–21.5    Cut to 06, the warm artist’s impression. Add a small legible “Illustration” tag. Match a ripple to the next scene. If the creator supplies a verified licensed photograph of Sherla, it can replace this insert.
+
+21.5–27.5    Use 04 as the visual guide for a miniature 3D cutaway. Match the pond’s surface to a low camera angle. Use Blender geometry for a little bowl between two slopes, with a dark silt bottom and shallow green water. Some droplets strike the surface directly. A few tiny rivulets run downhill into it. Make the ripples expand and fade at the impact points. Show no underground connections or giant incoming river. Label this as an illustration.
+
+27.5–35.1    Briefly insert 07 with “2023 • Reconstruction”. Build a sectional animation in Blender. Remove a thin band of mud from the bed and move that material to the bank, showing a deeper basin and a higher edge. Keep a faint dashed profile of the old bed. Show one cause and effect. Keep the water level neutral. No invented measurements, current completion claim or false before/after photograph.
+
+35.1–45.3    Cut the machine sound. Push through the mud into a macro of fine layers. Move back in time with “Khudaai se pehle”. Show a corer going into the lake bottom and lifting an intact cylinder, separate from the earthworks. Use 05 as a specimen close-up, marked “Illustration”. Draw a thin bracket labelled “1 metre” along the length of the sediment core. This measures the sample, not the depth of the lake.
+
+45.3–51    Pull the camera close to the changing texture of the layers. Introduce “~600 SAAL” on the words “chhe sau”. Alternate a light rain texture and a denser shower over a restrained timeline. This is an inference from sediment, not an annual rainfall log. Avoid a fake data chart or one layer per year. Small source credit “Kaushik et al. • Quaternary International, 2025”.
+
+51–56    04_Three_lakes. Let the audio finish the discovery while we rise from Sherla. Ask “Kitni dekhi hain?” Show 0 / 1 / 2 / 3 as simple choices. Remove the text for the last six frames and match the opening map.
+
+VISUAL RULES
+Use deep teal shadows, olive and ochre hills, warm off-white captions, one amber highlight. Limit subtitles to two lines, away from the bottom and right UI. No extra narration, generic logo intro or large stickers. Use original 3D motion for explanatory sequences. Use the supplied illustrations as short still inserts or lighting references. Avoid rubbery image warps or representing them as on-location photography. Read Credits/Visuals_and_sources.txt. The newspaper images are research references only. Credit the retained photos and preserve the applicable ShareAlike terms. Do not publish the raw stills as a substitute for verified Sherla footage.
+
+DELIVER
+Render 1080 × 1920, 30 fps, 1,680 frames, H.264 yuv420p, high quality, AAC stereo 48 kHz, clear dialogue with music ducked underneath. Deliver a captioned master, clean version, editable .blend with relative paths, scripts, voice and music stems if available, SRT, credit copy and cover. Verify audio, total decoded frames, map matches, correct chronology, spelling, caption safety and legible attribution. Report the actual outputs and any unresolved checks.
+
+
+Also make sure to add the please Follow us CTA at the end same as previous video.

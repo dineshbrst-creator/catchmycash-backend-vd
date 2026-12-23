@@ -1,0 +1,57 @@
+Build the Google Earth Studio camera projects for my 56-second @aroundtricity Reel “Morni Hills ki teesri jheel”. I will import and render them manually. Prepare the camera files now. Leave Blender, typography, voice and editing for step two.
+
+STORY
+Open with the question people have been asking about a beautiful third lake they may never have heard of. Show the familiar Bada and Chhota Tikkar Taal, rise over the hills, then land on Sherla Taal. Keep the name hidden until 18.5 seconds. The second half goes beneath the surface to show rainwater, the 2023 restoration and a one-metre sediment core that helped scientists study roughly 600 years of monsoon variability. End by showing all three lakes and asking viewers how many they have seen. Keep the opening focused on the question. Never show a social-media thread, screenshot, handle or viewer quotation.
+
+HINGLISH TIMING GUIDE    /    seconds
+00.0–03.0    Morni Hills ki teesri jheel kahaan hai?
+03.0–05.8    Aap mein se bahut log pooch rahe the.
+05.8–10.0    khoobsurat jheel, aur shayad aapne iska naam tak nahi suna.
+10.0–12.8    Ye hain Bada aur Chhota Tikkar Taal.
+12.8–15.5    Ab zara map pe daayin taraf dekho.
+15.5–18.5    Pahaadiyon ke beech ye chhoti si jheel dikhi?
+18.5–21.5    Ye hai Sherla Taal.
+21.5–24.3    Ismein baarish ka paani seedha bhi girta hai,
+24.3–27.5    aur pahaadiyon se behkar bhi aata hai.
+27.5–31.3    2023 mein iski talhati se mitti nikaali ja rahi thi.
+31.3–35.1    Jheel gehri hui, aur usi mitti se kinaare oonche kiye gaye.
+35.1–38.7    Par is mitti mein ek raaz bhi chhupa tha.
+38.7–43.6    Khudaai se pehle scientists ne yahaan se mitti ka sample liya tha.
+43.6–45.3    Sirf ek metre lamba!
+45.3–49.0    Uski paraton ne kareeb 600 saal ke monsoon ki kahaani bata di.
+49.0–51.5    Kab baarish kam hui, aur kab zyada.
+51.5–56.0    In teenon mein se aapne kitni jheelein dekhi hain?
+
+GEOGRAPHY
+Morni Hills, Panchkula district, Haryana, India. WGS84 latitude first, longitude second.
+• Tikkar reference in the larger lake area    30.658133, 77.078700
+• Twin-lake shot starting composition    30.661000, 77.079700    Adjust for both visible lakes.
+• Sherla Taal scouting point    30.667833, 77.120117
+• Regional framing centre    30.662983, 77.099408    Camera target only.
+
+The research reference points are roughly 4.1 km apart in a straight line. This does not describe a drive, walking trail or channel. Do not draw a route on the ground. Sherla is a separate pond, east and a little north of the Tikkar pair. Check it near the Morni–Badyal link road against the visible water and hills. The mapped bounds are roughly 30.66719–30.66863 N and 77.11966–77.12051 E. The IUAC field coordinate falls inside them. One published study prints a different latitude. Use the field coordinate plus visible imagery to check the location. Do not use a village centroid. Keep a regional frame and flag the target if the water is hard to recognise.
+
+BUILD
+Use the files in Earth if supplied. The KML contains scouting points only. Hide the overlay before rendering. Keep a single matching frame rate, 30 fps, frame size 1080 × 1920 portrait. Aim straight down, heading 0° north, tilt 0° from nadir, no roll. Set and keep the same field of view across the projects. Use smooth easing and control apparent zoom speed over changing terrain. Preserve real imagery and all Google Earth and imagery-provider attribution. Keep the imagery clean for post-production. No logo intro, coloured water, pins, route paths, outlines or baked-in lettering.
+
+01_Tikkar_push.esp     0–6 s     180 frames     f000–179
+Start wide over both parts of the Morni Hills, with the Tikkar pair left of centre. A quick, smooth overhead push settles on the two Tikkar lakes with the ridge readable between them. Start moving immediately. Settle for the last 18 frames. Save both the opening camera and the last pose. The next four seconds in the edit use photos.
+
+02_Find_the_third.esp     10–15 s     150 frames     f000–149
+Reuse the end pose of 01. Stay near the Tikkar pair until f035, then rise and pan east until both Tikkar and Sherla fit. Use the same wide pose as 01’s opening. Keep the last 18 frames steady. With north at the top, Sherla goes on the right a little above the Tikkar lakes. The editor adds a small pulse later.
+
+03_Sherla_reveal.esp     15–20 s     150 frames     f000–149
+Reuse the end pose of 02. Glide towards Sherla in a smooth two-stage move. Centre the small pond by f104 and hold through f149 for the name reveal. Keep a rim of hillside visible. If the image softens, end farther out and report the width. No invented shoreline.
+
+04_Three_lakes.esp     51–56 s     150 frames     f000–149
+Reuse the end pose of 03. Ease back to the exact wide opening of 01 with the same north-up orientation. Settle for 30 frames. The editor adds the final question. The cut to frame zero should feel continuous.
+
+FRAMING
+Match the Earth/Camera_keyframes.csv sheet where available. If working from this prompt alone, start with roughly 6.6 km horizontal coverage for the wide view, 1.2 km for the Tikkar pair and 300 m for Sherla. Prefer clear imagery and correct geography over a forced close-up. Reuse the finalised camera values at every match cut. For a 35° horizontal FOV and nadir view, approximate height above the target is width / (2 × tan(17.5°)). Translate to the altitude reference shown in the app. Do not paste above-ground heights into a sea-level altitude field.
+
+HANDOFF
+Inspect a working .esp from the same account if present or use a known-compatible local generator. Work on copies. Verify frame numbers, orientation, field of view, interpolation, coordinate order and camera continuity. Only report import success when tested in Earth Studio. Never relabel a generic JSON or KML file as .esp.
+
+If a valid .esp cannot be created, still deliver the full manual keyframe sheet and shot manifest immediately, with frame, target, coverage, suggested altitude and reference, heading, tilt, ease, holds and location checks. Explain how to create a short two-keyframe template and use File > Export in Earth Studio to share it.
+
+Return a concise test of 01 followed by instructions for rendering each project as a separate numbered image sequence. Keep attribution legible in a position that leaves room for Reel controls and lower subtitles. Name each folder and ZIP after the project stem. Use the entire range of each project. Total Earth frames should equal 630. Camera tracking data is optional. If supplied, keep it paired with the original frames. Highlight any uncertain coordinate or untested step.

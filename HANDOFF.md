@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-23, session 3, entry C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-23, session 3, entry C3.20 (`aroundtricity/06_morni_teesri_jheel`: four Google Earth Studio projects for the Sherla Taal reel, 630 frames, plus two spares; waiting for the owner's renders). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -72,6 +72,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Hinglish map short, the owner's story** `aroundtricity/03_water_journey` ("Chandigarh ke nal ka paani kahan se aata hai?": Bhakra Dam → Bhakra Main Line → Kajauli → Sector 39 → your tap) | **v3** (C3.8): v2 with "Tricity" said **"trai-si-tee"** (the owner's correction; spoken as ट्राई-सिटी, D71): 54.66 s, 1,640 frames, 0 glitch, −14.0 LUFS; **waiting for the owner's verdict**; v2 kept. **v2 rendered on the owner's Earth Studio footage** (C3.7; the owner: "everything is good" apart from the pronunciation): 1080×1920, 54.06 s, 1,622 frames, 0 glitch frames, −14.0 LUFS; Rudra (Hinglish) with a **new last sentence**, the owner's CTA "Comment mein batao, aur apne Tricity ke interesting facts aur updates ke liye, follow karo!"; 139 overlays on Earth Studio's own camera, new **journey bar** (5 stops light up) and **follow card** (@aroundtricity, a finger taps FOLLOW KARO → FOLLOWING ✓); the real Sector 39 water works and the Sutlej traced on the frames; music with one section per beat; gates 0 / 1 (4 `EST`); **waiting for the owner's verdict**. v1 (C3.6: planned, never rendered) kept. The network line says "1,000 se bhi zyada" (D68) |
 | **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **v1 rendered** (C3.14): 1080×1920, 1,350 frames, plus a clean version without captions, `.blend`, voice and music tracks, SRT, credits. **Waiting for the owner's verdict** (B24) |
 | **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v3 rendered and delivered** (C3.19, `REPORT.md`, B26): v2 plus the follow card, no credit text on the picture except a small "Airbus"; final and clean version, 1080 × 1920. Waits for the owner's verdict. v2 (C3.16): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. The model frames were rendered on the owner's GPU server (1,286 frames, 3 h 26 min). v2 and v1 (the quiz, C3.15) are kept |
+| **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, the owner's kit) | **Camera files delivered** (C3.20, B27): four `.esp` (630 frames) + two 500 m spares, keyframe sheet, manifest, location report, framing picture. Gates 0 / 0. **Import not tested** (Earth Studio is blocked here). **Waiting for the owner's four rendered ZIPs**; then step two (Blender cutaways, voice, edit) |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -210,6 +211,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 19. **Owner's verdict on `aroundtricity/05_chandigarh_8_ped` v3** (C3.19, B26): the final and the clean version are delivered. The server's job folder stays until the owner
     approves the result. The Carmel Convent question is settled: v2 does not name the school. The kit's photos (45 MB) are not in the repository: the owner
     should keep the ZIP `Chandigarh_8_Trees_Kit.zip`.
+20. **The Sherla Taal map renders** (C3.20, B27): the owner imports `01_Tikkar_push.esp` first, checks Sherla at frame 104 of `03_Sherla_reveal.esp` (soft → the two
+    `_500m` spares instead of 03 and 04), renders the four projects and sends four ZIPs. Told: the import is untested; the pond may look pale green and low; the twin-lake view
+    sits 360 m further south than the kit's sheet; the study's printed latitude is 1.17 km off and not used. To settle before the voice in step two: the message's third line starts
+    "khoobsurat jheel…", the kit's voice text "**Itni** khoobsurat jheel…".
 
 ## A5. Next steps (suggested order)
 
@@ -290,6 +295,12 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     with the command in the video's README); download between jobs into `shorts/public/ges/trees_v1/model_v2/` as JPEG; gates without the "draft size" warning; final and clean
     render; checks (cuts, last frame = opening crop, five ridges, 62-foot line, three Peepals, sync, phone size); SRT, thumbnail, stems, `REPORT.md`, project ZIP with the `.blend`.
 
+18. **Morni Hills ki teesri jheel, step two** (`aroundtricity/06_morni_teesri_jheel`; brief in its `story/02_Sherla_After_Earth_Studio.txt`), when the owner sends the rendered ZIPs:
+    frames → `shorts/public/ges/sherla_v1/`, one track per shot (`map_track.ts <shot>.jsx track_<shot>.json`), check the four match cuts and the ground fit at Sherla; voice (Rudra, "do
+    hazaar teis", "chhe sau"; check the ElevenLabs quota first), Blender cutaways on the owner's server (test stills first, one long job, D84), 1,680 frames, small on-screen credit
+    "Kaushik et al. • Quaternary International, 2025", the follow card at the end "same as previous video". Earth footage is 630 of the 1,680 frames. `.esp` files are frozen
+    once rendered. The kit (photos, illustrations) is only in the owner's ZIP `Sherla_Taal_Part_2_Kit.zip`: a new container needs it again.
+
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
@@ -355,6 +366,10 @@ C3.11 changed `remotion.config.ts` (`KIND` = `edit` loads the video's own `Root.
 `scripts/gates.ts` (an `edit` video runs its own `check.ts`) and `scripts/map_track.ts` (optional output name): all additive.
 All 18 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; water journey 0 / 1; Morni 0 / 0; Pheasant 0 / 0; Whittier and
 Chandigarh 01 hard 1 = footage missing only). The flower reel's own gates: hard 0, warnings 0. Catalogue PASS (30 / 4 / 0 / 11).
+C3.20 changed `engine/map/shots.ts` (optional `lead`, `ramp`, `focus`, `ground` for a shot; a shot without them is built by the old code, `plainCam`) and
+`scripts/map_shots.ts` (the shot's own ground height; an optional `SHEET()` for a video's own keyframe sheet): additive. All 20 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; water
+journey 0 / 1; Morni 0 / 0; Pheasant 0 / 0; flower reel 0 / 0; 8 ped 0 / 0; Whittier and Chandigarh 01 hard 1 = footage missing only). The `.esp` files of 04 and 05 rebuild byte-identical. The new
+video's own gates: hard 0 / warnings 0 (4 projects, 630 frames, 2 spares). Catalogue PASS (30 / 4 / 0 / 11).
 C3.8 changed only the water journey's own files and the docstring of `engine/tools/hinglish.py` (no code); all 18 videos
 re-run anyway: unchanged.
 
@@ -515,6 +530,10 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D82 | The owner wants no credit text on the picture ("google earth is already there"). The Earth Studio logo stays uncovered; photographers, licences, Airbus and OpenStreetMap stand in the post caption, in a version that fits Instagram (2,200 characters) and a full one with links. The gates check both | C3.17. **Every post needs the caption**: CC BY and OpenStreetMap ask for the names. Google's guidance also asks for the imagery provider on screen; the owner was told |
 | D83 | One exception to D82: a small "Airbus" stands beside the Google Earth logo on every frame of every map shot (`Provider` in `Reel.tsx`), in the clean version too | C3.18, the owner: "Add small Airbus". Google asks for the imagery provider on screen; the footage carries only the logo |
 | D84 | A long GPU render goes to the server as **one** job for all remaining frames, not as a chain of parts driven from the cloud container | C3.19: the container restarted twice after a turn ended, and each time the driver died with it. The first time the GPU stood idle for 1 h 40 min; the second time the single job finished by itself. `render.py` skips finished frames, so a restart costs nothing |
+| D85 | A camera sheet drawn for another lens is matched by its frame **widths**, with Earth Studio's default 20° lens kept in every project; the sheet for hand work gives heights above sea level, and a last column for the other lens | C3.20: the default lens is the only one proven in the owner's account (import, render, tracking); the kit's 35° was illustrative and it says "match coverage first"; the camera also stays higher over the hills (1,512 m instead of 476 m over Sherla) |
+| D86 | In hills every shot carries its **own ground height** (`ground` in `shots.ts`): public height data plus the difference measured on an earlier render of the same area | C3.20: Sherla lies about 420 m higher than the Tikkar lakes; a height worked out for Tikkar would show Sherla far too close |
+| D87 | When the sharpness of Google's picture is unknown, the close shot is delivered with a **spare pair that ends farther out**, under other names, with one frame to look at; both spares or neither, so the match cuts hold | C3.20: 300 m on 1,080 pixels is 28 cm a pixel, finer than most satellite photos; the owner decides on the first look instead of waiting for a second delivery |
+| D88 | A small lake is checked on **dated satellite photos** too (Sentinel-2, free, from AWS), not only on the map: is there water today, and does the year of the story fit? | C3.20: they show Sherla's water on 21 December 2026, the low pond of spring 2023, and nothing at the study's misprinted latitude. Extends D77 |
 
 ---
 
@@ -1952,6 +1971,27 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **`blender/soften.py`:** a flicker test on the full-size frames found two switches inside one frame in the pond scene (the path at 2385, the water at 2397); they are now fades of 7 and 6 frames.
 - **`trees.blend`** (7.1 MB) is in the project ZIP, not in the repository; `build_trees.py` makes it again.
 
+## B27. Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`), camera files (C3.20)
+- **The owner's kit** (ZIP `Sherla_Taal_Part_2_Kit.zip`, not committed; its texts are in the video's `story/`): both briefs, a camera sheet, scouting KML, timeline, voice text, SRT, credits, three
+  photos and five illustrations. 56 s, 30 fps, 1,680 frames, 17 voice lines; Earth footage 0–6, 10–15, 15–20 and 51–56 s. The name "Sherla Taal" stays hidden until 18.5 s.
+- **Files:** `shots.ts` → `01_Tikkar_push` (180 frames), `02_Find_the_third`, `03_Sherla_reveal`, `04_Three_lakes` (150 each) + the spares `03_Sherla_reveal_500m`, `04_Three_lakes_500m`; `places.ts`,
+  `check.ts`, `facts.md` (location report), `ges/` README, manifest, keyframe sheet, CSV.
+- **Views** (straight down, north up, 20° lens; altitude above sea level): A 30.662983, 77.099408, 34,122 m, 6.6 km wide · B 30.65775, 77.07871, 6,709 m, 1.2 km · C 30.667833, 77.120117, 2,597 m,
+  300 m · C500 the same point, 3,606 m, 500 m. The last view of each shot is the first of the next, to the last digit; 04 ends on 01's first frame (loop).
+- **Sherla Taal:** OpenStreetMap way 1030859807, 0.99 ha, 30.66719–30.66863 N, 77.11966–77.12051 E; the IUAC field point lies inside. In the owner's render of the twin lakes (seen from ~80 km) it is a
+  pale green patch of about 120 × 180 m. The study's "30°40.70′ N" is 1.17 km north, with no water within 300 m. The kit's Mapcarta link carries Bada Tikkar's number (644457750).
+- **Dated photos** (Sentinel-2, open water by index): 0.13 ha 20 Nov 2022 · 0.41 / 0.36 ha 5 / 10 Mar 2023 (pale green, northern half, bare banks) · 0.15 ha 4 May 2023 · 0.93 ha 20 Nov 2023 · 0.08 ha
+  19 Nov 2024 (plants) · 0.88 ha 19 Nov 2025 · 0.21 ha 24 Nov 2026 · 0.62 ha 21 Dec 2026. Google's picture probably shows the low, pale green pond.
+- **Heights:** public data Tikkar lakes 633–635 m, middle 820, Sherla 1,054, highest in view 1,290; used 660, 850, 1,085 (fitted on the owner's render: Earth Studio's ground is 26–45 m higher).
+- **Changed against the kit's sheet:** view B 360 m south and 95 m west (Bada Tikkar's south end fell at y 1,597, under the subtitles); the default lens (D85); a slightly straighter way between the views (the
+  lakes would have slid back about 30 px); the spares (D87).
+- **New in `engine/map/shots.ts`, all optional:** `lead` (still frames at the start), `ramp: [a, b, v0?]` (share of the move that speeds up / slows down, and the speed of the first frame), `focus` (a ground
+  point that glides evenly across the screen while the camera zooms), `ground` (D86).
+- **Gates (`check.ts`):** each `.esp` read back: structure equal to the imported `01_Sector16.esp`, frames, range, north up, straight down, no roll, one lens, no overlay, a key on every frame, holds, match cuts
+  bit-equal, widths against the kit's sheet (within 4 %; the result is within 1.1 %), ground motion ≤ 40 px a frame and smooth, camera above the terrain, lakes clear of subtitles, buttons and logo, no lake sliding back. 15 of 15
+  planted faults were caught.
+- **Not tested:** the import (Earth Studio answers 403 here), the sharpness of Sherla at 300 m, the date of Google's photo, the name of the road beside the pond.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -2074,6 +2114,9 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 8 ped (C3.12) | Overpass, the OSM API and OSM tiles are blocked in the sandbox *(since C3.13 the owner's environment allows `api.openstreetmap.org` and `chandigarhtourism.gov.in`: `/api/0.6/map?bbox=` gives every mapped object of a sector)* | Nominatim: outlines with `lookup`, streets with `reverse` at zoom 17 on a 120 m grid with `polygon_geojson=1`, 1 request a second |
 | 8 ped (C3.19) | The cloud container restarted after a turn ended; the driver that starts the next GPU part died with it and the GPU stood idle | One server job for everything that is left (D84); the driver only downloads |
 | 8 ped (C3.19) | A visibility switch in Blender shows as a pop in one frame; the preview (every third frame, held) hides it | A single-frame-jump test on the full-size frames, then `soften.py`; next time key a fade or a scale in the scene |
+| Sherla (C3.20) | First satellite water numbers were empty: the crop began left of the photo tile's edge, so every position was shifted | Cut the window to the tile first; the Tikkar lakes are on tile 43RFP, Sherla on 43RGP |
+| Sherla (C3.20) | Running `map_shots.ts` for the flower reel changed its `KEYFRAMES.csv` (only quote marks, from the C3.12 version of the script) | Restored with `git checkout`; the `.esp` files stayed byte-identical |
+| Sherla (C3.20) | Three elevation services (open-meteo, opentopodata, open-elevation) are blocked in the sandbox | Heights from the terrain tiles on AWS (`s3.amazonaws.com/elevation-tiles-prod`), which is reachable; a few empty pixels filled from their neighbours |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -2179,6 +2222,9 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 12-22 | 8 ped city view | 6,000 × 10,667 m; 96 % inside Chandigarh (the old 04: 94 %) |
 | 12-22 | 8 ped v2 draft | 540 × 960, 2,580 frames, 0 glitch frames, 86.000 s; mix −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms, quiet beat −50 dB; gates hard 0 / warnings 1 (model frames still draft size); 428 test frames from the server at every third frame, about 2.2 s each |
 | 12-22 | Flower reel v1 final | 1080 × 1920, 1,350 frames, 0 glitch frames, −13.9 LUFS, voice offset 0.0 ms; 98.8 MB final, 99.6 MB clean |
+| 12-23 | Sherla camera files | 4 projects, 630 frames + 2 spares; gates 0 / 0; fastest ground motion 13.1 / 24.8 / 36.9 / 36.6 px a frame (spares 35.2 / 26.6, limit 40); 15 of 15 planted faults caught |
+| 12-23 | Morni distances and heights | Tikkar–Sherla 4,106 m straight; Sherla 1,054 m, Tikkar lakes 633–635 m (public data); Earth Studio's ground 26–45 m higher |
+| 12-23 | Lens widths | width = height × 0.198367 (20° vertical, 1080 × 1920) or × 0.630598 (35° horizontal) |
 
 ---
 
@@ -2824,6 +2870,16 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Commits:** this entry's commit "aroundtricity 05: v3 final and clean version (C3.19)".
 - **Decisions:** D84.
 - **Asked the owner / open:** *the verdict on v3*.
+
+### C3.20 · 2026-12-23 · "Build the Google Earth Studio camera projects for my 56-second @aroundtricity Reel 'Morni Hills ki teesri jheel'… Leave Blender, typography, voice and editing for step two" (+ a kit ZIP)
+- **Done:** `aroundtricity/06_morni_teesri_jheel`: four `.esp` projects (630 frames) and two 500 m spares, keyframe sheet, shot manifest, location report, the owner's steps with a short test of 01, a framing
+  picture (`out/morni_teesri_jheel_framing_v1.jpg`) and the ZIP `out/Sherla_Taal_Earth_Studio_v1.zip` (both gitignored). Optional `lead`, `ramp`, `focus`, `ground` in `engine/map/shots.ts`.
+- **Result / numbers:** gates hard 0 / warnings 0; 15 of 15 planted faults caught; four match cuts equal to the last digit; widths within 1 % of the kit's sheet; all 20 other videos unchanged. Sherla settled on
+  five checks (B27).
+- **Corrected while writing the report:** the dated photos show the pond pale green, low and inside bare banks in March 2023, like the owner's own render; the steps now say to expect a low pond.
+- **Commits:** this entry's commit "aroundtricity 06: Sherla Taal camera projects (C3.20)".
+- **Decisions:** D85, D86, D87, D88.
+- **Asked the owner / open:** the test of 01 and the look at Sherla (frame 104 of 03), then the four rendered ZIPs. The verdict on `05_chandigarh_8_ped` v3 is still open: the owner moved on without answering.
 
 ---
 

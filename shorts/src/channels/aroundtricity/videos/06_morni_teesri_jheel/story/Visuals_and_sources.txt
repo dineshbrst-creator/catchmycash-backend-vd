@@ -1,0 +1,48 @@
+MORNI HILLS    /    Image credits and reporting
+
+PUBLICATION NOTES
+The three JPEGs are reduced-size versions from Wikimedia Commons. They illustrate the Tikkar area. The author links below lead to the full-resolution files where available. Keep the credit and licence links for the shots you retain. Credit crops, overlays and other changes and apply the relevant ShareAlike terms to adaptations. Check the credits against your actual edit. Use the source links for original-size versions if you need tighter crops. The illustrations are separate assets.
+
+01    Tikar Taal Morni Hills near Panchkula.jpg    /    1000 × 750
+Patiala.singh, Wikimedia Commons, CC BY-SA 4.0. Reduced in size.
+https://commons.wikimedia.org/wiki/File:Tikar_Taal_Morni_Hills_near_Panchkula.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+02    Morni Hills and Tikkar Taal, Haryana, India - 8.jpeg    /    1000 × 741
+Manojkhurana, Wikimedia Commons, CC BY-SA 3.0. Reduced in size. The photograph shows the grounds and buildings at Tikkar Taal.
+https://commons.wikimedia.org/wiki/File:Morni_Hills_and_Tikkar_Taal,_Haryana,_India_-_8.jpeg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+03    Monsoon in Morni Hills.jpg    /    1000 × 750
+Patiala.singh, Wikimedia Commons, CC BY-SA 4.0. Reduced in size. Rain clouds over the Tikkar area.
+https://commons.wikimedia.org/wiki/File:Monsoon_in_Morni_Hills.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+04–08    AI-generated images made for this production, 941 × 1672 each.
+04    Rainwater and hillside runoff, conceptual cutaway.
+05    A sediment core, an illustrative specimen. The layers are artistic.
+06    Artist’s impression of Sherla Taal. The hut, light, hills and shoreline are interpretive.
+07    Illustrative earthworks. The machine and angle are artistic reconstructions.
+08    Reel cover with “Morni Hills • Teesri Jheel? • Part 2”. This is an illustrated poster.
+Identify illustrative and reconstructed sequences on screen. Keep Google Earth and provider attribution legible wherever their imagery appears.
+
+REFERENCE ONLY    /    SHERLA PHOTOGRAPHS
+Saurabh Parashar, The Indian Express, 19 March 2023. The lead comparison shows 2022 and work underway in 2023. The images have not been packaged for republication. Use this link to check how the site looked. Use the real map render or your own rights-cleared location photo in the cut.
+https://indianexpress.com/article/cities/chandigarh/morni-hills-haryana-govt-project-new-sherla-ka-taal-8505713/
+
+REPORTING
+• The article above documents the site near the Morni–Badyal link road, the deepening work and excavated silt being placed along the banks. It describes work in progress. Avoid stating a completion date or new depth.
+• A wetland bird study in Academia Arena names the two Tikkar lakes and Sherla as separate natural water bodies in the Morni Hills. See the study area on page 63 of the issue.
+https://www.sciencepub.net/academia/allinone/Aa0404N34a1-12p1-96.pdf#page=63
+• Arun Kaushik and colleagues, “Indian monsoon variability during the past 600 years”, Quaternary International, 2025, article 109583. The team used a one-metre sediment core and multiple indicators to reconstruct periods of stronger and weaker rainfall. This is an approximate span of monsoon history inferred from sediment. It does not give the age or depth of the pond. The study describes rain and surface water as inputs.
+https://doi.org/10.1016/j.quaint.2024.11.001
+https://www.sciencedirect.com/science/article/pii/S1040618224004026
+• The IUAC 2021–22 report records collection of lake sediment before the work described in the 2023 newspaper report. Treat the scientific sampling and the later excavation as separate events.
+https://www.iuac.res.in/sites/default/files/annual_report_files/Chapter5_87_91.pdf#page=2
+• IUAC report, section 5.4.13, records the sampling coordinates Tikkar 30°39.488′ N, 77°04.722′ E and Sherla 30°40.070′ N, 77°07.207′ E. These are the KML scouting points. Their calculated direct separation is about 4.1 km.
+https://www.iuac.res.in/sites/default/files/annual_report_files/Chapter5.pdf#page=55
+• The mapped Sherla extent independently agrees with the IUAC coordinates. The study-site excerpt elsewhere prints 30°40.70′ N rather than 30°40.070′ N. That difference is roughly 1.2 km. Confirm the small pond visually at the IUAC reference before framing.
+https://en-us.topographic-map.com/map-z978tj/Sherla-taal/
+https://mapcarta.com/W644457750
+
+Do not claim that the three lakes connect underground. Do not claim this is a unique discovery, a specific lotus-bloom season, a precise present-day depth or a verified route for visitors.

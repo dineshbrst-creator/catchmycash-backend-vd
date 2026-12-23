@@ -1,0 +1,42 @@
+EARTH STUDIO    /    Camera guide for four separate renders
+
+Create portrait projects at 1080 × 1920 and 30 fps with the exact frame counts in the CSV. The rows are proposed keyframes. They are not verified exports. Start with the same field of view on all four cameras, look straight down, keep north at the top, and match the visible ground width before refining the path.
+
+Morni Hills, Panchkula district, Haryana, India. WGS84 latitude first, longitude second.
+• Tikkar reference in the larger lake area    30.658133, 77.078700
+• Twin-lake shot starting composition    30.661000, 77.079700    Adjust for both visible lakes.
+• Sherla Taal scouting point    30.667833, 77.120117
+• Regional framing centre    30.662983, 77.099408    Camera target only.
+
+The research reference points are roughly 4.1 km apart in a straight line. This does not describe a drive, walking trail or channel. Do not draw a route on the ground. Sherla is a separate pond, east and a little north of the Tikkar pair. Check it near the Morni–Badyal link road against the visible water and hills. The mapped bounds are roughly 30.66719–30.66863 N and 77.11966–77.12051 E. The IUAC field coordinate falls inside them. One published study prints a different latitude. Use the field coordinate plus visible imagery to check the location. Do not use a village centroid. Keep a regional frame and flag the target if the water is hard to recognise.
+
+SCOUTING
+Open Sherla_scout.kml as a guide in Google Earth or import it as an Earth Studio overlay. It shows the two published Tikkar and Sherla reference points. They are points for looking around, not access points. Find both Tikkar lakes by sight near the first pin. Frame the ridge between them. The second pin should fall over a much smaller water body farther east. Water levels, colour, shadows and imagery dates may differ. Confirm shorelines before tracing them. Turn off the overlay for every export.
+
+CAMERA HEIGHT
+Camera_keyframes.csv assumes an illustrative horizontal FOV of 35 degrees. Width refers to the short horizontal dimension of the 9:16 frame. At nadir over a locally flat surface, height above the target roughly equals half the width divided by tan(17.5 degrees). For this vertical aspect a horizontal FOV of 35 degrees corresponds to about 58.5 degrees vertically. An app using a different FOV convention can display a different value. Match coverage first. The heights in the CSV are above the local target. If your interface shows altitude above sea level, add local elevation first. Avoid entering the values as absolute elevations. Keep clear of the hills.
+
+CONTINUITY
+Use gentle cubic easing with continuous motion at the intermediate approach keys. At repeated holds, flatten both tangents so the camera cannot drift. A, B and C are camera poses to save and reuse. A shows the full region, B the Tikkar pair, C Sherla. When you refine any pose, copy its complete transform and lens to every repeated key. The final frame of 04 returns to the first frame of 01.
+
+01_Tikkar_push.esp     0–6 s     180 frames     f000–179
+Start wide over both parts of the Morni Hills, with the Tikkar pair left of centre. A quick, smooth overhead push settles on the two Tikkar lakes with the ridge readable between them. Start moving immediately. Settle for the last 18 frames. Save both the opening camera and the last pose. The next four seconds in the edit use photos.
+
+02_Find_the_third.esp     10–15 s     150 frames     f000–149
+Reuse the end pose of 01. Stay near the Tikkar pair until f035, then rise and pan east until both Tikkar and Sherla fit. Use the same wide pose as 01’s opening. Keep the last 18 frames steady. With north at the top, Sherla goes on the right a little above the Tikkar lakes. The editor adds a small pulse later.
+
+03_Sherla_reveal.esp     15–20 s     150 frames     f000–149
+Reuse the end pose of 02. Glide towards Sherla in a smooth two-stage move. Centre the small pond by f104 and hold through f149 for the name reveal. Keep a rim of hillside visible. If the image softens, end farther out and report the width. No invented shoreline.
+
+04_Three_lakes.esp     51–56 s     150 frames     f000–149
+Reuse the end pose of 03. Ease back to the exact wide opening of 01 with the same north-up orientation. Settle for 30 frames. The editor adds the final question. The cut to frame zero should feel continuous.
+
+TEST AND EXPORT
+For an example .esp make a short project with two camera keyframes. Use File > Export to save a project template. To test an .esp use File > Import or drag the project into Earth Studio. Scrub the first, middle and last frames. Confirm the orientation and all target holds before the full render.
+Use the Render workflow to export separate frame sequences at full resolution and 30 fps. Keep attribution enabled. Choose an available placement clear of captions and the right-hand UI. Keep the complete render range from the first to the last frame inclusive, then check the actual number of files. If exported names begin at 1, preserve the sequence order. Put optional tracking data in the matching shot folder. Keep four separate archives for post.
+
+Official workflow references
+https://earth.google.com/studio/docs/en_gb/the-basics/project-management/
+https://earth.google.com/studio/docs/advanced-features/overlays-and-kmls/
+https://earth.google.com/studio/docs/making-animations/rendering/
+https://earth.google.com/studio/docs/attribution/

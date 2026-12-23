@@ -1,0 +1,18 @@
+﻿Project stem,Project total frames,Frame index from 0,Target latitude N,Target longitude E,Horizontal width m,Est height above target m,Heading deg,Tilt from nadir deg,Horizontal FOV deg assumed,Pose,Direction
+01_Tikkar_push,180,0,30.662983,77.099408,6600,10466,0,0,35,A,Start the push immediately
+01_Tikkar_push,180,78,30.6613,77.0832,2500,3964,0,0,35,,Smooth through the approach
+01_Tikkar_push,180,162,30.661,77.0797,1200,1903,0,0,35,B,Ease to both lakes. Adjust to show both
+01_Tikkar_push,180,179,30.661,77.0797,1200,1903,0,0,35,B,Hold
+02_Find_the_third,150,0,30.661,77.0797,1200,1903,0,0,35,B,Copy last camera of 01
+02_Find_the_third,150,35,30.661,77.0797,1200,1903,0,0,35,B,Hold until here
+02_Find_the_third,150,90,30.66175,77.0916,3750,5947,0,0,35,,Rise while moving east
+02_Find_the_third,150,132,30.662983,77.099408,6600,10466,0,0,35,A,Ease out. Place Sherla on right
+02_Find_the_third,150,149,30.662983,77.099408,6600,10466,0,0,35,A,Hold
+03_Sherla_reveal,150,0,30.662983,77.099408,6600,10466,0,0,35,A,Continue last camera of 02
+03_Sherla_reveal,150,47,30.66698,77.1168,1620,2569,0,0,35,,Ease east and descend. Maintain ground clearance
+03_Sherla_reveal,150,104,30.667833,77.120117,300,476,0,0,35,C,Settle by now. Use wider framing if soft
+03_Sherla_reveal,150,149,30.667833,77.120117,300,476,0,0,35,C,Hold
+04_Three_lakes,150,0,30.667833,77.120117,300,476,0,0,35,C,Start from end of 03
+04_Three_lakes,150,48,30.66698,77.1168,1620,2569,0,0,35,,Rise and turn the focus back towards both locations
+04_Three_lakes,150,120,30.662983,77.099408,6600,10466,0,0,35,A,Match first camera of 01
+04_Three_lakes,150,149,30.662983,77.099408,6600,10466,0,0,35,A,Hold for loop
