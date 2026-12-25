@@ -20,6 +20,8 @@ const GLOW = '0 2px 3px rgba(4,20,24,.65), 0 6px 24px rgba(4,20,24,.60)', SHADOW
 export const Chip: React.FC<{f: number; list: [number, number, string][]}> = ({f, list}) => { const c = list.find(([a, b]) => f >= a && f < b); if (!c) return null; const k = c[0] === 0 ? 1 : clamp((f - c[0] + 1) / 5);
   return <div style={{position: 'absolute', left: 60, top: 214, opacity: k, background: 'rgba(9,38,46,.88)', color: IVORY, fontFamily: FONT, fontWeight: 600, fontSize: 30, lineHeight: '44px', padding: '7px 24px 6px', borderRadius: 30, whiteSpace: 'nowrap'}}>{c[2]}</div>; };
 
+export const Handle: React.FC<{f: number; a: number; b: number; text: string}> = ({f, a, b, text}) => f < a || f >= b ? null : <div style={{position: 'absolute', right: 60, top: 214, opacity: clamp((f - a + 1) / 5), background: IVORY, color: INK, fontFamily: FONT, fontWeight: 700, fontSize: 32, lineHeight: '44px', padding: '7px 26px 6px', borderRadius: 30, whiteSpace: 'nowrap'}}>{text}</div>;
+
 export type Head = {a: number; b: number; t: string; n?: '1' | '2'; col?: string};
 export const Headline: React.FC<{f: number; list: Head[]}> = ({f, list}) => { const h = list.find((q) => f >= q.a && f < q.b); if (!h) return null; const k = settle((f - h.a) / 13), out = ramp(f, h.b - 5, h.b), col = h.col === 'coral' ? CORAL : IVORY;
   return <div style={{position: 'absolute', left: 0, right: 0, top: 292, height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, opacity: clamp((f - h.a + 1) / 4) * (1 - out), transform: `translateY(${(1 - k) * 34}px)`, fontFamily: HEAD, fontSize: 70, lineHeight: '100px', color: col, textShadow: GLOW, whiteSpace: 'nowrap'}}>

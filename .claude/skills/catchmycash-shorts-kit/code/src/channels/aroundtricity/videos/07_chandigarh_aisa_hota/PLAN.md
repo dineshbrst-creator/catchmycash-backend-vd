@@ -16,12 +16,12 @@ Three rules keep it clear on a phone:
 
 ## Shot by shot
 
-Times are the kit's own. "Still" is the test picture in the storyboard.
+Times are the kit's own, except the first cut (see below). The storyboard shows frames of the real edit, with test stills and stand-in maps.
 
 | Time | Frames | Picture | On the voice |
 |---|---|---|---|
 | 0:00–0:01.5 | 0–44 | **Your map 01.** Satellite push-in on Matka Chowk. Gold lines run along both avenues | *Chandigarh waalo, ye seedhi sadkein dekho.* |
-| 0:01.5–0:05.2 | 44–155 | **Hook, 3D.** Same camera, same place: the photo becomes a model (streets, lanes and mapped buildings are real). The camera dives along Jan Marg. Then the city bends like a ribbon and the avenue trees turn gold in a wave | *Agar shehar pehle nakshe ke hisaab se banta,* |
+| 0:01.5–0:05.2 | 44–155 | **Hook, 3D.** A gold ring opens from the chowk. Inside it is the same view as a model (streets, lanes and mapped buildings are real). The camera dives along Jan Marg. Then the city bends like a ribbon, the avenue trees turn gold in a wave, and the camera swoops into one of them | *Agar shehar pehle nakshe ke hisaab se banta,* |
 | 0:05.2–0:08 | 155–240 | **The ride.** Through the golden flowers, down to the street: a cyclist on a curving road under Amaltas trees, the hills ahead | *toh raasta kuch aisa bhi ho sakta tha!* |
 | 0:08–0:11 | 240–330 | **The land.** Fields, mango groves, villages, two seasonal rivers. A huge **1950** stands up in the fields | *Ab socho, upar se poora shehar kaisa dikhta?* |
 | 0:11–0:16 | 330–480 | **The drawing table.** The two rivers become two blue pencil lines. A brass compass draws the first gold curve. The names stand up when they are spoken | *Unnees sau pachaas mein Albert Mayer aur Matthew Nowicki ne pehla plan banaya.* |
@@ -31,12 +31,12 @@ Times are the kit's own. "Still" is the test picture in the storyboard.
 | 0:22–0:25 | 662–750 | **The reveal.** The fan lifts, and the plan below has the same outline. The trees sway in its wind. The contour lights up once | *Poora naksha haath ke pankhe jaisa tha!* |
 | 0:25–0:29.6 | 750–888 | **One mohalla.** The model is petrol; colour flows into one block: the green with a cricket game, then the homes | *Ab ek mohalle ke andar chalte hain. Beech mein khuli jagah, aas-paas ghar,* |
 | 0:29.6–0:31 | 888–930 | **The market** pops up: striped awnings, fruit crates, people | *aur apni market.* |
-| 0:31–0:32.6 | 930–978 | The word **SUPERBLOCK** stands up along the front edge | *Ise kehte the superblock.* |
+| 0:31–0:32.6 | 930–978 | The word **SUPERBLOCK** stands up on the front lawn | *Ise kehte the superblock.* |
 | 0:32.6–0:39.4 | 978–1182 | **Two lamps.** One long table, two empty stools, dusk in the window. The right lamp fades on Nowicki's line, the left one clicks off on Mayer's. No crash is shown | *Phir plan badla kyun? Ek plane crash mein Nowicki ki jaan chali gayi. Mayer ne bhi project chhod diya.* |
 | 0:39.4–0:44.4 | 1182–1332 | **Your map 02.** The 1964 portrait as a still card for 90 frames, then the whole real grid, "1951 • Revised plan" | *Unnees sau ikyaavan mein Le Corbusier ki team ne plan badla, aur mili humein ye grid.* |
 | 0:44.4–0:46.2 | 1332–1386 | **Model A**, close | *Par ek cheez notice ki?* |
 | 0:46.2–0:52.4 | 1386–1572 | **A above, B below.** Pin 1 drops on both government centres together, then pin 2 on both business centres | *Dono nakshon mein sarkari imaaratein shehar ke sir par, aur business centre shehar ke andar.* |
-| 0:52.4–0:57.6 | 1572–1728 | **The vote.** The big A hops on "A", the big B on "B", and the roads of each glow | *Aap kaunsa Chandigarh chunte? A ka grid, ya B ke curves? Apna sector bhi batana!* |
+| 0:52.4–0:57.6 | 1572–1728 | **The vote.** Model A hops on "A", model B on "B", and the roads of each glow. Then a comment bar types "A ya B + aapka sector". @aroundtricity stays readable the whole time | *Aap kaunsa Chandigarh chunte? A ka grid, ya B ke curves? Apna sector bhi batana!* |
 | 0:57.6–0:58 | 1728–1740 | First frame of map 01, so the reel loops without a jump | |
 | +5 s | | Follow card @aroundtricity (second version) | |
 
@@ -68,13 +68,22 @@ Times are the kit's own. "Still" is the test picture in the storyboard.
 
 ## Render plan
 
-| Part | Frames | Measured |
-|---|---|---|
-| Hook from above | 111 | 12–15 s per final frame |
-| Other 3D scenes | about 1,430 | see the table in `README.md`; measured on the test stills |
-| Maps 01 and 02 | 240 | your Earth Studio |
+Measured on full-size test stills (1080 × 1920, 96 samples) on the owner's GPU server:
 
-- One job at a time on the GPU server. **It is shared: a job that isn't ours was running during these tests**, so the start depends on that queue.
+| Scene | Frames | Per frame | Together |
+|---|---|---|---|
+| Hook from above | 111 | 12–17 s | 26 min |
+| The ride | 85 | 34 s (one frame, with loading) | up to 48 min |
+| The land of 1950 | 90 | 8 s | 12 min |
+| Drawing table | 150 | 4 s | 10 min |
+| Grid, flight, hand fan | 270 | 4–5 s | 18 min |
+| One mohalla | 228 | 6 s | 22 min |
+| Two lamps | 204 | 3–5 s | 14 min |
+| Compare, vote | 396 | 4–5 s | 28 min |
+| **All 3D frames** | **1,534** | | **about 3 hours** |
+| Maps 01 and 02 | 240 | your Earth Studio | |
+
+- One job at a time on the GPU server. **It is shared: other jobs were running during these tests**, so the start depends on that queue.
 - Before the full render: gates `hard=0`, and your OK on the stills.
 - Afterwards: every frame checked for glitches, colours and map credits, then final, clean version, SRT and the project.
 

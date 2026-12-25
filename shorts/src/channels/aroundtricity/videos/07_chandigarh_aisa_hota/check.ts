@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {projector, type Cam, type LonLat} from '../../../../engine/map/geo';
 import {GROUND, KIT_ENDS, KIT_MID, SHEET, SHOTS, W} from './shots';
-import {BEAT, CHIPS, HEADS, KIT, PORTRAIT, SEGS, STORY} from './edit';
+import {BEAT, CHIPS, HANDLE, HEADS, KIT, PORTRAIT, SEGS, STORY} from './edit';
 import CAPS from './captions.json';
 import {GRID, HIMALAYA_MADHYA, JAN_MARG, JAN_UDYOG, MADHYA_MARG, MATKA} from './places';
 const D = path.join(__dirname, 'ges'); let hard = 0, warn = 0; const say = !!process.env.VERBOSE;
@@ -59,7 +59,7 @@ for (const [a] of KIT) if (!cuts.includes(a) && inside[a] === undefined) bad(`ed
 // labels: what a picture is stays readable the whole time
 const chip = (f: number) => CHIPS.find(([a, b]) => f >= a && f < b)?.[2] ?? ''; const must = (a: number, b: number, re: RegExp, t: string) => { for (let f = a; f < b; f++) if (!re.test(chip(f))) { bad(`label at frame ${f} is "${chip(f)}", ${t}`); return; } };
 must(52, 1182, /Kalpana|illustration|Dramatisation/i, 'an illustration must say so'); must(978, 1182, /^Dramatisation$/, 'the two lamps are a dramatisation'); must(662, 750, /^1950 .*Illustration/, 'the 1950 plan is an illustration'); must(1182, 1272, /Aaj$/, 'the map is today'); must(1272, 1332, /^1951/, '1951 after the portrait'); must(1332, 1728, /Illustration/, 'the models are illustrations');
-if (PORTRAIT[0] !== 1182 || PORTRAIT[1] !== 1272) bad('the portrait must stand on frames 1182-1271'); if (HEADS.some((h, i) => i && h.a < HEADS[i - 1].b)) bad('two headlines at once'); if (BEAT.sector < HEADS[HEADS.length - 1].b) bad('the comment bar covers the headline');
+if (HANDLE[0] > 1572 || HANDLE[1] < 1728) bad('@aroundtricity must stay readable for the whole vote (1572-1727)'); if (PORTRAIT[0] !== 1182 || PORTRAIT[1] !== 1272) bad('the portrait must stand on frames 1182-1271'); if (HEADS.some((h, i) => i && h.a < HEADS[i - 1].b)) bad('two headlines at once'); if (BEAT.sector < HEADS[HEADS.length - 1].b) bad('the comment bar covers the headline');
 // captions: the kit's words, two short rows, one after the other, no gap inside a word
 const words = CAPS.flatMap((c: any) => c.rows.flat().map((w: any) => w.w)).join(' '), vo = fs.readFileSync(path.join(R, 'story/03_Hinglish_VO.txt'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\s+/).join(' '); if (words !== vo) bad('captions: the words are not the words of the voice text');
 CAPS.forEach((c: any, i: number) => { const W = c.rows.flat(); if (c.rows.length > 2) bad(`caption ${i + 1} has ${c.rows.length} rows`); for (const r of c.rows) if (r.map((w: any) => w.w).join(' ').length > 30) bad(`caption ${i + 1}: a row is longer than 30 letters`); if (i && c.s < CAPS[i - 1].e - 1e-6) bad(`caption ${i + 1} starts before the last one ends`); if (W.some((w: any, k: number) => w.e <= w.s || w.s < c.s || w.e > c.e + 1e-6 || (k && w.s < W[k - 1].e - 1e-6))) bad(`caption ${i + 1}: the word times are out of order`); });

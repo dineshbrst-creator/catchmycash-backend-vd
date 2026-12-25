@@ -78,5 +78,5 @@ def finish(scenes, blend, samples=96, view='Khronos PBR Neutral', look='None', e
     import os
     for s in scenes:
         s.render.engine = 'CYCLES'; cy = s.cycles; cy.samples = samples; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 8; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 8; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02
-        s.render.resolution_x, s.render.resolution_y = 1080, 1920; s.render.use_persistent_data = True; s.render.motion_blur_shutter = .42; s.view_settings.view_transform = view; s.view_settings.look = look; s.view_settings.exposure = exposure; s.frame_set(s.frame_start)
+        s.render.resolution_x, s.render.resolution_y = 1080, 1920; s.render.use_persistent_data = True; s.render.motion_blur_shutter = .18; s.view_settings.view_transform = view; s.view_settings.look = look; s.view_settings.exposure = exposure; s.frame_set(s.frame_start)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(blend), compress=True); print('SAVED', blend, round(os.path.getsize(blend) / 1e6, 1), 'MB', len(bpy.data.objects), 'objects')

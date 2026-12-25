@@ -25,6 +25,7 @@ export const CHIPS: [number, number, string][] = [
   [0, 46, 'Chandigarh | Aaj'], [50, 100, '3D illustration'], [100, 240, 'Kalpana • 3D'], [240, 330, '1950 • Kalpana'], [330, 480, 'Kalpana • 3D'], [480, 662, '3D illustration'], [662, 750, '1950 • Illustration'],
   [750, 978, 'Kalpana • 3D'], [978, 1182, 'Dramatisation'], [1182, 1272, 'Chandigarh | Aaj'], [1272, 1332, '1951 • Revised plan'], [1332, 1386, 'A / Grid • Illustration'], [1386, 1728, 'Illustration'], [1728, 1740, 'Chandigarh | Aaj'],
 ];
+export const HANDLE = [1572, 1728] as const;                       // the kit: "Keep @aroundtricity readable" while the viewer votes (right end of the label row)
 // one headline at a time, at one place (y 330); colour = the reel's code
 export const HEADS: {a: number; b: number; t: string; n?: '1' | '2'; col?: string}[] = [
   {a: 980, b: 1024, t: 'Plan kyun badla?'},

@@ -30,4 +30,6 @@ python make_city.py osm city.npz
 - Motion blur only where a scene asks for it (the scene property `blur`: frame ranges).
 - Final frames: 1080 × 1920, 96 samples, denoiser on the GPU; the cut uses h44–154, k155–239, l240–329, d330–479, f480–749, s750–977, q978–1181, c1332–1571, v1572–1727 (1,534 frames).
 
+Measured on an RTX 4060 Ti at 1080 × 1920, 96 samples: hook 12–17 s a frame, ride up to 34 s, land 8 s, neighbourhood 6 s, everything else 3–5 s; all 1,534 frames in about 3 hours.
+
 Places on the screen that must stay free: the label (y 214–271), one headline (y 292–392) and the captions (y 1,526–1,642).
