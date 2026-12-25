@@ -194,8 +194,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): **v1** is rendered (final, clean, exact 56 s, project
    ZIP; 807 model frames on the owner's GPU server) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
    `shorts/public/ges/sherla_v1/`; one of the two captions in `POST_CAPTION.md` must go into every post.
-15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29): **planned**. Two `.esp` are with the owner, eight 3D scenes exist as test stills, the edit runs on
-   stand-in maps, `PLAN.md` + a storyboard PDF wait for the owner's OK. Then: their two map renders, the voice (the ElevenLabs quota renews on 6 January 2027), the full 3D render on the owner's GPU server. Labels ("3D illustration", "Kalpana",
+15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29, C3.24): **in production**. The owner approved the look; their two map renders are in the edit (tracked camera); a silent draft is sent; the full 3D render
+   (1,534 frames, server folder `final_v1`) runs on their GPU server. Open: the voice (the ElevenLabs quota renews on 6 January 2027) and the OK for music. The `.esp` files are frozen. Footage, photo and model frames are gitignored in
+   `shorts/public/ges/aisa_v1/`. Labels ("3D illustration", "Kalpana",
    "Dramatisation") stay on the picture in every version; gold = plan B (curves), mint = plan A (grid), never swapped.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.

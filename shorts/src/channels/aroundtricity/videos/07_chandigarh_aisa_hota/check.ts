@@ -2,7 +2,9 @@
 // It opens every .esp the way Earth Studio does (keys -> camera), then measures frames, holds, framing and speed.
 import fs from 'fs';
 import path from 'path';
-import {projector, type Cam, type LonLat} from '../../../../engine/map/geo';
+import {projector, trackPose, type Cam, type LonLat} from '../../../../engine/map/geo';
+import {shotCam} from '../../../../engine/map/shots';
+import {TRACKS} from './ges/tracks';
 import {GROUND, KIT_ENDS, KIT_MID, SHEET, SHOTS, W} from './shots';
 import {BEAT, CHIPS, HANDLE, HEADS, KIT, PORTRAIT, SEGS, STORY} from './edit';
 import CAPS from './captions.json';
@@ -67,7 +69,11 @@ if (CAPS[CAPS.length - 1].e > STORY / 30 + 1e-6) bad('captions run past the stor
 const post = fs.readFileSync(path.join(R, 'POST_CAPTION.md'), 'utf8').split('<!-- instagram -->')[1] ?? ''; for (const t of ['OpenStreetMap contributors', 'Joop van Bilsen / Anefo, Nationaal Archief, CC0', 'Google Earth', '3D illustrations', '@aroundtricity']) if (!post.includes(t)) bad(`the post caption does not name: ${t}`); if (post.trim().length > 2200) bad(`the post caption has ${post.trim().length} letters, Instagram takes 2,200`);
 const L = JSON.parse(fs.readFileSync(path.join(D, 'lines.json'), 'utf8')); for (const [k, ends] of [['jm', JAN_MARG.ends], ['mm', MADHYA_MARG.ends]] as [string, LonLat[]][]) { const [a, b] = ends.map((p) => [(p[0] - MATKA[0]) * 95700, (p[1] - MATKA[1]) * 110860]), n = Math.hypot(b[0] - a[0], b[1] - a[1]); const off = Math.max(...L[k].map((p: number[]) => { const x = (p[0] - MATKA[0]) * 95700, y = (p[1] - MATKA[1]) * 110860; return Math.abs((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / n; })); info(`${k}: at most ${off.toFixed(0)} m from the straight axis`); if (off > 30) bad(`lines.json: ${k} leaves its avenue by ${off.toFixed(0)} m`); }
 if (Object.keys(L.sectors).length < 50) bad('lines.json: sectors are missing');
-// files (warnings until the owner's maps and the full 3D render are here)
+// the owner's renders: Earth Studio's own camera must stay within 8 px of the plan on every frame, because the 3D city was built for the planned one
+let far = 0; for (const s of SHOTS) { const t = TRACKS[s.name]; if (!t) { soft(`${s.name}: no tracked camera yet`); continue; } if (t.frames.length < s.frames) bad(`${s.name}: the track has ${t.frames.length} frames, the shot ${s.frames}`); if (Math.abs(t.fovV - 20) > 0.01) bad(`${s.name}: the lens is ${t.fovV}`);
+  const plan = shotCam(s, GROUND); for (let f = 0; f < s.frames; f++) { const a = projector(trackPose(t, f), {...V, fovV: t.fovV}), b = projector(plan(f), V); for (const q of [MATKA, ...JAN_MARG.ends, ...MADHYA_MARG.ends]) { const m: any = a(q[0], q[1], GROUND), n: any = b(q[0], q[1], GROUND); if (n.x >= 0 && n.x <= 1080 && n.y >= 0 && n.y <= 1920) far = Math.max(far, Math.hypot(m.x - n.x, m.y - n.y)); } } }
+if (far > 8) bad(`maps: the tracked camera is ${far.toFixed(1)} px away from the plan`); else console.log(`maps: tracked cameras at most ${far.toFixed(1)} px from the plan`);
+// files (warnings until the full 3D render is here)
 const need = {maps: 0, model: 0}; for (const [n, k] of [['01_Straight', 52], ['02_Grid', 150]] as [string, number][]) for (let i = 0; i < k; i++) if (!fs.existsSync(path.join(ROOT, n, 'footage', `${n}_${String(i).padStart(3, '0')}.jpeg`))) need.maps++;
 for (const q of SEGS) if (q.kind === 'model') for (let f = q.a; f < q.b; f++) if (!fs.existsSync(path.join(ROOT, 'model_v1', `${q.src}${String(f).padStart(4, '0')}.jpg`))) need.model++;
 if (need.maps) soft(`${need.maps} map frames are not here yet`); if (need.model) soft(`${need.model} 3D frames are not here yet`);

@@ -1,7 +1,7 @@
 # Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
 
 A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, curving roads) had been built instead of the grid (1951).
-**Status:** planned (C3.23). The camera files are ready for the owner's Earth Studio, eight 3D scenes exist as test stills, the edit runs on stand-in maps.
+**Status:** in production (C3.24). The owner approved the look; their two map renders drive the edit; the full 3D render runs on their GPU server. Open: the voice and the OK for music.
 
 | File | What |
 |---|---|
@@ -9,7 +9,8 @@ A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, c
 | `plan/storyboard.json` | The storyboard PDF: texts, pictures (reel frames), voice timing. Build it with `scripts/plan_pdf.mjs` (below) |
 | `ges/README.md` | The owner's steps in Google Earth Studio: test 01, check 02, render, ZIP |
 | `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv` | Lengths, holds, screen positions, every key |
-| `ges/*.esp` | The Earth Studio projects (two, 240 frames). Frozen once the owner has rendered them |
+| `ges/*.esp` | The Earth Studio projects (two, 240 frames). **Frozen**: the owner has rendered them |
+| `ges/track_*.json`, `ges/tracks.ts` | Earth Studio's own camera of both renders (`scripts/map_track.ts`); the drawn lines follow it |
 | `facts.md` | The chosen crossing, the ground height, the checked claims, what must not appear |
 | `places.ts`, `shots.ts`, `check.ts` | Coordinates (OpenStreetMap), the camera plan, the gates: `VIDEO=aroundtricity/07_chandigarh_aisa_hota npm run gates` |
 | `edit.ts`, `Reel.tsx`, `art.tsx`, `Root.tsx`, `captions.json` | The edit: cuts, labels, headlines, map lines, portrait card, comment bar, follow card. `audio/estimate.py` made the word times until the voice exists |

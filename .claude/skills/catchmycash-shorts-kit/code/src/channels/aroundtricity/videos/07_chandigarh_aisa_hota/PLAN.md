@@ -90,17 +90,18 @@ Measured on full-size test stills (1080 × 1920, 96 samples) on the owner's GPU 
 
 ## What I need from you
 
-1. **Your OK on the look** in the storyboard (or what to change).
-2. Render `01_Straight` and `02_Grid` in Earth Studio and send the two ZIPs (`ges/README.md`).
-3. The voice: Rudra after 6 January, or your recording.
+1. ~~Your OK on the look~~ given on 25 December.
+2. ~~Render `01_Straight` and `02_Grid`~~ received on 25 December, checked, in the edit.
+3. The voice: Rudra with new ElevenLabs credit (or after 6 January), or your recording.
+4. Your OK for the music.
 
 ## Order of work
 
 | Step | Who | When |
 |---|---|---|
 | Camera files, plan, test stills | done | 25 December |
-| OK on the look; maps 01 and 02 | owner | next |
-| Full 3D render on the server | me | right after the OK |
+| OK on the look; maps 01 and 02 | owner | done, 25 December |
+| Full 3D render on the server | me | started 25 December, 07:29 UTC |
 | Edit, labels, captions, effects, silent review version | me | as soon as frames and maps are there |
 | Voice, music, final mix, final + clean + follow-card version | me | after the voice is there |
 

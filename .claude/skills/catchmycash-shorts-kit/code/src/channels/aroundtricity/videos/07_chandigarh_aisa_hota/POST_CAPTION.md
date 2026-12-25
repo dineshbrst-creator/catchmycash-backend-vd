@@ -26,4 +26,4 @@ Streets, parks, sector lines and building outlines: © OpenStreetMap contributor
 Sources: Chandigarh Administration, Chandigarh Architecture Museum, MIT Press (The Open Hand, Fig. 119).
 <!-- instagram -->
 
-"Airbus" is the provider shown by Google Earth in our earlier Chandigarh footage. Check it against the new renders; if Google Earth names somebody else, write that name here and in `Reel.tsx`.
+"Airbus" is the provider Google Earth Studio names for both renders (`ImagerySources.txt`, checked on 25 December 2026).
