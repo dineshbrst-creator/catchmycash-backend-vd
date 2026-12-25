@@ -1,0 +1,20 @@
+{
+ "composition_plan": {
+  "positive_global_styles": ["curious and playful documentary underscore", "1950s mid-century modern feeling with Indian colour", "santoor, pizzicato strings, marimba, felt piano, upright bass, soft tabla, bansuri, warm strings", "light, airy, clean modern mix", "background music for a low male narrator", "instrumental", "steady 90 bpm", "A minor"],
+  "negative_global_styles": ["vocals", "singing", "choir", "spoken word", "EDM", "heavy drums", "cinematic trailer hits", "distorted", "horror", "loud brass", "melodrama"],
+  "sections": [
+   {"section_name": "Question", "positive_local_styles": ["a curious plucked motif asks a question", "pizzicato and santoor over a soft pulse", "starts at once on the first beat"], "negative_local_styles": ["slow fade in"], "duration_ms": 5333, "lines": []},
+   {"section_name": "Golden road", "positive_local_styles": ["opens up bright and sunny", "bansuri melody over flowing santoor arpeggios", "like cycling under golden trees", "then rises, wide and wondering"], "negative_local_styles": [], "duration_ms": 5333, "lines": []},
+   {"section_name": "Drawing board", "positive_local_styles": ["focused and delicate", "ticking marimba ostinato like a drafting pencil", "felt piano chords", "light upright bass"], "negative_local_styles": [], "duration_ms": 5333, "lines": []},
+   {"section_name": "Follow the curve", "positive_local_styles": ["swirling santoor and string arpeggios climb step by step", "building anticipation", "stops suddenly at the very end"], "negative_local_styles": [], "duration_ms": 5333, "lines": []},
+   {"section_name": "The hand fan", "positive_local_styles": ["a warm, wide reveal on the first beat", "full warm strings and bansuri melody", "joyful wonder"], "negative_local_styles": [], "duration_ms": 5333, "lines": []},
+   {"section_name": "The neighbourhood", "positive_local_styles": ["friendly, homely groove", "soft tabla and light hand claps", "pizzicato and marimba call and answer", "smiling mood"], "negative_local_styles": [], "duration_ms": 8000, "lines": []},
+   {"section_name": "Two lamps", "positive_local_styles": ["almost silent", "one low held string note", "a few sparse felt piano notes", "respectful and still"], "negative_local_styles": ["drums", "percussion", "pulse", "tabla"], "duration_ms": 8000, "lines": []},
+   {"section_name": "The grid", "positive_local_styles": ["clean and precise", "a steady even pulse returns", "straight staccato strings and marimba", "confident and hopeful"], "negative_local_styles": [], "duration_ms": 5333, "lines": []},
+   {"section_name": "Two plans", "positive_local_styles": ["curious comparison", "two short answering phrases, one staccato on marimba, one flowing on bansuri", "light tabla pulse"], "negative_local_styles": [], "duration_ms": 8000, "lines": []},
+   {"section_name": "Your choice", "positive_local_styles": ["playful and upbeat", "light full groove with claps and santoor", "ends on an open question"], "negative_local_styles": [], "duration_ms": 5333, "lines": []},
+   {"section_name": "Goodbye", "positive_local_styles": ["a short warm ending", "santoor and strings", "resolves softly and rings out"], "negative_local_styles": [], "duration_ms": 6000, "lines": []}
+  ]
+ },
+ "model_id": "music_v1"
+}

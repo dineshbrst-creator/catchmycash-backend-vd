@@ -35,7 +35,7 @@ export const HEADS: {a: number; b: number; t: string; n?: '1' | '2'; col?: strin
   {a: 1574, b: 1627, t: 'A ya B?'},                               // then the two models hop on their own letters, then the comment bar
 ];
 export const PORTRAIT = [1182, 1272] as const;                    // a still card, gone on frame 1272
-export const BEAT = {names: [366, 404], lift: 494, pehchaana: 630, reveal: 662, contour: 676, colour: 806, homes: 850, market: 888, word: 930, lampR: 1052, lampL: 1132, grid: 1276, pin1: 1438, pin2: 1492, hopA: 1630, hopB: 1656, sector: 1690, tap: CARD + 107, out: CARD + 131} as const;
+export const BEAT = {names: [366, 404], lift: 494, pehchaana: 630, reveal: 662, contour: 676, colour: 806, homes: 850, market: 888, word: 930, lampR: 1052, lampL: 1132, grid: 1276, pin1: 1438, pin2: 1492, hopA: 1630, hopB: 1656, sector: 1690, tap: CARD + 113, out: CARD + 136} as const;
 
 // the kit's own timeline (05_Timeline.csv): in frame, exclusive out frame
 export const KIT: [number, number][] = [[0, 90], [90, 240], [240, 330], [330, 480], [480, 660], [660, 750], [750, 888], [888, 978], [978, 1026], [1026, 1182], [1182, 1332], [1332, 1386], [1386, 1572], [1572, 1728], [1728, 1740]];

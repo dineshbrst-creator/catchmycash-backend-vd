@@ -1,0 +1,22 @@
+# "Chandigarh aisa hota?" v1: the owner's voice text, word for word (story/03_Hinglish_VO.txt), one line per spoken unit.
+# start second in the kit | Roman caption (/ = line break, // = a new caption, as in story/04_Captions.srt) | spoken line (Hindi words and Indian names in Devanagari: D61). _ joins spoken words that are one caption word
+# Nowicki is said "Novitski" (Citizendium), Mayer "Mayer" as in May; Le Corbusier stays French
+0.0|Chandigarh waalo, / ye seedhi sadkein dekho.|चंडीगढ़ वालो, ये सीधी सड़कें देखो।
+3.0|Agar shehar pehle nakshe / ke hisaab se banta, // toh raasta kuch aisa / bhi ho sakta tha!|अगर शहर पहले नक़्शे के हिसाब से बनता, तो रास्ता कुछ ऐसा भी हो सकता था!
+8.0|Ab socho, upar se poora / shehar kaisa dikhta?|अब सोचो, ऊपर से पूरा शहर कैसा दिखता?
+11.0|Unnees sau pachaas mein / Albert Mayer // aur Matthew Nowicki ne / pehla plan banaya.|उन्नीस सौ पचास में अल्बर्ट मेयर और मैथ्यू नोवित्स्की ने पहला plan बनाया।
+16.0|Ab ye seedhi lakeerein / hata ke dekho.|अब ये सीधी लकीरें हटा के देखो।
+18.8|In mudti hui sadkon ko / follow karo...|इन मुड़ती हुई सड़कों को follow करो...
+21.0|Pehchaana?|पहचाना?
+22.0|Poora naksha haath ke / pankhe jaisa tha!|पूरा नक़्शा हाथ के पंखे जैसा था!
+25.0|Ab ek mohalle ke / andar chalte hain.|अब एक मोहल्ले के अंदर चलते हैं।
+27.4|Beech mein khuli jagah, / aas-paas ghar, // aur apni market. / Ise kehte the superblock.|बीच में खुली जगह, आस-पास घर, और अपनी market. इसे कहते थे superblock.
+32.6|Phir plan badla kyun?|फिर plan बदला क्यों?
+34.2|Ek plane crash mein / Nowicki ki jaan chali gayi.|एक plane crash में नोवित्स्की की जान चली गई।
+37.2|Mayer ne bhi project / chhod diya.|मेयर ने भी project छोड़ दिया।
+39.4|Unnees sau ikyaavan mein / Le Corbusier ki team ne // plan badla, aur mili / humein ye grid.|उन्नीस सौ इक्यावन में Le Corbusier की team ने plan बदला, और मिली हमें ये grid.
+44.4|Par ek cheez notice ki?|पर एक चीज़ notice की?
+46.2|Dono nakshon mein / sarkari imaaratein // shehar ke sir par, // aur business centre / shehar ke andar.|दोनों नक़्शों में सरकारी इमारतें शहर के सिर पर, और business centre शहर के अंदर।
+52.4|Aap kaunsa Chandigarh / chunte?|आप कौनसा चंडीगढ़ चुनते?
+54.2|A ka grid, ya B ke curves?|ए का grid, या बी के curves?
+56.3|Apna sector bhi batana!|अपना sector भी बताना!
