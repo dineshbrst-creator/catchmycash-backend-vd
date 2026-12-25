@@ -1,0 +1,256 @@
+{
+ "doc": "Chandigarh aisa hota? Production plan v1",
+ "foot": "Chandigarh aisa hota? • Plan v1 • 25 December 2026",
+ "frames": {
+  "01": 26,
+  "02": 50,
+  "03": 92,
+  "04": 140,
+  "05": 190,
+  "06": 290,
+  "07": 430,
+  "08": 512,
+  "09": 598,
+  "10": 655,
+  "11": 690,
+  "12": 740,
+  "13": 828,
+  "14": 882,
+  "15": 914,
+  "16": 960,
+  "17": 990,
+  "18": 1085,
+  "19": 1165,
+  "20": 1215,
+  "21": 1322,
+  "22": 1340,
+  "23": 1455,
+  "24": 1510,
+  "25": 1664,
+  "26": 1720,
+  "27": 1812,
+  "28": 1291,
+  "29": 148
+ },
+ "pages": [
+  {
+   "cover": [
+    "02",
+    "04",
+    "11"
+   ],
+   "k": "@aroundtricity • 58 s • Hinglish • 9:16",
+   "title": "Chandigarh<br><span class='g'>aisa hota?</span>",
+   "h": "The city itself is the special effect.",
+   "p": "The real Chandigarh turns into a 3D model, and the whole neighbourhood bends into curves. After that, everything stays in one world: an architect's model in warm light, as sharp as a macro photo.<br><br><b class='g'>Gold</b> is always the curves (plan B, 1950). <b class='m'>Mint</b> is always the grid (plan A, 1951)."
+  },
+  {
+   "k": "0:00 – 0:08",
+   "h": "Hook: the city bends",
+   "v": "“Chandigarh waalo, ye seedhi sadkein dekho. Agar shehar pehle nakshe ke hisaab se banta, toh raasta kuch aisa bhi ho sakta tha!”",
+   "cols": 3,
+   "cells": [
+    [
+     "01",
+     "0:00",
+     "Your map 01. Gold lines run along both avenues of Matka Chowk."
+    ],
+    [
+     "02",
+     "0:01.6",
+     "A gold ring opens from the chowk. Inside it, the same streets are 3D."
+    ],
+    [
+     "03",
+     "0:03",
+     "The camera dives along Jan Marg towards the hills."
+    ],
+    [
+     "04",
+     "0:04.7",
+     "The whole area bends like a ribbon. The trees turn gold in a wave."
+    ],
+    [
+     "29",
+     "0:04.9",
+     "The camera swoops into one of the golden trees."
+    ],
+    [
+     "05",
+     "0:05.2",
+     "Out of the flowers, down on the street: a ride on a curving road."
+    ]
+   ]
+  },
+  {
+   "k": "0:08 – 0:18",
+   "h": "1950: the first plan",
+   "v": "“Ab socho, upar se poora shehar kaisa dikhta? Unnees sau pachaas mein Albert Mayer aur Matthew Nowicki ne pehla plan banaya. Ab ye seedhi lakeerein hata ke dekho.”",
+   "cols": 3,
+   "cells": [
+    [
+     "06",
+     "0:08",
+     "Fields, villages, two rivers. A huge 1950 stands up."
+    ],
+    [
+     "07",
+     "0:11",
+     "The rivers become pencil lines. A compass draws the first gold curve. Each name stands up when it is spoken."
+    ],
+    [
+     "08",
+     "0:16",
+     "The mint grid lifts off the model and the houses sink."
+    ]
+   ]
+  },
+  {
+   "k": "0:18 – 0:25",
+   "h": "The reveal: a hand fan",
+   "v": "“In mudti hui sadkon ko follow karo… Pehchaana? Poora naksha haath ke pankhe jaisa tha!”",
+   "cols": 2,
+   "cells": [
+    [
+     "09",
+     "0:18",
+     "A gold line draws itself, houses pop up beside it. The full shape stays hidden."
+    ],
+    [
+     "10",
+     "0:21",
+     "“Pehchaana?” A woven hand fan sweeps in and covers everything."
+    ],
+    [
+     "11",
+     "0:22",
+     "It lifts: the plan below has the same outline."
+    ],
+    [
+     "12",
+     "0:24",
+     "The contour lights up once. The small fan floats above for comparison."
+    ]
+   ]
+  },
+  {
+   "k": "0:25 – 0:32.6",
+   "h": "One mohalla comes alive",
+   "v": "“Ab ek mohalle ke andar chalte hain. Beech mein khuli jagah, aas-paas ghar, aur apni market. Ise kehte the superblock.”",
+   "cols": 2,
+   "cells": [
+    [
+     "13",
+     "0:27.4",
+     "The model is petrol. Colour flows into one block, first the green with a cricket game."
+    ],
+    [
+     "14",
+     "0:28.5",
+     "Then the homes around it, one after the other."
+    ],
+    [
+     "15",
+     "0:29.6",
+     "Then its own market: awnings, fruit, people."
+    ],
+    [
+     "16",
+     "0:31",
+     "The word stands up on the front lawn."
+    ]
+   ]
+  },
+  {
+   "k": "0:32.6 – 0:44.4",
+   "h": "Why the plan changed",
+   "v": "“Phir plan badla kyun? Ek plane crash mein Nowicki ki jaan chali gayi. Mayer ne bhi project chhod diya. Unnees sau ikyaavan mein Le Corbusier ki team ne plan badla, aur mili humein ye grid.”",
+   "cols": 3,
+   "cells": [
+    [
+     "17",
+     "0:32.6",
+     "One table, two lamps, the gold plan between them."
+    ],
+    [
+     "18",
+     "0:34.2",
+     "Nowicki's lamp fades. No crash is shown."
+    ],
+    [
+     "19",
+     "0:37.2",
+     "Mayer's lamp clicks off."
+    ],
+    [
+     "20",
+     "0:39.4",
+     "Your map 02 with the real portrait, as a still card with its year."
+    ],
+    [
+     "28",
+     "0:42.5",
+     "The real sectors light up in mint, from the chowk outwards."
+    ],
+    [
+     "21",
+     "0:44",
+     "The whole real grid: “1951 • Revised plan”."
+    ]
+   ]
+  },
+  {
+   "k": "0:44.4 – 0:58",
+   "h": "Compare, then vote",
+   "v": "“Par ek cheez notice ki? Dono nakshon mein sarkari imaaratein shehar ke sir par, aur business centre shehar ke andar. Aap kaunsa Chandigarh chunte? A ka grid, ya B ke curves? Apna sector bhi batana!”",
+   "cols": 3,
+   "cells": [
+    [
+     "22",
+     "0:44.4",
+     "The grid as a model, close."
+    ],
+    [
+     "23",
+     "0:47.9",
+     "Pin 1 drops on both government centres at the same moment."
+    ],
+    [
+     "24",
+     "0:49.7",
+     "Pin 2 drops on both business centres."
+    ],
+    [
+     "25",
+     "0:54.3",
+     "Model A hops on “A”, model B on “B”."
+    ],
+    [
+     "26",
+     "0:56.3",
+     "A comment bar shows them what to write."
+    ],
+    [
+     "27",
+     "+5 s",
+     "Second version: the follow card. Both versions loop into the first frame."
+    ]
+   ]
+  },
+  {
+   "k": "FOR YOUR OK",
+   "h": "What I changed in your kit",
+   "html": "<ul>\n<li><b>Matka Chowk opens the reel.</b> The scout point is 379 m from the nearest avenue. The chowk is a clear X with a circle, and people know it.</li>\n<li><b>3D starts at second 1.5.</b> The rest of map 01 stays as a reserve.</li>\n<li><b>Your six AI pictures became real 3D scenes</b> with the same subjects, so the camera can really move and every frame is sharp. The cover stays yours.</li>\n<li><b>The plan keeps your outline:</b> narrow top, wide curved base. It isn't turned into a round fan.</li>\n<li><b>Two lamps and two empty stools</b> instead of one empty chair, because the voice speaks about two people.</li></ul>\n<h3>Honest by design</h3><ul>\n<li>“Kalpana”, “Illustration” and “Dramatisation” stay on the picture, also in the clean version.</li>\n<li>Streets, parks and 1,350 building outlines in the 3D city are real (OpenStreetMap). Heights, colours, trees and 5,743 small houses are invented.</li>\n<li>The film doesn't say that the crash caused the straight roads. The curves are never drawn on the real map.</li></ul>"
+  },
+  {
+   "k": "VOICE",
+   "h": "Voice timing",
+   "html": "<p style='font-size:31px;margin-bottom:14px'>For Rudra, or for your own recording. Record it in one go and speak naturally: if a line runs longer, I move the pictures, not the voice.</p><table style='font-size:28px'><tr><td style='width:15%'><b>0:00.0</b></td><td style='width:12%;color:#BFD3D1'>3.0 s</td><td>Chandigarh waalo, ye seedhi sadkein dekho.</td></tr><tr><td style='width:15%'><b>0:03.0</b></td><td style='width:12%;color:#BFD3D1'>5.0 s</td><td>Agar shehar pehle nakshe ke hisaab se banta, toh raasta kuch aisa bhi ho sakta tha!</td></tr><tr><td style='width:15%'><b>0:08.0</b></td><td style='width:12%;color:#BFD3D1'>3.0 s</td><td>Ab socho, upar se poora shehar kaisa dikhta?</td></tr><tr><td style='width:15%'><b>0:11.0</b></td><td style='width:12%;color:#BFD3D1'>5.0 s</td><td>Unnees sau pachaas mein Albert Mayer aur Matthew Nowicki ne pehla plan banaya.</td></tr><tr><td style='width:15%'><b>0:16.0</b></td><td style='width:12%;color:#BFD3D1'>2.8 s</td><td>Ab ye seedhi lakeerein hata ke dekho.</td></tr><tr><td style='width:15%'><b>0:18.8</b></td><td style='width:12%;color:#BFD3D1'>2.2 s</td><td>In mudti hui sadkon ko follow karo...</td></tr><tr><td style='width:15%'><b>0:21.0</b></td><td style='width:12%;color:#BFD3D1'>1.0 s</td><td><span class=m>(short pause first) </span>Pehchaana?</td></tr><tr><td style='width:15%'><b>0:22.0</b></td><td style='width:12%;color:#BFD3D1'>3.0 s</td><td>Poora naksha haath ke pankhe jaisa tha!</td></tr><tr><td style='width:15%'><b>0:25.0</b></td><td style='width:12%;color:#BFD3D1'>2.4 s</td><td>Ab ek mohalle ke andar chalte hain.</td></tr><tr><td style='width:15%'><b>0:27.4</b></td><td style='width:12%;color:#BFD3D1'>5.2 s</td><td>Beech mein khuli jagah, aas-paas ghar, aur apni market. Ise kehte the superblock.</td></tr><tr><td style='width:15%'><b>0:32.6</b></td><td style='width:12%;color:#BFD3D1'>1.6 s</td><td>Phir plan badla kyun?</td></tr><tr><td style='width:15%'><b>0:34.2</b></td><td style='width:12%;color:#BFD3D1'>3.0 s</td><td><span class=m>(softer) </span>Ek plane crash mein Nowicki ki jaan chali gayi.</td></tr><tr><td style='width:15%'><b>0:37.2</b></td><td style='width:12%;color:#BFD3D1'>2.2 s</td><td><span class=m>(softer) </span>Mayer ne bhi project chhod diya.</td></tr><tr><td style='width:15%'><b>0:39.4</b></td><td style='width:12%;color:#BFD3D1'>5.0 s</td><td>Unnees sau ikyaavan mein Le Corbusier ki team ne plan badla, aur mili humein ye grid.</td></tr><tr><td style='width:15%'><b>0:44.4</b></td><td style='width:12%;color:#BFD3D1'>1.8 s</td><td>Par ek cheez notice ki?</td></tr><tr><td style='width:15%'><b>0:46.2</b></td><td style='width:12%;color:#BFD3D1'>6.2 s</td><td>Dono nakshon mein sarkari imaaratein shehar ke sir par, aur business centre shehar ke andar.</td></tr><tr><td style='width:15%'><b>0:52.4</b></td><td style='width:12%;color:#BFD3D1'>1.8 s</td><td>Aap kaunsa Chandigarh chunte?</td></tr><tr><td style='width:15%'><b>0:54.2</b></td><td style='width:12%;color:#BFD3D1'>2.1 s</td><td>A ka grid, ya B ke curves?</td></tr><tr><td style='width:15%'><b>0:56.3</b></td><td style='width:12%;color:#BFD3D1'>1.7 s</td><td>Apna sector bhi batana!</td></tr></table>"
+  },
+  {
+   "k": "NEXT",
+   "h": "What I need from you",
+   "html": "<ul>\n<li><b>1. Your OK on this look,</b> or what I should change.</li>\n<li><b>2. Two renders from Earth Studio:</b> 01_Straight (90 frames) and 02_Grid (150 frames). The projects and the steps are in the ZIP I sent.</li>\n<li><b>3. The voice.</b> The ElevenLabs quota is used up (39,996 of 40,000) and renews on <b>6 January 2027</b>. The script needs 892 characters. Rudra can speak it from then on, or you record it yourself earlier (page 9).</li></ul>\n<h3>Then I do</h3><table>\n<tr><td>Full 3D render</td><td>1,534 frames, about 3 hours on your GPU server (measured on the test pictures). The GPU is shared, so the start depends on the queue</td></tr>\n<tr><td>Edit</td><td>Already runs with stand-in maps. Your two maps go in, then captions and labels are matched to the real voice</td></tr>\n<tr><td>Sound</td><td>Effects from our earlier reels. Music only with your OK: cut from your channel's own earlier music, with a stop at “Pehchaana?” and near silence at the two lamps</td></tr>\n<tr><td>You get</td><td>Final (58 s), clean version, version with the follow card, SRT, project, check report. I don't publish anything</td></tr></table>\n<h3>Credits for the post</h3><p style=\"font-size:28px\" class=\"s\">Map data © OpenStreetMap contributors. Portrait: Joop van Bilsen / Anefo, Nationaal Archief, CC0. Google Earth and the provider name stay on the map picture. The facts and their sources are in your kit and in facts.md.</p>"
+  }
+ ]
+}

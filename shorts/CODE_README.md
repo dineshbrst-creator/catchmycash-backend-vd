@@ -60,6 +60,7 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/channels/ | the real channels (profile, brief, channel-only assets, videos); index.ts lists them |
 | scripts/new_channel.ts / new_video.ts / gates.ts / video_dir.ts | scaffold a channel / a channel video; run gates for any VIDEO id |
 | src/engine/objects/ | new standalone objects: `<group>/<subgroup>/<name>/` (e.g. vehicles/air/fighter-jet) |
+| scripts/stills.mjs / plan_pdf.mjs | many stills of one video from one bundle / a storyboard PDF from such stills and the video's `plan/storyboard.json` |
 | scripts/catalog.ts / sync_skill.sh / install_kit.sh | validate + write CATALOG.md / copy code into the skill / install the kit in another project |
 | src/engine/look/draw.ts | procedural textures (brick, tiles, wallpaper, signs, labels, coins, clock…) |
 | src/engine/look/look.ts, premium.ts, ink.ts | Premium light + colour (Lite): sun shadows over the whole frame, grade, sunsets, AO (off on faces), outlines |

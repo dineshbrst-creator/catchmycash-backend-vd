@@ -19,6 +19,7 @@
 >   (ट्राई-सिटी, chosen by formant measurement), D71. Then C3.10–C3.19: two edited reels with short map shots (§11D, §11E), D72–D84.
 >   Then C3.20 (2026-12-23): four camera projects for the Sherla Taal reel, `aroundtricity/06_morni_teesri_jheel` (§11F), D85–D88.
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
+>   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -42,11 +43,12 @@
 11D. Video 6: Chandigarh ka flower colour code (`aroundtricity/04_flower_colour_code`)
 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`)
 11F. Video 8: Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
-12. Decisions D49–D88
+11G. Video 9: Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
+12. Decisions D49–D97
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12, C3.1–C3.20
+16. History: session log C2.1–C2.12, C3.1–C3.23
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -83,6 +85,7 @@
 | **"The island that changes country every six months"** `widecreators/03_pheasant_island` | widecreators (global), **for US viewers** | English (voice "Brian") | **v5 on the owner's Earth Studio footage**, 1080×1920, 1,519 frames (50.6 s), clean look, a calendar wheel, an American football field (D66) | **Waiting for the owner's answer to "Does v5 hold you to the end?"** "Right now, it's French" holds until 31 Jan 2027 (D65) |
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
+| **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **Planned** (C3.23): two `.esp`, eight 3D scenes as test stills, the edit on stand-in maps, plan and storyboard (§11G) | **Waiting for the owner's OK on the look**, then their two map renders and the voice |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -130,6 +133,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    *(C3.6 version, done: render the `.esp`, share the zip, frames, track, re-trace, music + SFX, render, mix, v2.)*
 
 7. **Sherla Taal** (C3.22, §11F): the owner's verdict on v1. The four `.esp` are rendered and frozen; changes become v2.
+8. **Chandigarh aisa hota?** (C3.23, §11G): the owner's OK on the plan, then the renders of `01_Straight` (90 frames) and `02_Grid` (150 frames).
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -769,7 +773,21 @@ A 56 s Hinglish Reel about Sherla Taal, from the owner's kit, plus a 5 s follow 
   660 m line leaves the map and becomes the ridge of the first photo. A "?" counter stays on the screen, never on the ground. The logo strip stays sharp through every dissolve.
 - **New shot options** (`engine/map/shots.ts`): `lead`, `ramp`, `focus`, `ground`. With `focus` the subject glides evenly to its place while the camera zooms and never slides back.
 
-## 12. Decisions D49–D92
+## 11G. Video 9: Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
+
+A 58 s Hinglish Reel from the owner's kit (C3.23; full detail in `HANDOFF.md` B29; the plan in the video's `PLAN.md`): what would Chandigarh look like if the first plan of 1950 had been built? Two short map shots, the rest is our own 3D.
+
+| Project | Frames | In the reel | Camera |
+|---|---|---|---|
+| `01_Straight` | 90 | 0–1.7 s (44 frames alone, 9 more under an opening ring) and the last 12 frames | Matka Chowk, 1,700 → 1,000 m wide; still from 79 |
+| `02_Grid` | 150 | 39.4–44.4 s | Matka Chowk, 1,650 → 5,450 m wide; still from 134 |
+
+- **Ground 376 m**, lens 20°, north up, straight down, so the drawn lines and the 3D model fit without any warping.
+- **From map to 3D (D93):** `blender/make_city.py` builds the streets round the chowk from OpenStreetMap in metres; the hook's Blender camera is `shotCam` of `01_Straight` until reel frame 47. A gold ring opens from the chowk (frames 43–52).
+- **On the map:** only real things: both avenues in gold, the real sector outlines in mint (`ges/lines.json`, OpenStreetMap). The curves of 1950 are never drawn on the satellite picture.
+- **Stand-in maps:** `shorts/public/ges/aisa_v0/` (gitignored) is cut from the owner's earlier Earth Studio frames; the edit marks it "PREVIEW: stand-in map".
+
+## 12. Decisions D49–D97
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -819,6 +837,11 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D90 | A name that must stay hidden is guarded by the gates in voice, captions and picture | "Keep Sherla's name out… until 18.5 s" |
 | D91 | Reel captions: two lines of 30 letters at most, box ends at x 931 | Clear of the buttons at the right edge |
 | D92 | Nearly no ElevenLabs credits left: the score is re-cut from the channel's own scores, effects are made in code | 705 of 40,000 left |
+| D93 | The hook goes from Google Earth into our own 3D model through the same camera | The owner wants 3D in the hook; a real place that changes is stronger than a cut |
+| D94 | Gold = the curves, mint = the grid, coral = the business centre, in the whole reel | "very clear and crystel" |
+| D95 | AI pictures in a kit are look references; the shots are our own 3D | One look, real camera moves, full sharpness |
+| D96 | A production plan shows frames of the real edit on stand-in maps | The owner sees the result, not a sketch |
+| D97 | On a busy shared GPU all builds and stills wait as one job | A new wait after every scene costs hours |
 
 ## 13. Errors met and their fixes
 
@@ -869,6 +892,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | Water 03 footage | The guessed Sutlej lay off the river; the real Sector 39 water works lie outside OSM's sector outline | Traced on frames 375 and 812; a pin at the real works while on screen, the symbols at the sector's middle |
 | Water 03 footage | The plant's chip labels touched the captions on the real camera; the "Sector 39" label sat between the captions and the bar | Chips dy 150 → 40, filter icon −205, the label moved north |
 | Sherla 06 | The kit's in-between view of 02 would have pushed the Tikkar lakes about 30 px too far left and back | The way between the views is straighter; the widths are kept, and the gates check that no lake slides back |
+| Aisa hota 07 | A drawn line and the 3D scene must sit exactly on the satellite picture | The model is built in metres round the same chowk and seen through `shotCam` of map 01 (`blender/camera01.json`); both avenues agree within the width of the line |
 
 ## 14. Numbers log
 
@@ -915,6 +939,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-23 | Sherla camera files | gates 0 / 0; fastest ground motion 13.1 / 24.8 / 36.9 / 36.6 px a frame; 15 of 15 planted faults caught; Tikkar–Sherla 4,106 m |
 | 12-23 | Sherla reel, v1 | 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms; Google Earth logo on 636 map frames, at most 1.2 of 255; gates 0 / 0 |
 | 12-23 | Sherla reel, timing draft | 1,830 frames, 0 glitch, 61.0 s; −14.0 LUFS; gates 0 / 1 (draft-size model frames); four match cuts 0.00 difference |
+| 12-25 | Chandigarh aisa hota, camera files and plan | 240 frames in two projects, gates 0 / 0; edit gates 0 hard; stand-in maps 204 frames; storyboard PDF: 10 pages, 29 frames of the edit |
 
 ## 15. Research and topic shortlists
 
@@ -1007,6 +1032,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.20 | "Build the Google Earth Studio camera projects for my 56-second… Reel 'Morni Hills ki teesri jheel'" (+ a kit ZIP) | `aroundtricity/06_morni_teesri_jheel`: four `.esp` (630 frames), two spares, keyframe sheet, manifest, location report, steps (§11F); D85–D88 | `db0faf0` |
 | C3.21 | "here is the rendered image-sequence ZIp file… Create and render the finished 56-second educational Instagram Reel… add the please Follow us CTA at the end" | `aroundtricity/06_morni_teesri_jheel`: the whole reel as a timing draft, voice, score, sound, five 3D scenes, edit gates (§11F); D89–D92 | `4dea0ad` |
 | C3.22 | "Start full render" | the same reel, v1: final, clean and exact 56 s version, project ZIP, a sound master at one constant level | this commit |
+| C3.23 | "please start with this new video and make sure this video should have 3d scene very creative and eye catchy in the hook and in overall video… share with me files and plan" (+ a kit ZIP) | `aroundtricity/07_chandigarh_aisa_hota`: two `.esp`, eight 3D scenes as test stills, the edit on stand-in maps, plan and storyboard (§11G); D93–D97 | `dd3b7ec`, `a2216d1`, `c6f403f`, this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

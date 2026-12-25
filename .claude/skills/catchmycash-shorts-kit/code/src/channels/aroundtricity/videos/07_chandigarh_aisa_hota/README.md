@@ -6,6 +6,7 @@ A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, c
 | File | What |
 |---|---|
 | `PLAN.md` | The production plan: every shot, the 3D scenes, voice, sound, times, what is needed |
+| `plan/storyboard.json` | The storyboard PDF: texts, pictures (reel frames), voice timing. Build it with `scripts/plan_pdf.mjs` (below) |
 | `ges/README.md` | The owner's steps in Google Earth Studio: test 01, check 02, render, ZIP |
 | `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv` | Lengths, holds, screen positions, every key |
 | `ges/*.esp` | The Earth Studio projects (two, 240 frames). Frozen once the owner has rendered them |
@@ -26,4 +27,13 @@ Files the edit reads from `PUBLIC_DIR`: `01_Straight/footage/01_Straight_000.jpe
 
 ```bash
 VIDEO=aroundtricity/07_chandigarh_aisa_hota PUBLIC_DIR=public/ges/aisa_v0 REMOTION_STANDIN=1 node scripts/stills.mjs Video out/aisa_stills 26 50 740 1455
+```
+
+The storyboard PDF, in two steps (pictures of the real edit, then the pages):
+
+```bash
+VIDEO=aroundtricity/07_chandigarh_aisa_hota PUBLIC_DIR=public/ges/aisa_v0 REMOTION_STANDIN=1 node scripts/stills.mjs Video out/aisa_board $(node scripts/plan_pdf.mjs src/channels/aroundtricity/videos/07_chandigarh_aisa_hota/plan/storyboard.json --frames)
+```
+```bash
+node scripts/plan_pdf.mjs src/channels/aroundtricity/videos/07_chandigarh_aisa_hota/plan/storyboard.json out/aisa_board out/Chandigarh_Aisa_Hota_Plan_v2.pdf
 ```

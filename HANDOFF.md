@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-23, session 3, entry C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-25, session 3, entry C3.23 (`aroundtricity/07_chandigarh_aisa_hota`: camera projects, eight 3D scenes as test stills, the edit on stand-in maps, the production plan; waits for the owner's OK). Before that C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -73,6 +73,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **v1 rendered** (C3.14): 1080×1920, 1,350 frames, plus a clean version without captions, `.blend`, voice and music tracks, SRT, credits. **Waiting for the owner's verdict** (B24) |
 | **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v3 rendered and delivered** (C3.19, `REPORT.md`, B26): v2 plus the follow card, no credit text on the picture except a small "Airbus"; final and clean version, 1080 × 1920. Waits for the owner's verdict. v2 (C3.16): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. The model frames were rendered on the owner's GPU server (1,286 frames, 3 h 26 min). v2 and v1 (the quiz, C3.15) are kept |
 | **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, the owner's kit) | **v1 finished** (C3.22, B28): the final (61 s with the follow card), the clean version, the exact 56 s version and the project ZIP, 1080 × 1920, all checks passed (`REPORT.md`). **Waiting for the owner's verdict** |
+| **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the owner's kit: the first plan of 1950 against today's grid) | **Planned** (C3.23, B29): two `.esp` for the owner, eight 3D scenes with test stills, the edit running on stand-in maps, `PLAN.md` + storyboard PDF. **Waiting for the owner's OK on the look**, the map renders and the voice |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -214,6 +215,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 20. **Sherla Taal: the verdict on v1** (C3.22, B28): the owner has the three videos and the project. After an approval, ask once whether the server's job folder may be deleted. *(The map renders asked for in C3.20 arrived and are right;
     the owner's new brief settles the third line: "Itni khoobsurat jheel…".)*
 
+21. **Chandigarh aisa hota?** (C3.23, B29): the owner's OK on the look and the plan (`aroundtricity/07_chandigarh_aisa_hota/PLAN.md`, storyboard PDF). Then their renders of `01_Straight` and `02_Grid`, the voice (the ElevenLabs quota renews on 6 January 2027; or the owner
+    records it) and the OK for music. The kit's cover, photos and illustrations are only in the owner's ZIP `Chandigarh_Original_Plan_Production_Kit.zip`.
+
 ## A5. Next steps (suggested order)
 
 1. **Owner's verdict on `widecreators/01_jet_landed_itself` v2** (C1.20). Likely follow-ups, only if asked:
@@ -295,6 +299,10 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 
 18. **Morni Hills ki teesri jheel** (`aroundtricity/06_morni_teesri_jheel`, B28), after the owner's verdict on v1: changes as v2 (never over v1). A change to words or cuts needs no new 3D frames as long as a scene keeps its reel frames; the
     807 frames are on the owner's server (job `sherla_taal`, folder `final`) until they approve, and in the owner's `morni_teesri_jheel_v1_3D_frames.zip`. A new container needs the owner's two ZIPs and those frames (`shorts/public/ges/sherla_v1/`).
+
+19. **Chandigarh aisa hota?** (`aroundtricity/07_chandigarh_aisa_hota`, B29), after the owner's OK: (a) full 3D render of about 1,530 frames as one or two jobs on their server (6 hours at most per job; `render.py` skips finished frames); (b) their two map renders into
+    `shorts/public/ges/aisa_v1/` (`01_Straight/footage/`, `02_Grid/footage/`), `map_track.ts`, compare with the planned camera, switch `Reel.tsx` to the tracked one; portrait into `photos/`; (c) voice, `captions.json` from its real word times, then check
+    every beat in `edit.ts` against the words; (d) sound with silence at the two lamps; (e) a silent review version, then final, clean, with and without the follow card, SRT, report. The two `.esp` are frozen.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
@@ -534,6 +542,11 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D90 | A name that must stay hidden until a moment is guarded by the gates in every place it could slip out: voice, captions and the code that draws the picture | C3.21: "Keep Sherla's name out of the cover, audio, map graphics and captions until 18.5 s" |
 | D91 | Captions of a Reel: at most two lines of 30 letters at 48 px, so the box ends at x 931, before the buttons at the right edge; a longer sentence becomes two captions at a natural break (` // ` in `script_pairs.txt`) | C3.21: the brief asks for captions "away from the bottom and right UI"; one line ended at x 1,005 |
 | D92 | When the ElevenLabs quota is nearly used up, the score is re-cut from the channel's own earlier scores and the effects are made in code (`score_v1.py`, `sounds_v1.py`); a reserve of credits stays for the owner's changes to the voice | C3.21: 705 of 40,000 credits left after the voice |
+| D93 | The hook hands over from Google Earth to our own 3D model **through the same camera**: the model is built from OpenStreetMap at the map's place and scale, opens in a ring from the crossing, and is labelled "3D illustration" from its first full frame | C3.23: the owner wants 3D "very creative and eye catchy in the hook"; a real place that changes is stronger than a cut to another scene. Google's picture itself is never warped |
+| D94 | One colour code carries a comparison through the whole reel: gold = the curves (plan B), mint = the grid (plan A), coral = the business centre. The two plans never swap colour, letter or place | C3.23: "very clear and crystel"; viewers read colour before words |
+| D95 | AI pictures in a kit are **look references**; the finished shots are our own 3D scenes of the same subjects | C3.23: one look, real camera moves, sharp at 1080 × 1920; the owner's kit asked for its pictures, so the plan names this change and the owner decides |
+| D96 | A production plan is shown with **frames of the real edit**: the composition runs on stand-in maps and single test stills, and the storyboard PDF is made from it (`scripts/stills.mjs`, then `scripts/plan_pdf.mjs` with the video's `plan/storyboard.json`) | C3.23: the owner sees labels, captions and pictures as they will be; nothing is drawn twice |
+| D97 | When the shared GPU is busy, all builds and stills wait as **one** job (`blender/batch.py`) that starts only when nobody else renders | C3.23: another job held the GPU most of the morning; single jobs meant a new wait after every scene |
 
 ---
 
@@ -2017,6 +2030,35 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
   (no frame out of line in all five scenes). Files: `morni_teesri_jheel_v1.mp4` (1,830 frames, 61.0 s, 107 MB, 0 glitch frames), `_clean.mp4` (1,830 frames, 61.0 s, 107 MB, 0 glitch frames), `_56s.mp4` (1,680 frames, 56.0 s, 104 MB, 0 glitch frames), `_project.zip` (176 MB). Checks in `REPORT.md`.
 - **Sound master (C3.22):** `audio/master_v1.py` makes three stems and both mixes at one constant gain with a true-peak limiter; `mix.py`'s loudness step had made the opening question 1.3 dB too quiet.
 
+## B29. Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`), camera files, 3D world and plan (C3.23)
+- **The owner's kit** (ZIP `Chandigarh_Original_Plan_Production_Kit.zip`, not committed; its texts are in the video's `story/`): briefs, camera keys, Hinglish voice text (892 characters), SRT, timeline, references, publish notes, seven AI
+  illustrations, a preview clip, a simple model, one CC0 portrait. 58 s, 1,740 frames, 25 captions. Story: the straight roads of today → "what if the first plan had been built?" → 1950 (Mayer, Nowicki) → its outline like a hand fan → one
+  superblock → why the plan changed → 1951, the grid → what both plans share → vote A or B.
+- **Camera files:** `01_Straight.esp` (90 frames, 1,700 → 1,000 m wide, still from 79) and `02_Grid.esp` (150 frames, 1,650 → 5,450 m, still from 134), both from **Matka Chowk** (30.74669 N, 76.78562 E), ground 376 m, 20° lens, north up,
+  straight down. The kit's scout point is 379 m from the nearest avenue; the chowk is where Jan Marg (54.11°) and Madhya Marg (144.21°) cross. Of 01 the edit uses frames 0–51 and, for the loop, frame 0 again; the rest is a reserve.
+- **The 3D world** (`blender/`, all geometry made by code, no downloaded models): six build files, eight scenes (C and V share one set); the scene frame is the reel frame.
+  | File | Scene | Frames | What |
+  |---|---|---|---|
+  | `build_hook.py` + `make_city.py` | H | 44–158 | today's streets round the chowk from OpenStreetMap (7,093 buildings, 1,350 of them mapped outlines, 44,970 trees), seen through the camera of map 01; it bends into curves and dives into a golden tree |
+  | `build_ride.py` | K | 150–240 | a cyclist on the imagined curved road under Amaltas trees |
+  | `build_land.py` | L | 240–330 | the land before the city, a giant "1950" |
+  | `build_desk.py` | D, Q | 330–480, 978–1182 | the drawing table with the brass compass; two lamps and two empty stools |
+  | `build_plan.py` + `city_model.py` | F, C, V | 480–750, 1332–1572, 1572–1728 | the grid leaves, the flight along a curve, the hand fan and the plan; A and B with pins 1 and 2; the vote |
+  | `build_block.py` | S | 750–978 | a petrol city in which one superblock gets its colours, the market, the word SUPERBLOCK |
+  `batch.py` runs many builds and stills as **one** job on the shared server (D97).
+- **Honest labels:** "3D illustration", "Kalpana • 3D", "1950 • Illustration", "Dramatisation", "Portrait / 1964" stay on the picture, also in the clean version. Plan B keeps the kit's outline (narrow top, wide curved base), never a round fan; the whole of it is
+  first seen at 22 s. The curves are never drawn on the real map. No crash is shown.
+- **The edit** (`KIND` = `edit`: `edit.ts`, `Reel.tsx`, `art.tsx`, `Root.tsx`): the 3D city opens in a gold ring from the chowk (frames 43–52, the map's camera and the model's camera are the same until 47); real sector outlines light up in mint at 42.5 s
+  (`ges/lines.json`, 55 sectors from OpenStreetMap); `Video` = 63 s with the follow card, `Video58` = the kit's exact 1,740 frames, `VideoClean` = no captions.
+- **Before the voice exists** `audio/estimate.py` makes `captions.json` from the kit's SRT with estimated word times.
+- **Gates (`check.ts`):** the camera files; cuts against the kit's `Timeline.csv`; required label in every frame; portrait exactly 1182–1271; captions word for word the voice text, at most two rows of 30 letters; a pause before "Pehchaana?"; credits
+  in `POST_CAPTION.md`; both avenue lines on their avenue. Missing maps and 3D frames are warnings until they arrive.
+- **Stills measured** (1080 × 1920, 96 samples, RTX 4060 Ti): hook 12–17 s a frame, ride 34 s (one frame, with loading), land 8 s, drawing table 4 s, grid / flight / fan 4–5 s, neighbourhood 6 s, two lamps 3–5 s, compare and vote 4–5 s; all 1,534 frames about 3.0 hours
+- **Voice quota:** 39,996 of 40,000 ElevenLabs credits used; it renews on 6 January 2027, 10:14 UTC.
+- **Clear pictures (C3.23):** the motion blur of all scenes is short (`motion_blur_shutter` .18 in `parts.finish`); with .42 the fast end of the hook was a smear in every single frame. `S['blur']` names the frames that get any blur at all.
+- **Silent moving draft:** the edit also runs with only a part of the 3D frames (540 × 960, 20 samples; hook and hand fan every frame, the rest every 2nd to 4th, held in between; 698 frames as one job, about 15–20 minutes of GPU). It was queued behind
+  another render on the shared GPU when this entry was written.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -2150,6 +2192,10 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | Sherla (C3.22) | The opening question was 1.3 dB quieter than the rest, "Sherla" 1 dB | `mix.py`'s loudnorm leaves its linear mode when a peak would pass −1.5 dBTP, then the level drifts → stems at one constant gain + a true-peak limiter (`audio/master_v1.py`); only 187 samples of 2.9 million touch it |
 | Sherla (C3.22) | My first test for single-frame faults missed planted ones (a flash counts as two jumps) | Each frame is compared with the average of its two neighbours, whole and in 120 px cells; it finds a flash, a patch and a switch |
 | Sherla (C3.21) | One empty reply of the server's status call stopped the download script | The script now treats an unreadable reply as "ask again"; the job itself had gone on |
+| Aisa hota (C3.23) | Model houses looked like soft pillows although their faces are flat | In Blender 5 a mesh made with `polygons.add` is smooth unless `use_smooth` is set to False; `kit.mesh_from` now always sets it |
+| Aisa hota (C3.23) | Two models jumped to the wrong place after they were given a parent (their offset counted twice). Found by measuring where they land on screen in a local build, before any GPU time | `matrix_world` of a new object is still empty when it belongs to a scene that is not the open one; the inverse is now written directly (`Matrix.Translation`) |
+| Aisa hota (C3.23) | Lamp shades gave no light downwards | `lib.Mesh.lathe` closes its last ring with a lid; an open shade must end at its top, the rim is a tube of its own |
+| Aisa hota (C3.23) | The soft light under the two lamps looked like hard glass bells in front of the window, and the bulbs mirrored as two white dots on the table edge | The light's strength now rises over the first third below the lamp and fades to nothing before the table; the table has its own satin wood without a clear coat |
 
 ## B11. Numbers log (every measurement so far)
 
@@ -2261,6 +2307,9 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 12-23 | Sherla reel, timing draft | 540 × 960, 1,830 frames, 0 glitch frames, 61.0 s; mix −14.0 LUFS, −1.4 dBFS (the 56 s mix −1.5); 155 words: median 12 dB over everything else in the speech band, weakest −1 dB ("hai,"); voice offset 0.0 ms; gates hard 0 / warnings 1 |
 | 12-23 | Sherla reel, v1 | 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; clean 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; 56 s 1,680 frames, 56.0 s, 104 MB, 0 glitch frames; −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms; Google Earth logo on 636 map frames, at most 1.2 of 255; loop 0.5 / 0.7 of 255; gates hard 0 / warnings 0 |
 | 12-23 | Sherla model frames on the owner's server | build 16 s; draft 540 px / 16 samples 1.6–4.3 s a frame; 1080 × 1920 / 96 samples 8–16 s a frame with the denoiser on the GPU (20 s with it on the server's shared processor, same picture: 0.06 of 255 apart): 807 frames = about 3 h |
+| 12-25 | Aisa hota camera files | 2 projects, 240 frames; gates 0 / 0; Matka Chowk is 379 m from the kit's scout point; Jan Marg 54.11 degrees, Madhya Marg 144.21 degrees; at most 3 m (Jan Marg) and 18 m (Madhya Marg) from a straight line |
+| 12-25 | Aisa hota test stills on the owner's server | hook 12–17 s a frame, ride 34 s (one frame, with loading), land 8 s, drawing table 4 s, grid / flight / fan 4–5 s, neighbourhood 6 s, two lamps 3–5 s, compare and vote 4–5 s; all 1,534 frames about 3.0 hours |
+| 12-25 | Aisa hota edit on stand-in maps | gates `hard=0`, 2 warnings (202 map frames and 1,534 3D frames are not here yet); 25 captions, longest row 27 letters |
 
 ---
 
@@ -2933,6 +2982,14 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Commits:** `4f91eeb` "final sound master at one constant level, with stems", and this entry's commit "aroundtricity 06: v1 final, clean and 56 s version (C3.22)".
 - **Decisions:** none new.
 - **Asked the owner / open:** *the verdict on v1*. The verdict on `05_chandigarh_8_ped` v3 is still open.
+
+### C3.23 · 2026-12-25 · "please start with this new video and make sure this video should have 3d scene very creative and eye catchy in the hook and in overall video… very clear and crystel… please share with me files and plan to this video production accordingly" (+ a kit ZIP)
+- **Done:** `aroundtricity/07_chandigarh_aisa_hota`: two Earth Studio projects (240 frames) with steps and a framing picture; eight 3D scenes built and shown as test stills from the owner's GPU server; the whole edit (labels, captions, map lines, portrait, vote, follow card)
+  running on stand-in maps; `PLAN.md`, the storyboard PDF `out/Chandigarh_Aisa_Hota_Plan_v1.pdf` (10 pages, with a page of voice timing; built from `plan/storyboard.json`); the silent moving draft was still waiting for the shared GPU; `POST_CAPTION.md`; gates for camera files and edit. Details in B29.
+- **Result / numbers:** gates `hard=0`, 2 warnings (202 map frames and 1,534 3D frames are not here yet); 51 test stills in the last round on the server (23 at 1080 × 1920, 28 small, 0 missing); storyboard PDF from 29 frames of the edit, sent to the owner; catalogue PASS (30 assets, 4 channels, 0 errors, 11 warnings).
+- **Commits:** `dd3b7ec` "aroundtricity 07: "Chandigarh aisa hota?" camera projects", `a2216d1` "aroundtricity 07: 3D scenes and the edit of "Chandigarh aisa hota?"", `c6f403f` "aroundtricity 07: shorter motion blur, softer lamps, the handle in the vote", and this entry's commit.
+- **Decisions:** D93, D94, D95, D96, D97.
+- **Asked the owner / open:** *the OK on the look and the plan*. After that: the two map renders, the voice (Rudra from 6 January, or the owner's own recording), the OK for music, the full 3D render. The verdict on Sherla v1 is still open.
 
 ---
 

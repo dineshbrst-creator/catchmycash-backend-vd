@@ -65,6 +65,7 @@ Times are the kit's own, except the first cut (see below). The storyboard shows 
 - **Effects:** whoosh, pops, chime, wind, birds and cycle bell from our earlier reels, plus a few made in code (compass, paper, lamp switch). No new quota needed.
 - **Music:** needs your OK, as the kit asks. Proposal: cut again from the channel's own earlier music, as for the Sherla reel (also no quota): a light pulse, a stop at "Pehchaana?", near silence at the two lamps.
 - Captions: the kit's lines, two short rows, word by word, always clear of the map logo.
+- **Timing for a recording:** page 9 of the PDF (`plan/storyboard.json`). If a line runs longer, the pictures move, not the voice.
 
 ## Render plan
 

@@ -145,6 +145,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Edited reels (C3.11):** `KIND` = `edit`: the video folder has its own `Root.tsx`, `Reel.tsx` and `check.ts` (gates run it).
   Render with `PUBLIC_DIR=public/ges/<name>` so only that footage is bundled; `VideoClean` = no captions (D74). Several map
   shots: `map_track.ts <shot>.jsx track_<shot>.json`. Example `aroundtricity/04_flower_colour_code` (its `README.md`).
+- **Many stills of one video, fast (C3.23):** `VIDEO=<id> PUBLIC_DIR=… node scripts/stills.mjs <composition> <out dir> <frame | name=frame> …` (one bundle, four open browsers: 28 full-size stills in 14 s). `scripts/plan_pdf.mjs` turns such frames and a video's
+  `plan/storyboard.json` into the storyboard PDF for the owner (example: 07_chandigarh_aisa_hota).
 - **The owner's Blender server (C3.10):** a GPU server reached through MCP; rules in HANDOFF B22.1. A long render goes there as one job, because
   the cloud container can restart between turns (D84); set `cycles.denoising_use_gpu = True` (C3.21: 4 s less per 1080×1920 frame, same picture). Its address and token never go into this public repo (the token is `BLENDER_MCP_TOKEN` in the environment).
 - **Blender (C3.9):** not installed, but `pip install bpy` in a venv gives Blender 5.3.1, headless. No GPU: per 1080×1920
@@ -192,6 +194,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): **v1** is rendered (final, clean, exact 56 s, project
    ZIP; 807 model frames on the owner's GPU server) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
    `shorts/public/ges/sherla_v1/`; one of the two captions in `POST_CAPTION.md` must go into every post.
+15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29): **planned**. Two `.esp` are with the owner, eight 3D scenes exist as test stills, the edit runs on
+   stand-in maps, `PLAN.md` + a storyboard PDF wait for the owner's OK. Then: their two map renders, the voice (the ElevenLabs quota renews on 6 January 2027), the full 3D render on the owner's GPU server. Labels ("3D illustration", "Kalpana",
+   "Dramatisation") stay on the picture in every version; gold = plan B (curves), mint = plan A (grid), never swapped.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

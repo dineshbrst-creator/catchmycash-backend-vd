@@ -167,3 +167,6 @@ The complete context and history of the map videos (both videos, every version, 
   hide soft lamps from reflections. Let the scene frame be the reel frame, and export the pixels the drawn lines hang on (`model_anchors.json`).
 - **C3.22 (finishing it):** `audio/master_v1.py` of that video makes voice / music / effects stems and a master at one constant level (`mix.py` can drift by 1 dB when peaks are high). Test full-size model frames by
   comparing each with the average of its two neighbours, whole and in cells: it finds a flash, a pop and a switch.
+- **C3.23 (from the map into 3D, example `aroundtricity/07_chandigarh_aisa_hota`):** build the place in metres from OpenStreetMap round the shot's own centre, give Blender the camera of `shotCam` (`camera01.json`), open the 3D picture in a ring from a
+  landmark and only then let the camera leave (D93). Label it "3D illustration" from its first full frame; never draw an imagined layout on the satellite picture. Plan with frames of the real edit: `scripts/stills.mjs`, stand-in maps
+  (`REMOTION_STANDIN=1` writes "PREVIEW" on them), estimated word times (`audio/estimate.py`), `scripts/plan_pdf.mjs` for the PDF. Measure in a local build where things land on screen (headline ends y 392, captions start y 1,526) before the shared GPU is asked (D97, `blender/batch.py`).
