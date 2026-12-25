@@ -62,7 +62,7 @@ Times are the kit's own, except the first cut (see below). The storyboard shows 
 
 - **Voice (done, 25 December):** Rudra, with your new ElevenLabs key. Five takes, take d is in the film; its pauses are placed on the pictures, no word is changed. A clear pause before "Pehchaana?", softer at the two lamps.
 - **Effects:** whoosh, pops, chime, wind, birds and cycle bell from our earlier reels, plus a few made in code (compass, paper, lamp switch). No new quota needed.
-- **Music:** needs your OK, as the kit asks. A proposal is ready (`audio/score_v1.mp3`): a new cut of our own earlier music (flower colour code, city body) plus a small motif: straight roads = even marimba notes, curves = a santoor line that bends upwards. It stops at "Pehchaana?" and is almost silent at the two lamps. Until your yes the final has voice and sounds only.
+- **Music (approved, 25 December):** a new cut of our own earlier music (flower colour code, city body) plus a small motif: straight roads = even marimba notes, curves = a santoor line that bends upwards. It stops at "Pehchaana?" and is almost silent at the two lamps.
 - Captions: the kit's lines, two short rows, word by word, always clear of the map logo.
 - **Timing:** the pictures come at most 9 frames (0.3 s) before and 11 frames after their words (checked by the gates).
 
@@ -91,8 +91,8 @@ Measured on full-size test stills (1080 × 1920, 96 samples) on the owner's GPU 
 
 1. ~~Your OK on the look~~ given on 25 December.
 2. ~~Render `01_Straight` and `02_Grid`~~ received on 25 December, checked, in the edit.
-3. The voice: Rudra with new ElevenLabs credit (or after 6 January), or your recording.
-4. Your OK for the music.
+3. ~~The voice~~ Rudra, done on 25 December with your new key.
+4. ~~Your OK for the music~~ given on 25 December.
 
 ## Order of work
 
@@ -102,7 +102,8 @@ Measured on full-size test stills (1080 × 1920, 96 samples) on the owner's GPU 
 | OK on the look; maps 01 and 02 | owner | done, 25 December |
 | Full 3D render on the server | me | started 25 December, 07:29 UTC |
 | Edit, labels, captions, effects, silent review version | me | as soon as frames and maps are there |
-| Voice, music, final mix, final + clean + follow-card version | me | after the voice is there |
+| Voice, sounds, music | me | done, 25 December |
+| Final, clean version, 58 s version, SRT, report, project | me | when the 3D render is done |
 
 ## Credits for the post (never on the picture)
 

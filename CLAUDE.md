@@ -196,8 +196,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): **v1** is rendered (final, clean, exact 56 s, project
    ZIP; 807 model frames on the owner's GPU server) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
    `shorts/public/ges/sherla_v1/`; one of the two captions in `POST_CAPTION.md` must go into every post.
-15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29, C3.25): **in production**. Look approved; map renders, Rudra's voice (take d), captions and sounds are in the edit; a draft with voice is sent; the full 3D render
-   (1,534 frames, server folder `final_v1`) runs on the owner's GPU server. Open: the owner's yes to the **music proposal** (the kit allows only approved audio; without it use the `…_nomusic` cue lists). The `.esp` files are frozen. Footage, photo and model frames are gitignored in
+15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29, C3.26): **in production**. Look and **music approved**; map renders, Rudra's voice (take d), captions, sounds and music are in the edit; the full 3D render
+   (1,534 frames, server folder `final_v1`) runs on the owner's GPU server. Then the finals with music (`cues_v1`, `cues_v1_58`), the report and the project ZIP. The `.esp` files are frozen. Footage, photo and model frames are gitignored in
    `shorts/public/ges/aisa_v1/`. Labels ("3D illustration", "Kalpana",
    "Dramatisation") stay on the picture in every version; gold = plan B (curves), mint = plan A (grid), never swapped.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).

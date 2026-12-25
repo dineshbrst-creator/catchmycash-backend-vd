@@ -19,7 +19,7 @@
 >   (ट्राई-सिटी, chosen by formant measurement), D71. Then C3.10–C3.19: two edited reels with short map shots (§11D, §11E), D72–D84.
 >   Then C3.20 (2026-12-23): four camera projects for the Sherla Taal reel, `aroundtricity/06_morni_teesri_jheel` (§11F), D85–D88.
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
->   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; a music proposal waits for the owner's yes.
+>   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26).
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -85,7 +85,7 @@
 | **"The island that changes country every six months"** `widecreators/03_pheasant_island` | widecreators (global), **for US viewers** | English (voice "Brian") | **v5 on the owner's Earth Studio footage**, 1080×1920, 1,519 frames (50.6 s), clean look, a calendar wheel, an American football field (D66) | **Waiting for the owner's answer to "Does v5 hold you to the end?"** "Right now, it's French" holds until 31 Jan 2027 (D65) |
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
-| **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **In production** (C3.25): look approved, map renders, voice and sounds in the edit, a draft with voice sent, the full 3D render runs (§11G) | **Waiting for** the owner's yes to the music proposal |
+| **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **In production** (C3.26): look and music approved, map renders, voice, sounds and music in the edit, the full 3D render runs (§11G) | Nothing open; the finals follow the render |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -133,7 +133,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    *(C3.6 version, done: render the `.esp`, share the zip, frames, track, re-trace, music + SFX, render, mix, v2.)*
 
 7. **Sherla Taal** (C3.22, §11F): the owner's verdict on v1. The four `.esp` are rendered and frozen; changes become v2.
-8. **Chandigarh aisa hota?** (C3.25, §11G): maps, Rudra's voice and sounds are in the edit; open is the OK for the music proposal.
+8. **Chandigarh aisa hota?** (C3.26, §11G): maps, Rudra's voice, sounds and the approved music are in the edit; the finals follow the 3D render.
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -1037,6 +1037,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.23 | "please start with this new video and make sure this video should have 3d scene very creative and eye catchy in the hook and in overall video… share with me files and plan" (+ a kit ZIP) | `aroundtricity/07_chandigarh_aisa_hota`: two `.esp`, eight 3D scenes as test stills, the edit on stand-in maps, plan and storyboard (§11G); D93–D97 | `dd3b7ec`, `a2216d1`, `c6f403f`, this commit |
 | C3.24 | "Start full render", then the ZIP with both map renders | Renders checked and tracked, lines on the real roads, silent moving draft sent, the full 3D render of 1,534 frames started | `557b58d`, this commit |
 | C3.25 | "and also added the elevanlabkey" | Rudra's voice on the picture's beats, captions from the real words, 23 sounds made in code, a music proposal from the channel's own scores, two drafts with sound sent; new tools `voice_clear.py`, `music_beats.py`; D98, D99 | `2747f40`, this commit |
+| C3.26 | "Use the music" | The music of the draft goes into the finals; the finishing chain was tried on the draft | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

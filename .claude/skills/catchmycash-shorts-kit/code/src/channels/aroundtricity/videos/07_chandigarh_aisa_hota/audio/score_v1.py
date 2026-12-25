@@ -1,4 +1,4 @@
-"""The reel's music PROPOSAL (the kit: "Use only audio assets I provide or explicitly approve": it goes into the film only after the owner's yes):   python3 audio/score_v1.py   (numpy, scipy, ffmpeg)
+"""The reel's music (the kit: "Use only audio assets I provide or explicitly approve": the owner approved it on 25 December 2026, "Use the music"):   python3 audio/score_v1.py   (numpy, scipy, ffmpeg)
   bed_v1    a new cut of the channel's own two 92 bpm scores: the flower colour code (04, A minor) and the city body (01, D minor). No tempo or pitch change. The reel's cuts fall on their bars:
             beat n of the reel = n x 0.6522 s; bar 9 would start at 20.87 s, there the music stops, so "Pehchaana?" stands alone; the lamps have almost nothing.
   notes_v1  this reel's own motif (6 dB down under the words), played by instruments made in code: STRAIGHT roads = even, repeated marimba notes; CURVES = a santoor line that bends upwards

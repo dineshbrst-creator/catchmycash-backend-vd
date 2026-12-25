@@ -1,7 +1,7 @@
 # Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
 
 A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, curving roads) had been built instead of the grid (1951).
-**Status:** in production (C3.25). Look approved; map renders, Rudra's voice, captions and sounds are in; the full 3D render runs on the owner's GPU server. Open: the owner's yes to the music proposal.
+**Status:** in production (C3.26). Look, voice and music are approved and in; the full 3D render runs on the owner's GPU server, then the finals follow.
 
 | File | What |
 |---|---|
@@ -17,7 +17,7 @@ A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, c
 | `audio/script_pairs.txt`, `audio/speak.py`, `audio/voice_rudra_v1?.mp3` | The owner's words with their spoken form, the call to ElevenLabs, five takes (d is in the film) |
 | `audio/place_voice.py` | Take d on the picture's beats → `voice.wav`, `words.json`, `captions.json`, `captions.srt`. (`audio/estimate.py` made guessed times before the voice existed) |
 | `audio/sounds_v1.py`, `audio/cues_v1.py` | 23 sounds made in code; every sound by its frame → four cue lists: 63 s / 58 s, with music / `_nomusic` |
-| `audio/score_v1.py` | The music **proposal**: a new cut of the channel's own two 92 bpm scores and the reel's motif. Only for the final after the owner's yes. `music_v1_plan.json` = the plan for a new piece, not used (the key has no music permission) |
+| `audio/score_v1.py` | The music (**approved by the owner on 25 December 2026**): a new cut of the channel's own two 92 bpm scores and the reel's motif. `music_v1_plan.json` = the plan for a new piece, not used (the key has no music permission) |
 | `audio/master_v1.py` | Stems and masters at −14 LUFS: `python3 audio/master_v1.py <folder>`, then `src/engine/tools/voice_clear.py` |
 | `ges/lines.json` | The middle lines of both avenues and 55 real sector outlines (© OpenStreetMap, `ges/make_lines.py`) |
 | `blender/` | The 3D scenes (original geometry, built by code), see `blender/README.md` |
