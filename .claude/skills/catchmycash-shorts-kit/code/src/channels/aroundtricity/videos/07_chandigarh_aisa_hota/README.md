@@ -1,7 +1,7 @@
 # Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
 
 A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, curving roads) had been built instead of the grid (1951).
-**Status:** the camera files are ready for the owner's Earth Studio; the 3D scenes are planned and tested as stills (C3.23).
+**Status:** planned (C3.23). The camera files are ready for the owner's Earth Studio, eight 3D scenes exist as test stills, the edit runs on stand-in maps.
 
 | File | What |
 |---|---|
@@ -11,7 +11,19 @@ A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, c
 | `ges/*.esp` | The Earth Studio projects (two, 240 frames). Frozen once the owner has rendered them |
 | `facts.md` | The chosen crossing, the ground height, the checked claims, what must not appear |
 | `places.ts`, `shots.ts`, `check.ts` | Coordinates (OpenStreetMap), the camera plan, the gates: `VIDEO=aroundtricity/07_chandigarh_aisa_hota npm run gates` |
-| `blender/` | The 3D scenes (original geometry, built by code) |
+| `edit.ts`, `Reel.tsx`, `art.tsx`, `Root.tsx`, `captions.json` | The edit: cuts, labels, headlines, map lines, portrait card, comment bar, follow card. `audio/estimate.py` made the word times until the voice exists |
+| `ges/lines.json` | The middle lines of both avenues and 55 real sector outlines (© OpenStreetMap, `ges/make_lines.py`) |
+| `blender/` | The 3D scenes (original geometry, built by code), see `blender/README.md` |
+| `POST_CAPTION.md` | The caption with all credits. It must go into every post |
 | `story/` | The owner's kit texts: both briefs, camera sheet, timeline, voice text, SRT, references, publish notes, the two plan drawings |
 
 The kit's illustrations, photos, preview video and model are in the owner's ZIP, not here.
+
+## Look at the edit
+
+Compositions: `Video` / `Preview` (story + follow card, 1,890 frames), `Video58` / `Preview58` (exactly the kit's 1,740 frames), `VideoClean` / `PreviewClean` (no captions; the labels that say what a picture is stay).
+Files the edit reads from `PUBLIC_DIR`: `01_Straight/footage/01_Straight_000.jpeg` …, `02_Grid/footage/02_Grid_000.jpeg` …, `model_v1/h0044.jpg` …, `photos/01_Le_Corbusier_1964.jpg` (from the kit). `REMOTION_STANDIN=1` writes "PREVIEW: stand-in map" on map frames.
+
+```bash
+VIDEO=aroundtricity/07_chandigarh_aisa_hota PUBLIC_DIR=public/ges/aisa_v0 REMOTION_STANDIN=1 node scripts/stills.mjs Video out/aisa_stills 26 50 740 1455
+```

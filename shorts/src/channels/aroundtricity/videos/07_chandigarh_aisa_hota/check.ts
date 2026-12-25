@@ -1,9 +1,11 @@
-// Gates for the camera files (KIND = "edit", maps only so far): VIDEO=aroundtricity/07_chandigarh_aisa_hota npm run gates
+// Gates for the camera files and the edit (KIND = "edit"): VIDEO=aroundtricity/07_chandigarh_aisa_hota npm run gates
 // It opens every .esp the way Earth Studio does (keys -> camera), then measures frames, holds, framing and speed.
 import fs from 'fs';
 import path from 'path';
 import {projector, type Cam, type LonLat} from '../../../../engine/map/geo';
 import {GROUND, KIT_ENDS, KIT_MID, SHEET, SHOTS, W} from './shots';
+import {BEAT, CHIPS, HEADS, KIT, PORTRAIT, SEGS, STORY} from './edit';
+import CAPS from './captions.json';
 import {GRID, HIMALAYA_MADHYA, JAN_MARG, JAN_UDYOG, MADHYA_MARG, MATKA} from './places';
 const D = path.join(__dirname, 'ges'); let hard = 0, warn = 0; const say = !!process.env.VERBOSE;
 const bad = (t: string) => { hard++; console.log('HARD', t); }, soft = (t: string) => { warn++; console.log('warn', t); }, info = (t: string) => { if (say) console.log('    ', t); };
@@ -48,4 +50,25 @@ const g0 = at(G[0], MATKA), g1 = at(G[149], MATKA); info(`02: the chowk goes fro
 const total = SHOTS.reduce((n, s) => n + s.frames, 0); if (total !== 240) bad(`the two projects have ${total} frames, not 240`);
 if (fs.readFileSync(path.join(D, 'KEYFRAMES.csv'), 'utf8') !== SHEET()) bad('KEYFRAMES.csv is not from this camera plan');
 const extra = fs.readdirSync(D).filter((f) => f.endsWith('.esp') && !SHOTS.some((s) => `${s.name}.esp` === f)); if (extra.length) soft(`not in shots.ts: ${extra.join(', ')}`);
-console.log(`GATES hard=${hard} warnings=${warn}  (2 projects, ${total} frames)`); process.exit(hard ? 1 : 0);
+// ================================================================== the edit (edit.ts, captions.json, POST_CAPTION.md)
+const R = path.join(__dirname), ROOT = process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) : path.resolve(__dirname, '../../../../../public/ges/aisa_v1');
+SEGS.forEach((q, i) => { if (q.a !== (i ? SEGS[i - 1].b : 0) || q.b <= q.a) bad(`edit: ${q.id} does not follow the shot before it`); }); if (SEGS[SEGS.length - 1].b !== STORY || STORY !== 1740) bad('edit: the story is not 1,740 frames');
+// the kit's cuts. 90 moved to 44 (the 3D hook); inside one running scene: 660 (the fan opens at 662), 888 (market), 1026 (lamps), 1386 (both models)
+const cuts = SEGS.map((q) => q.a), inside: Record<number, number> = {90: 44, 660: BEAT.reveal, 888: BEAT.market, 1026: HEADS[0].b, 1386: HEADS[1].a};
+for (const [a] of KIT) if (!cuts.includes(a) && inside[a] === undefined) bad(`edit: the kit cuts at frame ${a}, the edit does not`); for (const [k, v] of Object.entries(inside)) if (Number(k) !== 90 && Math.abs(Number(k) - v) > 4) bad(`edit: the beat of the kit's cut ${k} sits at ${v}`);
+// labels: what a picture is stays readable the whole time
+const chip = (f: number) => CHIPS.find(([a, b]) => f >= a && f < b)?.[2] ?? ''; const must = (a: number, b: number, re: RegExp, t: string) => { for (let f = a; f < b; f++) if (!re.test(chip(f))) { bad(`label at frame ${f} is "${chip(f)}", ${t}`); return; } };
+must(52, 1182, /Kalpana|illustration|Dramatisation/i, 'an illustration must say so'); must(978, 1182, /^Dramatisation$/, 'the two lamps are a dramatisation'); must(662, 750, /^1950 .*Illustration/, 'the 1950 plan is an illustration'); must(1182, 1272, /Aaj$/, 'the map is today'); must(1272, 1332, /^1951/, '1951 after the portrait'); must(1332, 1728, /Illustration/, 'the models are illustrations');
+if (PORTRAIT[0] !== 1182 || PORTRAIT[1] !== 1272) bad('the portrait must stand on frames 1182-1271'); if (HEADS.some((h, i) => i && h.a < HEADS[i - 1].b)) bad('two headlines at once'); if (BEAT.sector < HEADS[HEADS.length - 1].b) bad('the comment bar covers the headline');
+// captions: the kit's words, two short rows, one after the other, no gap inside a word
+const words = CAPS.flatMap((c: any) => c.rows.flat().map((w: any) => w.w)).join(' '), vo = fs.readFileSync(path.join(R, 'story/03_Hinglish_VO.txt'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\s+/).join(' '); if (words !== vo) bad('captions: the words are not the words of the voice text');
+CAPS.forEach((c: any, i: number) => { const W = c.rows.flat(); if (c.rows.length > 2) bad(`caption ${i + 1} has ${c.rows.length} rows`); for (const r of c.rows) if (r.map((w: any) => w.w).join(' ').length > 30) bad(`caption ${i + 1}: a row is longer than 30 letters`); if (i && c.s < CAPS[i - 1].e - 1e-6) bad(`caption ${i + 1} starts before the last one ends`); if (W.some((w: any, k: number) => w.e <= w.s || w.s < c.s || w.e > c.e + 1e-6 || (k && w.s < W[k - 1].e - 1e-6))) bad(`caption ${i + 1}: the word times are out of order`); });
+if (CAPS[CAPS.length - 1].e > STORY / 30 + 1e-6) bad('captions run past the story'); const pe = CAPS.findIndex((c: any) => c.rows[0][0].w.startsWith('Pehchaana')); if (pe < 1 || CAPS[pe].rows[0][0].s - CAPS[pe - 1].rows.flat().pop().e < 0.2) bad('no pause before "Pehchaana?"');
+const post = fs.readFileSync(path.join(R, 'POST_CAPTION.md'), 'utf8').split('<!-- instagram -->')[1] ?? ''; for (const t of ['OpenStreetMap contributors', 'Joop van Bilsen / Anefo, Nationaal Archief, CC0', 'Google Earth', '3D illustrations', '@aroundtricity']) if (!post.includes(t)) bad(`the post caption does not name: ${t}`); if (post.trim().length > 2200) bad(`the post caption has ${post.trim().length} letters, Instagram takes 2,200`);
+const L = JSON.parse(fs.readFileSync(path.join(D, 'lines.json'), 'utf8')); for (const [k, ends] of [['jm', JAN_MARG.ends], ['mm', MADHYA_MARG.ends]] as [string, LonLat[]][]) { const [a, b] = ends.map((p) => [(p[0] - MATKA[0]) * 95700, (p[1] - MATKA[1]) * 110860]), n = Math.hypot(b[0] - a[0], b[1] - a[1]); const off = Math.max(...L[k].map((p: number[]) => { const x = (p[0] - MATKA[0]) * 95700, y = (p[1] - MATKA[1]) * 110860; return Math.abs((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / n; })); info(`${k}: at most ${off.toFixed(0)} m from the straight axis`); if (off > 30) bad(`lines.json: ${k} leaves its avenue by ${off.toFixed(0)} m`); }
+if (Object.keys(L.sectors).length < 50) bad('lines.json: sectors are missing');
+// files (warnings until the owner's maps and the full 3D render are here)
+const need = {maps: 0, model: 0}; for (const [n, k] of [['01_Straight', 52], ['02_Grid', 150]] as [string, number][]) for (let i = 0; i < k; i++) if (!fs.existsSync(path.join(ROOT, n, 'footage', `${n}_${String(i).padStart(3, '0')}.jpeg`))) need.maps++;
+for (const q of SEGS) if (q.kind === 'model') for (let f = q.a; f < q.b; f++) if (!fs.existsSync(path.join(ROOT, 'model_v1', `${q.src}${String(f).padStart(4, '0')}.jpg`))) need.model++;
+if (need.maps) soft(`${need.maps} map frames are not here yet`); if (need.model) soft(`${need.model} 3D frames are not here yet`);
+console.log(`GATES hard=${hard} warnings=${warn}  (2 projects, ${total} frames; edit ${STORY} frames, ${CAPS.length} captions)`); process.exit(hard ? 1 : 0);
