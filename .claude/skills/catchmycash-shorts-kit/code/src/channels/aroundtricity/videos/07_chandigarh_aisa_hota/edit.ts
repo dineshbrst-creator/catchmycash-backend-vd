@@ -30,8 +30,8 @@ export const HANDLE = [1572, 1728] as const;                       // the kit: "
 export const HEADS: {a: number; b: number; t: string; n?: '1' | '2'; col?: string}[] = [
   {a: 980, b: 1024, t: 'Plan kyun badla?'},
   {a: 1388, b: 1434, t: 'Dono mein kya bacha?'},
-  {a: 1438, b: 1489, t: 'Sarkari imaaratein', n: '1'},
-  {a: 1492, b: 1570, t: 'Business centre', n: '2', col: 'coral'},
+  {a: 1442, b: 1489, t: 'Sarkari imaaratein', n: '1'},   // 4 frames after its pin (BEAT.pin1): the pin falls through this row first
+  {a: 1494, b: 1570, t: 'Business centre', n: '2', col: 'coral'},
   {a: 1574, b: 1627, t: 'A ya B?'},                               // then the two models hop on their own letters, then the comment bar
 ];
 export const PORTRAIT = [1182, 1272] as const;                    // a still card, gone on frame 1272

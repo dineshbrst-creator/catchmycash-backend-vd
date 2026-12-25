@@ -1,7 +1,7 @@
 # Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
 
 A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, curving roads) had been built instead of the grid (1951).
-**Status:** in production (C3.26). Look, voice and music are approved and in; the full 3D render runs on the owner's GPU server, then the finals follow.
+**Status:** v1 rendered and delivered (C3.27), see `REPORT.md`. Waiting for the owner's verdict.
 
 | File | What |
 |---|---|
@@ -21,6 +21,7 @@ A 58 s Hinglish Reel: what Chandigarh would look like if its first plan (1950, c
 | `audio/master_v1.py` | Stems and masters at −14 LUFS: `python3 audio/master_v1.py <folder>`, then `src/engine/tools/voice_clear.py` |
 | `ges/lines.json` | The middle lines of both avenues and 55 real sector outlines (© OpenStreetMap, `ges/make_lines.py`) |
 | `blender/` | The 3D scenes (original geometry, built by code), see `blender/README.md` |
+| `REPORT.md` | What was rendered, every check on the finished files, what is real and what is an illustration, open points |
 | `POST_CAPTION.md` | The caption with all credits. It must go into every post |
 | `story/` | The owner's kit texts: both briefs, camera sheet, timeline, voice text, SRT, references, publish notes, the two plan drawings |
 

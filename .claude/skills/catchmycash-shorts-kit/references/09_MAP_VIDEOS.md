@@ -173,3 +173,5 @@ The complete context and history of the map videos (both videos, every version, 
 - **C3.25 (voice and sound of that reel):** when the 3D frames are already rendering, the voice must fit the picture: place the parts between two breaths on the beats (`audio/place_voice.py`) and let a gate compare every beat with its word (at most 12 frames early, 15 late). Read the
   frames of the sounds out of the scene files, not from the film. After the mix run `src/engine/tools/voice_clear.py`: no word less than 7 dB above music + effects (D99). A score can be cut from the channel's own pieces when tempo and key fit (`music_beats.py`); a kit
   that allows only approved audio gets two cue lists, with and without the proposal (D98).
+- **C3.27 (finishing it):** look at every frame of a fast 3D moment in the draft, not at ten stills per scene, and let a script measure the gap between a moving object and the models under it (`blender/check_fan.py`: one height map, then every frame, 10 s; D100). One silent master
+  with the follow card also gives the version without it (`select` on the frame numbers), so two renders make four files.

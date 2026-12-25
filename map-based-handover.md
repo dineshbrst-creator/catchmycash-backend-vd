@@ -19,7 +19,7 @@
 >   (ट्राई-सिटी, chosen by formant measurement), D71. Then C3.10–C3.19: two edited reels with short map shots (§11D, §11E), D72–D84.
 >   Then C3.20 (2026-12-23): four camera projects for the Sherla Taal reel, `aroundtricity/06_morni_teesri_jheel` (§11F), D85–D88.
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
->   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26).
+>   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -44,7 +44,7 @@
 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`)
 11F. Video 8: Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
 11G. Video 9: Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
-12. Decisions D49–D99
+12. Decisions D49–D100
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
@@ -85,7 +85,7 @@
 | **"The island that changes country every six months"** `widecreators/03_pheasant_island` | widecreators (global), **for US viewers** | English (voice "Brian") | **v5 on the owner's Earth Studio footage**, 1080×1920, 1,519 frames (50.6 s), clean look, a calendar wheel, an American football field (D66) | **Waiting for the owner's answer to "Does v5 hold you to the end?"** "Right now, it's French" holds until 31 Jan 2027 (D65) |
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
-| **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **In production** (C3.26): look and music approved, map renders, voice, sounds and music in the edit, the full 3D render runs (§11G) | Nothing open; the finals follow the render |
+| **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -133,7 +133,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
    *(C3.6 version, done: render the `.esp`, share the zip, frames, track, re-trace, music + SFX, render, mix, v2.)*
 
 7. **Sherla Taal** (C3.22, §11F): the owner's verdict on v1. The four `.esp` are rendered and frozen; changes become v2.
-8. **Chandigarh aisa hota?** (C3.26, §11G): maps, Rudra's voice, sounds and the approved music are in the edit; the finals follow the 3D render.
+8. **Chandigarh aisa hota?** (C3.27, §11G): v1 is delivered; the owner's verdict.
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -788,8 +788,9 @@ A 58 s Hinglish Reel from the owner's kit (C3.23; full detail in `HANDOFF.md` B2
 - **Stand-in maps:** `shorts/public/ges/aisa_v0/` (gitignored) is cut from the owner's earlier Earth Studio frames; the edit marks it "PREVIEW: stand-in map". *(Superseded by the real renders, C3.24.)*
 - **The renders (C3.24):** 91 + 151 frames, no gap or jump, imagery Airbus, in `shorts/public/ges/aisa_v1/` (gitignored). `scripts/map_track.ts` wrote `ges/track_*.json`; `ges/tracks.ts` hands them to the edit. The tracked camera is at most 4.7 px
   from the plan on the avenues, so the 3D city, built for the planned camera, still opens on the same spot; a gate stops at 8 px.
+- **v1 (C3.27):** all 204 map frames of the edit (0–51, 1182–1331) and the loop are checked in the finished files: the Google Earth logo differs at most 1.2 of 255 from the renders, the small "Airbus" stands beside it.
 
-## 12. Decisions D49–D99
+## 12. Decisions D49–D100
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -844,6 +845,9 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D95 | AI pictures in a kit are look references; the shots are our own 3D | One look, real camera moves, full sharpness |
 | D96 | A production plan shows frames of the real edit on stand-in maps | The owner sees the result, not a sketch |
 | D97 | On a busy shared GPU all builds and stills wait as one job | A new wait after every scene costs hours |
+| D98 | Only audio the owner provides or approves: two cue lists, with and without a music proposal | Only the owner's yes makes the music version final |
+| D99 | Every spoken word at least 7 dB above music + effects (`voice_clear.py`) | A mix can measure well as a whole and still hide single words |
+| D100 | A 3D object that moves close to other models gets a measured gap check in every frame; fast moments are looked at frame by frame in the draft | C3.27: the hand fan went through the city model for 21 frames |
 
 ## 13. Errors met and their fixes
 
@@ -942,6 +946,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-23 | Sherla reel, v1 | 1,830 frames, 61.0 s, 107 MB, 0 glitch frames; −14.0 LUFS, −1.5 dBFS, voice offset 0.0 ms; Google Earth logo on 636 map frames, at most 1.2 of 255; gates 0 / 0 |
 | 12-23 | Sherla reel, timing draft | 1,830 frames, 0 glitch, 61.0 s; −14.0 LUFS; gates 0 / 1 (draft-size model frames); four match cuts 0.00 difference |
 | 12-25 | Chandigarh aisa hota, camera files and plan | 240 frames in two projects, gates 0 / 0; edit gates 0 hard; stand-in maps 204 frames; storyboard PDF: 10 pages, 29 frames of the edit |
+| 12-25 | Chandigarh aisa hota, v1 | `…_v1.mp4` 1,890 frames, 63.0 s, 124 MB; `…_58s.mp4` 1,740 frames, 58.0 s, 120 MB; two clean ones; 0 glitch frames; −14.0 LUFS, −1.7 dBFS; voice offset 0.0 ms; Google Earth logo at most 1.2 of 255 different; loop 0.7 of 255; clean = the same picture (at most 1.0 of 255) |
 
 ## 15. Research and topic shortlists
 
@@ -1038,6 +1043,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.24 | "Start full render", then the ZIP with both map renders | Renders checked and tracked, lines on the real roads, silent moving draft sent, the full 3D render of 1,534 frames started | `557b58d`, this commit |
 | C3.25 | "and also added the elevanlabkey" | Rudra's voice on the picture's beats, captions from the real words, 23 sounds made in code, a music proposal from the channel's own scores, two drafts with sound sent; new tools `voice_clear.py`, `music_beats.py`; D98, D99 | `2747f40`, this commit |
 | C3.26 | "Use the music" | The music of the draft goes into the finals; the finishing chain was tried on the draft | this commit |
+| C3.27 | "check the 3D render progress" | `aroundtricity/07_chandigarh_aisa_hota` v1: the final, the exact 58 s version, both clean, project ZIP; the hand fan fixed and measured; D100 | `da12126`, this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

@@ -100,10 +100,10 @@ Measured on full-size test stills (1080 × 1920, 96 samples) on the owner's GPU 
 |---|---|---|
 | Camera files, plan, test stills | done | 25 December |
 | OK on the look; maps 01 and 02 | owner | done, 25 December |
-| Full 3D render on the server | me | started 25 December, 07:29 UTC |
+| Full 3D render on the server | me | done, 25 December |
 | Edit, labels, captions, effects, silent review version | me | as soon as frames and maps are there |
 | Voice, sounds, music | me | done, 25 December |
-| Final, clean version, 58 s version, SRT, report, project | me | when the 3D render is done |
+| Final, clean version, 58 s version, SRT, report, project | me | done, 25 December |
 
 ## Credits for the post (never on the picture)
 
