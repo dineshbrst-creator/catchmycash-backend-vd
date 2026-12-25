@@ -5,6 +5,9 @@ B = bpy.app.binary_path
 for part in sys.argv[sys.argv.index('--') + 1:]:
     what, out, w, spp, spec = part.split(':'); script, _, blend = what.rpartition('+'); t = time.time()
     for cmd in ([[B, '-b', '--python', script]] if script else []) + [[B, '-b', '--python', 'render.py', '--', blend, out, w, spp, spec]]:
-        r = subprocess.run(cmd, capture_output=True, text=True); tail = [l for l in (r.stdout + r.stderr).splitlines() if any(k in l for k in ('Error', 'Traceback', 'SAVED', 'DONE', 'FRAME', 'line '))]; print('\n'.join(tail[-60:]), flush=True)
+        r = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+        for l in r.stdout:                                       # each finished frame shows in the job's log at once
+            if any(k in l for k in ('Error', 'Traceback', 'SAVED', 'DONE', 'FRAME', 'line ')) and 'HIPEW' not in l: print(l.rstrip()[:300], flush=True)
+        if r.wait(): print(f'EXIT {r.returncode} {" ".join(cmd[3:])}', flush=True)
     print(f'PART {part.split(":")[1]} {spec} {time.time() - t:.0f} s', flush=True)
 print('BATCH DONE')

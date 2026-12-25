@@ -8,11 +8,12 @@ import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import '@fontsource/archivo-black/400.css';
-import {projector, type LonLat} from '../../../../engine/map/geo';
+import {projector, trackPose, type LonLat} from '../../../../engine/map/geo';
 import {shotCam} from '../../../../engine/map/shots';
 import {Captions, Chip, CommentBar, FONT, Follow, GOLD, Handle, Headline, IVORY, MINT, MapLine, PETROL, Portrait, Svg, clamp, dOf, full, ramp, type XY} from './art';
 import {BEAT, CARD, CARD_LEN, CHIPS, HANDLE, HEADS, PORTRAIT, RING, segAt} from './edit';
 import {GROUND, SHOTS} from './shots';
+import {TRACKS} from './ges/tracks';
 import {MATKA} from './places';
 import {PROFILE} from '../../profile';
 import captions from './captions.json';
@@ -22,8 +23,8 @@ const pad = (n: number, w: number) => String(n).padStart(w, '0');
 const STANDIN = !!process.env.REMOTION_STANDIN;                    // draft only: the maps are stand-ins and say so
 
 // ---------------------------------------------------------------- Google Earth (planned camera; after the owner's render the tracked one, ges/track_*.json)
-const CAM = Object.fromEntries(SHOTS.map((s) => [s.name, shotCam(s, GROUND)])), V = {w: 1080, h: 1920, fovV: 20};
-const at = (name: string, i: number) => { const p = projector(CAM[name](i), V); return (l: number[]): XY => p(l[0], l[1], GROUND); };
+const CAM = Object.fromEntries(SHOTS.map((s) => { const t = TRACKS[s.name]; return [s.name, t ? (i: number) => trackPose(t, i) : shotCam(s, GROUND)]; })), view = (name: string) => ({w: 1080, h: 1920, fovV: TRACKS[name]?.fovV ?? 20});
+const at = (name: string, i: number) => { const p = projector(CAM[name](i), view(name)); return (l: number[]): XY => p(l[0], l[1], GROUND); };
 const Provider: React.FC = () => <div style={{position: 'absolute', left: 572, top: 1750, fontFamily: FONT, fontWeight: 500, fontSize: 34, lineHeight: '44px', color: '#fff', textShadow: '0 0 5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)'}}>{STANDIN ? 'PREVIEW: stand-in map' : 'Airbus'}</div>;
 const Earth: React.FC<{name: string; i: number; children?: React.ReactNode}> = ({name, i, children}) => <><Img src={staticFile(`${name}/footage/${name}_${pad(i, 3)}.jpeg`)} style={full} />{children}<Provider /></>;
 const Model: React.FC<{f: number; s: string; style?: React.CSSProperties}> = ({f, s, style}) => <Img src={staticFile(`model_v1/${s}${pad(f, 4)}.jpg`)} style={{...full, ...style}} />;
