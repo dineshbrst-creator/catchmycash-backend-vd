@@ -28,8 +28,9 @@ python make_city.py osm city.npz
 - One scene: `blender -b --python build_plan.py`, then `blender -b --python render.py -- plan.blend <out dir> <width> <samples> f480-749`. Finished frames are skipped, so a stopped job continues. A changed scene needs a new out dir.
 - Several scenes as one job: `blender -b --python batch.py -- build_plan.py+plan.blend:final:1080:96:f480-749 build_block.py+block.blend:final:1080:96:s750-977`
 - Motion blur only where a scene asks for it (the scene property `blur`: frame ranges).
+- After a change to the hand fan: `blender -b plan.blend --python check_fan.py` measures the gap between the fan and the city in every frame (exit code 1 if it cuts through). In the first full render its waves went down into the city (21 frames, up to 7.5 cm deep); now its free edge lifts, and frames 663–711 were rendered again.
 - Final frames: 1080 × 1920, 96 samples, denoiser on the GPU; the cut uses h44–154, k155–239, l240–329, d330–479, f480–749, s750–977, q978–1181, c1332–1571, v1572–1727 (1,534 frames).
 
-Measured on an RTX 4060 Ti at 1080 × 1920, 96 samples: hook 12–17 s a frame, ride up to 34 s, land 8 s, neighbourhood 6 s, everything else 3–5 s; all 1,534 frames in about 3 hours.
+Measured on an RTX 4060 Ti at 1080 × 1920, 96 samples: hook 12–17 s a frame, ride up to 34 s, land 8 s, neighbourhood 6 s, everything else 3–5 s; all 1,534 frames in under 2 h 50 min.
 
 Places on the screen that must stay free: the label (y 214–271), one headline (y 292–392) and the captions (y 1,526–1,642).
