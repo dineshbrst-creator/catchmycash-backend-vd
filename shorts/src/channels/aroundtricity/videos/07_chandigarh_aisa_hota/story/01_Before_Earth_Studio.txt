@@ -1,0 +1,24 @@
+PROMPT 1   /   BEFORE I RENDER GOOGLE EARTH STUDIO
+
+I am making a 58-second vertical Hinglish Reel for @aroundtricity called “Chandigarh aisa hota?” I have provided the complete production kit. Work in a new output folder. Read 00_START_HERE.txt, 03_Hinglish_VO.txt, 05_Timeline.csv, 06_References.txt and Earth_Studio/Camera_Keys.csv. Inspect the opening and 39.4-second shot in 00_Preview_58s.mp4 for timing. I will import and render the Earth Studio projects manually. Deliver only the camera handoff in this step.
+
+OPENING
+“Chandigarh waalo, ye seedhi sadkein dekho. Agar shehar pehle nakshe ke hisaab se banta, toh raasta kuch aisa bhi ho sakta tha!”
+
+The first shot is today’s Chandigarh. Cut from one real straight road to the imagined bend behind the bicycle at 3.0 seconds. The model later rewinds the grid into an interpretation of Albert Mayer and Matthew Nowicki’s 1950 plan. The second map shot shows today's grid while the narration mentions the 1951 revision. The two historic plans are explained by graphics already in Model. Never turn the imagined layout into a georeferenced claim.
+
+BUILD TWO SEPARATE 1080 × 1920 PROJECTS, 30 FPS
+Use Chandigarh UT in India. The point at 30.73947 N, 76.78253 E in Chandigarh_Scout.kml is a starting reference near Sector 17. It is not a verified road junction. Visually locate a broad straight avenue at the edge of Sector 17 and move the aim to the best readable section. Record the chosen coordinates. If imagery is unavailable stay wide near the scout point and indicate the final check I must make. Don't drift to Mohali or Panchkula sectors.
+
+01_Straight.esp  |  3.00 seconds  |  90 frames  |  edit 0–3
+Begin already over central Chandigarh. From a north-up overhead view, ease in until a straight stretch with at least one junction dominates the middle of the phone frame. Keep one visible sector edge as context. Aim for roughly 1.7 km narrowing to 1.0 km of horizontal coverage. Ease to a stop at frame 79, keep the pose through 89. The first frame will also be held at the end of the Reel.
+
+02_Grid.esp  |  5.00 seconds  |  150 frames  |  edit 39.4–44.4
+Use the same area, settle north-up, rise from about 1.65 km to 5.45 km of width so multiple recognisable sectors enter view. Hold the last 15 frames steady. The editor will overlay a dated archival portrait centrally for the first 90 frames. Keep the entire underlying shot clean. Place attribution in a free corner using Earth Studio settings and check it against the preview. Keep the grid naturally diagonal if that is how it appears north-up. Do not rotate the ground into a perfect rectangle.
+
+Use the CSV for every key including the hold endpoints. At a 35-degree HORIZONTAL field of view the rough height over ground is half the width divided by tan(17.5 degrees). If the interface shows a vertical field or sea-level altitude, match the ground footprint visually and account for terrain. Do not paste above-ground values as absolute elevations. Use smooth temporal easing, no roll, no tilt, no globe intro, no pins, no baked text. Keep all Google and provider attribution intact. Disable the scout layer before export. Use ordinary imagery, no tile extraction.
+
+HANDOFF
+If I supply an exported .esp example, inspect a working copy, preserve settings and interpolation, generate both files and validate keyframes, duration, dimensions and coordinates. Otherwise use only a known working compatible tool. Never rename arbitrary JSON as .esp or claim a successful import without observing it. If direct generation is unavailable, return the complete manual keys immediately and flag any visual adjustments. Explain how to make a 2-second vertical project with two different camera poses and use File > Export for a template.
+
+Tell me how to check 01 first with File > Import. Review the first and last frame, the junction and visible attribution. Then have me render two local image sequences to separate directories. I will zip only the numbered frames, 01_Straight.zip (90) and 02_Grid.zip (150). A tracking export is optional and should stay separate. No third project is necessary.

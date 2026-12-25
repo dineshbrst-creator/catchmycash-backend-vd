@@ -1,0 +1,9 @@
+project,frame,time_s,latitude_N,longitude_E,frame_width_m,altitude_above_sea_level_m,height_above_ground_m,ground_m,heading_deg,tilt_deg,roll_deg,lens_vertical_deg,ease,note
+01_Straight,0,0.000,30.746690,76.785620,1700,8946,8570,376,0,0,0,20,quick start,"moving from the first frame; also the last 12 frames of the reel"
+01_Straight,40,1.333,30.746690,76.785620,1329,7075,6699,376,0,0,0,20,keep moving,"on the way"
+01_Straight,79,2.633,30.746690,76.785620,1000,5417,5041,376,0,0,0,20,ease in,"the move ends, still from here: Matka Chowk in the middle, both avenues as an X"
+01_Straight,89,2.967,30.746690,76.785620,1000,5417,5041,376,0,0,0,20,hold (flat),"last frame, same view"
+02_Grid,0,0.000,30.746690,76.785620,1650,8694,8318,376,0,0,0,20,quick start,"the same chowk, a little closer than the first frame of 01"
+02_Grid,75,2.500,30.740386,76.783032,3400,17515,17139,376,0,0,0,20,keep moving,"on the way, several sectors in the picture"
+02_Grid,134,4.467,30.733000,76.780000,5450,27850,27474,376,0,0,0,20,ease in,"the move ends, still from here: the whole grid"
+02_Grid,149,4.967,30.733000,76.780000,5450,27850,27474,376,0,0,0,20,hold (flat),"last frame, same view"

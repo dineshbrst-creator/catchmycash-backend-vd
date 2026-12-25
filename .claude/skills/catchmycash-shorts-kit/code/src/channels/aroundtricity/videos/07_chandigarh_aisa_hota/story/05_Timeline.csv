@@ -1,0 +1,16 @@
+﻿shot,in_s,out_s_exclusive,first_frame_0based,last_frame_inclusive,frames,source_or_Earth_ID,suggested_label,direction
+E01,0,3,0,89,90,Earth_Studio/01_Straight,Chandigarh | Aaj,"A real straight arterial and a nearby junction, near Sector 17. Start in motion. No globe. Follow one edge with the eye."
+V01,3,8,90,239,150,Images/04_Cycle_Ride.png,Agar aisa hota?  •  Kalpana,Cut from the straight line to the road bend. Lead the eye past the bicycle to the turn. Slow push under 5%.
+V02,8,11,240,329,90,Images/01_Foothills.png,1950  •  Kalpana,"Cut up to the hills at the question. This is an imagined landscape, without precise village boundaries."
+V03,11,16,330,479,150,Images/02_Drafting_Table.png,Albert Mayer  +  Matthew Nowicki,Show the pencil and compass. Set the names in two beats. Draw one thin arc on the paper as a transition.
+M01,16,22,480,659,180,Model/Grid_to_Fan_6s.mp4,3D illustration  •  Aaj se 1950 tak,Play the full 180 frames once at 1x. Pause the voice briefly as the desk clears. Do not show a complete B before the reveal.
+M02,22,25,660,749,90,Model/B_Fan.png,1950  /  Pankhe jaisa  •  3D illustration,"Match the last frame. Sweep the outer right edge and arc along the base, without spokes or a literal fan."
+V04,25,29.6,750,887,138,Images/03_Neighbourhood.png,Superblock  •  Kalpana,Cut in to the neighbourhood green. One gently pulsing line points to the open space. Avoid graphics over faces.
+V05,29.6,32.6,888,977,90,Images/06_Market.png,Apni market  •  Kalpana,"Use the stall for a human-scale payoff. Keep fruit, vendor and buyer visible."
+V06,32.6,34.2,978,1025,48,Images/02_Drafting_Table.png,Plan kyun badla?,Return to the drafting tools in a closer crop. Cut on the question.
+V07,34.2,39.4,1026,1181,156,Images/07_Empty_Studio.png,Dramatisation,"Hold the empty chair. Respectful delivery. No crash footage, cause graphic or dramatic impact."
+E02,39.4,44.4,1182,1331,150,Earth_Studio/02_Grid,Chandigarh | Aaj,Use all 150 map frames. On frames 1182–1271 overlay Photos_CC0/01_Le_Corbusier_1964.jpg with the name and Portrait 1964. Remove the portrait on frame 1272 and show 1951 redesign over the present-day grid through frame 1331. Retain all map credits.
+M03,44.4,46.2,1332,1385,54,Model/A_Grid.png,A  /  Grid  •  Illustration,"Introduce the two persistent features. Warm orange roof at the head, orange courtyard within the layout."
+M04,46.2,52.4,1386,1571,186,Model/Compare.svg,Dono mein kya bacha?,"Use both models stacked. Pulse the two government markers together, then the two business-centre markers."
+M05,52.4,57.6,1572,1727,156,Model/Vote.svg,A ya B?,Keep choices consistent. A is grid and B is curved. Show @aroundtricity. Ask for one letter with a sector number.
+E01R,57.6,58,1728,1739,12,Earth_Studio/01_Straight,Chandigarh | Aaj,"Reuse the opening frame for 12 frames as a loop lead-in, with attribution. No additional Earth export."

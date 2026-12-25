@@ -1,0 +1,31 @@
+PROMPT 2   /   AFTER I ATTACH THE RENDERED ZIP FILES
+
+I have attached my two rendered Google Earth Studio frame ZIPs, 01_Straight.zip and 02_Grid.zip, and the @aroundtricity Chandigarh production kit. Build the actual 58-second vertical short “Chandigarh aisa hota?” using the files now. Use Blender for any 3D changes. Preserve my originals. Work locally in a new project directory. Return the editable project and actual outputs. If a dependency is missing, complete the available parts and tell me exactly which parts need finishing.
+
+FIRST PASS
+Read 00_START_HERE.txt, the VO, SRT, timeline, references and Model/README.txt. Watch 00_Preview_58s.mp4 for pace. Read Photos_CC0/Photo_Notes.txt first. Use the supplied photo files, illustrations, model clip and chart files in the final. The preview is a silent timing guide with temporary map substitutes. Never scale that preview up for delivery.
+Inspect both frame archives before using them. Sort frames numerically. Check for 90 and 150 distinct consecutive numbered images respectively at 1080 × 1920. Ignore hidden metadata. Do not stretch, omit or duplicate frames to mask missing material. Check the opening and closing frame of each for correct geography, clarity and all original imagery credits. Log any problem. The optional Edit/Assemble.py can make a quick first cut with FFmpeg if helpful.
+
+STORY AND EDIT
+Use the exact timeline at 30 fps. Frame zero is the first frame, and end times are exclusive. No pre-roll logo. Aim for tactile architectural miniatures, deep petrol backgrounds, warm daylight and clean, readable type in ivory and gold. Let the curves be the surprise. Keep the first full view of B for the reveal.
+
+00.0–03.0  Show 01_Straight at 1x. Start on a real road at full resolution. A restrained golden guide may point along one verified straight stretch, avoiding all credits. Use the first VO line immediately.
+03.0–08.0  Cut to Images/04_Cycle_Ride.png. Use the road’s bend as the visual response. Add a small “Kalpana” label. A restrained camera push is enough. Do not warp the rider or imply this is a particular historic street.
+08.0–11.0  Images/01_Foothills.png. Let the gaze lift from the stream to the distant hills. Year 1950 enters.
+11.0–16.0  Images/02_Drafting_Table.png. Reveal Albert Mayer and Matthew Nowicki one at a time. Use a simple animated pencil arc, then match the tabletop to the model. Keep the shape a mystery.
+16.0–22.0  Use all 180 frames of Model/Grid_to_Fan_6s.mp4. Grid buildings sink, the table clears and the fan-shaped neighbourhoods rise. Keep “3D illustration” visible. This is a rewind into an idea. If refining in Blender, open the GLB and use the supplied Setup_Blender.py helper. Test frames 0, 44, 89 and 179. Preserve the wide curved base and narrower top. Never turn it into a literal radial fan. Prefer the supplied 1080p clip if Blender is unavailable.
+22.0–25.0  Match the final pose with Model/B_Fan.png. Trace the outer contour once, using the model itself for alignment. Land “haath ke pankhe jaisa” on the full shape. Keep the label “1950 • Illustration”.
+25.0–32.6  Use Images/03_Neighbourhood.png then 06_Market.png at 29.6. Take viewers from a central green to a tiny sale at the market. One short “Superblock” title. Keep faces legible and imaginary scenes labelled.
+32.6–39.4  Return to the desk for the question, then Images/07_Empty_Studio.png at 34.2. Pause for the empty chair. Use a quiet, respectful tone with no crash imagery or impact effect.
+39.4–44.4  Use 02_Grid at 1x for all 150 frames and label it as present day. Over the first 90 frames (39.4 to 42.4 s) place the real Photos_CC0/01_Le_Corbusier_1964.jpg in a thin ivory frame. Use the name “LE CORBUSIER” above and “PORTRAIT / 1964” below. Use a static card and leave all map credits visible. Do not animate the person. On frame 1272 remove the whole card and reveal the grid with “1951 • Revised plan” until 44.4 s. The photo was taken in 1964, outside India. The year 1951 refers only to the redesign. Keep these factual labels in both deliverables. The optional assembly includes this insert. Do not add it twice.
+44.4–46.2  Model/A_Grid.png. Give viewers a second to spot the orange government area at the head.
+46.2–52.4  Model/Compare.svg or its PNG. Emphasise both number 1 markers together, then both number 2 markers. Keep the diagram positions fixed. The concepts were retained. Exact building sites are not being compared.
+52.4–57.6  Model/Vote.svg or its PNG. A always means grid, B always means curves. Ask for a letter and the viewer's sector. Keep @aroundtricity readable. Use the cover only as upload artwork.
+57.6–58.0  Reuse the first frame of 01_Straight for 12 frames with attribution. Loop to the first shot.
+
+NARRATION AND FINISH
+Use 03_Hinglish_VO.txt as recording copy. If I supplied a voice track, align the captions to the actual spoken words. Natural, curious, conversational Indian male delivery suits this piece. Keep the pause before “Pehchaana?” and let the last question breathe. Use only audio assets I provide or explicitly approve. If narration is missing, export a silent captioned review and give me the VO timing. Never present a missing audio track as finished sound.
+Use 04_Captions.srt as the editable draft. Keep captions to two short lines with strong contrast. Edit/Titles.ass is a starting layout. Keep all text inside the mobile safe area and away from map attribution. Check for overlap with the two diagram labels. Do not cover, move, replace or crop Google Earth or provider attribution. Use the real Earth sequences intact. Never label an AI illustration as an archival photograph.
+
+DELIVER
+Return a 1080 × 1920, 30 fps, 1,740-frame H.264 MP4, the editable project with relative asset links, synced SRT, a clean version without optional captions but with credits and illustration disclosures intact, and a short QC note. Use AAC if there is audio. Use Images/05_Reel_Cover.png as upload artwork. Inspect the opening, reveal, chart, loop seam and every Earth credit at phone size. List any remaining placeholders, missing frames or untested steps. Do not publish.

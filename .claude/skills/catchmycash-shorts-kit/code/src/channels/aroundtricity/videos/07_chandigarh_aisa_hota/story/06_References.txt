@@ -1,0 +1,39 @@
+CHANDIGARH   /   HISTORICAL AND VISUAL NOTES
+
+The American planner Albert Mayer worked with the Polish architect Matthew Nowicki on the 1950 plan. The 1951 team led by Le Corbusier reworked the layout. The revealing contrast is between long curved routes in a fan-like footprint and a system of straighter axes and roughly rectangular sectors.
+
+The 1950 proposal already included neighbourhoods, civic functions and business activity. The later revision retained the idea of a government centre at the head of the composition and a business centre inside it. The film avoids claiming that every road changed, that there were no sectors in the earlier design or that the two plans put particular buildings at identical coordinates.
+
+The official city note records that Nowicki died in an air accident and Mayer discontinued work. Other accounts also discuss contract negotiations. Keep this a sequence of events. No single event can be said to have caused Chandigarh's straight roads.
+
+MAIN SOURCES
+1. Chandigarh Administration, historical introduction, page 2. Commission, superblocks, accident, transition between teams.
+https://www.chandigarh.gov.in/sites/default/files/documents/r2i_adm.pdf#page=2
+
+2. Chandigarh Architecture Museum, “The American Team”. The two planners’ roles and neighbourhood sketches.
+https://chdmuseum.gov.in/index.php/home/restshowcase/OA==
+
+3. MIT Press, The Open Hand, “The Politics of the Open Hand”, discussion near figures 119–121. Earlier accepted scheme, modifications, retained centres and comparison of roads. The source body uses Albert Mayer. The historical caption has a first-name inconsistency.
+https://mitp-arch.mitpress.mit.edu/pub/55ayllas/release/1
+Figure 119, comparative drawing by Narindar Lamba, for visual reference only
+https://assets.pubpub.org/6yevdyhe/61614281501278.jpg?fit=bounds&width=800
+
+4. Sana Sawhney, The Indian Express, 25 October 2021, “Chandigarh: Riddle of the grid iron pattern in City Beautiful”. Local context on the transition to the grid.
+https://indianexpress.com/article/cities/chandigarh/riddle-of-the-grid-iron-pattern-in-city-beautiful-7588815/
+
+5. Docomomo International, Landscapes, Chandigarh discussion, including the earlier team and subsequent layout.
+https://docomomo.com/wp-content/uploads/2024/09/Landscapes_20240917_digital-2.pdf#page=57
+
+VISUAL ORIGINS
+The six narrative images and cover are original AI-generated illustrations for this kit. The desk, vacant chair, model neighbourhood, clothes, street and shops are invented visual details. None documents an actual named person or historic moment. Use “Kalpana”, “Illustration” or “Dramatisation” as appropriate.
+The line cards, 3D model and model motion insert are newly constructed visual explanations informed by the historical descriptions. They are simplified and have no survey scale. The original plans are linked for reference only. The dated archival portrait in Photos_CC0 is distinct from the AI illustrations. Consult Photos_CC0/Photo_Notes.txt for the identified photographs and their source pages. No Google imagery is included.
+
+EARTH STUDIO
+The KML point is a rough modern Sector 17 neighbourhood reference. Pan slightly to find the best framing. Confirm the actual avenue visually in your own Earth Studio viewer. The script does not identify it as a specific feature of the earlier map.
+https://in.near-place.com/sec-17-market-30-jan-marg-shopping-plaza-17c-sector-17-chandigarh
+https://earth.google.com/studio/docs/the-basics/project-management/
+https://earth.google.com/studio/docs/advanced-features/overlays-and-kmls/
+https://earth.google.com/studio/docs/making-animations/rendering/
+https://earth.google.com/studio/docs/attribution/
+
+Keep Google Earth and all provider credits visible on every frame of any Earth Studio imagery, including freezes, previews and loops. Check the applicable usage terms for the intended release.
