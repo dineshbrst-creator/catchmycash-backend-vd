@@ -10,7 +10,7 @@ def c(file, f, gain, dur=None, fi=None, fo=None):
     L.append(q)
 PO, CK, WH, WI, BI, HIT = 'pop_soft.mp3', 'sign_click.mp3', 'whoosh_soft.mp3', 'wind.mp3', 'birds.mp3', 'hit_soft.mp3'; wh = lambda f, g=-24: c(WH, f, g, 1.2, None, .4)
 # the real avenue from above; the ring opens into 3D; the dive; the bend (sounds_v1.py: the sound of a file starts at the frame in its comment)
-c(HIT, 0, -15); c(WI, 0, 4, 5.0, .05, .8); wh(41, -20); c('shimmer.mp3', 43, -28, 1.3, .05, .7); c('bend.wav', 96, -13); c('shimmer.mp3', 118, -27, 1.5, .2, .6); c('leaves.mp3', 140, -13, 1.3, .15, .5); wh(140, -21)
+c(HIT, 0, -15); c(WI, 0, 4, 5.0, .05, .8); wh(41, -20); c('shimmer.mp3', 43, -28, 1.3, .05, .7); c('bend.wav', 96, -14); c('shimmer.mp3', 118, -27, 1.5, .2, .6); c('leaves.mp3', 140, -13, 1.3, .15, .5); wh(140, -21)
 # the golden road
 c('ride.wav', 155, -5); c(BI, 158, -25, 2.8, .4, .5); c('cycle_bell.mp3', 226, -20)
 # from above: 1 9 5 0
@@ -18,7 +18,7 @@ wh(240, -22); c('year.wav', 250, -9); c(BI, 246, -25, 2.6, .4, .8); c(WI, 262, 5
 # the drafting table
 wh(328, -24); c('compass.wav', 342, -11); c('letters.wav', 364, -11)
 # the straight roads leave; the curves run; everything stops for "Pehchaana?"
-wh(478, -23); c('lift.wav', 492, -13); c('curves.wav', 520, -10)
+wh(478, -23); c('lift.wav', 492, -15); c('curves.wav', 520, -10)
 # the hand fan
 c('fan.wav', 634, -5); c('flap.wav', 667, -14); c('flap.wav', 679, -16); c('swish.wav', 676, -21); c('shimmer.mp3', 662, -28, 1.6, None, .7)
 # the neighbourhood: up from the table, park, homes, market, its name

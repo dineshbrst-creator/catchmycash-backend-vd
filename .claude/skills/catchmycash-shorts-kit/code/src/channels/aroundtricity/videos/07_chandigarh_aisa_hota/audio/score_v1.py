@@ -25,7 +25,7 @@ def room(x, t60=1.7, wet=.25, lo=220, hi=5200, seed=3, pre=.018):
 # ---------------------------------------------------------------- the bed: (score, its first beat, start and end in the reel in seconds, loudness, low-pass, fade in, fade out)
 def bed():
     B = {'f': load(f'{H}/../../04_flower_colour_code/audio/music_v1.mp3'), 'c': load(f'{H}/../../01_city_human_body/audio/music_v2.mp3')}; T0 = {'f': .020, 'c': .350}; b = lambda n: n * BEAT       # both measured: exactly 92.00 bpm
-    P = [('f', 0, b(0), b(16), -19.5, None, .004, .42),        # 0.0   the question, then the golden road (its own second section starts with the ride)
+    P = [('f', 0, b(0), b(16), -20.5, None, .004, .42),        # 0.0   the question, then the golden road (its own second section starts with the ride)
          ('c', 16, b(16), b(24), -19.0, None, .05, .42),       # 10.4  the drawing board: a light pulse
          ('c', 72, b(24), b(32), -17.5, None, .05, .16),       # 15.7  the curves: plucked strings and tabla, then a dead stop at 20.87 s
          ('c', 56, 22.05, 24.62, -17.5, None, .02, .42),       # 22.05 the hand fan: the one major chord of the piece
@@ -60,7 +60,7 @@ def notes():
     hit = lambda f, n, v=.4, pan=0.0, bright=.55: put(f, strike(n, bright) * v, pan); mar = lambda f, n, v=.4, pan=0.0: put(f, marimba(n) * v, pan)
     straight = lambda f, n, k, v, step=G / 2, pan=-.3: [mar(f + i * step, n, v * (.85 + .15 * (i % 2 == 0)), pan) for i in range(k)]
     def curve(f, L, v, step=G / 2, pan=.3): [hit(f + i * step, n, v * (.7 + .3 * np.sin(np.pi * (i + .5) / len(L))), pan * (2 * i / max(1, len(L) - 1) - 1)) for i, n in enumerate(L)]
-    straight(.5, 'A4', 4, .24); mar(.5, 'A3', .26, .1)                                           # two straight avenues
+    straight(.5, 'A4', 4, .17); mar(.5, 'A3', .20, .1)                                           # two straight avenues
     curve(5 * G, ['A4', 'C5', 'D5', 'E5', 'G5', 'A5'], .46); hit(8 * G, 'E5', .34, .1); hit(8 * G + 1.5, 'A4', .30, -.1)      # they bend; the golden road
     [hit(257.5 + 2.5 * i, n, .24 + .02 * i, -.45 + .3 * i, .4) for i, n in enumerate(('A4', 'C5', 'E5', 'A5'))]             # 1 9 5 0
     hit(366, 'A4', .30, -.3); hit(367.5, 'E5', .24, -.2); hit(404, 'D5', .30, .3); hit(405.5, 'A4', .24, .2)                 # two names

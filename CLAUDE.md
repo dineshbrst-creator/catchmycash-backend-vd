@@ -120,6 +120,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
   - `/v1/sound-generation` makes SFX; `/v1/music` makes the bed.
   - Renders are silent; `python3 src/engine/tools/mix.py <cues.json> <mix.wav> --mux <silent.mp4> <final.mp4>` adds the sound
     (−14 LUFS). Example: `widecreators/01_jet_landed_itself/audio/`.
+  - `voice_clear.py <stem prefix> <words.json>` = how far the voice stands above music + effects at every word (floor 7 dB, D99); `music_beats.py <file> [bpm]` = tempo, bars, key and loudness per beat, to cut a score from the channel's own music (both need scipy).
+  - The owner's key of 25 December 2026 has no permission for `/v1/music` (401); voice, speech-to-text and sound effects work.
   - If a peak would pass −1.5 dBTP, `mix.py`'s loudness step lets the level drift (up to 1.3 dB): `aroundtricity/06_morni_teesri_jheel/audio/master_v1.py` makes stems and a constant-level master (C3.22).
 - **Map videos (C2.10):** `MAP.look = 'clean'` for the polished overlays; a new voice on existing Earth Studio footage uses
   `ges.clock` + `contentClock` (no new export); `src/engine/tools/tighten.py` shortens a natural-speed voice's pauses.
@@ -194,8 +196,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 14. **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (Hinglish Reel about Sherla Taal, 56 s story + 5 s follow card, HANDOFF B27, B28): **v1** is rendered (final, clean, exact 56 s, project
    ZIP; 807 model frames on the owner's GPU server) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, the kit's pictures and model frames are gitignored in
    `shorts/public/ges/sherla_v1/`; one of the two captions in `POST_CAPTION.md` must go into every post.
-15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29, C3.24): **in production**. The owner approved the look; their two map renders are in the edit (tracked camera); a silent draft is sent; the full 3D render
-   (1,534 frames, server folder `final_v1`) runs on their GPU server. Open: the voice (the ElevenLabs quota renews on 6 January 2027) and the OK for music. The `.esp` files are frozen. Footage, photo and model frames are gitignored in
+15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the first plan of 1950 against today's grid, HANDOFF B29, C3.25): **in production**. Look approved; map renders, Rudra's voice (take d), captions and sounds are in the edit; a draft with voice is sent; the full 3D render
+   (1,534 frames, server folder `final_v1`) runs on the owner's GPU server. Open: the owner's yes to the **music proposal** (the kit allows only approved audio; without it use the `…_nomusic` cue lists). The `.esp` files are frozen. Footage, photo and model frames are gitignored in
    `shorts/public/ges/aisa_v1/`. Labels ("3D illustration", "Kalpana",
    "Dramatisation") stay on the picture in every version; gold = plan B (curves), mint = plan A (grid), never swapped.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).

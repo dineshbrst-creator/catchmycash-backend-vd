@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-25, session 3, entry C3.24 (`aroundtricity/07_chandigarh_aisa_hota`: look approved, both map renders in the edit, silent moving draft sent, the full 3D render of 1,534 frames runs on the owner's GPU server). Before that C3.23 (its plan) and C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-25, session 3, entry C3.25 (`aroundtricity/07_chandigarh_aisa_hota`: Rudra's voice, captions from the real words and all sounds are in, a draft with voice is sent, a music proposal waits for the owner's yes, the full 3D render of 1,534 frames runs on the owner's GPU server). Before that C3.24 (its map renders and the silent draft), C3.23 (its plan) and C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -73,7 +73,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Flower colour code** `aroundtricity/04_flower_colour_code` ("Chandigarh ka flower colour code", 45 s Hinglish Reel) | **v1 rendered** (C3.14): 1080×1920, 1,350 frames, plus a clean version without captions, `.blend`, voice and music tracks, SRT, credits. **Waiting for the owner's verdict** (B24) |
 | **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v3 rendered and delivered** (C3.19, `REPORT.md`, B26): v2 plus the follow card, no credit text on the picture except a small "Airbus"; final and clean version, 1080 × 1920. Waits for the owner's verdict. v2 (C3.16): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. The model frames were rendered on the owner's GPU server (1,286 frames, 3 h 26 min). v2 and v1 (the quiz, C3.15) are kept |
 | **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, the owner's kit) | **v1 finished** (C3.22, B28): the final (61 s with the follow card), the clean version, the exact 56 s version and the project ZIP, 1080 × 1920, all checks passed (`REPORT.md`). **Waiting for the owner's verdict** |
-| **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the owner's kit: the first plan of 1950 against today's grid) | **In production** (C3.24, B29): look approved, the owner's two map renders are in the edit with Earth Studio's own camera, a silent moving draft is sent, the full 3D render (1,534 frames) runs on their GPU server. **Waiting for** the voice and the OK for music |
+| **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the owner's kit: the first plan of 1950 against today's grid) | **In production** (C3.25, B29): look approved, map renders in the edit, Rudra's voice, captions and sounds done, a draft with voice is sent, the full 3D render (1,534 frames) runs on the owner's GPU server. **Waiting for** the owner's yes to the music proposal |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -215,8 +215,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 20. **Sherla Taal: the verdict on v1** (C3.22, B28): the owner has the three videos and the project. After an approval, ask once whether the server's job folder may be deleted. *(The map renders asked for in C3.20 arrived and are right;
     the owner's new brief settles the third line: "Itni khoobsurat jheel…".)*
 
-21. **Chandigarh aisa hota?** (C3.24, B29; look approved, maps received, plan in `aroundtricity/07_chandigarh_aisa_hota/PLAN.md`): open are the voice (the ElevenLabs quota renews on 6 January 2027; or the owner
-    records it) and the OK for music. The kit's cover, photos and illustrations are only in the owner's ZIP `Chandigarh_Original_Plan_Production_Kit.zip`.
+21. **Chandigarh aisa hota?** (C3.25, B29; look approved, maps and voice in the edit, plan in `aroundtricity/07_chandigarh_aisa_hota/PLAN.md`): open is the OK for the music proposal. Without a yes the final uses the cue lists `…_nomusic`. The kit's cover, photos and
+    illustrations are only in the owner's ZIP `Chandigarh_Original_Plan_Production_Kit.zip`.
 
 ## A5. Next steps (suggested order)
 
@@ -301,8 +301,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
     807 frames are on the owner's server (job `sherla_taal`, folder `final`) until they approve, and in the owner's `morni_teesri_jheel_v1_3D_frames.zip`. A new container needs the owner's two ZIPs and those frames (`shorts/public/ges/sherla_v1/`).
 
 19. **Chandigarh aisa hota?** (`aroundtricity/07_chandigarh_aisa_hota`, B29): (a) the full 3D render runs since 25 December, 07:29 UTC (server folder `final_v1`): when it is done, download the frames, check every one against its neighbours, put them into `shorts/public/ges/aisa_v1/model_v1/`;
-    (b) done: map renders checked, tracked and in the edit; (c) voice, `captions.json` from its real word times, then check
-    every beat in `edit.ts` against the words; (d) sound with silence at the two lamps; (e) a silent review version, then final, clean, with and without the follow card, SRT, report. The two `.esp` are frozen.
+    (b), (c), (d) done: maps, voice, captions, sounds; (e) render `Video` (63 s), `Video58` (58 s) and `VideoClean` in full size, mux the masters (`audio/master_v1.py`; with music only after the owner's yes), SRT, `REPORT.md`, project package. The two `.esp` are frozen.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
@@ -547,6 +546,8 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D95 | AI pictures in a kit are **look references**; the finished shots are our own 3D scenes of the same subjects | C3.23: one look, real camera moves, sharp at 1080 × 1920; the owner's kit asked for its pictures, so the plan names this change and the owner decides |
 | D96 | A production plan is shown with **frames of the real edit**: the composition runs on stand-in maps and single test stills, and the storyboard PDF is made from it (`scripts/stills.mjs`, then `scripts/plan_pdf.mjs` with the video's `plan/storyboard.json`) | C3.23: the owner sees labels, captions and pictures as they will be; nothing is drawn twice |
 | D97 | When the shared GPU is busy, all builds and stills wait as **one** job (`blender/batch.py`) that starts only when nobody else renders | C3.23: another job held the GPU most of the morning; single jobs meant a new wait after every scene |
+| D98 | A kit that allows only audio the owner provides or approves gets **two cue lists**: voice + effects (`…_nomusic`), and the same with a music proposal. The owner hears both on the picture; only their yes makes the second one the final | C3.25: "Use only audio assets I provide or explicitly approve" |
+| D99 | Every word of a voice-over stands at least **7 dB above music + effects**, measured on the stems with `voice_clear.py`. A sound that fails steps back under the words or moves into a pause; the voice gets a light 2:1 levelling | C3.25: ten words were hidden in the first mix (a thud on "hain.", the flying roads on "dekho."); after it the lowest was 8 dB |
 
 ---
 
@@ -2050,11 +2051,18 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
   first seen at 22 s. The curves are never drawn on the real map. No crash is shown.
 - **The edit** (`KIND` = `edit`: `edit.ts`, `Reel.tsx`, `art.tsx`, `Root.tsx`): the 3D city opens in a gold ring from the chowk (frames 43–52, the map's camera and the model's camera are the same until 47); real sector outlines light up in mint at 42.5 s
   (`ges/lines.json`, 55 sectors from OpenStreetMap); `Video` = 63 s with the follow card, `Video58` = the kit's exact 1,740 frames, `VideoClean` = no captions.
-- **Before the voice exists** `audio/estimate.py` makes `captions.json` from the kit's SRT with estimated word times.
+- **Before the voice exists** `audio/estimate.py` makes `captions.json` from the kit's SRT with estimated word times. *(Superseded in C3.25: `audio/place_voice.py` writes them from the real word times.)*
 - **Gates (`check.ts`):** the camera files; cuts against the kit's `Timeline.csv`; required label in every frame; portrait exactly 1182–1271; captions word for word the voice text, at most two rows of 30 letters; a pause before "Pehchaana?"; credits
   in `POST_CAPTION.md`; both avenue lines on their avenue. Missing maps and 3D frames are warnings until they arrive.
 - **Stills measured** (1080 × 1920, 96 samples, RTX 4060 Ti): hook 12–17 s a frame, ride 34 s (one frame, with loading), land 8 s, drawing table 4 s, grid / flight / fan 4–5 s, neighbourhood 6 s, two lamps 3–5 s, compare and vote 4–5 s; all 1,534 frames about 3.0 hours
-- **Voice quota:** 39,996 of 40,000 ElevenLabs credits used; it renews on 6 January 2027, 10:14 UTC.
+- **Voice quota:** 39,996 of 40,000 ElevenLabs credits used; it renews on 6 January 2027, 10:14 UTC. *(Superseded in C3.25: a new key; renews 23 January 2027.)*
+- **Voice (C3.25):** Rudra, `eleven_multilingual_v2`, take `voice_rudra_v1d` (speed 1.1, stability .35, style .45; `audio/speak.py`). Of five takes it is the liveliest that fits: pitch spread 4.29 semitones (Sherla 3.63), 47.75 s of speech for 57.6 s of picture. Spoken नोवित्स्की
+  (Nowicki = "Novitski") and मेयर. `audio/place_voice.py` moves the parts between two breaths onto the beats of `edit.ts`; only silences differ. A light 2:1 levelling keeps the quiet ends of the sentences clear on a phone (word levels: spread 4.9 → 3.4 dB); the two lamps are softer.
+- **Sound (C3.25):** everything is small and near, like a model on a table: wood, paper, brass. `audio/sounds_v1.py` makes 23 sounds at the frames of the 3D scenes (the bend, the compass on paper, letters standing up, roads flying off, the hand fan, one stroke of a cricket bat, the
+  shop shutter, SUPERBLOCK as a scale of ten blocks, the sector lines with the delays of `Reel.tsx`, pins, hops). At the two lamps there is only their hum, which ends with each light, and one quiet switch: no crash, no hit (gate).
+- **Music proposal (C3.25):** `audio/score_v1.py` cuts the flower reel's score (A minor) and the city-body score (D minor), both measured at exactly 92.00 bpm, without changing tempo or pitch: the reel's cuts fall on their bars, bar 8 ends at 20.87 s, there the music stops and
+  "Pehchaana?" stands alone. On top the reel's own motif, made in code: straight roads = even, repeated marimba notes, curves = a santoor line that bends upwards; the hand fan gets the one major chord. Under the words the bed is 14 dB lower.
+- **Finals:** `python3 audio/master_v1.py <folder>` writes stems and masters of all four cue lists; the picture comes from `cloud_render.sh` with `PUBLIC_DIR=public/ges/aisa_v1`.
 - **Clear pictures (C3.23):** the motion blur of all scenes is short (`motion_blur_shutter` .18 in `parts.finish`); with .42 the fast end of the hook was a smear in every single frame. `S['blur']` names the frames that get any blur at all.
 - **Silent moving draft:** the edit also runs with only a part of the 3D frames (540 × 960, 20 samples; hook and hand fan every frame, the rest every 2nd to 4th, held in between; 698 frames as one job, about 15–20 minutes of GPU). It was queued behind
   another render on the shared GPU when this entry was written. *(Rendered, checked and sent in C3.24.)*
@@ -2143,6 +2151,8 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | Chandigarh 01 v2 | A 1.3× push-in pushed the Google Earth logo out of the frame | Push-in ≤ 1.12 with the focus near the top (Whittier's bottom-anchored push kept its logo) |
 | Chandigarh 01 v3 | ElevenLabs 403 `output_format_not_allowed` for mp3_44100_192 | The starter plan allows mp3_44100_128 |
 | Chandigarh 01 v3 | ElevenLabs 429 `concurrent_limit_exceeded` | At most 3 requests at once on this plan |
+| Aisa hota 07 | ElevenLabs `/v1/music` 401 `missing_permissions` (`music_generation`) | The owner's new key was made without that permission. Voice, speech-to-text and `/v1/sound-generation` work. Not worked around: the score is cut from the channel's own music |
+| Aisa hota 07 | Words hidden under effects although the whole mix measured well | Measure word by word on the stems (`voice_clear.py`); long sounds step back under words (`under()` in `sounds_v1.py`), a thud moved from 795 to 802, behind the word |
 | Chandigarh 01 v3 | The gates said frame 1733 was missing (they checked 0…video frames − 1) | `check.ts` now checks the frames the video actually shows |
 | Chandigarh 01 v3 | Caption words ran together ("Corbusierne") when the spoken word grew | Each word gets a 15 px margin; the spoken word grows 5 % |
 | Chandigarh 01 v3 | A jump 0.3 s after the cut to Sector 17 (source frames 882–890 change 20–45/255 each) | Retime 2 starts at frame 891 |
@@ -2314,6 +2324,9 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 12-25 | Aisa hota edit on stand-in maps | gates `hard=0`, 2 warnings (202 map frames and 1,534 3D frames are not here yet); 25 captions, longest row 27 letters |
 | 12-25 | Aisa hota map renders (C3.24) | 91 + 151 frames, 1080 × 1920, no gap or jump; still from 79 / 134; tracked camera at most 4.7 px from the plan on the avenues, 6.4 px anywhere in the picture; imagery Airbus |
 | 12-25 | Aisa hota silent draft (C3.24) | 540 × 960, 1,740 frames, 58.000 s, 0 glitch frames; 698 of 1,534 3D frames, the rest held; the draft job took 16 minutes of GPU |
+| 12-25 | Aisa hota voice (C3.25) | 5 takes; pitch spread a 4.12, b 4.42, c 4.32, d 4.29, e 4.16 semitones; lines longer than their picture a 1, b 7, c 7, d 3, e 3 (solved by shorter pauses in d); 155 words, 25 captions; pictures at most 9 frames before and 11 after their words |
+| 12-25 | Aisa hota mix (C3.25) | −14.0 LUFS, −1.7 dBFS, 60 effects (54 in 58 s); voice above the rest: median 17.6 dB, lowest word 8.0 dB (no music: 22.9 / 9.0); first try: median 14.3, ten words under 4 dB, two of them hidden |
+| 12-25 | Tempo of two earlier scores | flower colour code 92.00 bpm, first beat 0.020 s, A minor / C major; city body 92.00 bpm, first beat 0.350 s, D minor (B flat major at 36.87 s) |
 
 ---
 
@@ -3008,6 +3021,18 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Commits:** `557b58d` (edit ready for tracked cameras, live progress of jobs) and this entry's commit.
 - **Decisions:** none.
 - **Asked the owner / open:** the voice credit, the OK for music.
+
+### C3.25 · 2026-12-25 · "and also added the elevanlabkey" (the new key works; Rudra's voice and the sound)
+- **Done:** the new ElevenLabs key is active through the secure connection, so the voice could be made today and not on 6 January (this corrects the "39,996 of 40,000 used" of C3.24, which was the old account state). Five takes of Rudra, take **d** chosen by numbers;
+  its breaths are placed on the picture's beats (`audio/place_voice.py`, no word changed); `captions.json` and `captions.srt` from the real word times; 23 sounds made in code for this reel (`audio/sounds_v1.py`), the others from earlier reels; four cue lists
+  (`audio/cues_v1.py`: 63 s and 58 s, with and without music); stems and master (`audio/master_v1.py`). Two new kit tools: `src/engine/tools/voice_clear.py` (voice above the rest, word by word) and `src/engine/tools/music_beats.py` (tempo, bars, key, loudness per beat).
+  **Music is a proposal** (`audio/score_v1.py`): the kit allows only audio the owner provides or approves. Two drafts were sent: voice + sounds, and the same with the music proposal (`shorts/out/Chandigarh_Aisa_Hota_voice_draft_v1.mp4`, `…_with_music_proposal.mp4`, gitignored).
+- **Result / numbers:** draft 540 × 960, 1,890 frames, 63.000 s, 0 glitch frames. Pictures come at most 9 frames before and 11 after their words (new gate: 12 / 15). Mix −14.0 LUFS, true peak −1.7 dBFS; the voice stands 17.6 dB (median) above music + effects, no word less than
+  8.0 dB (without music 22.9 / 9.0). Speech-to-text of the full mix gives every word back. Gates `hard=0`, 1 warning (3D frames still rendering). ElevenLabs: starter plan, about 4,000 of 40,000 credits used, renews 23 January 2027.
+- **Not possible with this key:** `/v1/music` answers 401 (permission `music_generation` is missing). It was not worked around; the proposal is cut from the channel's own two 92 bpm scores.
+- **Commits:** `2747f40` "aroundtricity 07: Rudra's voice, captions from the real words, sound effects, music proposal" and this entry's commit.
+- **Decisions:** D98, D99.
+- **Asked the owner / open:** *May the music proposal go into the final?* The full 3D render runs until about 10:35 UTC; then the finals.
 
 ---
 

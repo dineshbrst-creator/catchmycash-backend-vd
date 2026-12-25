@@ -60,12 +60,11 @@ Times are the kit's own, except the first cut (see below). The storyboard shows 
 
 ## Voice, music, effects
 
-- **Voice:** the script has 892 characters. The ElevenLabs account has used 39,996 of 40,000 and **renews on 6 January 2027 (15:44 IST)**. So the voice is
-  either Rudra after that date, or your own recording, which can come earlier. Pause before "Pehchaana?", softer at the two lamps.
+- **Voice (done, 25 December):** Rudra, with your new ElevenLabs key. Five takes, take d is in the film; its pauses are placed on the pictures, no word is changed. A clear pause before "Pehchaana?", softer at the two lamps.
 - **Effects:** whoosh, pops, chime, wind, birds and cycle bell from our earlier reels, plus a few made in code (compass, paper, lamp switch). No new quota needed.
-- **Music:** needs your OK, as the kit asks. Proposal: cut again from the channel's own earlier music, as for the Sherla reel (also no quota): a light pulse, a stop at "Pehchaana?", near silence at the two lamps.
+- **Music:** needs your OK, as the kit asks. A proposal is ready (`audio/score_v1.mp3`): a new cut of our own earlier music (flower colour code, city body) plus a small motif: straight roads = even marimba notes, curves = a santoor line that bends upwards. It stops at "Pehchaana?" and is almost silent at the two lamps. Until your yes the final has voice and sounds only.
 - Captions: the kit's lines, two short rows, word by word, always clear of the map logo.
-- **Timing for a recording:** page 9 of the PDF (`plan/storyboard.json`). If a line runs longer, the pictures move, not the voice.
+- **Timing:** the pictures come at most 9 frames (0.3 s) before and 11 frames after their words (checked by the gates).
 
 ## Render plan
 

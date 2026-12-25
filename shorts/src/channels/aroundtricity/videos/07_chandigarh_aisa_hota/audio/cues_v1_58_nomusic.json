@@ -37,7 +37,7 @@
   {
    "file": "sfx_bend.wav",
    "at": 3.2,
-   "gain": -13
+   "gain": -14
   },
   {
    "file": "sfx_shimmer.mp3",
@@ -135,7 +135,7 @@
   {
    "file": "sfx_lift.wav",
    "at": 16.4,
-   "gain": -13
+   "gain": -15
   },
   {
    "file": "sfx_curves.wav",
