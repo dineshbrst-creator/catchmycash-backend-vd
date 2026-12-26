@@ -88,7 +88,7 @@
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
-| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **Draft v2 with a new hook** (C3.30, §11H) | **A yes to the hook (full-size render) and to the music** |
+| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **Draft v2 accepted** (C3.31, §11H); the full-size 3D render waits for the free GPU server | **A yes or no to the music** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -814,7 +814,7 @@ A 58 s Hinglish Reel from the owner's kit (C3.28; full detail in `HANDOFF.md` B3
 - **The hook (C3.30, full detail in `HANDOFF.md` B31):** one 3D shot of 240 frames; its camera ends on the camera of map 01 (the Rose Garden point, 560 m wide, 20° lens, heading 55°), stands three frames and dissolves over six (D109). The road, the roundabout and the garden's paths of the model lie on those of the satellite picture.
 - **Next:** the owner's yes to the hook, the full-size 3D render, finals.
 
-## 12. Decisions D49–D110
+## 12. Decisions D49–D111
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -882,6 +882,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D108 | A hook = one concrete picture + a question on the screen from the first frame; the answer is held back, a gate looks for its words | C3.30 |
 | D109 | A 3D scene that hands over to a map ends with the map's own camera, stands three frames, dissolves over six | C3.30 |
 | D110 | Bloom and light rays are put on finished 3D frames by a script, not rendered | C3.30 |
+| D111 | The owner's other projects on the shared GPU server go first: ours starts after 15 free minutes in a row | C3.31 |
 
 ## 13. Errors met and their fixes
 
@@ -1081,7 +1082,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.27 | "check the 3D render progress" | `aroundtricity/07_chandigarh_aisa_hota` v1: the final, the exact 58 s version, both clean, project ZIP; the hand fan fixed and measured; D100 | `da12126`, this commit |
 | C3.28 | "go through with complete kit and start with : 01_Before_Earth_Studio.txt" | `aroundtricity/08_leisure_valley`: four `.esp` (480 frames) with gates, steps, framing picture and moving guide; `head` in `shots.ts`; D101–D103 | this commit |
 | C3.29 | the four map renders of `08_leisure_valley` | checked, tracked and in the edit; voice, five 3D scenes, sound, music proposal and gates as a moving draft; D104–D107 | this commit |
-| C3.30 | "hooks seems not that much have curiosity so can you think about the hook" | a new 8 s hook for `08_leisure_valley` (one 3D shot, new line and sounds), draft v2; D108–D110 | this commit |
+| C3.30 | "hooks seems not that much have curiosity so can you think about the hook" | a new 8 s hook for `08_leisure_valley` (one 3D shot, new line and sounds), draft v2; D108–D110 | `b28bc5a` |
+| C3.31 | "Start full render", then "please wait until the another project is rendering" | the hook is accepted; finals prepared; the render waits for the free GPU server; D111 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

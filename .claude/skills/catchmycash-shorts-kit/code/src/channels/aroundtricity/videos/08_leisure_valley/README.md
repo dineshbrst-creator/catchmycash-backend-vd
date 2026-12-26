@@ -1,7 +1,7 @@
 # Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
 
 58 s Hinglish Reel for @aroundtricity: three familiar gardens turn out to be parts of one 8 km green valley, which rain once cut into the land.
-**Status:** the owner's four map renders are in the edit (26 December 2026). Draft v1 went to the owner, who wanted more curiosity in the hook. **Draft v2 has a new hook** (first 8 s): the 3D city is lifted like a lid, light comes out, "Ruko!", it falls shut, a hint, a dive onto the Rose Garden. Waiting for the owner's yes to the hook (then the full-size 3D render and the finals) and to the music proposal. The hook of draft v1 (rose photo and paintings) is commit `4254888`.
+**Status:** draft v2 with the **new hook** (first 8 s: the 3D city is lifted like a lid, light comes out, "Ruko!", it falls shut, a hint, a dive onto the Rose Garden) is accepted: "Start full render" (26 December 2026). The full-size 3D render waits until the owner's other project on the GPU server has finished; then the finals. Open: the yes or no to the music proposal. The hook of draft v1 (rose photo and paintings) is commit `4254888`.
 
 | File | What |
 |---|---|
