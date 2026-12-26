@@ -199,8 +199,9 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel + 5 s follow card, the first plan of 1950 against today's grid, HANDOFF B29): **v1** is rendered (final, exact 58 s, both clean, project ZIP; 1,534 model frames on
    the owner's GPU server, approved music) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, photo and model frames are gitignored in `shorts/public/ges/aisa_v1/`; the caption in `POST_CAPTION.md` must go into every post.
    Labels ("3D illustration", "Kalpana", "Dramatisation") stay on the picture in every version; gold = plan B (curves), mint = plan A (grid), never swapped.
-16. **Chandigarh ke gardens ka 8 km connection** `aroundtricity/08_leisure_valley` (58 s Hinglish Reel, the owner's Leisure Valley kit, HANDOFF B30): **step 1 done** (C3.28): four Earth Studio projects (480 frames, heading 55°) wait for the owner's import test and
-   four rendered ZIPs. Then the kit's second prompt (`story/02_After_Earth_Studio.txt`): voice, 3D, edit. Never call the 8 km one continuous footpath, a canal or a river that always flows.
+16. **Chandigarh ke gardens ka 8 km connection** `aroundtricity/08_leisure_valley` (58 s Hinglish Reel + 5 s follow card, the owner's Leisure Valley kit, HANDOFF B30, B31): the whole reel runs as a **draft on the owner's real maps** (C3.29): voice, 3D scenes (half size), edit, sound. It waits for the owner's yes to
+   the 3D stills (then the full-size render, 1,274 frames) and to the music proposal. The `.esp` files are frozen. Footage, kit pictures and model frames are gitignored in `shorts/public/ges/valley_v1/`; the caption in `POST_CAPTION.md` must go into every post. Labels and "Gehraai badha kar dikhayi" stay on the picture in every version.
+   Never call the 8 km one continuous footpath, a canal or a river that always flows; the green belt starts in Sector 1, the N-Choe near Sector 3.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

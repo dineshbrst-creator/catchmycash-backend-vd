@@ -1,14 +1,14 @@
 # Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
 
 58 s Hinglish Reel for @aroundtricity: three familiar gardens turn out to be parts of one 8 km green valley, which rain once cut into the land.
-**Status:** voice, 3D scenes, edit and sound are done and wait for the owner's four map renders (until then grey "PREVIEW: stand-in map" pictures stand in) and for the owner's yes to the 3D test stills and the music proposal. Then the full-size 3D render and the finals.
+**Status:** the owner's four map renders are in the edit (26 December 2026); voice, 3D scenes (half size), edit and sound run as a moving draft. Waiting for the owner's yes to the 3D stills (then the full-size 3D render and the finals) and to the music proposal.
 
 | File | What |
 |---|---|
 | `ges/README.md` | The owner's steps in Google Earth Studio |
 | `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv` | Lengths, holds, screen positions, every key |
 | `ges/*.esp` | The four Earth Studio projects (480 frames). **Frozen**: the owner has them |
-| `ges/tracks.ts` | Earth Studio's own camera of each render (`scripts/map_track.ts`), empty until the renders are here |
+| `ges/tracks.ts`, `ges/track_*.json` | Earth Studio's own camera of each render (`scripts/map_track.ts`): lines and labels follow it. At most 9.4 px from the plan, 1.6 px where the 3D land takes over |
 | `ges/lines.json`, `ges/make_lines.py` | The green strip (a schematic round the mapped parks), the stream, the frame of the 3D land (© OpenStreetMap contributors) |
 | `ges/valley_points.json` | Where the 3D coins and the edge of the land are on the screen (written by `blender/build_valley.py`) |
 | `facts.md` | The six places, the ground heights, the checked claims, what must not appear |
