@@ -1,7 +1,7 @@
 # Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
 
 58 s Hinglish Reel for @aroundtricity: three familiar gardens turn out to be parts of one 8 km green valley, which rain once cut into the land.
-**Status:** draft v2 with the **new hook** (first 8 s: the 3D city is lifted like a lid, light comes out, "Ruko!", it falls shut, a hint, a dive onto the Rose Garden) is accepted: "Start full render" (26 December 2026). The full-size 3D render waits until the owner's other project on the GPU server has finished; then the finals. Open: the yes or no to the music proposal. The hook of draft v1 (rose photo and paintings) is commit `4254888`.
+**Status:** v1 rendered and delivered (C3.32), see `REPORT.md`. Every video exists with the music proposal and without it (`_nomusic`); the owner's verdict and their yes or no to the music are open. The hook of draft v1 (rose photo and paintings) is commit `4254888`.
 
 | File | What |
 |---|---|
@@ -19,6 +19,7 @@
 | `audio/score_v1.py` | The music **proposal**: a cut of three of the channel's own scores at 90 bpm (one beat = 20 frames). It begins with the hint (5.3 s); before that only the sounds of the lid are heard. It needs the owner's yes |
 | `audio/master_v1.py` | Stems and masters at −14 LUFS: `python3 audio/master_v1.py <folder>`, then `src/engine/tools/voice_clear.py` |
 | `blender/` | The 3D scenes (original geometry, built by code), see `blender/README.md` |
+| `REPORT.md` | What was rendered, every check on the finished files, what is real and what is an illustration, open points |
 | `POST_CAPTION.md` | The caption with all credits. It must go into every post |
 | `story/` | The owner's kit texts |
 
