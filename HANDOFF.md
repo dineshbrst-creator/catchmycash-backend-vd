@@ -305,7 +305,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 
 19. **Chandigarh aisa hota?** (`aroundtricity/07_chandigarh_aisa_hota`, B29): v1 is delivered (C3.27). After the owner's verdict: change what they ask as v2 (v1 is kept), or, once approved, delete the server folder (`delete_job`). The two `.esp` are frozen.
 
-20. **Leisure Valley** (`aroundtricity/08_leisure_valley`, B30, B31): the maps are in the edit and checked. After the owner's yes: the full-size 3D render (1,274 frames, under 2 h of GPU time) into `shorts/public/ges/valley_v1/model_v1/`,
+20. **Leisure Valley** (`aroundtricity/08_leisure_valley`, B30, B31): the maps are in the edit and checked. After the owner's yes: the full-size 3D render (1,274 frames, about 2 h of GPU time) into `shorts/public/ges/valley_v1/model_v1/`,
     then finals (63 s, 58 s, both clean), SRT, cover, `REPORT.md`, project ZIP. The four `.esp` are frozen.
 
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
@@ -3132,7 +3132,7 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 ### C3.29 · 2026-12-26 · a Google Drive link (the owner's map renders for `08_leisure_valley`), then "yes zip file is done with anyone with this link"
 - **Read as:** go on with the kit's second prompt.
 - **Done:** for about two hours the shared file was private, so everything that does not need it was made first, as the kit says ("Continue with any independent work if files are missing"): Rudra's voice, five 3D scenes with a half-size pass on the owner's GPU server, the whole Remotion edit with follow card, 26 sound effects, a music proposal, mixes, gates for the edit, post caption. When the link opened: the four map renders downloaded, checked frame by frame, tracked and put into the edit; a moving draft on the real maps.
-- **Result / numbers:** draft of 1,890 frames, 63.0 s, 540 × 960, 0 glitch frames; gates hard 0 / warnings 0; 20 planted faults, 20 found; maps 484 frames without a jump, seam 03 → 04 0.51 of 255; pictures at most 6 frames before and 7 after their words; −14.0 LUFS, every word at least 8.2 dB clear. Catalogue PASS (30 / 4 / 0 / 11).
+- **Result / numbers:** draft of 1,890 frames, 63.0 s, 540 × 960, 0 glitch frames; 20 test stills at 1080 × 1920 (48 samples; valley 6–10 s a frame), sharp and without noise; gates hard 0 / warnings 0; 20 planted faults, 20 found; maps 484 frames without a jump, seam 03 → 04 0.51 of 255; pictures at most 6 frames before and 7 after their words; −14.0 LUFS, every word at least 8.2 dB clear. Catalogue PASS (30 / 4 / 0 / 11).
 - **Commits:** `fb3561c` (voice), `d8e4522` (3D, edit, sound), `2797c76` and `11e2530` (review of the moving draft), and this entry's commit.
 - **Decisions:** D104, D105, D106, D107.
 - **Asked the owner / open:** look at the draft and the 3D stills; "Start full render"; music yes or no. Still open: the verdict on `07_chandigarh_aisa_hota` v1.
