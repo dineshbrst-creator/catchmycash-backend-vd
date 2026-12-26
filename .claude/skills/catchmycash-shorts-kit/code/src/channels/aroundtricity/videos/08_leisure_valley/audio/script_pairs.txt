@@ -1,8 +1,11 @@
-# "Chandigarh ke gardens ka 8 km connection" v1: the owner's voice text, word for word (story/03_Hinglish_VO.txt), one line per spoken unit.
+# "Chandigarh ke gardens ka 8 km connection" v1: the owner's voice text, word for word (story/03_Hinglish_VO.txt) from "Sector solah" on, one line per spoken unit.
 # start second in the kit | Roman caption (/ = line break, // = a new caption, as in story/04_Captions.srt; two long rows split, D91) | spoken line (Hindi words and Indian names in Devanagari: D61). _ joins spoken words that are one caption word
 # N-Choe is said "en cho" (the kit); Le Corbusier stays French
-0.0|Aapko lagta hai / Chandigarh ke // ye saare gardens / alag-alag hain?|आपको लगता है चंडीगढ़ के ये सारे gardens अलग-अलग हैं?
-3.5|Lekin jab aap inhe / aasman se dekhoge, // toh ek surprising connection / nazar aayega!|लेकिन जब आप इन्हें आसमान से देखोगे, तो एक surprising connection नज़र आएगा!
+# The hook of draft v2 (the owner, 2026-12-26: "hooks seems not that much have curiosity"); its own take, voice_hook2_b. The kit's first two lines (draft v1) stay here as comments:
+#   0.0|Aapko lagta hai / Chandigarh ke // ye saare gardens / alag-alag hain?|आपको लगता है चंडीगढ़ के ये सारे gardens अलग-अलग हैं?
+#   3.5|Lekin jab aap inhe / aasman se dekhoge, // toh ek surprising connection / nazar aayega!|लेकिन जब आप इन्हें आसमान से देखोगे, तो एक surprising connection नज़र आएगा!
+0.0|Chandigarh ko / utha kar dekhein, // toh neeche kya milega?|चंडीगढ़ को उठा कर देखें तो नीचे क्या मिलेगा?
+3.5|Ruko! Pehle ek hint: // wahan log roz / walk karte hain!|रुको! पहले एक hint: वहाँ लोग रोज़ walk करते हैं!
 8.0|Sector solah ka / Rose Garden.|Sector सोलह का Rose Garden.
 11.0|Paas mein Shanti Kunj.|पास में शांति कुंज।
 14.0|Aur Sector chhattis ka / Garden of Fragrance.|और Sector छत्तीस का Garden of Fragrance.

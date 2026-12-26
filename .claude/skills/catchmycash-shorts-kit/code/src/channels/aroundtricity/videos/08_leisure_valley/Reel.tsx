@@ -10,8 +10,8 @@ import '@fontsource/poppins/800.css';
 import '@fontsource/archivo-black/400.css';
 import {projector, trackPose, type LonLat} from '../../../../engine/map/geo';
 import {shotCam} from '../../../../engine/map/shots';
-import {Captions, Chip, CommentBar, Dip, FONT, FOREST, Follow, Handle, Headline, IVORY, KmTitle, Layer, MARIGOLD, Mark, Measure, Outline, Pinch, Portrait, Rain, Sign, Svg, Tag, Title, Toy, clamp, dOf, full, mix, ramp, settle, smooth, wipe, type XY} from './art';
-import {BEAT, CARD, CARD_LEN, CHIPS, DRIFT, GARDENS, HANDLE, HEADS, MARKS, NOTES, SIGNS, SWEEPS, TAGS, flyAt, segAt, type Garden, STORY} from './edit';
+import {Captions, Chip, CommentBar, Dip, FONT, FOREST, Follow, Handle, Headline, HookWords, IVORY, KmTitle, Layer, Mark, Measure, Outline, Pinch, Portrait, Rain, Sign, Svg, Tag, Title, Toy, clamp, dOf, full, mix, ramp, settle, smooth, wipe, type XY} from './art';
+import {BEAT, CARD, CARD_LEN, CHIPS, GARDENS, HANDLE, HEADS, HOOK, MARKS, NOTES, SIGNS, SWEEPS, TAGS, flyAt, modelFrame, segAt, type Garden, STORY} from './edit';
 import {GROUND, SHOTS} from './shots';
 import {TRACKS} from './ges/tracks';
 import {BOUGAINVILLEA, EDGE53, FRAGRANCE, PARKS, RAJENDRA, ROSE, SHANTI} from './places';
@@ -29,7 +29,7 @@ const CAM = Object.fromEntries(SHOTS.map((s) => { const t = TRACKS[s.name]; retu
 const at = (name: string, i: number) => { const p = projector(CAM[name](i), view(name)), g = groundOf(name); return (l: number[]): XY => p(l[0], l[1], g); };
 const Provider: React.FC = () => <div style={{position: 'absolute', left: 572, top: 1750, fontFamily: FONT, fontWeight: 500, fontSize: 34, lineHeight: '44px', color: '#fff', textShadow: '0 0 5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)'}}>{STANDIN ? 'PREVIEW: stand-in map' : 'Airbus'}</div>;
 const Earth: React.FC<{name: string; i: number; children?: React.ReactNode}> = ({name, i, children}) => <><Img src={staticFile(`${name}/footage/${name}_${pad(i, 3)}.jpeg`)} style={full} />{children}<Provider /></>;
-const Model: React.FC<{f: number; s: string; style?: React.CSSProperties}> = ({f, s, style}) => <Img src={staticFile(`model_v1/${s}${pad(f, 4)}.jpg`)} style={{...full, ...style}} />;
+const Model: React.FC<{f: number; s: string; style?: React.CSSProperties}> = ({f, s, style}) => <Img src={staticFile(`model_v1/${s}${pad(modelFrame(s, f), 4)}.jpg`)} style={{...full, ...style}} />;
 const Fly: React.FC<{s: string; f: number}> = ({s, f}) => <Img src={staticFile(`model_v1/${s}${pad(f, 4)}.webp`)} style={full} />;
 const Above: React.FC<{children: React.ReactNode}> = ({children}) => <Svg><clipPath id="logo"><rect width={1080} height={1712} /></clipPath><g clipPath="url(#logo)">{children}</g></Svg>;   // lines on a map stop above the Google Earth logo
 
@@ -59,10 +59,6 @@ const ValleyMap: React.FC<{f: number}> = ({f}) => { const i = clamp(f - 510, 0, 
     <KmTitle f={f} a={BEAT.km[0]} b={BEAT.km[1]} name={BEAT.name} end={720} />{f < 522 ? <div style={{opacity: 1 - ramp(f, 511, 520)}}><Title f={90} a={0} b={99} t={g3.name} size={g3.size} /></div> : null}</Earth>; };
 
 // ---------------------------------------------------------------- photos and paintings: flat layers at different speeds. Every movement is a plain function of the frame, so it runs on under a transition.
-const RoseP: React.FC<{f: number}> = ({f}) => { const u = f / 36; return <><Layer src="pics/photo_rose_0.jpg" s={1.02 + .035 * u} ox={548} oy={912} /><Layer src="pics/photo_rose_1.webp" s={1.03 + .085 * u} ox={548} oy={912} /></>; };
-const Rose: React.FC<{f: number}> = ({f}) => { const u = (f - 30) / 60; return <><Layer src="pics/rose_0.jpg" s={1.02 + .075 * u} ox={640} oy={700} /><Layer src="pics/rose_1.webp" s={1.05 + .20 * u} ox={150} oy={1240} x={-26 * u} y={16 * u} /></>; };
-const Cross: React.FC<{f: number}> = ({f}) => { const u = (f - 78) / 54; return <Layer src="pics/cross_0.jpg" s={1.02 + .15 * u} ox={560} oy={1120} />; };
-const Walk: React.FC<{f: number}> = ({f}) => { const u = (f - 120) / 54; return <><Layer src="pics/walk_0.jpg" s={1.02 + .07 * u} ox={520} oy={620} /><Layer src="pics/walk_1.webp" s={1.03 + .045 * u} ox={430} oy={1230} /><Layer src="pics/walk_2.webp" s={1.04 + .19 * u} ox={1080} oy={1560} x={24 * u} y={22 * u} /></>; };
 const WalkEnd: React.FC<{f: number}> = ({f}) => { const u = (f - 1660) / 74; return <><Layer src="pics/walk_0.jpg" s={1.20 + .05 * u} ox={430} oy={1030} /><Layer src="pics/walk_1.webp" s={1.215 + .10 * u} ox={430} oy={1130} /><Layer src="pics/walk_2.webp" s={1.20 + .15 * u} ox={1000} oy={1560} x={10 + 30 * u} y={20 * u} /></>; };
 const Monsoon: React.FC<{f: number}> = ({f}) => { const u = (f - 954) / 108; return <><Img src={staticFile('pics/monsoon.jpg')} style={{position: 'absolute', left: -134, top: 0, width: 1348, height: 1920, transform: `translate(${mix(62, -36, u).toFixed(2)}px, 0) scale(${(1.03 + .13 * u).toFixed(5)})`, transformOrigin: '640px 900px'}} /><Rain f={f} k={ramp(f, 952, 972) * .85} /></>; };
 const Boug: React.FC<{f: number}> = ({f}) => { const u = (f - 1424) / 86; return <Layer src="pics/photo_boug.jpg" s={1.02 + .11 * u} ox={420} oy={1010} />; };
@@ -72,7 +68,7 @@ const Behind: React.FC<{k: number}> = ({k}) => <><Model f={1200} s="v" style={{f
 
 const Scene: React.FC<{f: number; end?: boolean}> = ({f, end}) => { const s = segAt(f), sw = end ? undefined : SWEEPS.find((q) => Math.abs(f - q.cut) <= 6);
   if (sw) { const A = segAt(sw.cut - 1), B = segAt(sw.cut), t = flyAt(sw, f) - sw.at; return <><Shot f={f} id={A.id} />{t > -6 ? <div style={{...full, ...(t < 6 ? wipe(t, sw.dir) : {})}}><Shot f={f} id={B.id} /></div> : null}</>; }
-  if (f >= BEAT.iris[0] && f < BEAT.iris[1]) { const u = (f - BEAT.iris[0] + 1) / 10, r = 62 + 1720 * Math.pow(u, 2.6), cx = mix(886, 540, u * u), cy = mix(901, 960, u); return <><Model f={f} s="h" /><div style={{...full, clipPath: `circle(${r.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`}}><Earth name="01_Rose" i={0} /></div><Svg><circle cx={cx} cy={cy} r={r} fill="none" stroke={MARIGOLD} strokeWidth={16} /></Svg></>; }
+  if (f >= HOOK.dissolve[0] && f < HOOK.dissolve[1]) return <><Model f={f} s="o" /><div style={{...full, opacity: smooth((f - HOOK.dissolve[0] + 1) / (HOOK.dissolve[1] - HOOK.dissolve[0] + 1))}}><Earth name="01_Rose" i={0} /></div></>;      // the model from straight above becomes the real garden: the same middle, the same 560 m
   if (f >= 720 && f < 727) return <><ValleyMap f={719} /><Model f={f} s="v" style={{opacity: smooth((f - 719) / 8)}} /></>;
   if (f >= 953 && f < 965) return <><Model f={Math.min(f, 960)} s="v" /><div style={{...full, opacity: smooth((f - 952) / 13)}}><Monsoon f={f} /></div></>;
   if (f >= 1050 && f < 1061) return <><Monsoon f={f} /><Model f={Math.max(f, 1054)} s="e" style={{opacity: smooth((f - 1049) / 12)}} /></>;
@@ -80,11 +76,10 @@ const Scene: React.FC<{f: number; end?: boolean}> = ({f, end}) => { const s = se
   if (f >= BEAT.fade[0] && f < BEAT.fade[1]) return <><Shot f={f} id="D02" /><div style={{...full, opacity: smooth((f - BEAT.fade[0] + 1) / (BEAT.fade[1] - BEAT.fade[0] + 1))}}><Shot f={f} id="I06" /></div></>;
   return <Shot f={f} id={s.id} />; };
 const Shot: React.FC<{f: number; id: string}> = ({f, id}) => {
-  // the loose petals (Fly d) belong to the rose photo, so a wipe covers them too
   switch (id) {
-    case 'P01': return <><RoseP f={f} /><Fly s="d" f={Math.min(DRIFT + f, 140)} /></>; case 'P05': return <><RoseP f={f - 1740} /><Fly s="d" f={DRIFT + f - 1740} /></>; case 'I01': return <Rose f={f} />; case 'I02': return <Cross f={f} />; case 'I03': return <Walk f={f} />; case 'I06': return <WalkEnd f={f} />;
+    case 'O01': return <Model f={clamp(f, 0, 239)} s="o" />; case 'O02': return <Model f={clamp(f, CARD, STORY - 1)} s="o" />; case 'I06': return <WalkEnd f={f} />;
     case 'E01': return <GardenMap f={f} g={GARDENS[0]} />; case 'E02': return <GardenMap f={f} g={GARDENS[1]} />; case 'E03': return <GardenMap f={f} g={GARDENS[2]} />; case 'E04': return <ValleyMap f={f} />;
-    case 'I04': return <Monsoon f={f} />; case 'I05': return <Model f={f} s="e" />; case 'P03': return <Behind k={1} />; case 'P04': return <Boug f={f} />; case 'P02': return <Model f={f} s="h" />;
+    case 'I04': return <Monsoon f={f} />; case 'I05': return <Model f={f} s="e" />; case 'P03': return <Behind k={1} />; case 'P04': return <Boug f={f} />;
     default: return <Model f={clamp(f, id === 'D02' ? 1503 : id === 'M01' ? 720 : 1200, id === 'D02' ? 1668 : id === 'M01' ? 960 : 1431)} s="v" style={id === 'M02' && f < 1210 ? {filter: `blur(${(16 * (1 - smooth((f - 1199) / 11))).toFixed(2)}px)`} : undefined} />;
   }
 };
@@ -94,18 +89,17 @@ const Over: React.FC<{f: number; end?: boolean}> = ({f, end}) => { const dip = P
     {TAGS.map((m) => { const q = PTS[m.p][String(f)]; return q ? <Tag key={m.p} f={f} p={xy(q)} m={m} /> : null; })}<Portrait f={f} a={BEAT.portrait[0]} b={BEAT.portrait[1]} src={staticFile('pics/corbusier.jpg')} />
     {sw ? <Fly s={sw.s} f={flyAt(sw, f)} /> : null}</>; };
 
-// the follow card hangs over the blurred opening rose; the last 12 frames are the opening rose again
+// the follow card hangs over the blurred closed city; the last 12 frames are the city that begins to open
 const Card: React.FC<{f: number}> = ({f}) => { const c = ramp(f, BEAT.out, BEAT.out + 13), k = 1 - c, t = f - CARD;
-  return <><div style={{...full, filter: k > 0 ? `blur(${(18 * k).toFixed(2)}px)` : undefined, transform: `scale(${1 + .05 * k})`}}><RoseP f={-12} /></div><div style={{...full, background: 'radial-gradient(circle at 50% 42%, rgba(23,128,90,.42), rgba(8,34,28,.86) 82%)', opacity: k}} />
+  return <><div style={{...full, filter: k > 0 ? `blur(${(18 * k).toFixed(2)}px)` : undefined, transform: `scale(${1 + .05 * k})`}}><Model f={CARD} s="o" /></div><div style={{...full, background: 'radial-gradient(circle at 50% 42%, rgba(23,128,90,.42), rgba(8,34,28,.86) 82%)', opacity: k}} />
     {t < 6 ? <div style={{...full, ...inverse(wipe(t, 1))}}><WalkEnd f={f} /></div> : null}
     {f < BEAT.out + 13 ? <div style={{opacity: 1 - ramp(f, BEAT.out + 2, BEAT.out + 12)}}><Follow f={f} a={CARD + 1} tap={BEAT.tap} handle={PROFILE.handle} lines={['Tricity ke interesting facts', 'aur updates, sabse pehle']} /></div> : null}
-    {t <= 17 ? <Fly s="p" f={136 + t} /> : null}{f >= BEAT.out + 2 ? <div style={{opacity: ramp(f, BEAT.out + 1, BEAT.out + 9)}}><Fly s="d" f={Math.max(DFIRST, DRIFT - 12 - (CARD + CARD_LEN - f))} /></div> : null}</>; };
-const DFIRST = 76;                                                // the first rendered frame of the loose petals
+    {t <= 17 ? <Fly s="p" f={136 + t} /> : null}</>; };
 const inverse = (s: React.CSSProperties): React.CSSProperties => { const m = String(s.maskImage).replace('#000', '@').replace('transparent', '#000').replace('@', 'transparent'); return {WebkitMaskImage: m, maskImage: m}; };
 
 export const Reel: React.FC<{captions: boolean; card: boolean}> = ({captions: show, card}) => {
   const g = useCurrentFrame(), {width} = useVideoConfig(), [h] = useState(() => delayRender('fonts')), inCard = card && g >= CARD && g < CARD + CARD_LEN, end = card && g >= CARD + CARD_LEN, f = end ? g - CARD_LEN : g;
   useEffect(() => { Promise.all(['500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '800 40px Poppins', '400 40px "Archivo Black"'].map((x) => document.fonts.load(x))).then(() => continueRender(h)); }, [h]);
   return <AbsoluteFill style={{background: FOREST}}><div style={{width: 1080, height: 1920, position: 'absolute', left: 0, top: 0, overflow: 'hidden', transform: `scale(${width / 1080})`, transformOrigin: '0 0', color: IVORY}}>
-    {inCard ? <Card f={g} /> : <><Scene f={f} end={end} /><Over f={f} end={end} /><Chip f={f} list={CHIPS} note={NOTES} /><Handle f={f} a={HANDLE[0]} b={HANDLE[1]} text={PROFILE.handle} /><Headline f={f} list={HEADS} /><Sign f={f} list={SIGNS} /><CommentBar f={f} a={1672} b={CARD} text="Aapka favourite garden?" />{show ? <Captions f={f} data={captions as any} end={card ? CARD : STORY} /> : null}</>}</div></AbsoluteFill>;
+    {inCard ? <Card f={g} /> : <><Scene f={f} end={end} /><Over f={f} end={end} /><Chip f={f} list={CHIPS} note={NOTES} /><Handle f={f} a={HANDLE[0]} b={HANDLE[1]} text={PROFILE.handle} /><HookWords f={f >= CARD ? f - STORY : f} /><Headline f={f} list={HEADS} /><Sign f={f} list={SIGNS} /><CommentBar f={f} a={1672} b={CARD} text="Aapka favourite garden?" />{show ? <Captions f={f} data={captions as any} end={card ? CARD : STORY} /> : null}</>}</div></AbsoluteFill>;
 };

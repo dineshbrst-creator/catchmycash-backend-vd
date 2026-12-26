@@ -9,10 +9,8 @@ def c(file, f, gain, dur=None, fi=None, fo=None):
     if fo: q['fade_out'] = fo
     L.append(q)
 PO, CK, WH, WI, BI, HIT, LE, FL = 'pop_soft.mp3', 'sign_click.mp3', 'whoosh_soft.mp3', 'wind.mp3', 'birds.mp3', 'hit_soft.mp3', 'leaves.mp3', 'flow.mp3'; wh = lambda f, g=-24: c(WH, f, g, 1.2, None, .4)
-# the opening rose and three paintings: a garden in the morning; petals, leaves and blossoms fly past
-c(HIT, 0, -19); c(BI, 0, -25, 5.5, .03, .6); c('petals_a.wav', 24, -14); c(LE, 72, -17, 1.1, .1, .4); c('petals_b.wav', 72, -14); c('petals_c.wav', 114, -14)
-# the photo falls back onto the table; three stands, a dotted line, a question mark
-c('photo.wav', 167, -9); wh(169, -24); c('stands.wav', 178, -11); c('dots.wav', 195, -8); c('question.wav', 219, -10); wh(230, -21)
+# the hook: the city opens like a lid and light comes out; "Ruko!": it runs down like a tape and falls shut; the sign and its lamp; a gap with steps and birds below; the flight to the Rose Garden
+c('lid.wav', 0, -3.5); c('slam.wav', 117, -5); c('hint.wav', 139, -13); c('gap.wav', 150, -17); c('steps.wav', 155, -5); c(BI, 156, -26, 3.0, .5, .6); c('dive.wav', 212, -14)
 # three gardens from above: the stand lands, flies up and docks beside the name
 for s, land, fly, dock, nm in ((240, 243, 267, 281, 'rose'), (330, 330, 337, 349, 'bridge'), (420, 423, 444, 458, 'flowers')): c(f'land_{nm}.wav', land, -13); c('swish.wav', fly, -23); c('dock.wav', dock, -9)
 wh(329, -27); wh(419, -27); c(BI, 246, -26, 5.2, .6, .9); c(BI, 392, -26, 4.4, .9, .9); c(WI, 250, 2, 5.6, .8, 1.2); c(WI, 384, 2, 5.4, 1.2, 1.2)          # birds and a little air under the maps, so that no pause is dead
@@ -29,10 +27,11 @@ c('shimmer.mp3', 1322, -27, 1.6, .1, .7); c('coin1.wav', 1359, -10); c('petals_b
 # the question for the viewer
 c(BI, 1662, -25, 2.3, .3, .3); c(PO, 1673, -22); c('type.wav', 1679, -5); c('petals_a.wav', 1716, -13)
 STORY = [dict(q) for q in L]
-for q in STORY:                                               # the 58 s version ends at 58.0 s
+for q in STORY:                                               # the 58 s version ends at 58.0 s, on the lid that begins to open (the sound goes on at frame 0)
     if q['at'] < 58 and q['file'].startswith('sfx_petals_a') and q['at'] > 50: q['dur'] = .78; q['fade_out'] = .25
+pre = {'file': 'sfx_lid_pre.wav', 'at': 57.6, 'gain': -3.5}; STORY.append(pre)
 # the follow card: the sign falls in, the three stands, a finger taps on "follow"
-c('plate_left.wav', 1737, -10); c('plate_right.wav', 1746, -12); c(PO, 1753, -18); c('trio.wav', 1756, -8); c(CK, 1840, -7); c('chime.mp3', 1841, -19, 1.2, None, .3); c('hops.wav', 1841, -8); wh(1864, -25); c(BI, 1866, -27, .8, .3, .2)
+c('plate_left.wav', 1737, -10); c('plate_right.wav', 1746, -12); c(PO, 1753, -18); c('trio.wav', 1756, -8); c(CK, 1840, -7); c('chime.mp3', 1841, -19, 1.2, None, .3); c('hops.wav', 1841, -8); wh(1864, -25); L.append({**pre, 'at': 62.6})
 def out(name, T, S, fo, music):                            # 'until' (read by master_v1.py): the voice file goes on with the follow line at 57.85 s, the 58 s version must not start it
     C = {'length': T, 'lufs': -14, 'voice': {'file': 'voice.wav', 'gain': 0, **({'until': 57.8} if T < 60 else {})}, **({'bed': {'file': 'bed_v1_ducked.mp3', 'gain': -5, 'duck': False, 'fade_out': fo}} if music else {}), 'sfx': sorted(S, key=lambda q: q['at'])}; json.dump(C, open(f'{D}/{name}.json', 'w'), indent=1); print(name, len(S), 'effects', 'with the music proposal' if music else 'no music')
 for m, x in ((True, ''), (False, '_nomusic')): out('cues_v1' + x, 63.0, L, .3, m); out('cues_v1_58' + x, 58.0, STORY, .75, m)

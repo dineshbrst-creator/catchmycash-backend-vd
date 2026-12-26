@@ -1,14 +1,15 @@
 // The edit's data: one table for the whole reel. All numbers are frames of the reel (30 fps); the story is the kit's 1,740 frames (story/05_Timeline.csv, compared in check.ts).
-// The version with the follow card puts the card (150 frames) before the last 12 frames, which are the opening rose again, so both versions loop.
-// Blender's scene frame IS the reel frame. 3D frames: PUBLIC_DIR/model_v1/<letter><frame>.jpg; flying petals and the turning stands have a transparent ground (.webp).
+// The version with the follow card puts the card (150 frames) before the last 12 frames, which are the twelve frames before the opening picture, so both versions loop.
+// Blender's scene frame IS the reel frame (only the hook's files, letter o, count 100 more). 3D frames: PUBLIC_DIR/model_v1/<letter><frame>.jpg; flying petals and the turning stands have a transparent ground (.webp).
+// The hook of draft v1 (rose photo, three paintings, the photo that falls back; the kit's first 8 s) is commit 4254888; the owner wanted more curiosity (26 December 2026).
 export type Seg = {id: string; a: number; b: number; kind: 'photo' | 'art' | 'model' | 'map' | 'card'; src: string};
 export const CARD = 1728, STORY = 1740, CARD_LEN = 150;
+export const LIFT = 100, modelFrame = (src: string, f: number) => src === 'o' ? (f >= CARD ? f - STORY : f) + LIFT : f;                    // the file of a 3D frame; the last twelve frames of the reel are the hook's frames -12 to -1
+// the hook: what stands on the picture, and the beats of the 3D shot (blender/build_lid.py; check.ts compares): the lid hits the table, the gap opens, it closes, the camera stands over the Rose Garden
+export const HOOK = {small: 'Chandigarh ke', big: ['NEECHE', 'KYA HAI?'], ask: [-9, 104], stop: [105, 139], word: 'RUKO!', hint: [140, 215], sign: 'HINT', slam: 118, gap: 152, shut: 214, land: 237, dissolve: [234, 240],
+  vo: 'Chandigarh ko utha kar dekhein, toh neeche kya milega? Ruko! Pehle ek hint: wahan log roz walk karte hain!'} as const;
 export const SEGS: Seg[] = [
-  {id: 'P01', a: 0, b: 36, kind: 'photo', src: 'photo_rose'},
-  {id: 'I01', a: 36, b: 84, kind: 'art', src: 'rose'},
-  {id: 'I02', a: 84, b: 126, kind: 'art', src: 'cross'},
-  {id: 'I03', a: 126, b: 168, kind: 'art', src: 'walk'},
-  {id: 'P02', a: 168, b: 240, kind: 'model', src: 'h'},          // the real photo falls back onto a table; the three gardens as little stands, a dotted line, a question mark
+  {id: 'O01', a: 0, b: 240, kind: 'model', src: 'o'},           // one shot: the city opens like a lid, light comes out; "Ruko!", it falls shut; the hint: people walk down there; the dive ends on the first picture of map 01
   {id: 'E01', a: 240, b: 330, kind: 'map', src: '01_Rose'},
   {id: 'E02', a: 330, b: 420, kind: 'map', src: '02_Shanti'},
   {id: 'E03', a: 420, b: 510, kind: 'map', src: '03_Fragrance'},
@@ -22,23 +23,21 @@ export const SEGS: Seg[] = [
   {id: 'P04', a: 1431, b: 1503, kind: 'photo', src: 'photo_boug'},
   {id: 'D02', a: 1503, b: 1668, kind: 'model', src: 'v'},        // the kit's Two_Starts.png as a 3D view: Sector 3, then Sector 53
   {id: 'I06', a: 1668, b: 1728, kind: 'art', src: 'walk'},
-  {id: 'P05', a: 1728, b: 1740, kind: 'photo', src: 'photo_rose'},
+  {id: 'O02', a: 1728, b: 1740, kind: 'model', src: 'o'},       // the closed city begins to open: frame 0 follows
 ];
 export const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];
 // petals, leaves or blossoms fly past and the picture changes inside the band: cut frame, scene letter, the frame of that scene that belongs to the cut, direction (1 = left to right). From -17 to 17 the picture is
 // free of petals at both ends; the last one belongs to the 58 s version, where only 11 frames are left after the cut: from there it runs 17/11 as fast
 export const SWEEPS: {cut: number; s: string; at: number; dir: 1 | -1; from: number; to: number; fast?: number}[] = [
-  {cut: 36, s: 'p', at: 136, dir: 1, from: -17, to: 17}, {cut: 84, s: 'l', at: 184, dir: -1, from: -17, to: 17}, {cut: 126, s: 'w', at: 226, dir: 1, from: -17, to: 17},
   {cut: 1431, s: 'b', at: 100, dir: -1, from: -17, to: 17}, {cut: 1503, s: 'b', at: 100, dir: -1, from: -17, to: 17}, {cut: 1728, s: 'p', at: 136, dir: 1, from: -17, to: 11, fast: 17 / 11},
 ];
 export const flyAt = (q: (typeof SWEEPS)[number], f: number) => q.at + (f > q.cut && q.fast ? Math.round((f - q.cut) * q.fast) : f - q.cut);                  // the scene frame of a sweep at reel frame f
-export const DRIFT = 100;                                          // loose petals in front of the opening rose: file frame = reel frame + 100 (from -12, the loop)
 
 // what the picture is, always on screen, also in the clean version; the kit's own words
 export const CHIPS: [number, number, string][] = [
-  [0, 36, 'PHOTO / GULAAB'], [36, 168, 'ILLUSTRATION'], [168, 240, 'CHANDIGARH / MARCH 2026'], [240, 420, 'SECTOR 16'], [420, 510, 'SECTOR 36'], [510, 672, 'CHANDIGARH'], [672, 720, 'CHANDIGARH / LEISURE VALLEY'],
+  [0, 240, '3D ILLUSTRATION'], [240, 420, 'SECTOR 16'], [420, 510, 'SECTOR 36'], [510, 672, 'CHANDIGARH'], [672, 720, 'CHANDIGARH / LEISURE VALLEY'],
   [720, 960, '3D ILLUSTRATION'], [960, 1056, 'KALPANA / MONSOON'], [1056, 1140, 'ILLUSTRATION / CROSS SECTION'], [1140, 1200, 'PORTRAIT / 1964'], [1200, 1431, '3D ILLUSTRATION'], [1431, 1503, 'PHOTO / BOUGAINVILLEA'], [1503, 1668, '3D ILLUSTRATION'],
-  [1668, 1728, 'ILLUSTRATION'], [1728, 1740, 'PHOTO / GULAAB'],
+  [1668, 1728, 'ILLUSTRATION'], [1728, 1740, '3D ILLUSTRATION'],
 ];
 export const NOTES: [number, number, string][] = [[884, 960, 'Gehraai badha kar dikhayi'], [1056, 1140, 'Gehraai badha kar dikhayi']];   // "the depth is shown larger than it is"
 export const HANDLE = [1668, 1728] as const;
@@ -76,7 +75,7 @@ export const TAGS: {a: number; b: number; p: 'coin1' | 'coin3' | 'coin53'; side:
   {a: 1532, b: 1668, p: 'coin3', side: 1, t: 'N-Choe', sub: 'mausami dhaara', col: '#4DB4FF', r: 64},
   {a: 1633, b: 1668, p: 'coin53', side: 1, t: 'Sector 53 tak', sub: 'Leisure Valley', col: '#FFB52E', r: 56},
 ];
-export const BEAT = {iris: [231, 240], fade: [1665, 1672], pinch: [514, 556], belt: [590, 622], km: [626, 648], name: 672, slab: [698, 717], ghaati: [905, 928], portrait: [1140, 1200], tap: CARD + 113, out: CARD + 136} as const;
+export const BEAT = {fade: [1665, 1672], pinch: [514, 556], belt: [590, 622], km: [626, 648], name: 672, slab: [698, 717], ghaati: [905, 928], portrait: [1140, 1200], tap: CARD + 113, out: CARD + 136} as const;
 // what happens inside the 3D scenes (set in blender/build_*.py; check.ts compares): the city sinks and comes back, the soil goes, a number coin lands
 export const SCENE = {sink: 838, soil: 1059, back: 1217, coin1: 1368, coin3: 1521, coin53: 1637} as const;
 

@@ -20,7 +20,7 @@
 >   Then C3.20 (2026-12-23): four camera projects for the Sherla Taal reel, `aroundtricity/06_morni_teesri_jheel` (§11F), D85–D88.
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
->   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107.
+>   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107. C3.30: a new hook, one 3D shot that ends on map 01's own camera (draft v2), D108–D110.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -88,7 +88,7 @@
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
-| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **Draft on the real maps** (C3.29, §11H) | **A yes to the 3D stills (full-size render) and to the music** |
+| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **Draft v2 with a new hook** (C3.30, §11H) | **A yes to the hook (full-size render) and to the music** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -811,9 +811,10 @@ A 58 s Hinglish Reel from the owner's kit (C3.28; full detail in `HANDOFF.md` B3
 - **Step 2 (C3.29, full detail in `HANDOFF.md` B31):** on the still maps the mapped outline of each garden is drawn and a turning 3D stand (rose, footbridge, white flowers; transparent ground, D105) lands on it, then flies to the title row. In 04 the camera rises, the green strip lights up from Sector 1 to Sector 53, six markers follow, a ruler counts to 8 km;
   a frame closes round the land and the map dissolves into a 3D model that was built round 04's own camera point.
 - **The renders (C3.29):** one ZIP with all four shots (91 / 91 / 91 / 211 frames), tracking per shot in `ges/track_<shot>.json`; the tracked camera explains every frame to 0.08 px, the seam 03 → 04 is 0.51 of 255 apart.
-- **Next:** the full-size 3D render, finals.
+- **The hook (C3.30, full detail in `HANDOFF.md` B31):** one 3D shot of 240 frames; its camera ends on the camera of map 01 (the Rose Garden point, 560 m wide, 20° lens, heading 55°), stands three frames and dissolves over six (D109). The road, the roundabout and the garden's paths of the model lie on those of the satellite picture.
+- **Next:** the owner's yes to the hook, the full-size 3D render, finals.
 
-## 12. Decisions D49–D107
+## 12. Decisions D49–D110
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -878,6 +879,9 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D105 | Symbols on a map are small 3D objects with a transparent ground, one turning loop used everywhere | C3.29 |
 | D106 | Exaggerated depth is said on the picture for as long as it is visible | C3.29 |
 | D107 | A score cut from our own pieces gets a tempo whose beat is a whole number of frames (90 bpm = 20) | C3.29 |
+| D108 | A hook = one concrete picture + a question on the screen from the first frame; the answer is held back, a gate looks for its words | C3.30 |
+| D109 | A 3D scene that hands over to a map ends with the map's own camera, stands three frames, dissolves over six | C3.30 |
+| D110 | Bloom and light rays are put on finished 3D frames by a script, not rendered | C3.30 |
 
 ## 13. Errors met and their fixes
 
@@ -1077,6 +1081,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.27 | "check the 3D render progress" | `aroundtricity/07_chandigarh_aisa_hota` v1: the final, the exact 58 s version, both clean, project ZIP; the hand fan fixed and measured; D100 | `da12126`, this commit |
 | C3.28 | "go through with complete kit and start with : 01_Before_Earth_Studio.txt" | `aroundtricity/08_leisure_valley`: four `.esp` (480 frames) with gates, steps, framing picture and moving guide; `head` in `shots.ts`; D101–D103 | this commit |
 | C3.29 | the four map renders of `08_leisure_valley` | checked, tracked and in the edit; voice, five 3D scenes, sound, music proposal and gates as a moving draft; D104–D107 | this commit |
+| C3.30 | "hooks seems not that much have curiosity so can you think about the hook" | a new 8 s hook for `08_leisure_valley` (one 3D shot, new line and sounds), draft v2; D108–D110 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

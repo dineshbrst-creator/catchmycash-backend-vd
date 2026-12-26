@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""One natural take (voice_rudra_v1d, speed 1.1); only the N-Choe question comes from its own take (voice_nchoe_a: it rises like a real question). No word is changed, stretched or cut: every part between two breaths
+"""One natural take (voice_rudra_v1d, speed 1.1); the new hook (voice_hook2_b) and the N-Choe question (voice_nchoe_a: it rises like a real question) come from their own takes. No word is changed, stretched or cut: every part between two breaths
 is moved to the picture it belongs to; only silences differ. python3 audio/place_voice.py -> audio/voice.wav (63 s; the first 57.6 s are the story, then the follow line), audio/words.json, captions.json, captions.srt, and a table of words in frames"""
 import json, os, re, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); TAKE, FOLLOW, LEN, CARD, T_FOLLOW = 'voice_rudra_v1d', 'voice_follow', 63.0, 57.6, 57.85
-OWN = {16: 'voice_nchoe_a'}                                       # lines with their own take
+OWN = {0: 'voice_hook2_b', 1: 'voice_hook2_b', 16: 'voice_nchoe_a'}                                       # lines with their own take
 # (line, first word of the part, second in the reel). A part starts at a breath of the take. Picture beats in brackets (frames / 30)
-AT = [(0, 0, .10),                                                # the rose; the painted gardens change at 36, 84, 126
-      (1, 0, 3.42), (1, 7, 5.62),                                 # "surprising connection": the real photograph 168
+AT = [(0, 0, .10), (0, 5, 1.90),                                  # the city opens like a lid 0-104; "neeche kya milega?" while the camera looks in
+      (1, 0, 3.52), (1, 1, 4.70), (1, 4, 5.92),                   # "Ruko!": it falls shut on 118; the hint; the gap opens again 146, the walkers; the dive 212-237
       (2, 0, 8.10), (3, 0, 11.10), (4, 0, 14.08),                 # three gardens 240, 330, 420
       (5, 0, 17.05), (6, 0, 19.62), (7, 0, 21.05),                # the rise 510; the view locks at 599, the green valley lights up; "aath kilometre"
       (8, 0, 24.15), (9, 0, 26.70), (9, 1, 27.38), (10, 0, 30.25),   # 3D from 720; the city goes on "shehar hata dete hain"; the cut land
