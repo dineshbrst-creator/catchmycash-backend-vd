@@ -1,0 +1,23 @@
+# "Chandigarh ke gardens ka 8 km connection" v1: the owner's voice text, word for word (story/03_Hinglish_VO.txt), one line per spoken unit.
+# start second in the kit | Roman caption (/ = line break, // = a new caption, as in story/04_Captions.srt; two long rows split, D91) | spoken line (Hindi words and Indian names in Devanagari: D61). _ joins spoken words that are one caption word
+# N-Choe is said "en cho" (the kit); Le Corbusier stays French
+0.0|Aapko lagta hai / Chandigarh ke // ye saare gardens / alag-alag hain?|आपको लगता है चंडीगढ़ के ये सारे gardens अलग-अलग हैं?
+3.5|Lekin jab aap inhe / aasman se dekhoge, // toh ek surprising connection / nazar aayega!|लेकिन जब आप इन्हें आसमान से देखोगे, तो एक surprising connection नज़र आएगा!
+8.0|Sector solah ka / Rose Garden.|Sector सोलह का Rose Garden.
+11.0|Paas mein Shanti Kunj.|पास में शांति कुंज।
+14.0|Aur Sector chhattis ka / Garden of Fragrance.|और Sector छत्तीस का Garden of Fragrance.
+17.0|Ab thoda aur / zoom out karo.|अब थोड़ा और zoom out करो।
+19.4|Dekhi ye hari patti?|देखी ये हरी पट्टी?
+21.0|Kareeb aath kilometre lambi / Leisure Valley!|क़रीब आठ किलोमीटर लंबी Leisure Valley!
+24.0|Par ye isi raaste se / kyun guzarti hai?|पर ये इसी रास्ते से क्यों गुज़रती है?
+26.8|Chalo, ek pal ke liye / shehar hata dete hain.|चलो, एक पल के लिए शहर हटा देते हैं।
+30.0|Ye ghaati dekhi?|ये घाटी देखी?
+32.0|Shehar basne se pehle, // yahaan barsaati / paani behta tha.|शहर बसने से पहले, यहाँ बरसाती पानी बहता था।
+35.2|Mitti kat-ti gayi, / aur ye ghaati ban gayi.|मिट्टी कटती गई, और ये घाटी बन गई।
+38.0|Le Corbusier ne isi ghaati ko // shehar ke gardens ka / hissa bana diya.|Le Corbusier ने इसी घाटी को शहर के gardens का हिस्सा बना दिया।
+42.4|Ab ek chhota sa twist.|अब एक छोटा सा twist.
+44.0|Green belt shuru hoti hai / Sector ek ke Rajendra Park se.|Green belt शुरू होती है Sector एक के राजेंद्र Park से।
+47.7|Aur barsaati dhaara / N-Choe ki shuruaat?|और बरसाती धारा, एन_चो की शुरुआत?
+50.1|Sector teen ke / Bougainvillea Garden ke paas!|Sector तीन के Bougainvillea Garden के पास!
+53.0|Aur Leisure Valley jaati hai / Sector tirpan tak.|और Leisure Valley जाती है Sector तिरपन तक।
+55.6|Aap kis garden mein / walk karte ho?|आप किस garden में walk करते हो?
