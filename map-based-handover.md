@@ -20,6 +20,7 @@
 >   Then C3.20 (2026-12-23): four camera projects for the Sherla Taal reel, `aroundtricity/06_morni_teesri_jheel` (§11F), D85–D88.
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
+>   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -44,11 +45,12 @@
 11E. Video 7: Chandigarh ke 8 ped (`aroundtricity/05_chandigarh_8_ped`)
 11F. Video 8: Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
 11G. Video 9: Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
-12. Decisions D49–D100
+11H. Video 10: Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
+12. Decisions D49–D103
 13. Errors met and their fixes
 14. Numbers log
 15. Research and topic shortlists
-16. History: session log C2.1–C2.12, C3.1–C3.23
+16. History: session log C2.1–C2.12, C3.1–C3.28
 17. Rules that apply to map videos
 18. Checklist for the next map video
 
@@ -86,6 +88,7 @@
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
+| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **Camera files ready** (C3.28): four projects, 480 frames (§11H) | **The owner's import test and renders** |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -134,6 +137,7 @@ Each video folder has a `VERSION` file (Whittier `v3`, Chandigarh `v4`, Morni `v
 
 7. **Sherla Taal** (C3.22, §11F): the owner's verdict on v1. The four `.esp` are rendered and frozen; changes become v2.
 8. **Chandigarh aisa hota?** (C3.27, §11G): v1 is delivered; the owner's verdict.
+9. **Leisure Valley** (C3.28, §11H): the owner tests `01_Rose.esp`, renders four projects, sends four ZIPs; then voice, 3D and edit.
 
 **Possible follow-ups (only if the owner asks):**
 - **Whittier: a real Buckner Building shot.** v3 holds frame 930 and pushes in instead. The fix:
@@ -790,7 +794,23 @@ A 58 s Hinglish Reel from the owner's kit (C3.23; full detail in `HANDOFF.md` B2
   from the plan on the avenues, so the 3D city, built for the planned camera, still opens on the same spot; a gate stops at 8 px.
 - **v1 (C3.27):** all 204 map frames of the edit (0–51, 1182–1331) and the loop are checked in the finished files: the Google Earth logo differs at most 1.2 of 255 from the renders, the small "Airbus" stands beside it.
 
-## 12. Decisions D49–D100
+## 11H. Video 10: Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
+
+A 58 s Hinglish Reel from the owner's kit (C3.28; full detail in `HANDOFF.md` B30, places and claims in the video's `facts.md`): three familiar gardens are parts of one 8 km green valley. Four map shots, 480 of 1,740 frames, wait for the owner's renders.
+
+| Project | Frames | In the reel | Camera |
+|---|---|---|---|
+| `01_Rose` | 90 | 8–11 s | Rose Garden, 560 → 1,290 m wide; still from 78 |
+| `02_Shanti` | 90 | 11–14 s | Shanti Kunj, 435 → 1,110 m; still from 78 |
+| `03_Fragrance` | 90 | 14–17 s | Garden of Fragrance, 490 → 1,270 m; still from 78 |
+| `04_Valley` | 210 | 17–24 s | from 03's last view to the whole valley, 8,850 m; still from 89 |
+
+- **Heading 55°** in every frame (D101): the valley and the avenues stand upright on the phone, north points to the upper left. Straight down, 20° lens, ground 371 / 370 / 356 m.
+- **Matching moves:** 01–03 start already moving and end still, so three hard cuts feel like one gesture; 04 opens on 03's last camera.
+- **For the owner:** a framing picture and a moving guide drawn from their earlier frames (D103).
+- **Next:** the four ZIPs, tracking per shot, then the kit's second prompt.
+
+## 12. Decisions D49–D103
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -848,6 +868,9 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D98 | Only audio the owner provides or approves: two cue lists, with and without a music proposal | Only the owner's yes makes the music version final |
 | D99 | Every spoken word at least 7 dB above music + effects (`voice_clear.py`) | A mix can measure well as a whole and still hide single words |
 | D100 | A 3D object that moves close to other models gets a measured gap check in every frame; fast moments are looked at frame by frame in the draft | C3.27: the hand fan went through the city model for 21 frames |
+| D101 | A diagonal valley or avenue gets a turned camera (`head` in `shots.ts`); all shots of one row share the heading | C3.28: Leisure Valley runs at 55°; the owner's render at a planned 56° measures 56.1° |
+| D102 | Compare a kit's scouting points with the mapped outline and aim at its middle; list every change as "your sheet / here / why" | C3.28: the kit's Rose Garden point was 108 m off |
+| D103 | With camera projects the owner also gets a moving guide drawn from earlier renders, marked "Guide only" | C3.28: only motion shows speed, start and seam before a render is spent |
 
 ## 13. Errors met and their fixes
 
@@ -947,6 +970,7 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | 12-23 | Sherla reel, timing draft | 1,830 frames, 0 glitch, 61.0 s; −14.0 LUFS; gates 0 / 1 (draft-size model frames); four match cuts 0.00 difference |
 | 12-25 | Chandigarh aisa hota, camera files and plan | 240 frames in two projects, gates 0 / 0; edit gates 0 hard; stand-in maps 204 frames; storyboard PDF: 10 pages, 29 frames of the edit |
 | 12-25 | Chandigarh aisa hota, v1 | `…_v1.mp4` 1,890 frames, 63.0 s, 124 MB; `…_58s.mp4` 1,740 frames, 58.0 s, 120 MB; two clean ones; 0 glitch frames; −14.0 LUFS, −1.7 dBFS; voice offset 0.0 ms; Google Earth logo at most 1.2 of 255 different; loop 0.7 of 255; clean = the same picture (at most 1.0 of 255) |
+| 12-26 | Leisure Valley, camera files | 480 frames in four projects, gates 0 / 0; fastest ground motion 10.9 / 12.3 / 12.5 / 31.1 px a frame; Rajendra Park to the Sector 53 edge 8.17 km; Earth Studio heading planned 56°, measured 56.1° |
 
 ## 15. Research and topic shortlists
 
@@ -1044,6 +1068,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.25 | "and also added the elevanlabkey" | Rudra's voice on the picture's beats, captions from the real words, 23 sounds made in code, a music proposal from the channel's own scores, two drafts with sound sent; new tools `voice_clear.py`, `music_beats.py`; D98, D99 | `2747f40`, this commit |
 | C3.26 | "Use the music" | The music of the draft goes into the finals; the finishing chain was tried on the draft | this commit |
 | C3.27 | "check the 3D render progress" | `aroundtricity/07_chandigarh_aisa_hota` v1: the final, the exact 58 s version, both clean, project ZIP; the hand fan fixed and measured; D100 | `da12126`, this commit |
+| C3.28 | "go through with complete kit and start with : 01_Before_Earth_Studio.txt" | `aroundtricity/08_leisure_valley`: four `.esp` (480 frames) with gates, steps, framing picture and moving guide; `head` in `shots.ts`; D101–D103 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

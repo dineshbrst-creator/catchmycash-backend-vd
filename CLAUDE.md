@@ -143,7 +143,7 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 - **Map shots for an edited video (C3.10):** one short `.esp` per shot from the video's `shots.ts`:
   `VIDEO=<channel>/<video> npx tsx scripts/map_shots.ts` (D72; example `aroundtricity/04_flower_colour_code`). `.esp` key times
   are frame / duration (D73). Hills or a glide to a small subject: the optional `ground`, `lead`, `ramp`, `focus` of a shot (D86; example
-  `aroundtricity/06_morni_teesri_jheel`). Match a camera sheet's **widths**, keep the default 20° lens (D85).
+  `aroundtricity/06_morni_teesri_jheel`). Match a camera sheet's **widths**, keep the default 20° lens (D85). A valley or avenue that runs diagonally: `head` turns the whole shot upright (D101; example `aroundtricity/08_leisure_valley`).
 - **Edited reels (C3.11):** `KIND` = `edit`: the video folder has its own `Root.tsx`, `Reel.tsx` and `check.ts` (gates run it).
   Render with `PUBLIC_DIR=public/ges/<name>` so only that footage is bundled; `VideoClean` = no captions (D74). Several map
   shots: `map_track.ts <shot>.jsx track_<shot>.json`. Example `aroundtricity/04_flower_colour_code` (its `README.md`).
@@ -199,6 +199,8 @@ Chromium for the sandbox is at `/opt/pw-browsers/chromium`; pass `--gl=swangle`.
 15. **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel + 5 s follow card, the first plan of 1950 against today's grid, HANDOFF B29): **v1** is rendered (final, exact 58 s, both clean, project ZIP; 1,534 model frames on
    the owner's GPU server, approved music) and waits for the owner's verdict (`REPORT.md`). The `.esp` files are frozen. Footage, photo and model frames are gitignored in `shorts/public/ges/aisa_v1/`; the caption in `POST_CAPTION.md` must go into every post.
    Labels ("3D illustration", "Kalpana", "Dramatisation") stay on the picture in every version; gold = plan B (curves), mint = plan A (grid), never swapped.
+16. **Chandigarh ke gardens ka 8 km connection** `aroundtricity/08_leisure_valley` (58 s Hinglish Reel, the owner's Leisure Valley kit, HANDOFF B30): **step 1 done** (C3.28): four Earth Studio projects (480 frames, heading 55°) wait for the owner's import test and
+   four rendered ZIPs. Then the kit's second prompt (`story/02_After_Earth_Studio.txt`): voice, 3D, edit. Never call the 8 km one continuous footpath, a canal or a river that always flows.
 6. The owner should rotate the ElevenLabs key pasted in chat (stored only as the environment's network secret).
 4. Previews for 7 assets.
 5. Repo visibility and default branch decisions (owner's).

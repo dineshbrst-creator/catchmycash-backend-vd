@@ -1,0 +1,17 @@
+FOUR PROJECTS   /   ALL 1080 × 1920, 30 FPS
+The ZIP contains KML scouting points and a complete keyframe sheet. It does not include a native .esp file. Use the first Claude prompt for a template-based build, or enter the sheet manually.
+
+1. Create a vertical project with the correct duration. For a sample template create a short vertical move with a distinct first and last pose and use File > Export. For a generated file test File > Import with shot 01 first.
+2. Use the sector names and Garden_Scout.kml to locate each garden. KML coordinates use longitude then latitude. The accompanying CSV lists latitude first. Check the point against actual aerial imagery. The KML contains no guessed path. Hide all six markers and the layer itself before export.
+3. All views are straight down. Start with 55° heading clockwise from north, zero roll, no tilt. North therefore points towards the upper left. If the selected layout is reversed, visually rotate so Sector 1 sits above Sector 53. Keep one heading for all four shots. Do not show a fixed north-up compass.
+4. Camera_Keys.csv gives approximate height above local ground assuming a horizontal field of view of 35 degrees. A 9:16 portrait frame shows about 1.778 times that width vertically. If you use a vertical field of view, a different lens or an absolute altitude, fit the scene by visible width. Add local elevation when a height is measured above sea level. The wide target is approximately 8.85 km across the short side. The extra room above and below the parks makes room for credits and titles. These are initial camera estimates.
+5. Each garden shot ends with a matching hold. Repeat the exact final pose of 03 on frame zero of 04. The first 90 frames of 04 rise towards the middle of the corridor. Lock all attributes from 89 through 209. Check that there is no drift during frames 90–209.
+6. Render to four separate local numbered image folders using JPG or PNG. Allow the full credit line to remain visible in a free corner. Test on a phone. Avoid the right rail, top labels and subtitle zone. No guide graphics in the render.
+7. ZIP the numbered images from each folder separately. Counts are 90, 90, 90 and 210. Verify the first and last image and every number in between. Keep camera export data separate. Use the final locked image from 04 to register the guide.
+8. For a real cut, use Graphics/Align_Overlay.html to make Aligned.png. Compare the six points against your scout view. Guide.png and Guide.svg contain only estimated pixel coordinates. No claim of frame-perfect registration is made.
+
+Google references
+https://earth.google.com/studio/docs/the-basics/project-management/
+https://earth.google.com/studio/docs/advanced-features/overlays-and-kmls/
+https://earth.google.com/studio/docs/making-animations/rendering/
+https://earth.google.com/studio/docs/attribution/

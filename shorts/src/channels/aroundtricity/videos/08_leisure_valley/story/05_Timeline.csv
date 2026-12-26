@@ -1,0 +1,20 @@
+﻿shot,in_seconds,out_seconds_exclusive,first_frame,last_frame,frame_count,source,tag,title,direction
+P01,0,1.2,0,35,36,Photos_CC0/04_Pink_Rose.jpg,PHOTO   /   GULAAB,,Cold open on petals. This macro is an illustrative photograph with no location claim.
+I01,1.2,2.8,36,83,48,Art_AI/01_Rose_Beds.png,ILLUSTRATION,Rose Garden,Cut from the rose into a garden at human height.
+I02,2.8,4.2,84,125,42,Art_AI/02_Garden_Crossing.png,ILLUSTRATION,Shanti Kunj,Let the channel below the crossing foreshadow the second reveal.
+I03,4.2,5.6,126,167,42,Art_AI/03_Morning_Walk.png,ILLUSTRATION,Garden of Fragrance,Cut on the turn in the path. Keep the walkers as the focal point.
+P02,5.6,8,168,239,72,Photos_CC0/01_Leisure_Valley_Chandigarh.jpg,CHANDIGARH   /   MARCH 2026,,Use a whole-frame photo inset. Save the name of the parkland for the reveal.
+E01,8,11,240,329,90,Earth_Studio/01_Rose,SECTOR 16,Rose Garden,Match the first flower bed. Pull up until the outlines of the park read.
+E02,11,14,330,419,90,Earth_Studio/02_Shanti,SECTOR 16,Shanti Kunj,Repeat the zoom above Shanti Kunj. Avoid an invented water line.
+E03,14,17,420,509,90,Earth_Studio/03_Fragrance,SECTOR 36,Garden of Fragrance,Repeat the move. The final pose must match the first pose of E04.
+E04,17,24,510,719,210,Earth_Studio/04_Valley,CHANDIGARH   /   LEISURE VALLEY,Kareeb 8 km,Rise for 3 seconds. From frame 90 reveal a broad dotted green connection on the 120-frame hold. Keep the complete Earth frame and credits.
+M01,24,32,720,959,240,Model/City_to_Valley_8s.mp4,3D ILLUSTRATION,,"Full 240 frames with gentle camera tilt. The city elements fall away. Follow the exposed valley, which predates the plan."
+I04,32,36,960,1079,120,Art_AI/04_Monsoon_Valley.png,KALPANA   /   MONSOON,,Keep a gentle forward camera drift on the water. The landscape is an illustration.
+I05,36,38,1080,1139,60,Art_AI/05_Model_Detail.png,ILLUSTRATION   /   CROSS SECTION,,Hold the front edge of the soil model. The cutaway explains the shallow depression.
+P03,38,40,1140,1199,60,Photos_CC0/02_Le_Corbusier_1964.jpg,PORTRAIT   /   1964,Le Corbusier,Use a static archival portrait in a cream frame. No facial animation.
+M02,40,44,1200,1319,120,Model/City_to_Valley_8s.mp4,3D ILLUSTRATION,,Replay the first 120 frames in reverse so the buildings return around the preserved shape.
+D01,44,47.7,1320,1430,111,Graphics/Corridor.png,,,Show Sector 1 first. Pause above Rajendra Park. Selected landmarks only.
+P04,47.7,50.1,1431,1502,72,Photos_CC0/05_Bougainvillea.jpg,PHOTO   /   BOUGAINVILLEA,,"Hold the question across a floral close-up. This is a flower reference, not a geotagged park photograph."
+D02,50.1,55.6,1503,1667,165,Graphics/Two_Starts.png,,,Contrast where the parkland starts with the surveyed stream origin. The blue line is schematic. Show Sector 53 as the Chandigarh edge.
+I06,55.6,57.6,1668,1727,60,Art_AI/03_Morning_Walk.png,@aroundtricity,Aapka favourite?,Invite a garden name. Use a slightly different framing to bring the walkers forward.
+P05,57.6,58.0,1728,1739,12,Photos_CC0/04_Pink_Rose.jpg,,,Match the first crop for a loop. Keep the final spoken cue visible.

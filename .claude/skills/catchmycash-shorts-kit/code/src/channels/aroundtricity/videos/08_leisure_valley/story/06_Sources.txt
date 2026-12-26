@@ -1,0 +1,28 @@
+STORY RESEARCH   /   CHANDIGARH, INDIA
+
+1. Chandigarh Tourism, Gardens and Greens, page 2. The brochure lists Rajendra Park, Bougainvillea Garden, the Sector 10 fitness trails, the Rose Garden, Shanti Kunj, the Sector 23 children's traffic park, the Hibiscus Garden and Garden of Fragrance as parts of Leisure Valley. It describes the natural seasonal channel, the eroded depression and the parkland. The Rose Garden and Shanti Kunj are both in Sector 16.
+https://chandigarhtourism.gov.in/assets-tourism/pdf/gardens_and_greens.pdf#page=2
+
+2. Chandigarh Tourism, Leisure Valley. The parkland extends approximately eight kilometres from Rajendra Park in Sector 1 to the edge of Chandigarh in Sector 53. Use “kareeb aath kilometre”. The figure describes the green belt. It is not the length of the entire watercourse or a specific walk.
+https://chandigarhtourism.gov.in/gardens/leisurevalley
+
+3. Chandigarh Administration, Open Space, PDF page 10. This section links the green corridor to the valley eroded by the seasonal N-Choe and to Le Corbusier’s planning. Roads interrupt surface continuity. Do not promise an uninterrupted walking or cycling route. Some green space and the channel continue beyond Chandigarh.
+https://chandigarh.gov.in/sites/default/files/documents/open-space.pdf#page=10
+
+4. Central Pollution Control Board inspection report, NGT original application 797/2023, section 3.0 and Table 1. It identifies the source area in Bougainvillea Garden, Sector 3, and the exit into Mohali near the Garden of Spring boundary in Sector 53. The survey found the source area dry at the time. Avoid drawing a full river or implying year-round clean flow.
+https://www.greentribunal.gov.in/sites/default/files/news_updates/INSPECTION%20REPORT%20BY%20CPCB%20IN%20OA%20NO.%20797%20of%202023%20titled%20as%20NEWS%20ITEM%20TITLED%20HOW%20GARBAGE%20IS%20CHOKING%20N-CHOE%20IN%20CHANDIGARH.pdf#page=4
+
+LOCATION REFERENCES
+Rose Garden and Garden of Fragrance scouting centres are from the tourism development document, PDF pages 50–51.
+https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MP8cf96bf2-e57d-4ff7-8c69-bcee82135758.pdf#page=50
+
+Other garden area references use Mapcarta and OpenStreetMap contributors. Check actual park boundaries in the imagery.
+Rajendra / Rajindra Park    https://mapcarta.com/W129779632
+Bougainvillea Garden    https://mapcarta.com/W129779630
+Shanti Kunj    https://mapcarta.com/W129720606
+https://www.openstreetmap.org/copyright
+
+The Sector 53 point is the approximate survey reference from item 4. Green diagram segments indicate associations between selected gardens. The intervening parks are omitted for legibility. The channel and the parks have different extents. The blue diagram line is only a visual comparison, with no suggested navigation.
+
+IMAGE ORIGINS
+The generated gardens, park bridge and walkers are imagined views. The monsoon scene illustrates a historical process. No particular tree, building, exact landform or bridge location is claimed. The diagrams and 3D meshes are custom interpretive graphics. The government publications provide evidence only. No government brochure photographs are reproduced. See Photos_CC0/Photo_Credits.txt for all real photographs.

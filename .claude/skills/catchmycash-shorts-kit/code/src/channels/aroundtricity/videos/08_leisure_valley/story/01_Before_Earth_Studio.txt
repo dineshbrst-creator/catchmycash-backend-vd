@@ -1,0 +1,31 @@
+PROMPT 1   /   CREATE MY GOOGLE EARTH STUDIO CAMERA PROJECTS
+
+I am producing a 58-second vertical Hinglish Instagram Reel for @aroundtricity on the green connection between Chandigarh’s gardens. Work on copies inside a new output folder. I will render in Earth Studio manually. Prepare the camera projects and handoff now. Leave voice, Blender and editing for the second step.
+
+Read 00_START_HERE.txt, 03_Hinglish_VO.txt, 05_Timeline.csv and the Earth_Studio folder. Play 00_Preview_58s.mp4 from 8 to 24 seconds. The three icon cards and green diagram are timing references. Replace them later with four real overhead shots.
+
+APPROVED HOOK
+“Aapko lagta hai Chandigarh ke ye saare gardens alag-alag hain? Lekin jab aap inhe aasman se dekhoge, toh ek surprising connection nazar aayega!”
+
+STORY
+Compare three familiar gardens from the same height. Pull out to see the broad, approximately eight-kilometre Leisure Valley. A physical 3D model will later remove modern roads and houses and expose the old erosion valley. The parkland starts in Sector 1. The seasonal N-Choe is recorded as originating in the Sector 3 Bougainvillea Garden area. The green belt reaches the Sector 53 edge of Chandigarh. Keep the urban plan, the path of water and walking access distinct.
+
+GEOGRAPHY
+Chandigarh UT, India. Check the Rose Garden near Jan Marg and Sector 17, Shanti Kunj near the Sector 16 cricket stadium and Garden of Fragrance in Sector 36. Use the approximate targets and source notes from Locations.csv. Do not substitute Panjab University's Rose Garden, Panchkula gardens or Mohali sectors. Use Garden_Scout.kml only as a viewing aid. Never render the markers.
+
+BUILD
+Make four independent 1080 × 1920 projects, 30 fps, nadir, zero roll, about 55° clockwise from north for a consistent northeast-up frame. This aligns the long axis of the gardens with a phone screen. Follow Camera_Keys.csv and preserve every ending hold. Match the displayed footprint rather than trusting the altitude numbers in isolation. Keep credits visible, avoid the right action rail and leave space for titles.
+
+01_Rose.esp    0–89    3 seconds    final 08–11
+Start above the planted beds. Ease straight up with a stable aim. End with the garden edges readable.
+02_Shanti.esp    0–89    3 seconds    final 11–14
+Match movement and scale over Shanti Kunj in Sector 16. A neighbouring stadium can be a useful orientation point. Do not invent a visible stream if the canopy obscures it.
+03_Fragrance.esp    0–89    3 seconds    final 14–17
+Rise over the Sector 36 garden. Preserve the last camera pose for project 04.
+04_Valley.esp    0–209    7 seconds    final 17–24
+First pose matches 03 exactly. Rise smoothly and recenter near 30.7430, 76.7665. By frame 89 fit Sector 1 towards the top, Sector 53 towards the bottom and the intervening gardens. Allow generous room for edge labels. Lock every camera attribute through frame 209. The editor tracks the graphic only on this hold. Verify the 90th and final images visually match.
+
+OUTPUT
+Inspect my own exported .esp template if supplied. Preserve its schema and interpolation. Use a proven local generator only if compatible. Validate file parsing, four durations, orientation and keys. Do not rename a JSON file to .esp or claim a successful import without observing one. If you cannot produce compatible projects, hand over the supplied manual keys with any needed corrections and explain how to build the four shots. Tell me how to make a two-key vertical sample via File > Export if needed.
+
+Give me the resulting files or manual handoff, an ordered manifest, an import test for shot 01, and exact instructions to render and zip the four numbered image sequences separately. No baked-in graphics or guide pins. Keep the entire Google Earth and imagery-provider credit on every frame. Tracking data is optional. Do not publish anything.

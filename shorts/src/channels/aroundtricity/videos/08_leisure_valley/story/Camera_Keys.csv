@@ -1,0 +1,17 @@
+﻿shot,first_edit_second,frame_0_based,frames_total,target_lat,target_lon,width_on_ground_m,height_AGL_m_if_HFOV_35,heading_deg,tilt_from_nadir,roll,ease
+01_Rose,8,0,90,30.74671,76.78253,560,888,55,0,0,start close
+01_Rose,8,40,90,30.74671,76.78253,925,1467,55,0,0,smooth rise
+01_Rose,8,78,90,30.74671,76.78253,1290,2046,55,0,0,ease to rest
+01_Rose,8,89,90,30.74671,76.78253,1290,2046,55,0,0,hold pose
+02_Shanti,11,0,90,30.74332,76.77727,435,690,55,0,0,start close
+02_Shanti,11,40,90,30.74332,76.77727,772,1224,55,0,0,smooth rise
+02_Shanti,11,78,90,30.74332,76.77727,1110,1760,55,0,0,ease to rest
+02_Shanti,11,89,90,30.74332,76.77727,1110,1760,55,0,0,hold pose
+03_Fragrance,14,0,90,30.73267,76.75721,490,777,55,0,0,start close
+03_Fragrance,14,40,90,30.73267,76.75721,880,1396,55,0,0,smooth rise
+03_Fragrance,14,78,90,30.73267,76.75721,1270,2014,55,0,0,ease to rest
+03_Fragrance,14,89,90,30.73267,76.75721,1270,2014,55,0,0,hold pose
+04_Valley,17,0,210,30.73267,76.75721,1270,2014,55,0,0,match frame 89 of 03
+04_Valley,17,42,210,30.7373,76.7613,3690,5852,55,0,0,ease out and re-centre
+04_Valley,17,89,210,30.743,76.7665,8850,14034,55,0,0,settle
+04_Valley,17,209,210,30.743,76.7665,8850,14034,55,0,0,locked hold for highlight

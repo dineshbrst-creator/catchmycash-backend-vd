@@ -1,0 +1,24 @@
+AROUND TRICITY    /    CHANDIGARH KE GARDENS KA 8 KM CONNECTION
+Hinglish • 58 seconds • 30 fps • 9:16
+
+WATCH FIRST
+Play 00_Preview_58s.mp4. This is a silent 540 × 960 timing preview. The section from 08 to 24 seconds uses custom garden icons and a diagram in place of your future satellite footage. The full-resolution 3D shot is already rendered and ready to drop into the edit.
+
+CLAUDE WORKFLOW
+1. Extract the whole ZIP and open the folder in Claude Code. Paste 01_Before_Earth_Studio.txt. If you have an example Earth Studio .esp from your account, include it. There is no imported or tested .esp in this kit. For a manual build, use Earth_Studio/Camera_Keys.csv and the scout KML. Read Earth_Studio/Render_Notes.txt.
+2. Make four separate vertical image sequences. Use 01_Rose.zip (90 frames), 02_Shanti.zip (90), 03_Fragrance.zip (90) and 04_Valley.zip (210). Retain all Earth and provider credits. Keep each sequence in its own ZIP. Put those ZIPs in a folder named Renders.
+3. Open Graphics/Align_Overlay.html in a browser. Choose the last image of 04_Valley. Drag the six dots to the verified positions, compare against the scout layer, and save Aligned.png. If in doubt use the full-screen schematic rather than an uncertain overlay. Claude can also do the alignment with you during the next step.
+4. Record 03_Hinglish_VO.txt and check it against 04_Hinglish.srt. It has a brisk conversational pace of about 154 words per minute. Say N-Choe as “en cho” and keep the last question light. Exact narration and music files are left for the final edit.
+5. Give Claude the extracted kit, Renders, the aligned graphic and your chosen voice take. Paste 02_After_Earth_Studio.txt. The shot list is in 05_Timeline.csv. Read Edit/README.txt for a tested command-line alternative. Cover artwork is Art_AI/06_Cover.png.
+
+WHAT TO WATCH FOR
+The first reveal comes at 20 seconds. Three familiar gardens sit along the same parkland.
+The second reveal comes at 24–38 seconds. Remove the modern city to see the shallow valley shaped by a seasonal stream.
+The final detail comes at 44–55 seconds. Rajendra Park in Sector 1 starts the parkland. The survey describes the origin of the seasonal N-Choe near Bougainvillea Garden in Sector 3. Do not call the entire 8 km a continuous footpath, a canal or a permanently flowing river.
+
+ASSET GUIDE
+Art_AI contains the cover and five generated illustrations. They establish mood. They are not geolocated evidence.
+Photos_CC0 contains five photographs with source and rights notes. One is an actual view in Leisure Valley, one an archival portrait, and three are flower references. The flower locations are unverified.
+Model contains an 8-second 1080p clip, its editable animated GLB, two stills and a Blender scene setup script.
+Graphics contains editable SVGs, corresponding PNGs, the transparent guide and the alignment tool. “Rose”, “Shanti” and “Fragrance” are editorial preview cards, not aerial views.
+06_Sources.txt records the facts and geography. 07_Publish.txt contains upload copy. Check the final on a phone before posting.

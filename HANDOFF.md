@@ -1,7 +1,7 @@
 # HANDOFF: CatchMyCash animated shorts kit
 
 > **Living document.** It holds the current state of the project and its full history.
-> - **Last updated:** 2026-12-25, session 3, entry C3.27 (`aroundtricity/07_chandigarh_aisa_hota` **v1 finished**: 1,534 full-size model frames, the final with follow card, the exact 58 s version and both without captions, with the approved music, checked and delivered). Before that C3.26 (its music approved), C3.25 (its voice and sound), C3.24 (its map renders and the silent draft), C3.23 (its plan) and C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
+> - **Last updated:** 2026-12-26, session 3, entry C3.28 (`aroundtricity/08_leisure_valley`, "Chandigarh ke gardens ka 8 km connection": its four Google Earth Studio projects, 480 frames, wait for the owner's import test and renders). Before that C3.27 (`aroundtricity/07_chandigarh_aisa_hota` **v1 finished**: 1,534 full-size model frames, the final with follow card, the exact 58 s version and both without captions, with the approved music, checked and delivered). Before that C3.26 (its music approved), C3.25 (its voice and sound), C3.24 (its map renders and the silent draft), C3.23 (its plan) and C3.22 (`aroundtricity/06_morni_teesri_jheel` **v1 finished**: 807 full-size model frames, the final, the clean and the exact 56 s version, checked and delivered). Before that C3.21 (the same reel as a timing draft). Before that C3.20 (its four Google Earth Studio projects). Before that C3.19 (`aroundtricity/05_chandigarh_8_ped` **v3 finished**: 1,286 full-size model frames, the final and the clean version, checked and delivered). Before that C3.18 (a small "Airbus" beside the Google Earth logo) and C3.17 (a follow card at the end, no credit text on the picture, 90 s). Before that C3.16 (its **v2**: "Kya aapko pata hai?", then sector by sector with a new fact each). Before that C3.15 (its v1, the quiz: edit, voice, sound and eight Blender scenes built; test stills and a timing draft shown, the full GPU render waits for the owner's approval). Before that C3.14 (the flower colour code reel v1, final and clean, delivered). Before that C3.13 (the tree guide read; shot 09 of `aroundtricity/05_chandigarh_8_ped` rebuilt wider as v2). Before that C3.12 (its Earth Studio projects; waiting for the owner's renders). Before that C3.11 (the 45 s reel `aroundtricity/04_flower_colour_code`: draft delivered, final render running). Before that C3.10 (the four Google Earth Studio projects for `aroundtricity/04_flower_colour_code`, waiting for the owner's import test and render). Before that C3.9 (Blender checked in the cloud sandbox: it works headless as `bpy` 5.3.1, but with no GPU only Workbench is fast; the owner's request for a Blender animation is waiting for details). Before that C3.8 (water journey **v3**, "Tricity" said "trai-si-tee").
 > - **Map videos:** read **`map-based-handover.md`** (repo root) first: one self-contained file with the whole map-video story.
 > - **Latest work commit:** see `git log -1`.
 > - **Branch:** `claude/determined-fermi-sv7xkc`, which is also the GitHub default branch. Session 2 (maps): `claude/modest-maxwell-0rmhhy`.
@@ -74,6 +74,7 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 | **Chandigarh ke 8 ped** `aroundtricity/05_chandigarh_8_ped` (90 s Hinglish Reel, the owner's kit: 12 photos, voice guide, score) | **v3 rendered and delivered** (C3.19, `REPORT.md`, B26): v2 plus the follow card, no credit text on the picture except a small "Airbus"; final and clean version, 1080 × 1920. Waits for the owner's verdict. v2 (C3.16): the owner's new story "Kya aapko pata hai?", then sector by sector with new facts; new Rudra take, cleaned score, the same eight Blender scenes re-timed. The model frames were rendered on the owner's GPU server (1,286 frames, 3 h 26 min). v2 and v1 (the quiz, C3.15) are kept |
 | **Morni Hills ki teesri jheel** `aroundtricity/06_morni_teesri_jheel` (56 s Hinglish Reel about Sherla Taal, the owner's kit) | **v1 finished** (C3.22, B28): the final (61 s with the follow card), the clean version, the exact 56 s version and the project ZIP, 1080 × 1920, all checks passed (`REPORT.md`). **Waiting for the owner's verdict** |
 | **Chandigarh aisa hota?** `aroundtricity/07_chandigarh_aisa_hota` (58 s Hinglish Reel, the owner's kit: the first plan of 1950 against today's grid) | **v1 rendered** (C3.27, B29): 63 s with the follow card, the exact 58 s version, both without captions, project ZIP, SRT, cover, `REPORT.md`. **Waiting for** the owner's verdict |
+| **Chandigarh ke gardens ka 8 km connection** `aroundtricity/08_leisure_valley` (58 s Hinglish Reel, the owner's kit: three gardens, one green valley) | **Camera files ready** (C3.28, B30): four Earth Studio projects, 480 frames, gates 0 / 0, with steps, framing picture and moving guide. **Waiting for** the owner's import test of `01_Rose.esp` and the four rendered ZIPs |
 | Voice-over / music | **Working** (C1.19): ElevenLabs voice with word timings → `timeline.py`; sound mixed + muxed by `engine/tools/mix.py` (D41, D42) |
 | HANDOFF.md / CLAUDE.md | **Done**; this file is the living history |
 
@@ -218,6 +219,8 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 21. **Chandigarh aisa hota?** (C3.27, B29): the owner's verdict on **v1** (`REPORT.md` in `aroundtricity/07_chandigarh_aisa_hota/`). The kit's cover, photos and illustrations are only in the owner's ZIP
     `Chandigarh_Original_Plan_Production_Kit.zip`. The project folder `chandigarh_aisa_hota` on the GPU server stays until the owner approves.
 
+22. **Leisure Valley** (C3.28, B30): import `01_Rose.esp` as a test, render the four projects, send four ZIPs (steps in `ges/README.md` of `aroundtricity/08_leisure_valley`). The kit's photos, illustrations, graphics and 3D model are only in the owner's ZIP `Chandigarh_Leisure_Valley_Production_Kit.zip`.
+
 ## A5. Next steps (suggested order)
 
 1. **Owner's verdict on `widecreators/01_jet_landed_itself` v2** (C1.20). Likely follow-ups, only if asked:
@@ -302,6 +305,9 @@ The first video is the James Ritty cash register story (`02_ritty_register`). It
 
 19. **Chandigarh aisa hota?** (`aroundtricity/07_chandigarh_aisa_hota`, B29): v1 is delivered (C3.27). After the owner's verdict: change what they ask as v2 (v1 is kept), or, once approved, delete the server folder (`delete_job`). The two `.esp` are frozen.
 
+20. **Leisure Valley** (`aroundtricity/08_leisure_valley`, B30), when the four ZIPs arrive: frames → `shorts/public/ges/valley_v1/`, `map_track.ts` for each shot, compare the tracked camera with the plan, check the seam 03 → 04 and the logo. Then the kit's second prompt (`story/02_After_Earth_Studio.txt`): voice (Rudra),
+    3D city → old valley, edit. From then on the four `.esp` are frozen. If the import fails: a two-key sample from the owner (File → Export), then rebuild.
+
 ## A6. Latest check results (session 1 after C1.19; map video row C2.6)
 
 | Video (`VIDEO=`) | Hard failures | Warnings |
@@ -375,6 +381,8 @@ C3.8 changed only the water journey's own files and the docstring of `engine/too
 re-run anyway: unchanged.
 C3.21 and C3.22 changed only files in the Sherla Taal folder (no engine file), so only that video was re-checked: hard 0 / warnings 0 with the full-size model frames. Catalogue PASS (30 / 4 / 0 / 11).
 C3.23 to C3.27 changed no shared engine file, so only this video was re-checked: `aroundtricity/07_chandigarh_aisa_hota` hard 0 / warnings 0 with the full-size model frames (2 projects, 240 frames; edit 1,740 frames, 25 captions). Catalogue PASS (30 / 4 / 0 / 11).
+C3.28 changed `engine/map/shots.ts` (optional `head`: the whole shot turned) and `scripts/map_shots.ts` (writes that heading into the keyframe table): additive. All 22 other videos re-run: unchanged (75, 18, 22, 8, 2, 0 × 8; water journey 0 / 1; Morni 0 / 0; Pheasant 0 / 0; flower reel, 8 ped, Sherla and Aisa hota 0 / 0;
+Whittier and Chandigarh 01 hard 1 = footage missing only). Every `.esp` of 04–07 rebuilds byte-identical. The new video's own gates: hard 0 / warnings 0 (4 projects, 480 frames). Catalogue PASS (30 / 4 / 0 / 11).
 
 C2.5 and C2.6 changed shared map-engine files and `scripts/map_cues.ts`; all 13 other videos were re-run after C2.6 and are
 unchanged (75, 18, 22, 2, 8, 0 × 8). Catalogue after C2.6: PASS, 30 assets, 4 channels, 0 errors, 11 warnings.
@@ -549,6 +557,9 @@ A bundle is tied to one `VIDEO`, because the `@story` alias is resolved at bundl
 | D98 | A kit that allows only audio the owner provides or approves gets **two cue lists**: voice + effects (`…_nomusic`), and the same with a music proposal. The owner hears both on the picture; only their yes makes the second one the final | C3.25: "Use only audio assets I provide or explicitly approve" |
 | D99 | Every word of a voice-over stands at least **7 dB above music + effects**, measured on the stems with `voice_clear.py`. A sound that fails steps back under the words or moves into a pause; the voice gets a light 2:1 levelling | C3.25: ten words were hidden in the first mix (a thud on "hain.", the flying roads on "dekho."); after it the lowest was 8 dB |
 | D100 | A 3D object that moves close to other models gets a **measured gap check** in every frame, and every fast moment is looked at frame by frame in the draft, before the full render | C3.27: the hand fan went through the city for 21 frames; ten stills per scene had missed it |
+| D101 | A valley, avenue or street row that runs diagonally on the map gets a **turned camera** (`head` in `shots.ts`), so that it stands upright on the phone. All shots of one row use the same heading | C3.28: Leisure Valley runs at 55°. Proof that Earth Studio turns the right way: the owner's render of the city body was planned at 56° and measures 56.1° |
+| D102 | A kit's scouting point is compared with the **mapped outline** of the place; the camera aims at the middle of the outline, and every change goes into the keyframe sheet as "your sheet / here / why" | C3.28: the kit's Rose Garden point was 108 m off, its Rajendra Park point outside the park |
+| D103 | With camera projects the owner also gets a **moving guide**: the planned cameras drawn from earlier renders, marked "Guide only", never committed or posted | C3.28: a still shows where a shot ends; only motion shows speed, start and seam before a render is spent |
 
 ---
 
@@ -2072,6 +2083,25 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **v1 (C3.27):** the full render took under 2 h 50 min for 1,534 frames; 49 of them (f663–711) were rendered again because the hand fan cut through the city (B10). Finals: `chandigarh_aisa_hota_v1.mp4` (63 s), `…_clean.mp4`, `…_58s.mp4` (the same frames without
   the card: 0–1727 + 1878–1889), `…_58s_clean.mp4`, from two silent masters. Both chart headlines come in after their pin has landed (gate in `check.ts`).
 
+## B30. Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`), camera files (C3.28)
+- **The owner's kit** (ZIP `Chandigarh_Leisure_Valley_Production_Kit.zip`, not committed; its texts are in the video's `story/`): two prompts, voice text, SRT, timeline, camera sheet, scouting KML, five photos, six illustrations, six graphics, a 3D model with an 8 s film, a preview.
+  58 s, 30 fps, 1,740 frames, 22 captions; look emerald, ivory, marigold. Hook: "Aapko lagta hai Chandigarh ke ye saare gardens alag-alag hain? Lekin jab aap inhe aasman se dekhoge, toh ek surprising connection nazar aayega!"
+- **Step 1 of 2** (`story/01_Before_Earth_Studio.txt`): only the camera projects. Voice, Blender and edit belong to `story/02_After_Earth_Studio.txt`, after the owner's renders.
+- **Files:** `shots.ts` → `ges/01_Rose`, `02_Shanti`, `03_Fragrance` (90 frames each, reel 8–11, 11–14, 14–17 s) and `04_Valley` (210 frames, 17–24 s); `places.ts` (park outlines, © OpenStreetMap contributors), `check.ts`, `facts.md`, `ges/` README, manifest, keyframe sheet, CSV.
+- **Views** (straight down, **heading 55°**, 20° lens, altitude above sea level): 01 Rose Garden 30.74607, 76.78168, 560 → 1,290 m wide, 3,194 → 6,874 m high · 02 Shanti Kunj 30.74332, 76.77727, 435 → 1,110 m, 2,563 → 5,966 m · 03 Garden of Fragrance 30.73267, 76.75721, 490 → 1,270 m,
+  2,826 → 6,758 m · 04 from 03's last view to 30.7430, 76.7665, 8,850 m wide, 44,970 m high. 01–03 move from their first frame and stand still from 78; 04 starts from rest and stands still from 89 to 209.
+- **Ground in Earth Studio:** 371 / 370 / 356 m (terrain data + 24 m, the difference measured at Matka Chowk and the Capitol); 04 uses 03's ground, so the seam is identical.
+- **Changed against the kit's sheet:** the Rose Garden aim is 108 m down the valley, on the middle of the mapped garden (with the kit's point its last third started under the subtitles); heights recalculated for the default lens at the kit's widths (D85; all within 1 %); 04's frame 42 lies 184 m from the kit's
+  middle point, because the picture grows out of one fixed point and does not slide. The kit's Rajendra Park point lies outside the mapped park; the label goes to 30.76618, 76.79986.
+- **Claims:** Chandigarh Tourism's brochure "Gardens and Greens" confirms the three gardens and sectors, "now over 8km long", the eroded valley of a seasonal rivulet, Le Corbusier's linear park, the start at Rajendra Park, "the natural choe running through the valley starts from here" (Bougainvillea Garden, Sector 3)
+  and the end in Sector 53. Measured: 8.17 km from the middle of Rajendra Park to the Sector 53 edge. Other sources put the stream's start in Sector 1, OpenStreetMap draws it from Sector 10: keep "ke paas".
+- **Where things end up in the wide view** (px, still from f89): Rajendra Park 507, 461 · Bougainvillea Garden 568, 559 · Rose Garden 608, 791 · Shanti Kunj 609, 854 · Garden of Fragrance 592, 1,129 · Sector 53 edge 541, 1,457. Title y 215–400; subtitles y 1,395–1,525 (01–03) and 1,530–1,665 (04).
+- **Gates (`check.ts`):** each `.esp` read back: structure equal to the imported `01_Sector16.esp`, frames, range, heading, straight down, no roll, one lens, no overlay, a key on every frame, holds, the seam bit-equal, widths, ground motion ≤ 40 px a frame and smooth, every garden whole at the start and between title and
+  subtitles at the end, the wide view's order. `VERBOSE=1` prints every measurement. 6 of 6 planted faults were caught.
+- **For the owner's eyes only** (gitignored, `shorts/out/`): `leisure_valley_framing_v1.jpg` and `leisure_valley_camera_guide_v1.mp4` (16 s, the planned cameras in motion), both drawn from the owner's earlier Earth Studio frames; the package `Leisure_Valley_Earth_Studio_v1.zip`.
+- **Not tested:** the import (only the owner's Earth Studio can do that).
+- **For step 2:** the 8 km is never one continuous footpath, a canal or a river that always flows; no line is the exact stream; labels "3D ILLUSTRATION", "KALPANA / MONSOON", "ILLUSTRATION" stay; no overlay by guess: place it with the tracking data.
+
 ## B10. Errors met and how they were fixed (all phases)
 
 | Phase | Problem | Cause → fix |
@@ -2157,6 +2187,8 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | Aisa hota 07 | ElevenLabs `/v1/music` 401 `missing_permissions` (`music_generation`) | The owner's new key was made without that permission. Voice, speech-to-text and `/v1/sound-generation` work. Not worked around: the score is cut from the channel's own music |
 | Aisa hota 07 | Words hidden under effects although the whole mix measured well | Measure word by word on the stems (`voice_clear.py`); long sounds step back under words (`under()` in `sounds_v1.py`), a thud moved from 795 to 802, behind the word |
 | Aisa hota 07 | In the full render the hand fan cut through the city model just before the reveal (21 frames, up to 7.5 cm deep); the draft had shown it too, but the check looked at ten stills per scene | Its waves turned the free edge down, 63 cm away from the hinge. Now it lifts. `blender/check_fan.py` measures the gap in every frame against one height map of the city (10 s; a ray test on the moving forest took minutes). Fast moments are now looked at frame by frame (D100) |
+| Leisure Valley 08 | The kit's point for the Rose Garden put the garden's last third under the subtitles in the first frame | Aim at the middle of the mapped outline (D102); a gate measures the whole outline at the start and at the end |
+| Leisure Valley 08 | Rebuilding the old camera files as a check rewrote `04_flower_colour_code/ges/KEYFRAMES.csv` in today's column layout (the `.esp` files stayed byte-identical) | `git checkout` on that CSV. After such a check look at `git status` before you commit |
 | Chandigarh 01 v3 | The gates said frame 1733 was missing (they checked 0…video frames − 1) | `check.ts` now checks the frames the video actually shows |
 | Chandigarh 01 v3 | Caption words ran together ("Corbusierne") when the spoken word grew | Each word gets a 15 px margin; the spoken word grows 5 % |
 | Chandigarh 01 v3 | A jump 0.3 s after the cut to Sector 17 (source frames 882–890 change 20–45/255 each) | Retime 2 starts at frame 891 |
@@ -2333,6 +2365,9 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 | 12-25 | Aisa hota full 3D render (C3.27) | 1,534 frames, 1080 × 1920, 96 samples, one job in under 2 h 50 min; ride 28–33 s a frame, neighbourhood 5.6 s; 0 missing, 0 damaged; 49 fan frames again at 3–4.5 s each |
 | 12-25 | Aisa hota v1 finals (C3.27) | `…_v1.mp4` 1,890 frames, 63.0 s, 124 MB; `…_58s.mp4` 1,740 frames, 58.0 s, 120 MB; two clean ones; 0 glitch frames; −14.0 LUFS, −1.7 dBFS; voice offset 0.0 ms; Google Earth logo at most 1.2 of 255 different; loop 0.7 of 255; clean = the same picture (at most 1.0 of 255) |
 | 12-25 | Tempo of two earlier scores | flower colour code 92.00 bpm, first beat 0.020 s, A minor / C major; city body 92.00 bpm, first beat 0.350 s, D minor (B flat major at 36.87 s) |
+| 12-26 | Leisure Valley camera files (C3.28) | 4 projects, 480 frames; gates 0 / 0; fastest ground motion 10.9 / 12.3 / 12.5 / 31.1 px a frame (limit 40); widths within 1 % of the kit's sheet; 6 of 6 planted faults caught |
+| 12-26 | Leisure Valley on the map | Rajendra Park (middle) to the Sector 53 edge 8.17 km; the kit's end points 54.8° from north, avenues 54.1–54.7°; Rose Garden 16.6 ha, Shanti Kunj 7.8, Garden of Fragrance 8.1, Rajendra Park 67.3, Bougainvillea Garden 10.0 ha; the kit's points 108 / 5 / 30 / 266 / 26 m from the middles |
+| 12-26 | Heading in Earth Studio | `01_city_human_body` planned at 56°, "up" on the owner's frames points to 56.1° (402 straight-down frames, at most 0.12° between them), also from 45 km up |
 
 ---
 
@@ -3054,6 +3089,14 @@ environment variable `BLENDER_MCP_TOKEN`: never print, commit or paste it.
 - **Commits:** `da12126` "Chandigarh aisa hota: the hand fan no longer cuts through the city", `39d75cd` "Chandigarh aisa hota: chart headlines come in after their pins have landed" and this entry's commit.
 - **Decisions:** D100.
 - **Asked the owner / open:** the owner's verdict on v1.
+
+### C3.28 · 2026-12-26 · "go through with complete kit and start with : 01_Before_Earth_Studio.txt" (+ the Leisure Valley kit)
+- **Done:** the whole kit read (texts, sheets, KML, scripts, pictures, film, preview); the six places checked on OpenStreetMap and on the owner's earlier frames, the claims in Chandigarh Tourism's brochure; four Earth Studio projects in `aroundtricity/08_leisure_valley/ges/` with gates, the owner's steps, manifest, keyframe sheet and fact report;
+  a framing picture and a 16 s moving guide from earlier renders; the ZIP `out/Leisure_Valley_Earth_Studio_v1.zip`. New in the engine: `head` turns a whole shot. Voice, Blender and edit were not started: the kit keeps them for the second step.
+- **Result / numbers:** 90 + 90 + 90 + 210 = 480 frames; gates hard 0 / warnings 0; widths within 1 % of the sheet; seam 03 → 04 equal to the last digit; fastest ground motion 31 px a frame. All 22 other videos unchanged, every earlier `.esp` byte-identical. Catalogue PASS (30 / 4 / 0 / 11).
+- **Commits:** this entry's commit.
+- **Decisions:** D101, D102, D103.
+- **Asked the owner / open:** import `01_Rose.esp` as a test, then render all four and send the four ZIPs. Still open: the verdict on `07_chandigarh_aisa_hota` v1.
 
 ---
 

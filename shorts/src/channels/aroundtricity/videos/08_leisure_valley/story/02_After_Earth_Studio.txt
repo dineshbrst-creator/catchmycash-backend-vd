@@ -1,0 +1,29 @@
+PROMPT 2   /   BUILD THE REEL WITH MY RENDERED ZIP FILES
+
+I have attached the extracted Chandigarh Leisure Valley production kit and four rendered Google Earth Studio ZIPs. Build the actual 58-second vertical video now. Use the included 3D footage and source files. Preserve originals, write into a new delivery folder, and return a review MP4, editable project and synced subtitles. Continue with any independent work if files are missing and identify remaining placeholders accurately.
+
+SETUP
+Read 00_START_HERE.txt, all timing files, 06_Sources.txt and Photos_CC0/Photo_Credits.txt. Watch the silent preview to understand the cuts. Work at 1080 × 1920, 30 fps, 1,740 frames, zero-based indices 0–1739. Use source files throughout. Do not upscale the preview. Sort rendered frames numerically. Expect 01_Rose.zip 90, 02_Shanti.zip 90, 03_Fragrance.zip 90 and 04_Valley.zip 210. Verify counts, dimensions, continuous numbering, aspect, credits and the handoff from 03 to 04. Do not invent missing aerial frames.
+
+EDIT DIRECTION
+0–8    Begin immediately with “Aapko lagta hai Chandigarh ke ye saare gardens alag-alag hain?” Preserve the rest of the supplied hook. Cut from the real pink rose to the illustrated flower beds, the little crossing and the walkers. The depression below the crossing is a visual clue. At 5.6 s hold the real Chandigarh photograph in a cream frame over dark teal. Let viewers guess the connection. Do not show the headline answer yet.
+
+8–17    Use 01, 02 and 03 consecutively for exactly three seconds each. Zoom out once per garden with matched angular direction. Add a simple rose, bridge or flower symbol, then label each actual garden and sector. Graphics/Rose.svg, Shanti.svg and Fragrance.svg have original icon geometry that can be isolated. Keep the background cards for the preview only. These are symbols, not proof of a particular bridge or bed.
+
+17–24    Use 04 at 1×. Check first frame against the last of 03. At the locked hold from 20.0 s, highlight the connection. If supplied, compare Aligned.png against the last Earth frame. If absent, use Graphics/Align_Overlay.html or recreate the six annotated markers in the editor using the verified KML and final composition. Trace a broad illustrative green ribbon with a soft edge from Sector 1 to Sector 53. Distinguish the selected parks and keep labels readable. Time the “Kareeb 8 km” reveal to the voice. Keep the title, credits and the bottom marker separate. The guide connects references and cannot be used as the precise stream geometry, a walking route or surveyed boundary. If registration is uncertain, cut to Graphics/Corridor.png full-screen after the rise. Do not show guessed alignment on a satellite image.
+
+24–32    Use Model/City_to_Valley_8s.mp4, all 240 frames. Houses and roads recede in a wave. The camera tilts down toward the land cutaway, exposing the depression and winding channel. Keep “3D illustration” readable. For custom rendering, use Model/Leisure_Valley.glb and Setup_Blender.py as described in Model/README.txt. Use the pre-rendered motion insert if Blender is unavailable. No image warping or literal destruction effects.
+
+32–38    Use Art_AI/04_Monsoon_Valley.png then Art_AI/05_Model_Detail.png. Match the bend of the channel. A small rain sound and a single flow cue can suggest erosion if licensed sound is available. Clearly label these illustrations. Avoid implying that the channel carries clean water throughout the year.
+
+38–44    Hold the real Le Corbusier photograph for two seconds. Caption the photo date 1964. Keep it still. At 40 s reverse source frames 119 to 0 of the model over four seconds. The city returns around the same valley.
+
+44–55.6    Show Graphics/Corridor.png and accent Sector 1. At 47.7 use the bougainvillea detail for the question about N-Choe. Keep that floral cutaway generic. At 50.1 cut to Graphics/Two_Starts.png, pulse the blue Sector 3 marker, then lead the eye down towards Sector 53. These are explanatory diagrams. The final reveal distinguishes the start of the parkland from the origin of the seasonal stream.
+
+55.6–58    Return to the morning walkers and ask for the viewer’s own garden. Keep @aroundtricity visible. The last twelve frames return to the opening pink rose to loop.
+
+VOICE AND STYLE
+Use 03_Hinglish_VO.txt as the approved recording copy. If a voice is supplied, preserve it and retime captions to the actual speech. Use a conversational North Indian male voice if authorised, crisp and curious, slowing slightly on the two sector numbers. Keep the narration clear. Use only supplied or approved licensed sound. If audio is missing, return a silent review and mention that the final mix remains. Use emerald, ivory and marigold with restrained transitions. Keep labels away from the right rail, every Google and third-party credit and each subject’s face. All real Earth footage must retain full attribution, with no cropping or credit replacement.
+
+DELIVERY
+Edit/Assemble.py can make a complete timed first pass. Do not double-burn titles or lay SRT text on top of burned-in captions. Deliver H.264 1080 × 1920 at 30 fps, with AAC if sound exists. Also supply editable project, relative media links, matching SRT and a clean text-light cut retaining required credits and illustration notices. Cover is Art_AI/06_Cover.png. Check playback through the two transitions, the six markers, model return, both starting sectors and the last frame. Return a short checklist of remaining issues. Do not post or message anyone.
