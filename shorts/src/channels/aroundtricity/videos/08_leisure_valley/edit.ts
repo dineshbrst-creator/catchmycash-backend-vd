@@ -25,11 +25,13 @@ export const SEGS: Seg[] = [
   {id: 'P05', a: 1728, b: 1740, kind: 'photo', src: 'photo_rose'},
 ];
 export const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];
-// petals, leaves or blossoms fly past and the picture changes inside the band: cut frame, scene letter, the frame of that scene that belongs to the cut, direction (1 = left to right)
-export const SWEEPS: {cut: number; s: string; at: number; dir: 1 | -1; from: number; to: number}[] = [
-  {cut: 36, s: 'p', at: 136, dir: 1, from: -10, to: 11}, {cut: 84, s: 'l', at: 184, dir: -1, from: -10, to: 11}, {cut: 126, s: 'w', at: 226, dir: 1, from: -10, to: 11},
-  {cut: 1431, s: 'b', at: 100, dir: -1, from: -10, to: 11}, {cut: 1503, s: 'b', at: 100, dir: -1, from: -10, to: 11}, {cut: 1728, s: 'p', at: 136, dir: 1, from: -10, to: 11},
+// petals, leaves or blossoms fly past and the picture changes inside the band: cut frame, scene letter, the frame of that scene that belongs to the cut, direction (1 = left to right). From -17 to 17 the picture is
+// free of petals at both ends; the last one belongs to the 58 s version, where only 11 frames are left after the cut: from there it runs 17/11 as fast
+export const SWEEPS: {cut: number; s: string; at: number; dir: 1 | -1; from: number; to: number; fast?: number}[] = [
+  {cut: 36, s: 'p', at: 136, dir: 1, from: -17, to: 17}, {cut: 84, s: 'l', at: 184, dir: -1, from: -17, to: 17}, {cut: 126, s: 'w', at: 226, dir: 1, from: -17, to: 17},
+  {cut: 1431, s: 'b', at: 100, dir: -1, from: -17, to: 17}, {cut: 1503, s: 'b', at: 100, dir: -1, from: -17, to: 17}, {cut: 1728, s: 'p', at: 136, dir: 1, from: -17, to: 11, fast: 17 / 11},
 ];
+export const flyAt = (q: (typeof SWEEPS)[number], f: number) => q.at + (f > q.cut && q.fast ? Math.round((f - q.cut) * q.fast) : f - q.cut);                  // the scene frame of a sweep at reel frame f
 export const DRIFT = 100;                                          // loose petals in front of the opening rose: file frame = reel frame + 100 (from -12, the loop)
 
 // what the picture is, always on screen, also in the clean version; the kit's own words

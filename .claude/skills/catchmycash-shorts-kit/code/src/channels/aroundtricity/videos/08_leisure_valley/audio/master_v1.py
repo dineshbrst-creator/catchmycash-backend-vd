@@ -28,7 +28,9 @@ def stems(cues, T):
     try: mix.main()
     except Done: pass
     finally: mix.run = real
-    S = [rd(f'{T}/s{k}.wav') if k != 1 or M else None for k in range(3)]; S[1] = S[0] * 0 if S[1] is None else S[1]; return S, L, len(fx), M
+    S = [rd(f'{T}/s{k}.wav') if k != 1 or M else None for k in range(3)]; S[1] = S[0] * 0 if S[1] is None else S[1]
+    if 'until' in C['voice']: u = int(C['voice']['until'] * 48000); S[0][u - 480:u] *= np.linspace(1, 0, 480)[:, None]; S[0][u:] = 0      # the voice ends here (10 ms fade)
+    return S, L, len(fx), M
 
 def main():
     out = sys.argv[1]; only = sys.argv[2:]; os.makedirs(out, exist_ok=True)

@@ -33,6 +33,6 @@ for q in STORY:                                               # the 58 s version
     if q['at'] < 58 and q['file'].startswith('sfx_petals_a') and q['at'] > 50: q['dur'] = .78; q['fade_out'] = .25
 # the follow card: the sign falls in, the three stands, a finger taps on "follow"
 c('plate_left.wav', 1737, -10); c('plate_right.wav', 1746, -12); c(PO, 1753, -18); c('trio.wav', 1756, -8); c(CK, 1840, -7); c('chime.mp3', 1841, -19, 1.2, None, .3); c('hops.wav', 1841, -8); wh(1864, -25); c(BI, 1866, -27, .8, .3, .2)
-def out(name, T, S, fo, music):
-    C = {'length': T, 'lufs': -14, 'voice': {'file': 'voice.wav', 'gain': 0}, **({'bed': {'file': 'bed_v1_ducked.mp3', 'gain': -5, 'duck': False, 'fade_out': fo}} if music else {}), 'sfx': sorted(S, key=lambda q: q['at'])}; json.dump(C, open(f'{D}/{name}.json', 'w'), indent=1); print(name, len(S), 'effects', 'with the music proposal' if music else 'no music')
+def out(name, T, S, fo, music):                            # 'until' (read by master_v1.py): the voice file goes on with the follow line at 57.85 s, the 58 s version must not start it
+    C = {'length': T, 'lufs': -14, 'voice': {'file': 'voice.wav', 'gain': 0, **({'until': 57.8} if T < 60 else {})}, **({'bed': {'file': 'bed_v1_ducked.mp3', 'gain': -5, 'duck': False, 'fade_out': fo}} if music else {}), 'sfx': sorted(S, key=lambda q: q['at'])}; json.dump(C, open(f'{D}/{name}.json', 'w'), indent=1); print(name, len(S), 'effects', 'with the music proposal' if music else 'no music')
 for m, x in ((True, ''), (False, '_nomusic')): out('cues_v1' + x, 63.0, L, .3, m); out('cues_v1_58' + x, 58.0, STORY, .75, m)

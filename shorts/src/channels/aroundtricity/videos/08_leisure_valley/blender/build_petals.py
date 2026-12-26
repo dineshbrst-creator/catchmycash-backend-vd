@@ -22,11 +22,11 @@ def white(i, c):
 def boug(i, c): k = Mesh(); bract(k, 1.05, ('#B0106E', '#C2187C', '#9E0E72', '#C92A8E')[i], ('#F03BA8', '#FF6AC2', '#E02C9E', '#FF8AD0')[i]); return k.build(f'Bract {i}', c, shade=True)
 T_ = math.tan(math.radians(H_) / 2)
 def at(sx, sy, d): return Vector((sx * d * T_, d - DIST, sy * d * T_))      # sx, sy in half picture widths, d = distance from the camera
-def sweep(sc, home, kind, cut, seed, ang, speed=5.4, cells=(9, 17), size=.80, back=False):   # everything crosses the picture at the cut
+def sweep(sc, home, kind, cut, seed, ang, speed=5.4, cells=(9, 17), size=.80, back=False):   # everything crosses the picture at the cut; the picture is free of petals 18 frames before and after it, so render cut - 17 .. cut + 17
     q = random.Random(seed); L = []; nx, ny = cells; e = Vector((math.cos(ang), 0, math.sin(ang)))
     for i in range(nx):
         for j in range(ny):
-            d = q.uniform(1.7, 4.2); sx, sy = -1 + 2 * (i + q.uniform(.1, .9)) / nx, (16 / 9) * (-1 + 2 * (j + q.uniform(.1, .9)) / ny); w = d * T_; v = (e * speed * q.uniform(.80, 1.25) + Vector((q.uniform(-.5, .5), 0, q.uniform(-.7, .7)))) * w; p = at(sx * 1.10, sy * 1.06, d); a = 13; L.append(dict(p=tuple(p - v * (a / 30)), v=tuple(v), t0=cut - a, life=1.0, end=cut + 14, g=0, size=w * size * q.uniform(.75, 1.35) * .62, pick=q.randrange(4), rot=(q.uniform(0, 6.28), q.uniform(0, 6.28), q.uniform(0, 6.28)), spin=(q.uniform(-5, 5), q.uniform(-5, 5), q.uniform(-5, 5))))
+            d = q.uniform(1.7, 4.2); sx, sy = -1 + 2 * (i + q.uniform(.1, .9)) / nx, (16 / 9) * (-1 + 2 * (j + q.uniform(.1, .9)) / ny); w = d * T_; v = (e * speed * q.uniform(.80, 1.25) + Vector((q.uniform(-.5, .5), 0, q.uniform(-.7, .7)))) * w; p = at(sx * 1.10, sy * 1.06, d); a = 19; L.append(dict(p=tuple(p - v * (a / 30)), v=tuple(v), t0=cut - a, life=1.4, end=cut + 20, g=0, size=w * size * q.uniform(.75, 1.35) * .62, pick=q.randrange(4), rot=(q.uniform(0, 6.28), q.uniform(0, 6.28), q.uniform(0, 6.28)), spin=(q.uniform(-5, 5), q.uniform(-5, 5), q.uniform(-5, 5)))); L[-1]['rot'] = tuple(r - .2 * k for r, k in zip(L[-1]['rot'], L[-1]['spin']))
     fly(f'Sweep {sc.name}', home, flying(f'Sweep {sc.name}', kind), L); return len(L)
 def world(sc):
     sc.render.film_transparent = True; sc.world = kit.sky(f'Light {sc.name}', '#FFF1D8', '#DCEBEA', '#A9CDD6', '#FFF6E0', (-.4, -1, .5), 6, .8, 0, 1.05, '#7F8F80'); parts.light(f'Sun {sc.name}', sc, 'SUN', (-5, -8, 9), (0, 0, 0), 3.4, colour='#FFF3DD', angle=3); parts.light(f'Back {sc.name}', sc, 'SUN', (6, 9, 6), (0, 0, 0), 2.2, colour='#FFE3C0', angle=4)
@@ -37,7 +37,7 @@ sc, c = scene('D Drift', 74, 146); q = random.Random(21); L = []                
 for i in range(17): d = q.uniform(3.0, 6.5) if i > 3 else q.uniform(2.1, 2.7); sx, sy = q.choice((-1, 1)) * q.uniform(.30, 1.05), q.uniform(-1.7, 1.7); v = Vector((q.uniform(.12, .40), q.uniform(-.3, .1), q.uniform(-.42, -.14))) * d * T_ * 1.5; p = at(sx, sy, d); L.append(dict(p=tuple(p - v * 1.2667), v=tuple(v), t0=73, life=3.4, end=150, g=0, size=q.uniform(.26, .44) * (1 if i > 3 else .85), pick=q.randrange(4), rot=(q.uniform(0, 6.28), q.uniform(0, 6.28), q.uniform(0, 6.28)), spin=(q.uniform(-1.8, 1.8), q.uniform(-1.8, 1.8), q.uniform(-1.8, 1.8))))
 fly('Drift', c, flying('Drift', P_), L); sc['blur'] = ''; ALL.append(sc)
 for nm, kind, cut, seed, ang, spd in (('P Pink', P_, 136, 31, .38, 5.6), ('L Leaves', L_, 184, 32, math.pi - .30, 5.4), ('W White', W_, 226, 33, .55, 5.4), ('B Bracts', B_, 100, 34, math.pi - .42, 5.4)):
-    sc, c = scene(nm, cut - 11, cut + 12); n = sweep(sc, c, kind, cut, seed, ang, spd); sc['blur'] = '1-999'; ALL.append(sc); print(nm, n)
+    sc, c = scene(nm, cut - 18, cut + 18); n = sweep(sc, c, kind, cut, seed, ang, spd); sc['blur'] = '1-999'; ALL.append(sc); print(nm, n)
 parts.finish(ALL, 'petals.blend', exposure=.10)
 for sc in ALL: sc.render.motion_blur_shutter = .30; sc.render.image_settings.color_mode = 'RGBA'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('petals.blend'), compress=True)

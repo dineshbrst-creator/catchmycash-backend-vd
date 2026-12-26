@@ -3,7 +3,8 @@
  "lufs": -14,
  "voice": {
   "file": "voice.wav",
-  "gain": 0
+  "gain": 0,
+  "until": 57.8
  },
  "bed": {
   "file": "bed_v1_ducked.mp3",

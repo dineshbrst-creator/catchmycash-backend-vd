@@ -11,7 +11,7 @@ import '@fontsource/archivo-black/400.css';
 import {projector, trackPose, type LonLat} from '../../../../engine/map/geo';
 import {shotCam} from '../../../../engine/map/shots';
 import {Captions, Chip, CommentBar, Dip, FONT, FOREST, Follow, Handle, Headline, IVORY, KmTitle, Layer, MARIGOLD, Mark, Measure, Outline, Pinch, Portrait, Rain, Sign, Svg, Tag, Title, Toy, clamp, dOf, full, mix, ramp, settle, smooth, wipe, type XY} from './art';
-import {BEAT, CARD, CARD_LEN, CHIPS, DRIFT, GARDENS, HANDLE, HEADS, MARKS, NOTES, SIGNS, SWEEPS, TAGS, segAt, type Garden, STORY} from './edit';
+import {BEAT, CARD, CARD_LEN, CHIPS, DRIFT, GARDENS, HANDLE, HEADS, MARKS, NOTES, SIGNS, SWEEPS, TAGS, flyAt, segAt, type Garden, STORY} from './edit';
 import {GROUND, SHOTS} from './shots';
 import {TRACKS} from './ges/tracks';
 import {BOUGAINVILLEA, EDGE53, FRAGRANCE, PARKS, RAJENDRA, ROSE, SHANTI} from './places';
@@ -33,20 +33,22 @@ const Model: React.FC<{f: number; s: string; style?: React.CSSProperties}> = ({f
 const Fly: React.FC<{s: string; f: number}> = ({s, f}) => <Img src={staticFile(`model_v1/${s}${pad(f, 4)}.webp`)} style={full} />;
 const Above: React.FC<{children: React.ReactNode}> = ({children}) => <Svg><clipPath id="logo"><rect width={1080} height={1712} /></clipPath><g clipPath="url(#logo)">{children}</g></Svg>;   // lines on a map stop above the Google Earth logo
 
+const Dim: React.FC<{id: string; color: string}> = ({id, color}) => <linearGradient id={id} x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">{[[1500, 1], [1560, .9], [1652, .22], [1712, 0]].map(([y, o]) => <stop key={y} offset={y / 1920} stopColor={color} stopOpacity={o} />)}</linearGradient>;      // a dark layer fades out above the logo row instead of ending in a line
+
 // 01-03: the symbol lands on the garden, flies up to the title row while the mapped outline runs round the real garden
 const GardenMap: React.FC<{f: number; g: Garden; out?: number}> = ({f, g, out = 0}) => { const i = clamp(f - g.start, 0, 89), t = f - g.start, p = at(g.shot, i), a = smooth((t - g.fly[0]) / (g.fly[1] - g.fly[0])), k = settle((t - g.pop) / 13), w = mix(430, 152, a) * (g.pop < 0 ? Math.max(.62, k) : 1);
-  return <Earth name={g.shot} i={i}><Above><path d={`M0 0H1080V1712H0Z${dOf(PARKS[g.park].map(p), true)}`} fillRule="evenodd" fill="#04231C" opacity={.42 * ramp(t, g.fly[0], g.fly[1] + 6)} /><Outline P={PARKS[g.park].map(p)} col={g.col} u={ramp(t, g.fly[0] - 8, g.fly[1] + 8)} /></Above>
+  return <Earth name={g.shot} i={i}><Above><Dim id="dimA" color="#04231C" /><path d={`M0 0H1080V1712H0Z${dOf(PARKS[g.park].map(p), true)}`} fillRule="evenodd" fill="url(#dimA)" opacity={.42 * ramp(t, g.fly[0], g.fly[1] + 6)} /><Outline P={PARKS[g.park].map(p)} col={g.col} u={ramp(t, g.fly[0] - 8, g.fly[1] + 8)} /></Above>
     <Toy n={g.toy} k={t - g.pop} x={mix(540, 136, a)} y={mix(1000, 352, a) - Math.sin(Math.PI * a) * 60} w={w} o={1 - out} shade={1 - a} /><Title f={t} a={g.title} b={90 + 8} t={g.name} size={g.size} /></Earth>; };
 // 04: the same camera goes on from 03; the three gardens shrink into one green strip
 const PLACE: Record<string, LonLat> = {rajendra: RAJENDRA, bougainvillea: BOUGAINVILLEA, rose: ROSE, shanti: SHANTI, fragrance: FRAGRANCE, edge53: EDGE53};
 const ValleyMap: React.FC<{f: number}> = ({f}) => { const i = clamp(f - 510, 0, 209), p = at('04_Valley', i), g3 = GARDENS[2], back = smooth((f - 512) / 17), q = p(FRAGRANCE), leave = 1 - ramp(f, BEAT.slab[0] - 4, BEAT.slab[0] + 5), front = mix(380, 1500, clamp((f - BEAT.belt[0]) / (BEAT.belt[1] - BEAT.belt[0]))), lit = f >= BEAT.belt[0], km = smooth((f - BEAT.km[0]) / (BEAT.km[1] - BEAT.km[0])) * 8, slab = ramp(f, BEAT.slab[0], BEAT.slab[1]), S = lines.slab.map(p), belt = dOf(lines.belt.map(p), true), y0 = p(RAJENDRA).y, y1 = p(EDGE53).y, pulse = (f - 650) / 34;
-  return <Earth name="04_Valley" i={i}><Above>
-      {f < 545 ? <path d={`M0 0H1080V1712H0Z${dOf(PARKS.fragrance.map(p), true)}`} fillRule="evenodd" fill="#04231C" opacity={.42 * (1 - ramp(f, 512, 540))} /> : null}
+  return <Earth name="04_Valley" i={i}><Above><Dim id="dimA" color="#04231C" /><Dim id="dimB" color={FOREST} />
+      {f < 545 ? <path d={`M0 0H1080V1712H0Z${dOf(PARKS.fragrance.map(p), true)}`} fillRule="evenodd" fill="url(#dimA)" opacity={.42 * (1 - ramp(f, 512, 540))} /> : null}
       {GARDENS.map((g) => { const c = p(PLACE[g.park]), u = g.park === 'fragrance' ? 1 : ramp(f, 538, 556); return c.y < -200 ? null : <Outline key={g.park} P={PARKS[g.park].map(p)} col={g.col} u={u} w={mix(9, 5, ramp(f, 520, 590))} o={lit ? 1 - .55 * ramp(f, 600, 622) : 1} />; })}
       {lit ? <><linearGradient id="front" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset={clamp((front - 90) / 1920)} stopColor="#fff" /><stop offset={clamp((front + 20) / 1920)} stopColor="#000" /></linearGradient><mask id="belt" maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920}><rect width={1080} height={1920} fill="url(#front)" /></mask>
         <g mask="url(#belt)" strokeLinejoin="round"><path d={belt} fill="none" stroke="#5BFFA9" strokeWidth={34} opacity={.20} /><path d={belt} fill="none" stroke="#5BFFA9" strokeWidth={18} opacity={.26} /><path d={belt} fill="#39E58E" fillOpacity={.40} stroke="#CBFFE1" strokeWidth={4} /></g>
         {pulse > 0 && pulse < 1 ? <><linearGradient id="pulse" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">{[-150, 0, 40].map((d, k) => <stop key={d} offset={clamp((mix(380, 1520, pulse) + d) / 1920)} stopColor="#F4FFE9" stopOpacity={[0, .75, 0][k]} />)}</linearGradient><path d={belt} fill="url(#pulse)" /></> : null}</> : null}
-      {slab > 0 ? <><path d={`M0 0H1080V1712H0Z${dOf(S, true)}`} fillRule="evenodd" fill={FOREST} opacity={.62 * slab} /><path d={dOf(S, true)} fill="none" stroke="rgba(6,34,27,.55)" strokeWidth={13} pathLength={1} strokeDasharray={`${slab} 1.2`} /><path d={dOf(S, true)} fill="none" stroke={IVORY} strokeWidth={6} pathLength={1} strokeDasharray={`${slab} 1.2`} /></> : null}</Above>
+      {slab > 0 ? <><path d={`M0 0H1080V1712H0Z${dOf(S, true)}`} fillRule="evenodd" fill="url(#dimB)" opacity={.62 * slab} /><path d={dOf(S, true)} fill="none" stroke="rgba(6,34,27,.55)" strokeWidth={13} pathLength={1} strokeDasharray={`${slab} 1.2`} /><path d={dOf(S, true)} fill="none" stroke={IVORY} strokeWidth={6} pathLength={1} strokeDasharray={`${slab} 1.2`} /></> : null}</Above>
     <Pinch f={f} a={BEAT.pinch[0]} b={BEAT.pinch[1]} /><Measure x={56} y0={y0} y1={y1} km={km} o={leave} />
     {MARKS.map((m) => <Mark key={m.id} f={f} p={p(PLACE[m.id])} m={m} o={leave} />)}
     {f < 606 ? <Toy n={2} k={89} x={mix(136, q.x, back)} y={mix(352, q.y - 30, back) + Math.sin(Math.PI * back) * 40} w={mix(152, 128, back)} o={1 - ramp(f, 592, 604)} shade={back} /> : null}
@@ -66,7 +68,7 @@ const Boug: React.FC<{f: number}> = ({f}) => { const u = (f - 1424) / 86; return
 const Behind: React.FC<{k: number}> = ({k}) => <><Model f={1200} s="v" style={{filter: k > 0 ? `blur(${(16 * k).toFixed(2)}px)` : undefined, transform: `scale(${1 + .04 * k})`}} /><div style={{...full, background: 'radial-gradient(circle at 50% 42%, rgba(11,47,40,.52), rgba(8,30,26,.86) 85%)', opacity: k}} /></>;
 
 const Scene: React.FC<{f: number; end?: boolean}> = ({f, end}) => { const s = segAt(f), sw = end ? undefined : SWEEPS.find((q) => Math.abs(f - q.cut) <= 6);
-  if (sw) { const A = segAt(sw.cut - 1), B = segAt(sw.cut), t = f - sw.cut; return <><Shot f={f} id={A.id} />{t > -6 ? <div style={{...full, ...(t < 6 ? wipe(t, sw.dir) : {})}}><Shot f={f} id={B.id} /></div> : null}</>; }
+  if (sw) { const A = segAt(sw.cut - 1), B = segAt(sw.cut), t = flyAt(sw, f) - sw.at; return <><Shot f={f} id={A.id} />{t > -6 ? <div style={{...full, ...(t < 6 ? wipe(t, sw.dir) : {})}}><Shot f={f} id={B.id} /></div> : null}</>; }
   if (f >= BEAT.iris[0] && f < BEAT.iris[1]) { const u = (f - BEAT.iris[0] + 1) / 10, r = 62 + 1720 * Math.pow(u, 2.6), cx = mix(886, 540, u * u), cy = mix(901, 960, u); return <><Model f={f} s="h" /><div style={{...full, clipPath: `circle(${r.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`}}><Earth name="01_Rose" i={0} /></div><Svg><circle cx={cx} cy={cy} r={r} fill="none" stroke={MARIGOLD} strokeWidth={16} /></Svg></>; }
   if (f >= 720 && f < 727) return <><ValleyMap f={719} /><Model f={f} s="v" style={{opacity: smooth((f - 719) / 8)}} /></>;
   if (f >= 953 && f < 965) return <><Model f={Math.min(f, 960)} s="v" /><div style={{...full, opacity: smooth((f - 952) / 13)}}><Monsoon f={f} /></div></>;
@@ -75,8 +77,9 @@ const Scene: React.FC<{f: number; end?: boolean}> = ({f, end}) => { const s = se
   if (f >= BEAT.fade[0] && f < BEAT.fade[1]) return <><Shot f={f} id="D02" /><div style={{...full, opacity: smooth((f - BEAT.fade[0] + 1) / (BEAT.fade[1] - BEAT.fade[0] + 1))}}><Shot f={f} id="I06" /></div></>;
   return <Shot f={f} id={s.id} />; };
 const Shot: React.FC<{f: number; id: string}> = ({f, id}) => {
+  // the loose petals (Fly d) belong to the rose photo, so a wipe covers them too
   switch (id) {
-    case 'P01': return <RoseP f={f} />; case 'P05': return <RoseP f={f - 1740} />; case 'I01': return <Rose f={f} />; case 'I02': return <Cross f={f} />; case 'I03': return <Walk f={f} />; case 'I06': return <WalkEnd f={f} />;
+    case 'P01': return <><RoseP f={f} /><Fly s="d" f={Math.min(DRIFT + f, 140)} /></>; case 'P05': return <><RoseP f={f - 1740} /><Fly s="d" f={DRIFT + f - 1740} /></>; case 'I01': return <Rose f={f} />; case 'I02': return <Cross f={f} />; case 'I03': return <Walk f={f} />; case 'I06': return <WalkEnd f={f} />;
     case 'E01': return <GardenMap f={f} g={GARDENS[0]} />; case 'E02': return <GardenMap f={f} g={GARDENS[1]} />; case 'E03': return <GardenMap f={f} g={GARDENS[2]} />; case 'E04': return <ValleyMap f={f} />;
     case 'I04': return <Monsoon f={f} />; case 'I05': return <Model f={f} s="e" />; case 'P03': return <Behind k={1} />; case 'P04': return <Boug f={f} />; case 'P02': return <Model f={f} s="h" />;
     default: return <Model f={clamp(f, id === 'D02' ? 1503 : id === 'M01' ? 720 : 1200, id === 'D02' ? 1668 : id === 'M01' ? 960 : 1431)} s="v" style={id === 'M02' && f < 1210 ? {filter: `blur(${(16 * (1 - smooth((f - 1199) / 11))).toFixed(2)}px)`} : undefined} />;
@@ -86,14 +89,14 @@ type Pt = Record<string, number[]>; const PTS = points as unknown as {coin1: Pt;
 const Over: React.FC<{f: number; end?: boolean}> = ({f, end}) => { const dip = PTS.dip[String(f)], sw = end ? undefined : SWEEPS.find((q) => f >= q.cut + q.from && f <= q.cut + q.to);
   return <>{dip && f >= BEAT.ghaati[0] ? <Dip P={dip.map(xy)} u={clamp((f - BEAT.ghaati[0]) / (BEAT.ghaati[1] - BEAT.ghaati[0]))} o={1 - ramp(f, 946, 954)} /> : null}
     {TAGS.map((m) => { const q = PTS[m.p][String(f)]; return q ? <Tag key={m.p} f={f} p={xy(q)} m={m} /> : null; })}<Portrait f={f} a={BEAT.portrait[0]} b={BEAT.portrait[1]} src={staticFile('pics/corbusier.jpg')} />
-    {f <= 40 ? <Fly s="d" f={DRIFT + f} /> : f >= 1728 ? <Fly s="d" f={DRIFT + f - 1740} /> : null}{sw ? <Fly s={sw.s} f={sw.at + f - sw.cut} /> : null}</>; };
+    {sw ? <Fly s={sw.s} f={flyAt(sw, f)} /> : null}</>; };
 
 // the follow card hangs over the blurred opening rose; the last 12 frames are the opening rose again
 const Card: React.FC<{f: number}> = ({f}) => { const c = ramp(f, BEAT.out, BEAT.out + 13), k = 1 - c, t = f - CARD;
   return <><div style={{...full, filter: k > 0 ? `blur(${(18 * k).toFixed(2)}px)` : undefined, transform: `scale(${1 + .05 * k})`}}><RoseP f={-12} /></div><div style={{...full, background: 'radial-gradient(circle at 50% 42%, rgba(23,128,90,.42), rgba(8,34,28,.86) 82%)', opacity: k}} />
     {t < 6 ? <div style={{...full, ...inverse(wipe(t, 1))}}><WalkEnd f={f} /></div> : null}
     {f < BEAT.out + 13 ? <div style={{opacity: 1 - ramp(f, BEAT.out + 2, BEAT.out + 12)}}><Follow f={f} a={CARD + 1} tap={BEAT.tap} handle={PROFILE.handle} lines={['Tricity ke interesting facts', 'aur updates, sabse pehle']} /></div> : null}
-    {t <= 11 ? <Fly s="p" f={136 + t} /> : null}{f >= BEAT.out + 2 ? <div style={{opacity: ramp(f, BEAT.out + 1, BEAT.out + 9)}}><Fly s="d" f={Math.max(DFIRST, DRIFT - 12 - (CARD + CARD_LEN - f))} /></div> : null}</>; };
+    {t <= 17 ? <Fly s="p" f={136 + t} /> : null}{f >= BEAT.out + 2 ? <div style={{opacity: ramp(f, BEAT.out + 1, BEAT.out + 9)}}><Fly s="d" f={Math.max(DFIRST, DRIFT - 12 - (CARD + CARD_LEN - f))} /></div> : null}</>; };
 const DFIRST = 76;                                                // the first rendered frame of the loose petals
 const inverse = (s: React.CSSProperties): React.CSSProperties => { const m = String(s.maskImage).replace('#000', '@').replace('transparent', '#000').replace('@', 'transparent'); return {WebkitMaskImage: m, maskImage: m}; };
 
