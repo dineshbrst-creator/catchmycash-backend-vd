@@ -23,7 +23,7 @@ def duck(n, depth, pre=.16, post=.12, down=.16, up=.55):       # gain curve: `de
 V = H + '/../..'; SRC = {'w': (f'{V}/03_water_journey/audio/music_v1.mp3', 88.00, .020), 'm': (f'{V}/02_morni_twin_lakes/audio/music_v1.mp3', 83.95, .280), 'f': (f'{V}/04_flower_colour_code/audio/music_v1.mp3', 92.00, .020)}      # file, measured tempo, first beat (engine/tools/music_beats.py)
 B = {k: load(f, 90 / b) for k, (f, b, _) in SRC.items()}; T0 = {k: a * b / 90 for k, (_, b, a) in SRC.items()}
 # (score, its beat, first and last beat in the reel, loudness, fade in, fade out in s). The water score's bars start on its beats 3, 7, 11 ...: every section starts on one, so the bars of the reel are its beats 0, 4, 8, 12 (8.0 s) ... 36 (24.0 s)
-P = [('w', 15, 0, 12, -19.0, .004, .30),       #  0.0-8.0   "Canal": rippling santoor, light shaker: the gardens
+P = [('w', 23, 8, 12, -21.0, .25, .30),        #  5.3-8.0   "Canal": rippling santoor, light shaker: the hint. Before it only the sounds of the lid (draft v1 had this part from 0.0 on, for the kit's first pictures)
      ('w', 43, 12, 36, -18.0, .05, 1.1),       #  8.0-24.0  "Home"; its "Reveal" starts with the zoom out (16.7 s), its outro with "Leisure Valley!" (22.5 s), its last chord is the step into 3D (24.0 s)
      ('w', 31, 36, 48, -19.5, .03, .35),       # 24.0-32.0  "Underground", then its glassy bells with "Ye ghaati dekhi?" (29.7 s)
      ('m', 48, 48, 57, -20.0, .10, .40),       # 32.0-38.0  "Underground" of Morni: rain and soil

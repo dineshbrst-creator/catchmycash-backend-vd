@@ -20,9 +20,10 @@ Visuals mein AI illustrations aur simplified 3D models use hue hain. Ghaati ki g
 
 CREDITS
 Aerial imagery: Google Earth, Airbus.
-Photos via Wikimedia Commons, CC0: RIDH-1 (Leisure Valley, March 2026), Joop van Bilsen / Anefo, Nationaal Archief (Le Corbusier, 1964), Boopathi Raja123 (rose), Gkm563 (bougainvillea).
+Photos via Wikimedia Commons, CC0: Joop van Bilsen / Anefo, Nationaal Archief (Le Corbusier, 1964), Gkm563 (bougainvillea).
 Park outlines, streets and the stream: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright). In the 3D views the heights, trees and most houses are invented.
 Sources: Chandigarh Tourism, Chandigarh Administration, CPCB.
 <!-- instagram -->
 
-"Airbus" is the provider Google Earth named for your earlier Chandigarh renders (December 2026). It is checked again on this reel's own renders before the final version.
+"Airbus" is the provider Google Earth names in all four of your renders of this reel (checked on 26 December 2026).
+The rose photo (Boopathi Raja123) and the Leisure Valley photo (RIDH-1) of the kit are not credited, because the new hook no longer shows them.

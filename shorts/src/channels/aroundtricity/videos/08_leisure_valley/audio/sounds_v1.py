@@ -79,3 +79,42 @@ for nm, f, h in (('coin1', 880.0, 330), ('coin3', 1046.5, 392), ('coin53', 1318.
 # 1679-: the comment is typed (23 letters); 1753-, 1843-: the three stands on the follow card
 n = int(1.1 * SR); y = np.zeros((n, 2)); q = random.Random(14); [add(y, wood(q.uniform(1250, 1700), .006, 1.8, i), .030 * i + q.uniform(0, .008), q.uniform(-.2, .2), .45 * q.uniform(.55, 1)) for i in range(23)]; save('type', fade(y, .001, .08), -17)
 pops('trio', 1753, [(1755 + 5 * i, A5[(0, 2, 4)[i]], .055, .6, -.5 + .5 * i, .8) for i in range(3)], .9, -13); pops('hops', 1841, [(1843 + 4 * i + 16, A5[(5, 7, 9)[i]], .055, .6, -.5 + .5 * i, .8) for i in range(3)], 1.3, -13)
+# ================ the hook of draft v2 (blender/build_lid.py): the city opens like a lid -12..104, stops and falls 106-118, the gap 152-221, the flight 212-240
+def creak(n, T, V, modes, seed):                              # old wood under load: it sticks and slips V times a second, heard through a few resonances
+    x = np.zeros(n); ph = np.cumsum(np.interp(tt(n), T, V) * slow(n, 9, .82, 1.18, seed)) / SR; hit = np.flatnonzero(np.diff(np.floor(ph)) > 0); x[hit] = np.random.default_rng(seed).uniform(.5, 1, len(hit)); y = np.zeros(n)
+    for f, q, g in modes: m = tt(int(.10 * SR)); y += g * fftconvolve(x, np.sin(TAU * f * m) * np.exp(-m * f / q))[:n]
+    return y / (np.abs(y).max() + 1e-9)
+def glass(n, notes, seed):                                    # the light: soft beating pairs of tones, every note swells on its own
+    y = np.zeros((n, 2)); t = tt(n)
+    for i, (f, g) in enumerate(notes):
+        for s in (-1, 1): d = f * (1 + s * .0017 * (1 + .3 * i)); w = (np.sin(TAU * d * t + i) + .26 * np.sin(TAU * 2 * d * t + 2 * i) + .09 * np.sin(TAU * 3 * d * t)) * g * slow(n, 1.1, .45, 1, seed + 7 * i + s); a = .5 + s * .34 * np.cos(1.3 * i); y += np.stack([w * (1 - a), w * a], 1)
+    return y / np.abs(y).max()
+def clods(y, T, seed, g):                                     # crumbs of soil fall at the times T (seconds)
+    r = np.random.default_rng(seed)
+    for i, a in enumerate(T): m = int(r.uniform(.02, .07) * SR); x = low(r.standard_normal(m) * np.exp(-np.arange(m) / (m * .22)), r.uniform(600, 2000)); add(y, x / (np.abs(x).max() + 1e-9), a, r.uniform(-.8, .8), g * r.uniform(.2, 1))
+f0 = -12; n = int((119 - f0) / 30 * SR); t = tt(n); fr = f0 + t * 30; op = np.interp(fr, [-10, 0, 20, 60, 104], [0, .5, .76, .92, 1]); sp = np.interp(fr, [-12, -9, -2, 8, 30, 60, 102, 106], [0, 1, 1, .72, .34, .20, .10, 0])
+y = band(noise(n), 34, 170) * (sp * slow(n, 17, .4, 1, 3) * 2.0)[:, None] + two(creak(n, [0, .25, .8, 1.6, 4], [15, 44, 33, 19, 9], ((172, 14, 1), (318, 18, .7), (655, 22, .35), (1180, 26, .16)), 8) * sp * .34); clods(y, [F(v, f0) for v in np.random.default_rng(5).exponential(16, 50) - 8 if v < 96], 6, .20)
+g = glass(n, ((110, .9), (164.81, .7), (220, .7), (246.94, .5), (329.63, .55), (493.88, .36), (659.26, .26), (987.77, .13), (1318.5, .09)), 40); g = low(g, 620) * (1 - op)[:, None] + g * op[:, None]; idx = np.cumsum(np.interp(fr, [105, 118], [1, .30])); g = np.stack([np.interp(idx, np.arange(n), g[:, c]) for c in (0, 1)], 1) * (op ** .8 * np.interp(fr, [105, 116, 118], [1, .55, 0]))[:, None] * .62      # on "Ruko!" the light runs down like a stopped tape
+w = sm(np.clip((fr - 58) / 48, 0, 1)) ** 1.6 * (fr < 107) * np.interp(fr, [104, 107], [1, 0]); y += g + sweep(n, curve(n, [0, F(58, f0), F(106, f0), 5], [420, 420, 4600, 4600], True), 1.9, 61) * (w * .55)[:, None]
+y = under(room(y, .8, .16, 120, 5200), f0, 6); peak = np.abs(y).max(); i0 = int(-f0 / 30 * SR)
+def cut(name, x, db_): x = x * 10 ** (db_ / 20) / peak; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', f'{H}/sfx_{name}.wav'], input=x.astype(np.float32).tobytes(), check=True); print(f'{name:10s} {len(x) / SR:5.2f} s  rms {20 * np.log10(np.sqrt(np.mean(x ** 2))):.1f} dB')
+cut('lid_pre', fade(y[:i0], .02, .0001), -4); cut('lid', fade(y[i0:], .0001, .02), -4)          # the last twelve frames of the reel, and the reel from frame 0: one sound, cut in two for the loop
+# 118: it falls shut, bounces twice; the houses hop in a wave from the front to the hills; dust
+f0 = 117; n = int(2.7 * SR); t = tt(n); y = np.zeros((n, 2)); m = tt(int(1.2 * SR)); boom = np.sin(TAU * np.cumsum(47 * (1 + 1.7 * np.exp(-m / .022))) / SR) * np.exp(-m / .24) * np.minimum(1, m / .0012); q = random.Random(18)
+for fr_, k in ((118, 1.0), (124.5, .34), (129, .14)):
+    add(y, boom, F(fr_, f0), 0, .95 * k); add(y, low(R.standard_normal(5000) * np.exp(-np.arange(5000) / 900), 2600) * 1.6, F(fr_, f0), 0, .5 * k)
+    for i, (f, tau) in enumerate(((148, .10), (231, .08), (397, .06), (612, .04), (905, .03))): add(y, wood(f, tau, .5, i), F(fr_, f0) + .0015 * i, (-.3, .3, -.15, .2, 0)[i], .34 * k * .8 ** i)
+for i in range(190): far = q.random(); add(y, wood(q.uniform(420, 1250) * (1 + .5 * far), .014, .6, i), F(118 + 17 * far + 3.4 + q.uniform(-.7, .9), f0), q.uniform(-1, 1) * (1 - .7 * far), .17 * (1 - .72 * far) * q.uniform(.4, 1))
+clods(y, [F(118 + v, f0) for v in np.random.default_rng(9).exponential(13, 46)], 10, .30); e = np.maximum(0, t - F(118, f0)); y += band(noise(n), 900, 6500) * (np.exp(-e / .30) * (e > 0) * .16)[:, None] + band(noise(n), 240, 900) * (np.exp(-e / .55) * np.minimum(1, e / .05) * .22)[:, None]; save('slam', fade(under(room(y, 1.4, .30, 80, 4800), f0, 4), .001, .5), -2)
+# 140 the sign, 153 its lamp goes on; 152-162 the gap opens and glows until 221; 156-214 steps under the city
+n = int(1.7 * SR); y = np.zeros((n, 2)); add(y, wood(523, .05, 1.0, 1), F(141, 139), -.1, .6); add(y, wood(784, .04, .7, 2), F(143, 139), .1, .4); add(y, ting(1318.5, .30, 4), F(153, 139), 0, .42); add(y, ting(1975.5, .24, 5), F(155, 139), .15, .26); save('hint', fade(room(y, .8, .2), .0005, .3), -8)
+f0 = 150; n = int((226 - f0) / 30 * SR); fr = f0 + tt(n) * 30; op = np.interp(fr, [152, 163, 210, 221], [0, 1, .95, 0]); sp = np.interp(fr, [151, 153, 161, 164, 211, 214, 220, 222], [0, 1, .7, 0, 0, .6, .6, 0]); y = band(noise(n), 40, 190) * (sp * slow(n, 17, .4, 1, 4) * .9)[:, None] + two(creak(n, [0, .3, 2.5], [40, 24, 30], ((205, 14, 1), (372, 18, .6), (790, 22, .3)), 12) * sp * .20)
+y += glass(n, ((220, .6), (329.63, .6), (493.88, .5), (659.26, .42), (987.77, .22), (1318.5, .14), (1975.5, .06)), 80) * (op ** .9 * .6)[:, None]; add(y, thud(78, .09, 600, 3), F(221, f0), 0, .25); save('gap', fade(under(room(y, .8, .18, 150, 5200), f0, 9), .01, .12), -6)
+f0 = 155; n = int(2.1 * SR); y = np.zeros((n, 2))
+for k, (first, per, x0, x1, g) in enumerate(((157, 13.5, .55, .05, .9), (163, 13.5, -.45, .0, .7), (159, 16.5, -.95, -.5, .7), (160, 9.1, -.3, .15, .4), (158, 10.0, 1, .15, .8))):   # man, lady, gentleman, child, runner
+    fr_ = first
+    while fr_ < 215: m = int(.075 * SR); r = np.random.default_rng(int(fr_ * 10) + k); e = np.exp(-np.arange(m) / (.013 * SR)); x = low(r.standard_normal(m) * e, 1500) * 1.3 + band(r.standard_normal(m), 1300, 4600) * np.exp(-np.arange(m) / (.022 * SR)) * .34; add(y, x, F(fr_, f0), x0 + (x1 - x0) * (fr_ - 155) / 60, g * r.uniform(.7, 1)); fr_ += per
+for fr_ in (168, 201): add(y, wood(1050, .012, 1.0, 6), F(fr_, f0), -.7, .5)                    # the stick
+for i in range(11): add(y, ting(3900 + 160 * (i % 3), .025, i), F(158 + 5.2 * i, f0), .3 - .035 * i, .08)      # a small bell on the dog's collar
+save('steps', fade(room(y, .7, .24, 250, 4200), .02, .3), -9)
+f0 = 212; n = int(1.2 * SR); t = tt(n); e = sm((t - .26) / .46) * sm((1.2 - t) / .42); y = sweep(n, curve(n, [0, .76, 1.2], [300, 2100, 420], True), 2.0, 77) * (e * .9)[:, None] + band(noise(n), 45, 150) * (e ** 2 * .5)[:, None]; save('dive', under(fade(y, .05, .2), f0, 13), -8)

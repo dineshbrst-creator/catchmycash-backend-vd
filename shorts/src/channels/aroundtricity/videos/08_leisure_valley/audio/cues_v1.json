@@ -13,74 +13,42 @@
  },
  "sfx": [
   {
-   "file": "sfx_hit_soft.mp3",
+   "file": "sfx_lid.wav",
    "at": 0.0,
-   "gain": -19
+   "gain": -3.5
+  },
+  {
+   "file": "sfx_slam.wav",
+   "at": 3.9,
+   "gain": -5
+  },
+  {
+   "file": "sfx_hint.wav",
+   "at": 4.633,
+   "gain": -13
+  },
+  {
+   "file": "sfx_gap.wav",
+   "at": 5.0,
+   "gain": -17
+  },
+  {
+   "file": "sfx_steps.wav",
+   "at": 5.167,
+   "gain": -5
   },
   {
    "file": "sfx_birds.mp3",
-   "at": 0.0,
-   "gain": -25,
-   "dur": 5.5,
-   "fade_in": 0.03,
+   "at": 5.2,
+   "gain": -26,
+   "dur": 3.0,
+   "fade_in": 0.5,
    "fade_out": 0.6
   },
   {
-   "file": "sfx_petals_a.wav",
-   "at": 0.8,
+   "file": "sfx_dive.wav",
+   "at": 7.067,
    "gain": -14
-  },
-  {
-   "file": "sfx_leaves.mp3",
-   "at": 2.4,
-   "gain": -17,
-   "dur": 1.1,
-   "fade_in": 0.1,
-   "fade_out": 0.4
-  },
-  {
-   "file": "sfx_petals_b.wav",
-   "at": 2.4,
-   "gain": -14
-  },
-  {
-   "file": "sfx_petals_c.wav",
-   "at": 3.8,
-   "gain": -14
-  },
-  {
-   "file": "sfx_photo.wav",
-   "at": 5.567,
-   "gain": -9
-  },
-  {
-   "file": "sfx_whoosh_soft.mp3",
-   "at": 5.633,
-   "gain": -24,
-   "dur": 1.2,
-   "fade_out": 0.4
-  },
-  {
-   "file": "sfx_stands.wav",
-   "at": 5.933,
-   "gain": -11
-  },
-  {
-   "file": "sfx_dots.wav",
-   "at": 6.5,
-   "gain": -8
-  },
-  {
-   "file": "sfx_question.wav",
-   "at": 7.3,
-   "gain": -10
-  },
-  {
-   "file": "sfx_whoosh_soft.mp3",
-   "at": 7.667,
-   "gain": -21,
-   "dur": 1.2,
-   "fade_out": 0.4
   },
   {
    "file": "sfx_land_rose.wav",
@@ -451,12 +419,9 @@
    "fade_out": 0.4
   },
   {
-   "file": "sfx_birds.mp3",
-   "at": 62.2,
-   "gain": -27,
-   "dur": 0.8,
-   "fade_in": 0.3,
-   "fade_out": 0.2
+   "file": "sfx_lid_pre.wav",
+   "at": 62.6,
+   "gain": -3.5
   }
  ]
 }

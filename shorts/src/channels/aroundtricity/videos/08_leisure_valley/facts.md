@@ -26,6 +26,8 @@ The main source is Chandigarh Tourism's brochure "Gardens and Greens", which I r
 
 | Line | Found | Status |
 |---|---|---|
+| "Wahan log roz walk karte hain" (the hook's hint) | The Leisure Valley page names "Morning and evening walks" among the main attractions | OK |
+| "Chandigarh ko utha kar dekhein, toh neeche kya milega?" (the hook) | A picture for the story, marked "3D illustration": nothing lies hidden under the city. The answer in the reel is the eroded valley, shown when the 3D city is taken away | OK |
 | Rose Garden and Shanti Kunj in Sector 16, Garden of Fragrance in Sector 36 | The same sectors. Shanti Kunj is "situated between Rose Garden and Cricket Stadium" | OK |
 | Kareeb 8 km lambi | "now over 8km long"; the page says "8 km long" | OK |
 | Barsaati paani ne ghaati banayi | "the eroded valley of a seasonal rivulet on the original site of the city" | OK |
