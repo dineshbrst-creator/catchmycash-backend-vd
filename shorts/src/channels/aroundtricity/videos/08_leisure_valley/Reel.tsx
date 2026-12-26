@@ -11,7 +11,7 @@ import '@fontsource/archivo-black/400.css';
 import {projector, trackPose, type LonLat} from '../../../../engine/map/geo';
 import {shotCam} from '../../../../engine/map/shots';
 import {Captions, Chip, CommentBar, Dip, FONT, FOREST, Follow, Handle, Headline, IVORY, KmTitle, Layer, MARIGOLD, Mark, Measure, Outline, Pinch, Portrait, Rain, Sign, Svg, Tag, Title, Toy, clamp, dOf, full, mix, ramp, settle, smooth, wipe, type XY} from './art';
-import {BEAT, CARD, CARD_LEN, CHIPS, DRIFT, GARDENS, HANDLE, HEADS, MARKS, NOTES, SIGNS, SWEEPS, TAGS, segAt, type Garden} from './edit';
+import {BEAT, CARD, CARD_LEN, CHIPS, DRIFT, GARDENS, HANDLE, HEADS, MARKS, NOTES, SIGNS, SWEEPS, TAGS, segAt, type Garden, STORY} from './edit';
 import {GROUND, SHOTS} from './shots';
 import {TRACKS} from './ges/tracks';
 import {BOUGAINVILLEA, EDGE53, FRAGRANCE, PARKS, RAJENDRA, ROSE, SHANTI} from './places';
@@ -47,7 +47,7 @@ const ValleyMap: React.FC<{f: number}> = ({f}) => { const i = clamp(f - 510, 0, 
         <g mask="url(#belt)" strokeLinejoin="round"><path d={belt} fill="none" stroke="#5BFFA9" strokeWidth={34} opacity={.20} /><path d={belt} fill="none" stroke="#5BFFA9" strokeWidth={18} opacity={.26} /><path d={belt} fill="#39E58E" fillOpacity={.40} stroke="#CBFFE1" strokeWidth={4} /></g>
         {pulse > 0 && pulse < 1 ? <><linearGradient id="pulse" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">{[-150, 0, 40].map((d, k) => <stop key={d} offset={clamp((mix(380, 1520, pulse) + d) / 1920)} stopColor="#F4FFE9" stopOpacity={[0, .75, 0][k]} />)}</linearGradient><path d={belt} fill="url(#pulse)" /></> : null}</> : null}
       {slab > 0 ? <><path d={`M0 0H1080V1712H0Z${dOf(S, true)}`} fillRule="evenodd" fill={FOREST} opacity={.62 * slab} /><path d={dOf(S, true)} fill="none" stroke="rgba(6,34,27,.55)" strokeWidth={13} pathLength={1} strokeDasharray={`${slab} 1.2`} /><path d={dOf(S, true)} fill="none" stroke={IVORY} strokeWidth={6} pathLength={1} strokeDasharray={`${slab} 1.2`} /></> : null}</Above>
-    <Pinch f={f} a={BEAT.pinch[0]} b={BEAT.pinch[1]} /><Measure x={66} y0={y0} y1={y1} km={km} o={leave} />
+    <Pinch f={f} a={BEAT.pinch[0]} b={BEAT.pinch[1]} /><Measure x={56} y0={y0} y1={y1} km={km} o={leave} />
     {MARKS.map((m) => <Mark key={m.id} f={f} p={p(PLACE[m.id])} m={m} o={leave} />)}
     {f < 606 ? <Toy n={2} k={89} x={mix(136, q.x, back)} y={mix(352, q.y - 30, back) + Math.sin(Math.PI * back) * 40} w={mix(152, 128, back)} o={1 - ramp(f, 592, 604)} shade={back} /> : null}
     {([[0, ROSE, 545], [1, SHANTI, 549]] as [0 | 1, LonLat, number][]).map(([n, l, a]) => { const c = p(l); return f < a || f >= 606 ? null : <Toy key={n} n={n} k={f - a} x={c.x + (n ? -46 : 46) * ramp(f, 555, 590)} y={c.y - 30} w={128} o={1 - ramp(f, 592, 604)} />; })}
@@ -94,12 +94,12 @@ const Card: React.FC<{f: number}> = ({f}) => { const c = ramp(f, BEAT.out, BEAT.
     {t < 6 ? <div style={{...full, ...inverse(wipe(t, 1))}}><WalkEnd f={f} /></div> : null}
     {f < BEAT.out + 13 ? <div style={{opacity: 1 - ramp(f, BEAT.out + 2, BEAT.out + 12)}}><Follow f={f} a={CARD + 1} tap={BEAT.tap} handle={PROFILE.handle} lines={['Tricity ke interesting facts', 'aur updates, sabse pehle']} /></div> : null}
     {t <= 11 ? <Fly s="p" f={136 + t} /> : null}{f >= BEAT.out + 2 ? <div style={{opacity: ramp(f, BEAT.out + 1, BEAT.out + 9)}}><Fly s="d" f={Math.max(DFIRST, DRIFT - 12 - (CARD + CARD_LEN - f))} /></div> : null}</>; };
-const DFIRST = 88;                                                // the first rendered frame of the loose petals
+const DFIRST = 76;                                                // the first rendered frame of the loose petals
 const inverse = (s: React.CSSProperties): React.CSSProperties => { const m = String(s.maskImage).replace('#000', '@').replace('transparent', '#000').replace('@', 'transparent'); return {WebkitMaskImage: m, maskImage: m}; };
 
 export const Reel: React.FC<{captions: boolean; card: boolean}> = ({captions: show, card}) => {
   const g = useCurrentFrame(), {width} = useVideoConfig(), [h] = useState(() => delayRender('fonts')), inCard = card && g >= CARD && g < CARD + CARD_LEN, end = card && g >= CARD + CARD_LEN, f = end ? g - CARD_LEN : g;
   useEffect(() => { Promise.all(['500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '800 40px Poppins', '400 40px "Archivo Black"'].map((x) => document.fonts.load(x))).then(() => continueRender(h)); }, [h]);
   return <AbsoluteFill style={{background: FOREST}}><div style={{width: 1080, height: 1920, position: 'absolute', left: 0, top: 0, overflow: 'hidden', transform: `scale(${width / 1080})`, transformOrigin: '0 0', color: IVORY}}>
-    {inCard ? <Card f={g} /> : <><Scene f={f} end={end} /><Over f={f} end={end} /><Chip f={f} list={CHIPS} note={NOTES} /><Handle f={f} a={HANDLE[0]} b={HANDLE[1]} text={PROFILE.handle} /><Headline f={f} list={HEADS} /><Sign f={f} list={SIGNS} /><CommentBar f={f} a={1672} b={CARD} text="Aapka favourite garden?" />{show ? <Captions f={f} data={captions as any} end={CARD} /> : null}</>}</div></AbsoluteFill>;
+    {inCard ? <Card f={g} /> : <><Scene f={f} end={end} /><Over f={f} end={end} /><Chip f={f} list={CHIPS} note={NOTES} /><Handle f={f} a={HANDLE[0]} b={HANDLE[1]} text={PROFILE.handle} /><Headline f={f} list={HEADS} /><Sign f={f} list={SIGNS} /><CommentBar f={f} a={1672} b={CARD} text="Aapka favourite garden?" />{show ? <Captions f={f} data={captions as any} end={card ? CARD : STORY} /> : null}</>}</div></AbsoluteFill>;
 };

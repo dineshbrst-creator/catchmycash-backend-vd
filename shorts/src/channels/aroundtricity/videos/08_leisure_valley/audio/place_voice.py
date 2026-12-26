@@ -51,6 +51,7 @@ for n, cc in enumerate(CAPS):
         C.append({'s': R[0][0]['s'], 'e': R[-1][-1]['e'], 'rows': R}); words += [w for r in R for w in r]
 for n, c in enumerate(C): c['s'] = round(max(0, c['s'] - .06, C[n - 1]['rows'][-1][-1]['e'] if n else 0), 3)
 for n, c in enumerate(C): c['e'] = round(min(c['e'] + .6, C[n + 1]['s'] if n + 1 < len(C) else CARD), 3)
+C[-1]['e'] = 58.0                                             # the kit: the last question stays on the closing rose (the version with the follow card ends it at the card)
 json.dump(words, open(f'{H}/words.json', 'w'), ensure_ascii=False, indent=0); json.dump(C, open(f'{H}/../captions.json', 'w'), ensure_ascii=False, indent=0)
 ts = lambda x: f'{int(x // 3600):02}:{int(x % 3600 // 60):02}:{int(x % 60):02},{int(round(x % 1 * 1000)) % 1000:03}'
 open(f'{H}/../captions.srt', 'w', encoding='utf-8').write('\n'.join(f"{i + 1}\n{ts(c['s'])} --> {ts(c['e'])}\n" + '\n'.join(' '.join(w['w'] for w in r) for r in c['rows']) + '\n' for i, c in enumerate(C)))

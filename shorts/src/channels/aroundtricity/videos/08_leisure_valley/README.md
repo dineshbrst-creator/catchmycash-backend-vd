@@ -1,17 +1,43 @@
-# Chandigarh ke gardens ka 8 km connection (Leisure Valley)
+# Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
 
-58 s Hinglish Reel for @aroundtricity: three familiar gardens turn out to be parts of one 8 km green valley. The owner's kit is in `story/` (texts only; its pictures, film
-and 3D model are not in this public repository).
+58 s Hinglish Reel for @aroundtricity: three familiar gardens turn out to be parts of one 8 km green valley, which rain once cut into the land.
+**Status:** voice, 3D scenes, edit and sound are done and wait for the owner's four map renders (until then grey "PREVIEW: stand-in map" pictures stand in) and for the owner's yes to the 3D test stills and the music proposal. Then the full-size 3D render and the finals.
 
-| | |
+| File | What |
 |---|---|
-| **Now** | Step 1 of the kit: the four Earth Studio camera projects are ready (`ges/`). They wait for the owner's import test and renders |
-| **Next** | Step 2 (`story/02_After_Earth_Studio.txt`): voice, 3D, edit, when the four ZIPs arrive |
+| `ges/README.md` | The owner's steps in Google Earth Studio |
+| `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv` | Lengths, holds, screen positions, every key |
+| `ges/*.esp` | The four Earth Studio projects (480 frames). **Frozen**: the owner has them |
+| `ges/tracks.ts` | Earth Studio's own camera of each render (`scripts/map_track.ts`), empty until the renders are here |
+| `ges/lines.json`, `ges/make_lines.py` | The green strip (a schematic round the mapped parks), the stream, the frame of the 3D land (© OpenStreetMap contributors) |
+| `ges/valley_points.json` | Where the 3D coins and the edge of the land are on the screen (written by `blender/build_valley.py`) |
+| `facts.md` | The six places, the ground heights, the checked claims, what must not appear |
+| `places.ts`, `shots.ts`, `check.ts` | Coordinates, the camera plan, the gates for cameras and edit |
+| `edit.ts`, `Reel.tsx`, `art.tsx`, `Root.tsx`, `captions.json` | The edit: cuts, labels, headlines, markers, 8 km measure, signs, comment bar, follow card |
+| `audio/script_pairs.txt`, `audio/speak.py`, `audio/place_voice.py` | The owner's words with their spoken form, the call to ElevenLabs, the takes on the picture's beats → `voice.wav`, `words.json`, `captions.json`, `captions.srt` |
+| `audio/sounds_v1.py`, `audio/cues_v1.py` | 26 sounds made in code; every sound by its frame → four cue lists: 63 s / 58 s, with the music proposal / `_nomusic` |
+| `audio/score_v1.py` | The music **proposal**: a cut of three of the channel's own scores at 90 bpm (one beat = 20 frames). It needs the owner's yes |
+| `audio/master_v1.py` | Stems and masters at −14 LUFS: `python3 audio/master_v1.py <folder>`, then `src/engine/tools/voice_clear.py` |
+| `blender/` | The 3D scenes (original geometry, built by code), see `blender/README.md` |
+| `POST_CAPTION.md` | The caption with all credits. It must go into every post |
+| `story/` | The owner's kit texts |
 
-- `ges/README.md`: the owner's steps. `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv`: the numbers. `facts.md`: places and claims, checked.
-- `shots.ts`: the camera plan. `places.ts`: the parks' outlines (© OpenStreetMap contributors). `check.ts`: the gates.
+The kit's illustrations, photos, graphics, film and model are in the owner's ZIP, not here.
+
+## Look at the edit
+
+Compositions: `Video` / `Preview` (story + follow card, 1,890 frames), `Video58` / `Preview58` (exactly the kit's 1,740 frames), `VideoClean` / `PreviewClean` / `Video58Clean` (no captions; the labels that say what a picture is stay).
+Files the edit reads from `PUBLIC_DIR`: `01_Rose/footage/01_Rose_000.jpeg` … `04_Valley/footage/04_Valley_209.jpeg`, `model_v1/v0720.jpg` … (3D frames, `.webp` where the ground is transparent), `pics/` (the kit's photos and paintings cut into flat layers). `REMOTION_STANDIN=1` writes "PREVIEW: stand-in map" on map frames.
 
 ```bash
-VIDEO=aroundtricity/08_leisure_valley npx tsx scripts/map_shots.ts     # writes ges/*.esp and KEYFRAMES.csv (never over a rendered project)
-VIDEO=aroundtricity/08_leisure_valley npm run gates                    # hard=0 warnings=0 (4 projects, 480 frames); VERBOSE=1 prints every measurement
+VIDEO=aroundtricity/08_leisure_valley PUBLIC_DIR=public/ges/valley_v1 npm run gates
 ```
+```bash
+VIDEO=aroundtricity/08_leisure_valley PUBLIC_DIR=public/ges/valley_v1 node scripts/stills.mjs Video out/valley_stills 0 226 660 930 1400
+```
+
+## Three planned differences from the kit's timeline
+
+1. The erosion is a 3D scene of its own (1056–1140) instead of the still `05_Model_Detail.png`, which shows modern houses while the voice says "mitti kat-ti gayi". Its cut comes 24 frames earlier, on that word.
+2. The two starts (Sector 1, Sector 3) are shown on the 3D land instead of the flat drawings `Corridor.png` and `Two_Starts.png`.
+3. The monsoon painting is mirrored, so that its bend matches the 3D valley that follows.

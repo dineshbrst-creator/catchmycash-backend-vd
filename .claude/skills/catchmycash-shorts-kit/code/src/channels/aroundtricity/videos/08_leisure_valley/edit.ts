@@ -72,9 +72,11 @@ export const SIGNS: {a: number; b: number; t: string; sub: string; col: string}[
 export const TAGS: {a: number; b: number; p: 'coin1' | 'coin3' | 'coin53'; side: 1 | -1; t: string; sub: string; col: string; r: number}[] = [
   {a: 1512, b: 1668, p: 'coin1', side: -1, t: 'Green belt', sub: 'Sector 1', col: '#2FD07C', r: 64},
   {a: 1532, b: 1668, p: 'coin3', side: 1, t: 'N-Choe', sub: 'mausami dhaara', col: '#4DB4FF', r: 64},
-  {a: 1640, b: 1668, p: 'coin53', side: 1, t: 'Sector 53 tak', sub: 'Leisure Valley', col: '#FFB52E', r: 56},
+  {a: 1633, b: 1668, p: 'coin53', side: 1, t: 'Sector 53 tak', sub: 'Leisure Valley', col: '#FFB52E', r: 56},
 ];
 export const BEAT = {iris: [231, 240], fade: [1665, 1672], pinch: [514, 556], belt: [590, 622], km: [626, 648], name: 672, slab: [698, 717], ghaati: [905, 928], portrait: [1140, 1200], tap: CARD + 113, out: CARD + 136} as const;
+// what happens inside the 3D scenes (set in blender/build_*.py; check.ts compares): the city sinks and comes back, the soil goes, a number coin lands
+export const SCENE = {sink: 838, soil: 1059, back: 1217, coin1: 1368, coin3: 1521, coin53: 1637} as const;
 
 // the kit's own timeline (05_Timeline.csv): in frame, exclusive out frame
 export const KIT: [number, number][] = [[0, 36], [36, 84], [84, 126], [126, 168], [168, 240], [240, 330], [330, 420], [420, 510], [510, 720], [720, 960], [960, 1080], [1080, 1140], [1140, 1200], [1200, 1320], [1320, 1431], [1431, 1503], [1503, 1668], [1668, 1728], [1728, 1740]];

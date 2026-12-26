@@ -58,12 +58,12 @@ f0 = 624; n = int(2.0 * SR); y = np.zeros((n, 2)); us = np.linspace(0, 1, 4001);
 for k in range(1, 9): fr = 626 + 22 * float(np.interp(k - .02, es, us)); add(y, wood(700 + 55 * k, .012, 1.0, k), F(fr, f0), -.5, .45)
 add(y, wood(440, .09, .7, 9), F(648, f0), 0, .55); add(y, ting(1318.5, .30, 4), F(648, f0), .1, .30); save('km', fade(room(y, .7, .18), .001, .3), -7)
 f0 = 696; n = int(.95 * SR); t = tt(n); u = np.clip((t - F(698, f0)) / (19 / 30), 0, 1); g = .4 + .6 * low(np.repeat(R.random(n // 60 + 2), 60)[:n], 900); a = np.sin(np.pi * u) ** .6 * g; x = band(R.standard_normal(n), 1300, 6200) * a; y = two(x) * .8; add(y, wood(262, .03, .8, 3), F(717, f0), 0, .22); save('frame', fade(y, .005, .1), -15)
-# 838-895: the city sinks, block by block, from the front of the table to the hills; 1203-1262: it comes back
+# 838-895: the city sinks, block by block, from the front of the table to the hills; 1215-1264: it comes back
 def city(name, f0, a, b, up, seed, T, peak):
     n = int(T * SR); y = np.zeros((n, 2)); q = random.Random(seed); t = tt(n); u = np.clip((t - F(a, f0)) / ((b - a) / 30), 0, 1)
     for i in range(210): w = (i + q.random()) / 210; far = w; f = q.uniform(330, 900) * (1 + .7 * far) * (1 if up else .82); add(y, wood(f, .020 - .008 * far, .5, i), F(a + (b - a) * w + q.uniform(0, 7), f0), q.uniform(-1, 1) * (.95 - .75 * far), (.20 + .30 * q.random()) * (1 - .72 * far))
     e = sm(u / .06) * (1 - .8 * u) * sm((1 - u) / .10); y += band(noise(n), 45, 190) * (e * 1.5 * slow(n, 24, .5, 1, seed))[:, None]; y += sweep(n, curve(n, [0, T * .5, T], [300, 520, 900] if up else [700, 420, 260], True), 2.4, seed + 5) * (e * .5)[:, None]; save(name, under(fade(room(y, .7, .14, 120, 4500), .02, .4), f0, 17), peak)
-city('city_out', 836, 838, 893, False, 5, 2.7, -5); city('city_in', 1200, 1203, 1262, True, 6, 2.7, -6)
+city('city_out', 836, 838, 893, False, 5, 2.7, -5); city('city_in', 1212, 1215, 1264, True, 6, 2.4, -6)
 # 905-928: the line along the land, and its name
 f0 = 903; n = int(1.3 * SR); t = tt(n); u = np.clip((t - F(905, f0)) / (23 / 30), 0, 1); x = band(R.standard_normal(n), 900, 4200) * (np.sin(np.pi * u) ** .6 * .35); y = two(x); add(y, ting(659.3, .22, 7), F(919, f0), 0, .40); add(y, wood(330, .06, .7, 7), F(919, f0), 0, .55); save('ghaati', fade(room(y, .6, .16), .004, .2), -11)
 # 1060-1102: the soil goes, clod by clod

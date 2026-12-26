@@ -1,5 +1,5 @@
 """Loose petals, leaves and blossoms on a transparent ground, laid over the photos and paintings of the hook: they drift past the rose and sweep across the picture at the cuts.
-Scenes: D drifting rose petals (reel -14..46), P pink sweep (cut at 36 and at 1728), L leaves (cut at 84), W white blossoms (cut at 126), B bougainvillea (cuts at 1431 and 1503).
+Scenes: D drifting rose petals (reel -24..46), P pink sweep (cut at 36 and at 1728), L leaves (cut at 84), W white blossoms (cut at 126), B bougainvillea (cuts at 1431 and 1503).
 The frame in the file = the reel frame + 100; for B the cut is at 100.      blender -b --python build_petals.py   ->  petals.blend"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, math, random
@@ -7,7 +7,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 import lib, kit, parts
 from lib import *
-S0 = lib.start(30, 86, 146); S0.name = 'D Drift'
+S0 = lib.start(30, 74, 146); S0.name = 'D Drift'
 from kit import S, fly, flying, basis
 from flora import *
 flora_materials(); PROTO = bpy.data.collections.new('Single petals'); H_ = 40.0; DIST = 6.0
@@ -33,8 +33,8 @@ def world(sc):
 def scene(name, f0, f1, fstop=4.5):
     sc = S0 if name[0] == 'D' else bpy.data.scenes.new(name); sc.name = name; sc.render.fps, sc.frame_start, sc.frame_end = 30, f0, f1; c = bpy.data.collections.new('Things ' + name[0]); sc.collection.children.link(c); parts.bake('Camera ' + name[0], sc, c, lambda f: ((0, 0, 0), DIST, 0, 0, H_, 4.2), f0 - 2, f1 + 2, fstop, (.05, 100)); world(sc); return sc, c
 P_, L_, W_, B_ = shape('Pink petals', pink)[1], shape('Leaves', leaf)[1], shape('Blossoms', white)[1], shape('Bracts', boug)[1]; ALL = []
-sc, c = scene('D Drift', 86, 146); q = random.Random(21); L = []                   # slow petals round the rose; a few come very near
-for i in range(17): d = q.uniform(3.0, 6.5) if i > 3 else q.uniform(2.1, 2.7); sx, sy = q.choice((-1, 1)) * q.uniform(.30, 1.05), q.uniform(-1.7, 1.7); v = Vector((q.uniform(.12, .40), q.uniform(-.3, .1), q.uniform(-.42, -.14))) * d * T_ * 1.5; p = at(sx, sy, d); L.append(dict(p=tuple(p - v * .9), v=tuple(v), t0=84, life=3.0, end=150, g=0, size=q.uniform(.26, .44) * (1 if i > 3 else .85), pick=q.randrange(4), rot=(q.uniform(0, 6.28), q.uniform(0, 6.28), q.uniform(0, 6.28)), spin=(q.uniform(-1.8, 1.8), q.uniform(-1.8, 1.8), q.uniform(-1.8, 1.8))))
+sc, c = scene('D Drift', 74, 146); q = random.Random(21); L = []                   # slow petals round the rose; a few come very near
+for i in range(17): d = q.uniform(3.0, 6.5) if i > 3 else q.uniform(2.1, 2.7); sx, sy = q.choice((-1, 1)) * q.uniform(.30, 1.05), q.uniform(-1.7, 1.7); v = Vector((q.uniform(.12, .40), q.uniform(-.3, .1), q.uniform(-.42, -.14))) * d * T_ * 1.5; p = at(sx, sy, d); L.append(dict(p=tuple(p - v * 1.2667), v=tuple(v), t0=73, life=3.4, end=150, g=0, size=q.uniform(.26, .44) * (1 if i > 3 else .85), pick=q.randrange(4), rot=(q.uniform(0, 6.28), q.uniform(0, 6.28), q.uniform(0, 6.28)), spin=(q.uniform(-1.8, 1.8), q.uniform(-1.8, 1.8), q.uniform(-1.8, 1.8))))
 fly('Drift', c, flying('Drift', P_), L); sc['blur'] = ''; ALL.append(sc)
 for nm, kind, cut, seed, ang, spd in (('P Pink', P_, 136, 31, .38, 5.6), ('L Leaves', L_, 184, 32, math.pi - .30, 5.4), ('W White', W_, 226, 33, .55, 5.4), ('B Bracts', B_, 100, 34, math.pi - .42, 5.4)):
     sc, c = scene(nm, cut - 11, cut + 12); n = sweep(sc, c, kind, cut, seed, ang, spd); sc['blur'] = '1-999'; ALL.append(sc); print(nm, n)

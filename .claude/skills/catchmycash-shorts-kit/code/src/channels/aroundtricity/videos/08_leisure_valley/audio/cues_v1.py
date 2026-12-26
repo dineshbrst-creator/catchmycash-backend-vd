@@ -15,7 +15,7 @@ c(HIT, 0, -19); c(BI, 0, -25, 5.5, .03, .6); c('petals_a.wav', 24, -14); c(LE, 7
 c('photo.wav', 167, -9); wh(169, -24); c('stands.wav', 178, -11); c('dots.wav', 195, -8); c('question.wav', 219, -10); wh(230, -21)
 # three gardens from above: the stand lands, flies up and docks beside the name
 for s, land, fly, dock, nm in ((240, 243, 267, 281, 'rose'), (330, 330, 337, 349, 'bridge'), (420, 423, 444, 458, 'flowers')): c(f'land_{nm}.wav', land, -13); c('swish.wav', fly, -23); c('dock.wav', dock, -9)
-wh(329, -27); wh(419, -27)
+wh(329, -27); wh(419, -27); c(BI, 246, -26, 5.2, .6, .9); c(BI, 392, -26, 4.4, .9, .9); c(WI, 250, 2, 5.6, .8, 1.2); c(WI, 384, 2, 5.4, 1.2, 1.2)          # birds and a little air under the maps, so that no pause is dead
 # the climb, the green strip, eight kilometres, the name, the frame round the land
 c('climb.wav', 512, -9); c('strip.wav', 588, -9); c('km.wav', 624, -11); c('shimmer.mp3', 670, -26, 1.6, .05, .7); c('frame.wav', 696, -7); wh(717, -20); c(HIT, 721, -18)
 # the model: the city sinks, block by block; wind over the empty land; the valley
@@ -23,7 +23,7 @@ c(WI, 726, 2, 3.4, .5, 1.0); c('city_out.wav', 836, -11); c(WI, 880, 5, 2.6, .8,
 # rain, and the soil goes
 c('thunder.mp3', 948, -23, 2.6, .05, 1.0); c('rain_heavy.mp3', 948, -27, 4.0, .6, .8); c(FL, 966, -25, 3.3, .5, .6); c('rain_little.mp3', 1050, -24, 2.2, .3, .7); c('soil.wav', 1056, -10); c(BI, 1102, -25, 1.5, .4, .4)
 # the portrait is laid down and taken away; the city comes back
-c('photo.wav', 1137, -11); c('swish.wav', 1199, -21); c('city_in.wav', 1200, -12); c(BI, 1236, -29, 2.6, .5, .8); c('twist.wav', 1274, -19); wh(1294, -24)
+c('photo.wav', 1137, -11); c('swish.wav', 1199, -21); c('city_in.wav', 1212, -12); c(BI, 1236, -29, 2.6, .5, .8); c('twist.wav', 1274, -19); wh(1294, -24)
 # Sector 1; the question among flowers; Sector 3; Sector 53
 c('shimmer.mp3', 1322, -27, 1.6, .1, .7); c('coin1.wav', 1359, -10); c('petals_b.wav', 1419, -12); c(LE, 1420, -19, 1.1, .1, .4); c('petals_b.wav', 1491, -13); c('coin3.wav', 1512, -10); c(FL, 1524, -27, 3.8, .4, .8); wh(1582, -23); c('coin53.wav', 1628, -9)
 # the question for the viewer
