@@ -39,12 +39,12 @@ for f in FR:
     last = q.copy(); cam.location = Vector(T) + b * D_; cam.rotation_quaternion = q; cd.lens = 18 / math.tan(math.radians(h) / 2); CAMF['V', f] = (Vector(T) + b * D_, r, u, b, 540 / math.tan(math.radians(h) / 2)); cd.dof.focus_distance = D_; cd.dof.aperture_fstop = lerp(.55, 6.0, smooth((el - 22) / 22))
     for o, p in ((cam, 'location'), (cam, 'rotation_quaternion'), (cd, 'lens')): o.keyframe_insert(p, frame=f)
     cd.dof.keyframe_insert('focus_distance', frame=f); cd.dof.keyframe_insert('aperture_fstop', frame=f)
-# ------------------------------------------------------------------ signs
+# ------------------------------------------------------------------ signs. Coins 1 and 3 fall in from above the picture; coin 53 is far away and seen from its first frame on, so it grows from a point in six frames
 P1, P3, P53 = D['pt_rajendra'], D['pt_bougainvillea'], D['pt_edge53']; LANDS = {'1': (P1, 1368, '#19A866', 1.05), '3': (P3 + np.array((0, -.1, 0)), 1521, '#1F9BE0', 1.05), '53': ((P53[0], Y0 + 1.7, float(height(P53[0], Y0 + 1.7))), 1637, '#F2A91C', 1.15)}
 for t, (p, f1, rim, r) in LANDS.items():
     root, head, ring, parts_ = coin(t, SIGNS, t, rim, tuple(float(v) for v in p), r)
     for f in FR:
-        a = f - (f1 - 9); on = a >= 0; dist = (Vector(p) - CAMF['V', f][0]).length; s = max(1.0, dist / 44.0); fall = 0.0 if a >= 9 else 14 * (1 - (max(0, a) / 9) ** 2.0); bounce = .55 * math.exp(-(a - 9) / 5.0) * abs(math.sin((a - 9) * .42)) if a >= 9 else 0.0
+        a = f - (f1 - 9); on = a >= 0; dist = (Vector(p) - CAMF['V', f][0]).length; s = max(1.0, dist / 44.0) * (max(.02, smooth((a + 1) / 6)) if t == '53' and on else 1.0); fall = 0.0 if a >= 9 else 14 * (1 - (max(0, a) / 9) ** 2.0); bounce = .55 * math.exp(-(a - 9) / 5.0) * abs(math.sin((a - 9) * .42)) if a >= 9 else 0.0
         root.location = (p[0], p[1], p[2] + fall + bounce); root.rotation_euler = (0, 0, math.radians(pose(f)[2])); root.scale = (s, s, s); [root.keyframe_insert(k, frame=f) for k in ('location', 'rotation_euler', 'scale')]; head.rotation_euler = (-math.radians(pose(f)[3]) * .85, 0, 0); head.keyframe_insert('rotation_euler', frame=f)
         g = max(0.0, (a - 9) / 22); ring.scale = ((.6 + 3.4 * smooth(g)) * s,) * 2 + (1,); ring.keyframe_insert('scale', frame=f)
         for c in parts_ + [ring]: c.hide_render = not on or (c is ring and not (9 <= a <= 31)); c.keyframe_insert('hide_render', frame=f)
