@@ -1,6 +1,6 @@
 """V, the whole valley on the studio table (reel frames 720-960, 1200-1430, 1503-1667): the map becomes a model, the city goes away in a wave, the cut land shows the valley, gardens and city come back round it,
 the green belt starts in Sector 1, the seasonal stream near Sector 3, both run down to Sector 53.
-blender -b --python build_valley.py   ->  valley.blend        The scene frame is the reel frame. An illustration: the valley is about ten times too deep, houses, trees and flower beds are invented."""
+blender -b --python build_valley.py   ->  valley.blend        The scene frame is the reel frame. An illustration: the valley is drawn deeper than it is, houses, trees and flower beds are invented."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, math
 import numpy as np
@@ -19,8 +19,8 @@ slab(LAND, tout, tin_all); city(CITY, tout, tin, tin_g); small_things(SMALL); ta
 hills(SET, 729.0, tree_types())                                                # the hills come up like a stage set while the camera tilts
 # ------------------------------------------------------------------ cameras: (frame, target, width of the picture at the target, azimuth, elevation, horizontal lens angle)
 MAPH = 2 * math.degrees(math.atan(math.tan(math.radians(10)) * 9 / 16))            # the lens of map 04 (20 degrees vertical): frame 720 is its last picture, seen from the same place
-CAM = {'a': [(720, (0, 0, 0), 88.5, 0, 90, MAPH), (726, (0, 0, 0), 88.5, 0, 90, MAPH), (774, (.6, -10, 0), 47, -13, 48, 28), (806, (.8, -17, 0), 38, -17, 35, 34), (848, (.8, -21, -.2), 34, -9, 29.5, 34), (904, (.6, -33.9, -.75), 17.6, 4, 20.5, 34), (962, (.55, -37.9, -1.05), 12.4, 10, 13.5, 34)],
-       'b': [(1198, (.55, -37.9, -1.05), 12.4, 10, 13.5, 34), (1212, (.55, -37.0, -1.0), 13.6, 8, 15, 34), (1250, (.8, -27, -.4), 27, -7, 27, 34), (1278, (.8, -13, 0), 38, -19, 38, 34), (1304, (0, 9, 0), 38, 24, 41, 34), (1346, (-1.3, 37.0, .6), 22, 9, 32, 34), (1434, (-1.7, 38.8, .9), 17, -3, 26, 34)],
+CAM = {'a': [(720, (0, 0, 0), 88.5, 0, 90, MAPH), (726, (0, 0, 0), 88.5, 0, 90, MAPH), (774, (.6, -10, 0), 47, -13, 48, 28), (806, (.8, -17, 0), 38, -17, 35, 34), (848, (.8, -21, -.2 * DK), 34, -9, 29.5, 34), (904, (.6, -34.4, -.75 * DK), 16.2, 4, 20.5, 34), (962, (.55, -38.3, -1.05 * DK), 10.6, 10, 13.5, 34)],
+       'b': [(1198, (.55, -38.3, -1.05 * DK), 10.6, 10, 13.5, 34), (1212, (.55, -37.4, -1.0 * DK), 11.9, 8, 15, 34), (1250, (.8, -27, -.4 * DK), 27, -7, 27, 34), (1278, (.8, -13, 0), 38, -19, 38, 34), (1304, (0, 9, 0), 38, 24, 41, 34), (1346, (-1.3, 37.0, .6), 22, 9, 32, 34), (1434, (-1.7, 38.8, .9), 17, -3, 26, 34)],
        'c': [(1500, (.4, 35.2, .6), 20.5, -6, 32, 34), (1572, (.8, 33.8, .5), 18.5, 3, 30, 34), (1646, (.9, -18.6, 0), 43.4, -5, 35.5, 34), (1670, (.9, -18.9, 0), 43.9, -5.4, 35.6, 34)]}
 def path(K):
     X = [k[0] for k in K]; F = [pchip(X, v) for v in ([k[1][0] for k in K], [k[1][1] for k in K], [k[1][2] for k in K], [math.log(k[2]) for k in K], [k[3] for k in K], [k[4] for k in K], [k[5] for k in K])]

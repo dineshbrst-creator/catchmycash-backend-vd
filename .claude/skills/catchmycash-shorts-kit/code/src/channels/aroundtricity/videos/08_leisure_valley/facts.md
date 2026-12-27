@@ -52,5 +52,6 @@ the same claims.
 - Park outlines, avenues, stream: © OpenStreetMap contributors, ODbL (credit it in the post caption).
 - [Gardens and Greens, Chandigarh Tourism](https://chandigarhtourism.gov.in/assets-tourism/pdf/gardens_and_greens.pdf); [Leisure Valley, Chandigarh Tourism](https://chandigarhtourism.gov.in/gardens/leisurevalley).
 - Ground heights: public AWS terrain tiles.
+- **How deep the valley really is** (measured on 27 December 2026 in 21 cross-sections from Sector 53 to Sector 1, public terrain tiles, about 30 m between measured points, so narrow banks are smoothed): the floor lies up to 8 m below the land beside it, middle value 3 m. The 3D scenes of v1 drew 135 m in scale at the same places (not "about ten times too deep", as v1's notes said, but about forty times), those of v2 draw 64 m.
 - Pictures for the framing sheet and the camera guide: your Earth Studio renders of December 2026 (Google Earth, Airbus).
 - The kit's own list: `story/06_Sources.txt`.

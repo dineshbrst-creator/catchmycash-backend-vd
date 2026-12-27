@@ -37,7 +37,8 @@ def smooth_line(A, w, step=.05):
 AX, CH = smooth_line(A, .75), smooth_line(A, .22); AX, CH = [q[(q[:, 1] > Y0 - 1.5) & (np.arange(len(q)) < np.argmax(q[:, 1] < Y0 - 1.5) + 1)] for q in (AX, CH)]
 print('valley line', len(AX), 'points, from', AX[0].round(1), 'to', AX[-1].round(1), 'length', round(np.linalg.norm(np.diff(AX, axis=0), axis=1).sum() / 10, 2), 'km')
 KA, KC = cKDTree(AX), cKDTree(CH); TA = np.linspace(0, 1, len(AX)); YA = AX[:, 1]
-def depth_at(y): return np.interp(y, [-42, -30, -10, 8, 22, 30, 36, 44], [1.55, 1.45, 1.30, 1.20, 1.05, .80, .50, .12])
+DEEP = float(os.environ.get('VALLEY_DEPTH', .42))                # share of the depth of v1 (v1 = 1.0: 105 to 155 m in scale). The real valley is about 3 to 8 m deep (terrain data, facts.md), so .42 (45 to 65 m, the stream bed 10 m deeper) is still drawn 10 to 20 times too deep, on purpose: it has to be seen, and the picture says "Gehraai badha kar dikhayi"
+def depth_at(y): return DEEP * np.interp(y, [-42, -30, -10, 8, 22, 30, 36, 44], [1.55, 1.45, 1.30, 1.20, 1.05, .80, .50, .12])
 def half_width(y): return np.interp(y, [-42, -30, -10, 8, 22, 30, 36, 44], [2.75, 2.65, 2.6, 2.6, 2.7, 2.6, 2.4, 2.2])
 def land(x, y):                                                # height of the ground, distance to the valley line over its half width, distance to the stream
     q = np.stack([x.ravel(), y.ravel()], 1); s, i = KA.query(q, workers=-1); c, j = KC.query(q, workers=-1); s, c = s.reshape(x.shape), c.reshape(x.shape); ya = YA[i].reshape(x.shape); yc = CH[j, 1].reshape(x.shape)
@@ -99,7 +100,7 @@ wander = mask(W1, .058) * (yy > -41.5) * (yy < 43); PATHS = np.clip(gaussian_fil
 def blend(a, b, m): return a * (1 - m[..., None]) + b * m[..., None]
 n1, n2, n3 = fbm(xx * .5, yy * .5, 5, 4), fbm(xx * 3.1, yy * 3.1, 6, 4), fbm(xx * 14, yy * 14, 7, 3); base = np.ones((NY, NX, 3), np.float32)
 stripe = (.5 + .5 * np.sin((xx * .8 + yy * .6) * 34)) ** .8                                                  # mown stripes in the garden lawns
-lawn = blend(base * S('#3C8F3C'), base * S('#69B54A'), np.clip(.25 + .55 * n1 + .30 * (stripe - .5), 0, 1)); lawn = blend(lawn, base * S('#2F7A38'), sm(n2, .55, .8) * .45); slope = np.hypot(*np.gradient(gaussian_filter(Z, 3), PX)); slope = np.clip(slope, 0, 2)
+lawn = blend(base * S('#3C8F3C'), base * S('#69B54A'), np.clip(.25 + .55 * n1 + .30 * (stripe - .5), 0, 1)); lawn = blend(lawn, base * S('#2F7A38'), sm(n2, .55, .8) * .45); slope = np.hypot(*np.gradient(gaussian_filter(Z, 3), PX)); slope = np.clip(slope / DEEP, 0, 2)                                       # the colours of the banks do not depend on the drawn depth
 sand = blend(base * S('#D9C08C'), base * S('#F0E0B8'), np.clip(n2 * .7 + n3 * .5, 0, 1)); sand = blend(sand, base * S('#8F7A58'), sm(n3, .60, .78) * .55); grav = blend(base * S('#9A8B70'), base * S('#C4B28C'), np.clip(1.5 * n3 - .1, 0, 1)); damp = 1 - sm(np.abs(C - .30 - .55 * (fbm(yy * .9, xx * .9, 44, 2) - .5)), .10, .42); sand = blend(sand, grav, sm(fbm(xx * 1.7, yy * 1.7, 43, 3), .44, .60) * .8); sand = blend(sand, base * S('#7D6748'), damp * .42)
 bed = (1 - sm(C, .80, 1.20)); wetline = (1 - sm(C, .14, .36)) * sm(fbm(xx * .9, yy * .9, 41, 2), .54, .60)       # a dry, sandy stream bed; only here and there a shallow pool
 plot = blend(base * S('#CDBE98'), base * S('#BDB488'), np.clip(1.6 * n1 - .3, 0, 1)); plot = blend(plot, base * S('#DDCFAA'), sm(n2, .5, .75) * .6); cellx, celly = np.floor((xx + 9.2) / 8.05), np.floor((yy + 9.0) / 12.9); plot *= (1 + .10 * (_hash(cellx, celly, 77) - .5))[..., None]

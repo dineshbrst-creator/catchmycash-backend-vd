@@ -1,5 +1,5 @@
 """The corridor of Leisure Valley as a model on a studio table: a slab of land with its soil layers, the valley, the city with its sector roads, gardens, hills behind it. 1 unit = 100 m, +y = up the valley.
-Everything has a time to leave (tout) and a time to come back (tin), so the city can go and return in a wave. Illustration: the valley is about ten times too deep, houses and trees are invented (make_valley.py)."""
+Everything has a time to leave (tout) and a time to come back (tin), so the city can go and return in a wave. Illustration: the valley is drawn deeper than it is, houses and trees are invented (make_valley.py)."""
 import bpy, math, random, os
 import numpy as np
 from mathutils import Vector
@@ -12,6 +12,7 @@ GX, GY, GZ, GU, GC = [D[k].astype(float) for k in ('gx', 'gy', 'gz', 'gu', 'gc')
 def sample(A, x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); i = np.clip(np.searchsorted(GX, x) - 1, 0, len(GX) - 2); j = np.clip(np.searchsorted(GY, y) - 1, 0, len(GY) - 2); u, v = np.clip((x - GX[i]) / (GX[i + 1] - GX[i]), 0, 1), np.clip((y - GY[j]) / (GY[j + 1] - GY[j]), 0, 1)
     return (A[j, i] * (1 - u) + A[j, i + 1] * u) * (1 - v) + (A[j + 1, i] * (1 - u) + A[j + 1, i + 1] * u) * v
+DEEPEST = -float(GZ.min()); DK = DEEPEST / 1.65; BANK = DK ** -.65                    # the lowest point of the land and its share of v1 (1.65 units): everything that belongs to the depth follows it. BANK: a gentle valley still shows some bare earth in its steepest banks
 height = lambda x, y: sample(GZ, x, y); inval = lambda x, y: sample(GU, x, y)
 _o = np.argsort(AXIS[:, 1]); axis_x = lambda y: np.interp(y, AXIS[_o, 1], AXIS[_o, 0])
 
@@ -47,7 +48,7 @@ def sinking():                                                    # a merged mes
 FRAME = []                                                        # shader values that hold the current frame, the front of the parkland's light and so on: (socket, function of the frame)
 def value(g, name, v=0.0): x = g.n('ShaderNodeValue'); x.name = x.label = name; x.outputs[0].default_value = v; return x.outputs[0]
 def soil_colours(g, h):                                          # h = depth below the plain in units, positive downwards
-    r = g.n('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'LINEAR'; e = r.color_ramp.elements; T = 4.6; L = [(0.0, '#33241A'), (.10, '#4A3323'), (.14, '#7E5233'), (.50, '#8E5E3A'), (.54, '#DDC298'), (.76, '#D2B283'), (.80, '#BE6F3E'), (1.48, '#A95A34'), (1.52, '#9C8A6E'), (1.84, '#B09B7B'), (1.88, '#8B4A2F'), (2.60, '#7C3F2A'), (2.64, '#CDA573'), (2.86, '#C39A68'), (2.90, '#5F3A28'), (3.6, '#4B2E22'), (4.6, '#38241B')]
+    r = g.n('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'LINEAR'; e = r.color_ramp.elements; T = 4.6; L = [(0.0, '#33241A'), (.05, '#4A3323'), (.07, '#7E5233'), (.25, '#8E5E3A'), (.27, '#DDC298'), (.40, '#D2B283'), (.425, '#BE6F3E'), (.92, '#B4653A'), (.94, '#CF925C'), (1.00, '#C88954'), (1.02, '#B0603A'), (1.48, '#A95A34'), (1.52, '#9C8A6E'), (1.84, '#B09B7B'), (1.88, '#8B4A2F'), (2.60, '#7C3F2A'), (2.64, '#CDA573'), (2.86, '#C39A68'), (2.90, '#5F3A28'), (3.6, '#4B2E22'), (4.6, '#38241B')]
     e[0].position, e[0].color = L[0][0] / T, (*srgb(L[0][1]), 1); e[1].position, e[1].color = L[-1][0] / T, (*srgb(L[-1][1]), 1)
     for p, c in L[1:-1]: q = e.new(p / T); q.color = (*srgb(c), 1)
     g.L.new(g.m('DIVIDE', h, T), r.inputs[0]); return r.outputs[0]
@@ -74,9 +75,9 @@ BELT = {}
 
 # ------------------------------------------------------------------ the slab
 def slab(home, tout, tin):
-    XX, YY = np.meshgrid(GX, GY); sl = np.hypot(np.gradient(GZ, GX, axis=1), np.gradient(GZ, GY, axis=0)); f = grid_faces(len(GY), len(GX)); q = (XX.ravel(), YY.ravel()); o = mesh_from('Ground', np.stack([*q, GZ.ravel()], -1), f, home, 'ground', attrs={'tout': tout(*q), 'tin': tin(*q), 'gu': GU.ravel(), 'wob': wobble(*q), 'slp': sl.ravel()}); walls(home, GX, GY, GZ); return o
-def wobble(x, y): return .30 * (fbm(np.asarray(x) * .13 + 3, np.asarray(y) * .13, 301, 3) - .5) * 2 + .06 * (fbm(np.asarray(x) * 1.3, np.asarray(y) * 1.3, 302, 3) - .5)
-def relief(s, h): return .055 * (fbm(s * .9, h * 7.0, 305, 4) - .5) * 2 + .035 * (fbm(s * 5.0, h * 9.0, 306, 3) - .5) * 2 + .03 * np.where((h > .54) & (h < .80), -1, 1) + .025 * np.where((h > 1.5) & (h < 1.86), 1, 0)
+    XX, YY = np.meshgrid(GX, GY); sl = np.hypot(np.gradient(GZ, GX, axis=1), np.gradient(GZ, GY, axis=0)); f = grid_faces(len(GY), len(GX)); q = (XX.ravel(), YY.ravel()); o = mesh_from('Ground', np.stack([*q, GZ.ravel()], -1), f, home, 'ground', attrs={'tout': tout(*q), 'tin': tin(*q), 'gu': GU.ravel(), 'wob': wobble(*q), 'slp': sl.ravel() * BANK}); walls(home, GX, GY, GZ); return o
+def wobble(x, y): return .20 * (fbm(np.asarray(x) * .13 + 3, np.asarray(y) * .13, 301, 3) - .5) * 2 + .06 * (fbm(np.asarray(x) * 1.3, np.asarray(y) * 1.3, 302, 3) - .5)
+def relief(s, h): return .055 * (fbm(s * .9, h * 7.0, 305, 4) - .5) * 2 + .035 * (fbm(s * 5.0, h * 9.0, 306, 3) - .5) * 2 + .03 * np.where((h > .27) & (h < .425), -1, 1) + .025 * np.where((h > 1.5) & (h < 1.86), 1, 0)
 def walls(home, gx, gy, gz, rows=96, sides='FBLR'):
     v = np.linspace(0, 1, rows) ** 1.25
     for sd in sides:
@@ -110,7 +111,7 @@ def city(home, tout, tin, tin_g, q=random.Random(4)):
     r = D['rim']; a, b = r[:, 0], r[:, 1]; za, zb = np.maximum(height(a[:, 0], a[:, 1]), -.06) + .03, np.maximum(height(b[:, 0], b[:, 1]), -.06) + .03; V = np.stack([np.c_[a, za - .10], np.c_[b, zb - .10], np.c_[b, zb + .012], np.c_[a, za + .012]], 1).reshape(-1, 3); x, y = np.repeat(a[:, 0], 4), np.repeat(a[:, 1], 4); g = height(x, y); mesh_from('Road edges', V, np.arange(len(V)).reshape(-1, 4), home, 'deck', attrs={'tout': tout(x, y), 'tin': tin(x, y), 'base': V[:, 2], 'drop': np.where(g < -.12, 2.2, .16)}, shade=False); modifier(home.objects['Road edges'], sinking(), 'Sink')
     k = Mesh(); at = []                                           # piers under the bridges over the valley
     for (x, y), g in zip(a[::9], height(a[::9, 0], a[::9, 1])):
-        if g < -.30: k.box((x - .035, y - .035, g - .1), (x + .035, y + .035, -.03), 'deck'); at += [(x, y)] * 8
+        if g < -.17: k.box((x - .035, y - .035, g - .1), (x + .035, y + .035, -.03), 'deck'); at += [(x, y)] * 8
     if at: at = np.array(at); o = k.build('Bridge piers', home); [o.data.attributes.new(n, 'FLOAT', 'POINT').data.foreach_set('value', np.asarray(v, np.float32)) for n, v in (('tout', tout(at[:, 0], at[:, 1])), ('tin', tin(at[:, 0], at[:, 1])), ('base', np.full(len(at), -2.0)), ('drop', np.full(len(at), .5)))]; modifier(o, sinking(), 'Sink')
     # small houses: eight plain types, each used about five hundred times
     HC = bpy.data.collections.new('House types'); PROTO.children.link(HC); [house(i, HC) for i in range(8)]; H = D['house']; x, y = H[:, 0], H[:, 1]; j = np.array([q.uniform(0, 3.5) for _ in H]); stand('Houses', home, HC, np.c_[x, y, height(x, y) - .004], H[:, 4] + np.where(H[:, 8] > 0, 0, math.pi), np.stack([H[:, 2] * 2, H[:, 3] * 2, H[:, 5]], 1), H[:, 6], tout(x, y) + j, tin(x, y) + j * 1.6, 'city', True)
@@ -176,7 +177,7 @@ def small_things(home, y_near=-20.0, n_stone=5200, n_grass=9000, top=None, zf=No
     stand('Grass', home, GR, np.c_[x, y, zf(x, y) - .005], r.uniform(0, TAU, n), r.uniform(.055, .115, n) * (.8 + .5 * near), r.integers(0, 3, n), 0, 0, 'still', sway=.05)
     x = r.uniform(X0 + .02, X1 - .02, 2600); y = np.full(len(x), Y0) + r.uniform(-.03, .05, len(x)); n = len(x); stand('Turf at the cut edge', home, GR, np.c_[x, y, zf(x, np.maximum(y, Y0)) - .02], r.uniform(0, TAU, n), r.uniform(.06, .12, n), r.integers(0, 3, n), 0, 0, 'still', sway=.05)
     # stones that stick out of the gravel layers of the front cut
-    n = 1500; x = r.uniform(X0 + .1, X1 - .1, n); lay = r.choice(3, n, p=(.55, .30, .15)); h = np.choose(lay, (r.uniform(1.54, 1.84, n), r.uniform(.56, .74, n), r.uniform(2.95, 4.2, n))); z = wobble(x, 0 * x + Y0) - h; tp = zf(x, 0 * x + Y0); ok = z < tp - .16; x, z, h = x[ok], z[ok], h[ok]; n = len(x); stand('Stones in the cut', home, PB, np.c_[x, Y0 - relief(x, h) + .008, z], r.uniform(0, TAU, n), r.uniform(.045, .15, n), r.integers(0, 5, n), 0, 0, 'still')
+    n = 1500; x = r.uniform(X0 + .1, X1 - .1, n); lay = r.choice(3, n, p=(.55, .30, .15)); h = np.choose(lay, (r.uniform(1.54, 1.84, n), r.uniform(.30, .39, n), r.uniform(2.95, 4.2, n))); z = wobble(x, 0 * x + Y0) - h; tp = zf(x, 0 * x + Y0); ok = z < tp - .16; x, z, h = x[ok], z[ok], h[ok]; n = len(x); stand('Stones in the cut', home, PB, np.c_[x, Y0 - relief(x, h) + .008, z], r.uniform(0, TAU, n), r.uniform(.045, .15, n) * np.where(lay == 1, .7, 1.0)[ok], r.integers(0, 5, n), 0, 0, 'still')
 
 # ------------------------------------------------------------------ signs in the model: numbered coins on a pin, the outline of the parkland, the stream as a dashed blue line
 def coin(name, home, text, rim, at, r=1.0, stem=2.1):             # returns the foot (moves, turns, grows), the head (tilts towards the camera) and the ring on the ground

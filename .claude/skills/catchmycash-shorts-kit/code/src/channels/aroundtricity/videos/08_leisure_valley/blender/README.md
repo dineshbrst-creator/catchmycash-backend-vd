@@ -23,7 +23,7 @@ python ../../07_chandigarh_aisa_hota/blender/get_osm.py osm 76.72 30.71 76.82 30
 python make_valley.py osm .
 ```
 
-**Real:** the outlines of parks, sector roads, streets, large buildings and the stream (© OpenStreetMap contributors, ODbL). **Invented:** the depth of the valley (about ten times too deep, so that it can be seen: the reel says "Gehraai badha kar dikhayi"), small houses, trees, flower beds, colours, the hills' shape and the land before the city.
+**Real:** the outlines of parks, sector roads, streets, large buildings and the stream (© OpenStreetMap contributors, ODbL). **Invented:** the depth of the valley (v2: 64 m in scale, stream bed included, middle value of 21 cross-sections; the terrain data say 3 m, at most 8 m, so it is still drawn 10 to 20 times too deep, so that it can be seen; v1 was 135 m; one number, `VALLEY_DEPTH` in `make_valley.py`, sets it and every scene follows: the reel says "Gehraai badha kar dikhayi"), small houses, trees, flower beds, colours, the hills' shape and the land before the city.
 The camera of frame 720 is the camera of map 04 (straight down, 55° from north), so the map turns into the model without a jump.
 
 ## Rendering (the owner's GPU server; rules in `HANDOFF.md` B22.1)
