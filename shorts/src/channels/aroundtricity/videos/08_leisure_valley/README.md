@@ -1,7 +1,7 @@
 # Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
 
 58 s Hinglish Reel for @aroundtricity: three familiar gardens turn out to be parts of one 8 km green valley, which rain once cut into the land.
-**Status:** v1 rendered and delivered (C3.32), see `REPORT.md`. Every video exists with the music proposal and without it (`_nomusic`); the owner's verdict and their yes or no to the music are open. The hook of draft v1 (rose photo and paintings) is commit `4254888`.
+**Status:** v2 rendered and delivered (C3.34), see `REPORT.md`: the 3D valley is less than half as deep as in v1, because the owner found it too deep (`VALLEY_DEPTH` in `blender/make_valley.py`; the real depth is in `facts.md`). Every video exists with the music proposal and without it (`_nomusic`); the owner's verdict and their yes or no to the music are open. v1 (C3.32) is commit `a2e4d97`, the hook of draft v1 (rose photo and paintings) commit `4254888`.
 
 | File | What |
 |---|---|
@@ -31,10 +31,10 @@ Compositions: `Video` / `Preview` (story + follow card, 1,890 frames), `Video58`
 Files the edit reads from `PUBLIC_DIR`: `01_Rose/footage/01_Rose_000.jpeg` … `04_Valley/footage/04_Valley_209.jpeg`, `model_v1/v0720.jpg` … (3D frames, `.webp` where the ground is transparent; the hook's files `o0088.jpg` … count 100 more than the reel frame, because the loop needs frames before 0), `pics/` (the kit's photos and paintings cut into flat layers). `REMOTION_STANDIN=1` writes "PREVIEW: stand-in map" on map frames.
 
 ```bash
-VIDEO=aroundtricity/08_leisure_valley PUBLIC_DIR=public/ges/valley_v1 npm run gates
+VIDEO=aroundtricity/08_leisure_valley PUBLIC_DIR=public/ges/valley_v2 npm run gates
 ```
 ```bash
-VIDEO=aroundtricity/08_leisure_valley PUBLIC_DIR=public/ges/valley_v1 node scripts/stills.mjs Video out/valley_stills 0 226 660 930 1400
+VIDEO=aroundtricity/08_leisure_valley PUBLIC_DIR=public/ges/valley_v2 node scripts/stills.mjs Video out/valley_stills 0 226 660 930 1400
 ```
 
 ## The hook (the owner's wish of 26 December 2026)

@@ -1,12 +1,27 @@
-# Render report: Chandigarh ke gardens ka 8 km connection, v1 (26 December 2026)
+# Render report: Chandigarh ke gardens ka 8 km connection, v2 (28 December 2026)
+
+## New in v2: a gentler ghaati
+You wrote that the ghaati is not that deep in reality. You are right:
+
+| | Depth of the valley |
+|---|---|
+| Real terrain (public height data, 21 places between Sector 53 and Sector 1) | 3 m in the middle of the list, at most 8 m |
+| v1, in the scale of the 3D land | 135 m |
+| **v2, in the scale of the 3D land** | **64 m (47 %)** |
+
+It is still drawn deeper than it is, or nobody would see it: with a third of v1's depth it almost disappeared while the voice asks "Ye ghaati dekhi?". So "Gehraai badha kar dikhayi" stays on the picture.
+
+- **Changed:** the 3D scenes with the valley (639 frames) and the rain scene (87 frames), all rendered again. The soil layers under the grass are thinner, the bridges stand lower, the camera stands a little closer at "Ye ghaati dekhi?".
+- **Unchanged:** voice, captions, timing, sound, maps, hook, photo and painting, follow card.
+- **v1 is kept**, every file.
 
 ## What was rendered
 | File | What | Checked after export |
 |---|---|---|
-| `chandigarh_leisure_valley_v1.mp4` | Final with captions: your 58 s story + the 5 s follow card | 1,890 frames, 63.0 s, 178 MB, 0 glitch frames |
-| `chandigarh_leisure_valley_v1_58s.mp4` | Your exact 1,740 frames, with captions, without the follow card | 1,740 frames, 58.0 s, 175 MB, 0 glitch frames |
-| `chandigarh_leisure_valley_v1_clean.mp4` | 63 s without captions; titles, labels and map credits kept | 1,890 frames, 63.0 s, 179 MB, 0 glitch frames |
-| `chandigarh_leisure_valley_v1_58s_clean.mp4` | 58 s without captions; titles, labels and map credits kept | 1,740 frames, 58.0 s, 176 MB, 0 glitch frames |
+| `chandigarh_leisure_valley_v2.mp4` | Final with captions: your 58 s story + the 5 s follow card | 1,890 frames, 63.0 s, 180 MB, 0 glitch frames |
+| `chandigarh_leisure_valley_v2_58s.mp4` | Your exact 1,740 frames, with captions, without the follow card | 1,740 frames, 58.0 s, 176 MB, 0 glitch frames |
+| `chandigarh_leisure_valley_v2_clean.mp4` | 63 s without captions; titles, labels and map credits kept | 1,890 frames, 63.0 s, 180 MB, 0 glitch frames |
+| `chandigarh_leisure_valley_v2_58s_clean.mp4` | 58 s without captions; titles, labels and map credits kept | 1,740 frames, 58.0 s, 177 MB, 0 glitch frames |
 
 These four carry my music proposal. **The same four without music** have `_nomusic` at the end of the name: same picture, voice and effects.
 
@@ -25,20 +40,20 @@ Google Earth logo and "Airbus" stay readable on every map frame.
 
 ## Checks on the exported files
 - **Cuts:** all at the planned frames, no other jump.
-- **Loop:** in the last frames the lid begins to rise, and the first frame goes on from there. The step from the last to the first frame (8.0 of 255) lies between its neighbours (9.0 before, 5.9 after).
-- **Google Earth logo:** on all 480 map frames, never covered, at most 1.4 of 255 different from your renders. The small "Airbus" stands beside it.
+- **Only the valley scenes changed:** v2 was compared with v1 frame by frame. Outside the changed scenes the pictures differ at most 0.7 of 255 (compression), and the sound is identical.
+- **Loop:** as in v1; in the last frames the lid begins to rise, and the first frame goes on from there. The step from the last to the first frame (8.0 of 255) lies between its neighbours (9.0 before, 5.9 after).
+- **Google Earth logo:** on all 480 map frames, never covered, at most 1.3 of 255 different from your renders. The small "Airbus" stands beside it.
 - **Sound:** −14.0 LUFS (−14.1 in the two 63 s files without music), highest peak −1.5 dBFS; the voice sits on its place to the millisecond at the start, the middle and the end.
 - **Clean versions:** the same picture without the captions (outside the caption lines at most 0.9 of 255 different, 315 frames compared).
-- **At phone size** (390 pixels wide) ten pictures from the opening to Sector 53 were looked at one by one, the smallest labels included; all text is readable. The whole exported film was looked through, one picture every half second.
+- **Looked at:** forty pictures of the changed scenes from the finished film, with captions and labels: the yellow line lies on the edge of the land, every label stands at its coin, all text is readable at phone size.
 - **The answer stays hidden in the hook:** "8 km" appears at 21 s, "Leisure Valley" at 22 s, "ghaati" at 30 s.
 - **The edit's own checks:** 0 errors, 0 warnings (labels in every 3D frame, captions word for word, the six markers on their parks, credits).
 
 ## The 3D scenes
-1,318 frames at 1080 × 1920, Cycles on CUDA, 48 samples, on your GPU server (RTX 4060 Ti): 2 h 24 min in five jobs, downloads included.
-- **Why 48 samples and not 96:** the same twelve pictures were rendered with both. At three times the size no difference is visible, and it takes a third less time.
-- **Every frame against its neighbours:** no flash, no damaged or missing frame. The spots the test marked were looked at: petals flying past the lens, the lid falling shut, the numbered coins dropping.
-- **One flaw found and fixed before the render:** the coin "53" was there from one frame to the next; now it grows from a point in six frames.
-- **The five `.blend` files** (in the project ZIP) were opened again: nothing linked from outside except the font that lies beside them.
+726 new frames (639 of the valley, 87 of the rain cutting into the land) at 1080 × 1920, Cycles on CUDA, 48 samples, on your GPU server (RTX 4060 Ti): 1 h 42 min in four jobs, downloads included. The other 592 frames (hook, petals, small parts) are v1's.
+- **The real depth was measured first:** 21 cross-sections through public height data, then one number (`VALLEY_DEPTH`) sets the depth of the whole land. Three depths were tried as test pictures; you chose this one from the before/after sheet and the draft.
+- **Every frame against its neighbours:** no flash, no damaged or missing frame. The spots the test marked are the numbered coins dropping and clods of earth in the rain, the same as in v1.
+- **The two new `.blend` files** (`valley`, `carve`) were opened again: 1080 × 1920, camera and frames set, nothing linked from outside except the font that lies beside them.
 
 ## Voice, music, sound
 - **Voice:** no recording was in the kit, so the lines are read by Rudra, the voice of your earlier reels (ElevenLabs). Your words are unchanged except the first 8 seconds, the new hook you asked for. The pictures come at most 6 frames before and 12 frames after their words.
@@ -49,7 +64,7 @@ Google Earth logo and "Airbus" stay readable on every map frame.
 ## What is real and what is an illustration
 - **Real:** the four Google Earth shots, unchanged under the lines; the portrait of 1964 (still, never moved); the bougainvillea photo (a flower photo from Wikimedia Commons, not a picture of that garden); on the maps the outlines of the parks (OpenStreetMap).
 - **Illustration, labelled on screen in every version** ("3D illustration", "Kalpana / Monsoon", "Illustration / Cross section"): all 3D scenes and the two paintings of your kit. The course of the valley, the parks and the streets of the 3D land follow the open map and terrain data; heights, trees and most houses are invented.
-- **The valley is drawn deeper than it is.** "Gehraai badha kar dikhayi" stands on the picture when the valley is shown.
+- **The valley is drawn deeper than it is** (see the table above). "Gehraai badha kar dikhayi" stands on the picture when the valley is shown.
 - The film does not call the 8 km a footpath, a canal or a river that always flows. The green strip on the map is a schematic, and the post caption says so.
 - **The two starts stay apart:** the green belt from Rajendra Park (Sector 1), the N-Choe near Bougainvillea Garden (Sector 3).
 

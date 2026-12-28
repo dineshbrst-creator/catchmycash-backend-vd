@@ -66,7 +66,7 @@ const total = SHOTS.reduce((n, s) => n + s.frames, 0); if (total !== 480) bad(`t
 if (fs.readFileSync(path.join(D, 'KEYFRAMES.csv'), 'utf8') !== SHEET()) bad('KEYFRAMES.csv is not from this camera plan');
 const extra = fs.readdirSync(D).filter((f) => f.endsWith('.esp') && !SHOTS.some((s) => `${s.name}.esp` === f)); if (extra.length) soft(`not in shots.ts: ${extra.join(', ')}`);
 // ================================================================== the edit (edit.ts, captions.json, captions.srt, POST_CAPTION.md, audio/)
-const R = __dirname, ROOT = process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) : path.resolve(__dirname, '../../../../../public/ges/valley_v1'), read = (f: string) => fs.readFileSync(path.join(R, f), 'utf8');
+const R = __dirname, ROOT = process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) : path.resolve(__dirname, '../../../../../public/ges/valley_v2'), read = (f: string) => fs.readFileSync(path.join(R, f), 'utf8');
 SEGS.forEach((q, i) => { if (q.a !== (i ? SEGS[i - 1].b : 0) || q.b <= q.a) bad(`edit: ${q.id} does not follow the shot before it`); }); if (SEGS[SEGS.length - 1].b !== STORY || STORY !== 1740) bad('edit: the story is not 1,740 frames');
 const csv = read('story/05_Timeline.csv').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map((l) => (l.match(/\d+(\.\d+)?/g) ?? []).map(Number)); if (csv.length !== LIST.length) bad(`edit: the kit's timeline has ${csv.length} rows, KIT ${LIST.length}`);
 // the first 8 seconds are the owner's new hook (26 December 2026): one 3D shot instead of the kit's five pictures; everything from 240 on keeps the kit's cuts

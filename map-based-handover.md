@@ -88,7 +88,7 @@
 | **"Chandigarh ke nal ka paani kahan se aata hai?"** `aroundtricity/03_water_journey` | aroundtricity (assumed in C3.6; the owner's CTA "about our tricity" fits it) | Hinglish (voice "Rudra") | **v3** (C3.8): v2 with "Tricity" said "trai-si-tee"; 54.66 s, 0 glitch, −14.0 LUFS. **v2** (C3.7, approved apart from that word): on the owner's footage, a journey bar, a follow card with a tap, the owner's CTA in the voice, music + SFX; v1 (planned, never rendered) kept | **Waiting for the owner's check of the word** (*"Does Tricity sound right now?"*); the card's handle @aroundtricity |
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
-| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.32), v2 with a gentler 3D valley as a draft (C3.33): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
+| **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -1087,7 +1087,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.30 | "hooks seems not that much have curiosity so can you think about the hook" | a new 8 s hook for `08_leisure_valley` (one 3D shot, new line and sounds), draft v2; D108–D110 | `b28bc5a` |
 | C3.31 | "Start full render", then "please wait until the another project is rendering" | the hook is accepted; finals prepared; the render waits for the free GPU server; D111 | `8f01120` |
 | C3.32 | "I think GPU is free now" | `aroundtricity/08_leisure_valley` v1: the final, the exact 58 s version, both clean, project ZIP; 1,318 full-size 3D frames; each video with and without the music proposal; D112 | `e860455`, `6947b34`, `a2e4d97` |
-| C3.33 | "make the ghaati not that much deep" | `aroundtricity/08_leisure_valley` v2 draft: the 3D valley at 47 % of its depth, before/after sheet and moving draft; D113 | this commit |
+| C3.33 | "make the ghaati not that much deep" | `aroundtricity/08_leisure_valley` v2 draft: the 3D valley at 47 % of its depth, before/after sheet and moving draft; D113 | `1306b53` |
+| C3.34 | "Start full render" | `aroundtricity/08_leisure_valley` v2: 726 new 3D frames, eight videos, report, project ZIP; only the valley scenes differ from v1 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
