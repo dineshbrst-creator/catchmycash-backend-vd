@@ -88,3 +88,7 @@ n = int(1.3 * SR); y = np.zeros((n, 2)); q = random.Random(14); [add(y, wood(q.u
 f0 = 1955; n = int(1.5 * SR); t = tt(n); y = sweep(n, curve(n, [0, .15, 1.5], [1800, 3800, 1200], True), 2.4, 31) * (np.exp(-t / .16) * np.minimum(1, t / .01) * .9)[:, None]
 for i in range(26): add(y, drop(R.uniform(500, 1500), R.uniform(.02, .05), 1.8, i + 40), .05 + .8 * R.random() ** 1.4, R.uniform(-.9, .9), R.uniform(.08, .3))
 save('splash', fade(room(y, .5, .16), .001, .3), -9)
+# the pins on the real dams: every pin sets down on its wall 4 frames after it appears: a wooden tock with a small thud and a bright touch, each a step higher
+NOTE = (440, 523.25, 587.33, 659.26, 783.99, 880, 1046.5, 1174.66, 1318.5)
+for name, f0, FR, k0, pk in (('pins_a', 326, (326, 332, 338, 344), 0, -8), ('pins_b', 1302, (1302, 1308, 1314), 1, -9), ('pins_c', 1676, tuple(range(1676, 1709, 4)), 0, -11)):
+    bar(name, f0, 1.9, pk, [q for i, f in enumerate(FR) for q in ((f + 4, wood(NOTE[i + k0], .05, .9, i + 50), -.35 + .7 * i / max(1, len(FR) - 1), .9), (f + 4, thud(120, .035, 700, i + 50), 0, .5), (f + 4.4, ting(NOTE[i + k0] * 2, .10, i + 50), -.35 + .7 * i / max(1, len(FR) - 1), .10))], .16, .6)

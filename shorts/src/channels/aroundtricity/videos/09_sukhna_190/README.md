@@ -5,14 +5,14 @@ The owner's kit is in `story/` (texts only; its photos, illustrations, films and
 
 | | |
 |---|---|
-| **Now** | Stage 2 (`story/02_CLAUDE_AFTER_RENDER.txt`): the owner's four map renders are in the edit; voice, 3D scenes, icons, sound and a music proposal are done as a **draft v1** with half-size 3D frames |
-| **Next** | the owner's yes, then the full-size 3D render (1,276 frames), finals, report, package |
+| **Now** | Stage 2 (`story/02_CLAUDE_AFTER_RENDER.txt`): the owner's four map renders are in the edit; voice, 3D scenes, icons, sound and a music proposal are done as a **draft v2** with half-size 3D frames (v2: 3D pins on 13 real dams, four with published names; v1 had water drops) |
+| **Next** | the owner's yes, then the full-size 3D render (1,276 frames; the 90 of the pin are done), finals, report, package |
 
 **Different from the kit, on purpose:** the first two seconds are a 3D opening (a dam that is the number 190), not the sunrise photo; the lake and the small dam are new 3D scenes with the kit's numbers and labels; a 5 s follow card follows the 62 s story.
 
 - `edit.ts`: every beat. `art.tsx`, `Reel.tsx`, `Root.tsx`: the pictures. `blender/`: the 3D scenes. `audio/`: voice, sounds, music proposal, mix. `POST_CAPTION.md`: caption with credits, goes into every post.
 - `ges/README.md`: the owner's steps. `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv`: the numbers. `facts.md`: places and claims.
-- `shots.ts`: the views and the correction. `places.ts`: lake outline, study points, water next to them. `check.ts`: the gates.
+- `shots.ts`: the views and the correction. `places.ts`: lake outline, study points, water places, dam walls (`DAMS`). `check.ts`: the gates.
 
 ```bash
 export VIDEO=aroundtricity/09_sukhna_190 PUBLIC_DIR=public/ges/sukhna_v1   # the footage (gitignored)

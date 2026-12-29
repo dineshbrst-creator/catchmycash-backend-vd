@@ -31,7 +31,7 @@ export const CHIPS: [number, number, string][] = [
 export const HANDLE = [1762, 1842] as const;
 // one headline at a time, y 290-398
 export const HEADS: {a: number; b: number; t: string; col?: 'gold' | 'blue' | 'mud'; big?: boolean}[] = [
-  {a: 84, b: 142, t: '190 BAANDH?', col: 'gold', big: true}, {a: 178, b: 236, t: 'Kahaan?'}, {a: 330, b: 386, t: 'Jungle mein paani!', col: 'blue'}, {a: 424, b: 504, t: 'Shivalik ki mitti', col: 'mud'},
+  {a: 84, b: 142, t: '190 BAANDH?', col: 'gold', big: true}, {a: 178, b: 236, t: 'Kahaan?'}, {a: 330, b: 386, t: 'Ye rahe baandh!', col: 'gold'}, {a: 424, b: 504, t: 'Shivalik ki mitti', col: 'mud'},
   {a: 754, b: 796, t: 'Wajah?'}, {a: 1040, b: 1126, t: 'Mitti yahin baithi', col: 'mud'}, {a: 1136, b: 1194, t: 'Aage kam mitti', col: 'blue'}, {a: 1408, b: 1452, t: 'Ek aur faayda!', col: 'gold'}, {a: 1504, b: 1554, t: 'Jaanwaron ka paani', col: 'blue'}, {a: 1672, b: 1756, t: 'Peeche bhi dekhna!', col: 'gold'},
 ];
 // 1958 -> 1988: the same curve as in blender/build_lake.py (LOST, share), so the number and the mud always agree. Source: Chandigarh State Action Plan on Climate Change 2.0
@@ -43,21 +43,27 @@ export const TAGS: {a: number; b: number; s: 'lake' | 'trap'; p: string; side: 1
 ];
 export const SPEED = {a: 928, b: 1032, drop: [950, 992]} as const;                      // the speed dial over the small dam: "raftaar kam hoti hai" (962-1000)
 // the title on map E3: the number comes from blender/build_190.py (n1206-n1380)
-export const TITLE = {a: 1206, plate: 1244, sub: 1290, b: 1374, t: 'SILT RETENTION DAMS', s: 'Poore catchment ka reported total'} as const;
+// from "small" on it steps back a little and leaves the place below it to the real dams
+export const TITLE = {small: [1286, 1302], k: .84, a: 1206, plate: 1244, sub: 1290, b: 1374, t: 'SILT RETENTION DAMS', s: 'Poore catchment ka reported total'} as const;
 
-// the icons on the maps (blender/build_toys.py): 0 swan boat = Sukhna Lake, 1 small dam, 2 drop = water you can see, 3 eyes. Points are real places (places.ts); pond = index in PONDS
+// the icons on the maps (blender/build_toys.py, build_pin.py): 0 swan boat = Sukhna Lake, 1 small dam, 2 drop (1 and 2 only on the follow card), 3 eyes, 4 pin = the wall of a real dam. Points are real places (places.ts)
 export const BOAT: {shot: string; a: number; b: number; w: [number, number]}[] = [{shot: 'E1_Lake_to_Forest', a: 62, b: 240, w: [330, 230]}, {shot: 'E2_West_Pair', a: 240, b: 296, w: [230, 230]}, {shot: 'E4_Return', a: 1634, b: 1842, w: [220, 330]}];
 export const LAKE_TAG: [number, number][] = [[68, 172], [1650, 1758]];
 export const LENS = {a: 146, b: 242} as const;                                          // the magnifying glass searches the forest while the voice asks "kahaan?"; it enlarges the real picture
-export const EYES: {a: number; b: number; look: number; x: number; y: number; w: number}[] = [{a: 246, b: 330, look: 292, x: 640, y: 700, w: 330}, {a: 1660, b: 1706, look: 1674, x: 700, y: 700, w: 300}];
-export const DROPS: {shot: string; pond: number; at: number}[] = [
-  {shot: 'E2_West_Pair', pond: 15, at: 334}, {shot: 'E2_West_Pair', pond: 13, at: 340}, {shot: 'E2_West_Pair', pond: 11, at: 346}, {shot: 'E2_West_Pair', pond: 18, at: 351},
-  {shot: 'E3_East_Pair', pond: 6, at: 1318}, {shot: 'E3_East_Pair', pond: 7, at: 1324}, {shot: 'E3_East_Pair', pond: 9, at: 1336},
-  {shot: 'E4_Return', pond: 4, at: 1704}, {shot: 'E4_Return', pond: 16, at: 1712}, {shot: 'E4_Return', pond: 15, at: 1716},
+export const EYES: {a: number; b: number; look: number; x: number; y: number; w: number}[] = [{a: 246, b: 326, look: 292, x: 640, y: 700, w: 330}, {a: 1660, b: 1712, look: 1674, x: 250, y: 590, w: 260}];
+// real dams (dam = key in DAMS): first the wall lights up, then the pin lands on it. From WALLS on, every known wall in the picture is drawn, also those without a pin (their pins would cover each other)
+export const PINS: {shot: string; dam: number; at: number}[] = [
+  {shot: 'E2_West_Pair', dam: 18, at: 326}, {shot: 'E2_West_Pair', dam: 11, at: 332}, {shot: 'E2_West_Pair', dam: 13, at: 338}, {shot: 'E2_West_Pair', dam: 15, at: 344},
+  {shot: 'E3_East_Pair', dam: 5, at: 1302}, {shot: 'E3_East_Pair', dam: 6, at: 1308}, {shot: 'E3_East_Pair', dam: 7, at: 1314},
+  {shot: 'E4_Return', dam: 10, at: 1676}, {shot: 'E4_Return', dam: 6, at: 1680}, {shot: 'E4_Return', dam: 0, at: 1684}, {shot: 'E4_Return', dam: 1, at: 1688}, {shot: 'E4_Return', dam: 4, at: 1692}, {shot: 'E4_Return', dam: 15, at: 1696}, {shot: 'E4_Return', dam: 11, at: 1700}, {shot: 'E4_Return', dam: 18, at: 1704}, {shot: 'E4_Return', dam: 16, at: 1708},      // from the far hills to the lake: the eastern ones leave the picture first
 ];
-export const DROP_W: Record<string, number> = {E2_West_Pair: 158, E3_East_Pair: 140, E4_Return: 116};
-export const DROPS_OUT: Record<string, [number, number]> = {E4_Return: [1748, 1758]};       // before the lake fills the picture
-export const WATER_TAG: {a: number; b: number; shot: string; pond: number; dy: number}[] = [{a: 1338, b: 1376, shot: 'E3_East_Pair', pond: 6, dy: 62}];
+export const PIN_W: Record<string, number> = {E2_West_Pair: 180, E3_East_Pair: 156, E4_Return: 92}, WALLS: Record<string, number> = {E2_West_Pair: 320, E3_East_Pair: 1296, E4_Return: 1670};
+export const PINS_OUT: Record<string, [number, number]> = {E4_Return: [1748, 1758]};         // before the lake fills the picture
+// names from the published table (places.ts, "sampled"); they are examples, never "some of the 190"
+export const DAM_TAGS: {a: number; b: number; shot: string; dams: number[]; dx: number; dy: number; t: string; sub: string}[] = [
+  {a: 334, b: 385, shot: 'E2_West_Pair', dams: [18], dx: 0, dy: 70, t: 'Majla Wala', sub: 'Dam No. 3'}, {a: 350, b: 385, shot: 'E2_West_Pair', dams: [15], dx: 60, dy: 70, t: 'Julahe Wala', sub: 'Dam No. 4'},
+  {a: 1320, b: 1374, shot: 'E3_East_Pair', dams: [6, 7], dx: 0, dy: 150, t: 'Kandalewla', sub: 'Dam No. 1 aur No. 2'}, {a: 1708, b: 1747, shot: 'E4_Return', dams: [18, 15], dx: 60, dy: 120, t: 'Ye sab baandh hain', sub: 'satellite mein dikhte hain'},
+];
 export const BAR = {a: 1762, b: 1842, t: 'Kabhi ye baandh dekhe hain?'} as const;
 export const BEAT = {tap: CARD + 113, out: CARD + 136} as const;
 

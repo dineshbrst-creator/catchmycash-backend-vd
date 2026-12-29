@@ -15,7 +15,7 @@ Aapne kabhi inmein se koi baandh dekha hai?
 Follow @aroundtricity for more stories from Chandigarh, Mohali & Panchkula.
 
 Sources • Chandigarh State Action Plan on Climate Change 2.0, Chandigarh Forest Department, K. O. Chaudhary's 2024 Sukhna Wildlife Sanctuary study.
-Visuals • Google Earth. Lake photos (2012, 2016) via Wikimedia Commons, CC0, by Noopur28 and Erdeepakjangra. AI illustrations (runoff, deer). Simplified 3D models, not to scale. Lake outline © OpenStreetMap contributors. Water in the forest: contains modified Copernicus Sentinel data 2025. Historical capacity figures refer to 1958–1988.
+Visuals • Google Earth. Lake photos (2012, 2016) via Wikimedia Commons, CC0, by Noopur28 and Erdeepakjangra. AI illustrations (runoff, deer). Simplified 3D models, not to scale. Lake outline © OpenStreetMap contributors. Map pins: some dams that can be seen on the satellite picture, names from K. O. Chaudhary's study, positions checked with modified Copernicus Sentinel data 2025. Historical capacity figures refer to 1958–1988.
 
 #Chandigarh #SukhnaLake #AroundTricity #Tricity #ShivalikHills
 <!-- end -->

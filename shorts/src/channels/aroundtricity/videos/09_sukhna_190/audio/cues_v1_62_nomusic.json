@@ -53,29 +53,24 @@
    "gain": -9
   },
   {
+   "file": "sfx_pins_a.wav",
+   "at": 10.867,
+   "gain": -8
+  },
+  {
    "file": "sfx_head_b.wav",
    "at": 11.0,
    "gain": -13
   },
   {
-   "file": "sfx_plip0.wav",
+   "file": "sfx_label.wav",
    "at": 11.133,
-   "gain": -9
+   "gain": -4
   },
   {
-   "file": "sfx_plip1.wav",
-   "at": 11.333,
-   "gain": -10
-  },
-  {
-   "file": "sfx_plip2.wav",
-   "at": 11.533,
-   "gain": -11
-  },
-  {
-   "file": "sfx_plip3.wav",
-   "at": 11.7,
-   "gain": -12
+   "file": "sfx_label.wav",
+   "at": 11.667,
+   "gain": -4
   },
   {
    "file": "sfx_head_a.wav",
@@ -175,19 +170,14 @@
    "gain": -4
   },
   {
-   "file": "sfx_plip2.wav",
-   "at": 43.933,
-   "gain": -10
+   "file": "sfx_pins_b.wav",
+   "at": 43.4,
+   "gain": -8
   },
   {
-   "file": "sfx_plip3.wav",
-   "at": 44.133,
-   "gain": -11
-  },
-  {
-   "file": "sfx_plip4.wav",
-   "at": 44.533,
-   "gain": -12
+   "file": "sfx_label.wav",
+   "at": 44.0,
+   "gain": -4
   },
   {
    "file": "sfx_head_b.wav",
@@ -242,19 +232,14 @@
    "gain": -10
   },
   {
-   "file": "sfx_plip0.wav",
-   "at": 56.8,
-   "gain": -11
+   "file": "sfx_pins_c.wav",
+   "at": 55.867,
+   "gain": -8
   },
   {
-   "file": "sfx_plip1.wav",
-   "at": 57.067,
-   "gain": -12
-  },
-  {
-   "file": "sfx_plip2.wav",
-   "at": 57.2,
-   "gain": -13
+   "file": "sfx_label.wav",
+   "at": 56.933,
+   "gain": -4
   },
   {
    "file": "sfx_pop_soft.mp3",

@@ -14,7 +14,7 @@ The kit's pages (`story/Sources.md`) could not be opened from the cloud containe
 - "190" belongs to the silt-retention dams only. "200 se zyada" belongs to the check dams. Some newspapers call the 190 "check dams"; the Forest Department's wording is the kit's.
 - "Built over time", never "all working today" and never "you can count them from above".
 - 34 % and 66 % are **storage capacity, 1958 to 1988**: not today's water level, not the lake's area. Later figures differ between sources (4,416 acre-feet in a 2015 survey, The Tribune), so no newer number in the Reel.
-- The four points are survey examples, described as check dams. Never "four of the 190". No line, stream or path between them.
+- The four points are survey examples, described as check dams. They may be named at the wall that lies at their position. Never "four of the 190". No line, stream or path between them.
 
 ## Water near the study points
 Sentinel-2 satellite pictures (10 m a pixel) of 5 November 2023, 15 October 2025, 6 November 2025 and 20 October 2026. Counted: water on at least three of the four dates.
@@ -31,4 +31,19 @@ The points are rounded to 0.001° (up to about 70 m off), so these are probably 
 Contains modified Copernicus Sentinel data 2023, 2025, 2026. Lake outline © OpenStreetMap contributors.
 
 ## Checked in the owner's renders (29 December 2026)
-All 19 water places lie on visible water in the owner's frames E2, E3 and E4. The reel puts ten drops on nine of these places and says "Jungle mein paani" and "satellite mein bhi dikhta hai", never "baandh". The number 190 stands apart, as "Poore catchment ka reported total".
+All 19 water places lie on visible water in the owner's frames E2, E3 and E4. (Draft v1 put ten drops on nine of them; draft v2 marks dams instead, see below.) The number 190 stands apart, as "Poore catchment ka reported total".
+
+## Dams that can be seen (29 December 2026, for the pins in draft v2)
+A dam stands at the downhill end of its water, and there the water ends in a straight edge. Every water place was cut out of the sharpest frame (1.4 to 2.6 m a pixel) and compared with public terrain data. **13 of 19** have a clear wall, 23 to 118 m long, within 30° of the direction in which the ground falls (`places.ts`, `DAMS`).
+One more straight edge was 46° off, five places showed no clear wall: they get no pin.
+
+| Published name (K. O. Chaudhary 2024, in the kit's table) | Position to wall | After the rounding of 0.001° |
+|---|---|---|
+| Majla Wala Dam No. 3 | 61 m | 0 m |
+| Julahe Wala Dam No. 4 | 58 m | 5 m |
+| Kandalewla Dam No. 2 | 5 m | 0 m |
+| Kandalewla Dam No. 1 | 52 m | 0 m |
+
+- The other nine pins carry no name. "Ye sab baandh hain, satellite mein dikhte hain" speaks of the pins only.
+- No list with the positions of all 190 was found. OpenStreetMap has no mapped dam in the sanctuary.
+- Not used: a [Chandigarh environment newsletter of June 2021](https://chandigarhenvis.gov.in/sites/default/files/pdffiles/NL04062021.pdf) counts dams per stream (Kansal 63, Nathewala 42, Nepli 28, Ghareri 42 = 175, 150 of them silted). Seen only as a search result; its total differs from 190.

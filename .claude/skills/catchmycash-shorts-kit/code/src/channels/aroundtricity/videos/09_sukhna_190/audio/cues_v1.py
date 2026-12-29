@@ -16,8 +16,8 @@ PO, WH, WI, BI = 'pop_soft.mp3', 'whoosh_soft.mp3', 'wind.mp3', 'birds.mp3'; wh 
 c('falls_loop', 0, -4, 2.0, None, .9); c(BI, 6, -27, 2.4, .3, .8); c('sink', 20, -7); c('lap_long', 44, -6, 6.6, .5, 1.0); c('boat', 60, -9); lab(70)
 # 60-240 map E1: one low tap at "190" (the kit); the magnifying glass; a little air
 c('tap190', 84, -7); c(WI, 100, 2, 4.8, .8, 1.0); c('lens', 146, -8); head(178)
-# 240-390 map E2: the eyes, away from the boats; the drops on the water in the forest; quiet air into rain
-c('eyes', 246, -7); c('look', 292, -9); head(330, 'b'); [c(f'plip{i}', f, -9 - i) for i, f in enumerate((334, 340, 346, 351))]; c(BI, 300, -24, 3.0, .5, .9); c('rain', 366, -9, 2.4, 1.2, .8)
+# 240-390 map E2: the eyes, away from the boats; four pins set down on real dams; quiet air into rain
+c('eyes', 246, -7); c('look', 292, -9); head(330, 'b'); c('pins_a', 326, -8); lab(334); lab(350); c(BI, 300, -24, 3.0, .5, .9); c('rain', 366, -9, 2.4, 1.2, .8)
 # 390-510 brown water: rain on leaves, the muddy stream, then low, under water
 c('rain', 384, -5, 3.0, .5, .8); c('mud', 404, -6, 3.4, .4, .7); head(424); c('rain_in', 462, -6, 2.2, .5, .8)
 # 510-750 the lake cut open: almost still water; a tick for every year from 1958 to 1988; 34 % lands and stands alone
@@ -26,12 +26,12 @@ c('under', 500, -8, 8.3, .6, .8); c('ring', 512, -17); c('years', 580, -5); c('p
 c('photo.wav', 747, -11); c('lap_long', 748, -8, 1.8, .3, .6); head(754); c('mudrise', 795, -8); c('mud', 798, -9, 2.0, .4, .8)
 # 840-1200 the small dam: a trickle and soft grit; the dial; the mud settles; clearer water goes on
 c('falls_loop', 846, -15, 11.4, .8, 1.0); lab(864); c('dial', 928, -7); c('settle', 1026, -7, 4.0, .5, 1.2); head(1040); lab(1060); head(1136, 'b'); lab(1158); c('lap_long', 1130, -10, 3.0, .8, .8)
-# 1200-1380 map E3: the number comes up; the lake is there again; three more drops
-wh(1194, -25); c('num190', 1204, -7); c('plate', 1244, -9); c('falls_loop', 1238, -14, 4.4, .3, .8); lab(1290); c('lap_long', 1262, -9, 4.6, .8, .9); [c(f'plip{i + 2}', f, -10 - i) for i, f in enumerate((1318, 1324, 1336))]
+# 1200-1380 map E3: the number comes up; the lake is there again; three more pins
+wh(1194, -25); c('num190', 1204, -7); c('plate', 1244, -9); c('falls_loop', 1238, -14, 4.4, .3, .8); lab(1290); c('lap_long', 1262, -9, 4.6, .8, .9); c('pins_b', 1302, -8); lab(1320)
 # 1380-1620 the deer drinks, a few birds; the lake with its birds, one ring on the water
 c('deer', 1378, -5, 6.4, .6, .9); c(BI, 1386, -23, 6.0, .6, 1.0); head(1406, 'b'); head(1503, 'c'); c('photo.wav', 1556, -12); c('geese_far', 1558, -4, 2.2, .3, .7); c('ring', 1590, -9); c('lap_long', 1556, -8, 9.8, .6, 1.2)
-# 1620-1842 map E4: back to the lake; the eyes look at the hills; the question
-wh(1612, -26); c('boat', 1634, -11); lab(1650); c('eyes', 1660, -9); c('look', 1674, -10); head(1672, 'b'); [c(f'plip{i}', f, -11 - i) for i, f in enumerate((1704, 1712, 1716))]; c(BI, 1700, -26, 3.4, .5, .9); c(PO, 1762, -20); c('type', 1765, -6)
+# 1620-1842 map E4: back to the lake; the eyes look at the hills, nine pins run from the far hills to the lake; the question
+wh(1612, -26); c('boat', 1634, -11); lab(1650); c('eyes', 1660, -9); c('look', 1674, -10); head(1672, 'b'); c('pins_c', 1676, -8); lab(1708); c(BI, 1700, -26, 3.4, .5, .9); c(PO, 1762, -20); c('type', 1765, -6)
 def rd(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/{f}', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
 def layer():
     sm = lambda u: (lambda v: v * v * (3 - 2 * v))(np.clip(u, 0, 1)); y = np.zeros((67 * SR, 2)); t = np.arange(len(y)) / SR; g = np.zeros(len(y)); P = []

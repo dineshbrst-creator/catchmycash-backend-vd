@@ -19,3 +19,22 @@ export const WATER: Record<string, {at: LonLat; ha: number; gap: number}> = {
 // Standing water in the forest behind the lake: 19 places that were water on at least 3 of 4 dates in 2025 (measured from Copernicus Sentinel-2 pictures, 10 m), [longitude, latitude, hectares].
 // Every one was compared with the owner's Google Earth frames: water is visible there. They are "water you can see", never "members of the 190 dams", and no line joins them.
 export const PONDS: [number, number, number][] = [[76.86163, 30.77614, 1.26], [76.85808, 30.77437, 0.75], [76.87092, 30.77243, 0.06], [76.84610, 30.77225, 0.18], [76.84353, 30.76721, 0.20], [76.87213, 30.76455, 0.12], [76.87469, 30.76422, 0.47], [76.87693, 30.76430, 0.07], [76.87765, 30.76410, 0.05], [76.87765, 30.76047, 0.04], [76.87905, 30.75738, 0.04], [76.85175, 30.75694, 0.10], [76.87227, 30.75664, 0.12], [76.85619, 30.75646, 0.16], [76.88038, 30.75611, 0.38], [76.85847, 30.75574, 0.45], [76.83967, 30.75561, 0.59], [76.87985, 30.75255, 0.31], [76.85336, 30.75098, 0.23]];
+
+// Dam walls that can be seen in the owner's own frames: 13 of the 19 water places (key = index in PONDS). A place counts only if the water ends in a straight edge or a visible bank, 23 to 118 m long, and that
+// edge lies within 30 degrees of the direction in which the terrain falls away (public terrain data): a dam stands at the downhill end of its water. The other six stay plain water. "sampled": the name in
+// the published table (K. O. Chaudhary 2024, story/Scout_points.csv); its position, rounded to 0.001 degree there, is 0 to 5 m from the wall once the rounding is counted. Never "members of the 190".
+export const DAMS: Record<number, {wall: LonLat[]; sampled?: string}> = {
+  0: {wall: [[76.860604, 30.775882], [76.861065, 30.775548]]},
+  1: {wall: [[76.856949, 30.774140], [76.857422, 30.773952]]},
+  4: {wall: [[76.843877, 30.767541], [76.843732, 30.767078]]},
+  5: {wall: [[76.871868, 30.765055], [76.872191, 30.764951]]},
+  6: {wall: [[76.874064, 30.764666], [76.875175, 30.765126]], sampled: 'Kandalewla Dam No. 2'},
+  7: {wall: [[76.876309, 30.764526], [76.876381, 30.764328]], sampled: 'Kandalewla Dam No. 1'},
+  10: {wall: [[76.878679, 30.757415], [76.878747, 30.757206], [76.878969, 30.756955], [76.879333, 30.756683]]},
+  11: {wall: [[76.851395, 30.757323], [76.851435, 30.756783]]},
+  13: {wall: [[76.855875, 30.756418], [76.856400, 30.756321]]},
+  14: {wall: [[76.879714, 30.756162], [76.879875, 30.755873]]},
+  15: {wall: [[76.857549, 30.755224], [76.857977, 30.755161]], sampled: 'Julahe Wala Dam No. 4'},
+  16: {wall: [[76.839286, 30.755045], [76.839872, 30.755031]]},
+  18: {wall: [[76.852762, 30.751308], [76.853299, 30.751510]], sampled: 'Majla Wala Dam No. 3'},
+};

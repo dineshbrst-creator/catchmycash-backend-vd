@@ -21,7 +21,7 @@
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
 >   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107. C3.30: a new hook, one 3D shot that ends on map 01's own camera (draft v2), D108–D110.
->   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119).
+>   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119), then 3D pins on 13 real dams (C3.38, D120, D121).
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -91,7 +91,7 @@
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
-| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **Stage 1 done** (C3.35): the kit's four camera projects checked and corrected in copies; waiting for the owner's renders |
+| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **Draft v2** (C3.38): the owner's four renders, 3D scenes, 3D pins on 13 real dams; waiting for the yes to the full-size 3D render |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -827,6 +827,7 @@ A 62 s Hinglish Reel from the owner's kit (C3.35; full detail in `HANDOFF.md` B3
 - **Guides** drawn from a Sentinel-2 picture, because no earlier render shows this forest (D115).
 - **E1 opens fine** in the owner's Earth Studio (C3.36); the `_v2` files are frozen.
 - **The four renders are here** (C3.37): 181 / 151 / 181 / 241 frames, tracked camera at most 1.5 px from the plan, joins pixel-equal, credits readable. The KML was left out, so every icon is drawn in the edit (D117): swan boat and shoreline on Sukhna, a magnifying glass, a pair of eyes, ten drops on nine real water places. The reel is a draft (HANDOFF B33).
+- **Real dams instead of drops** (C3.38, D120): a satellite frame at 1.4 to 2.6 m a pixel shows the walls of small dams: the water ends in a straight edge at the downhill end. 13 walls on 19 water places, four with published names. Method: crop every water place from the sharpest frame, draw the direction in which the terrain falls, read the wall's end points, check the published position with its rounding.
 - **Next:** the owner's yes to the full-size 3D render, then finals.
 
 ## 12. Decisions D49–D115
@@ -1109,6 +1110,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.35 | "here is the new video production kit please start with : 00_START_HERE.md" | `aroundtricity/09_sukhna_190`: four supplied `.esp` checked, heights corrected in `_v2` copies (750 frames), gates, steps, framing picture and guide from satellite pictures; D114, D115 | `135f089` |
 | C3.36 | "E1 opens fine" | the import test passed; the `_v2` files are frozen | `5da76bf` |
 | C3.37 | the four renders, "I didn't add the KML by mistake so please add the icon at your end" | renders checked, icons from the tracked camera, voice, 3D scenes, edit and sound as a moving draft; D116–D119 | this commit |
+| C3.38 | "can we show the dam locations in the map that would make it more informative video ?" | 13 dam walls found in the owner's frames, 3D pins, four published names, draft v2; D120, D121 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
