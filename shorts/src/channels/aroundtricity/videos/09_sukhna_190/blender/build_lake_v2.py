@@ -33,7 +33,7 @@ def level_of(share):
     a, b = -D_, 0.0
     for _ in range(50): m = (a + b) / 2; a, b = (m, b) if np.trapezoid(np.maximum(0, m - zb), xw) < share * area else (a, m)
     return a
-share = lambda f: LOST * smooth((f - 583) / 85); LV = {f: level_of(share(f)) if share(f) > 1e-5 else -D_ - .02 for f in FR}; lvl = lambda f: LV[int(clamp(f, F0, F1))]
+share = lambda f: LOST * smooth((f - 583) / 85); RISE = .15; LV = {f: level_of(max(share(f), 0)) - RISE * (1 - smooth((f - 583) / 14)) for f in FR}; lvl = lambda f: LV[int(clamp(f, F0, F1))]
 print(f'mud share at 668: {np.trapezoid(np.maximum(0, lvl(668) - zb), xw) / area:.4f} (wanted {LOST:.4f}), level {lvl(668):.2f}')
 # ------------------------------------------------------------------ land with the lake in it, cut in front
 YB = 40.0; XE = 52.0; x, y = np.concatenate([np.linspace(-XE, -17.2, 150), np.linspace(-17, 17, 700), np.linspace(17.2, XE, 150)]), np.concatenate([np.linspace(0, 10, 220), np.linspace(10.06, YB, 330)]); X, Y = np.meshgrid(x, y); Z, I, E, N = ground(X, Y); bank = E < N
@@ -46,9 +46,9 @@ for sx in (-1, 1): wall(f'Side {sx}', y, Z[:, -1 if sx > 0 else 0], lambda a, z,
 table(C['Studio'], BASE)
 def hills(X, Y): R = soft_hills(X, Y); e_ = np.interp(Y, [YB - 1, YB + 5, 60, 80, 110, 150], [.3, 1.0, 3.0, 6.0, 10.0, 13.0]); side = .30 + .70 * sm((X / np.maximum(Y, 1) + .16) / .34); return np.where(Y < YB + .6, .28, e_ * side * (.22 + .92 * R)), R
 x, y = np.linspace(-120, 120, 860), YB - .3 + 115 * np.linspace(0, 1, 280) ** 1.25; X, Y = np.meshgrid(x, y); Zh, R = hills(X, Y); height_mesh('Foothills', C['Land'], x, y, Zh, 'hill', hill_colour(X, Y, Zh, R, .60 * sm((Y - 60) / 60)))
-# ------------------------------------------------------------------ mud: front face and top, both follow the level
+# ------------------------------------------------------------------ mud: front face and top, both follow the level. Its ripples are up to .075 high: it starts RISE below the bed and comes up within 14 frames, or whole patches would appear in one frame
 def follow(face):
-    g = NG('Mud ' + ('face' if face else 'top')); L = value(g, 'Level', lambda f: lvl(f) if share(f) > 1e-5 else BASE - 1); x, y, z = g.sep(g.n('GeometryNodeInputPosition').outputs[0]); wv = g.m('MULTIPLY', g.m('SINE', g.m('ADD', g.m('MULTIPLY', x, 1.3), g.m('MULTIPLY', y, .7))), .05); lv = g.m('ADD', L, g.m('ADD', wv, g.m('MULTIPLY', g.m('SINE', g.m('MULTIPLY', x, 3.1)), .025)))
+    g = NG('Mud ' + ('face' if face else 'top')); L = value(g, 'Level', lvl); x, y, z = g.sep(g.n('GeometryNodeInputPosition').outputs[0]); wv = g.m('MULTIPLY', g.m('SINE', g.m('ADD', g.m('MULTIPLY', x, 1.3), g.m('MULTIPLY', y, .7))), .05); lv = g.m('ADD', L, g.m('ADD', wv, g.m('MULTIPLY', g.m('SINE', g.m('MULTIPLY', x, 3.1)), .025)))
     nz = g.m('ADD', g.attr('zb'), g.m('MULTIPLY', g.attr('v'), g.m('MAXIMUM', g.m('SUBTRACT', lv, g.attr('zb')), 0.0))) if face else lv; sp = g.n('GeometryNodeSetPosition'); g.L.new(g.i.outputs[0], sp.inputs['Geometry']); g.L.new(g.xyz(x, y if face else g.m('ADD', y, g.m('MULTIPLY', g.m('GREATER_THAN', g.attr('zb'), g.m('SUBTRACT', lv, .02)), .15)), nz), sp.inputs['Position'])      # the top sheet: where the bed is higher than the mud its front edge goes behind the cut
     g.L.new(sp.outputs[0], g.o.inputs[0]); return g
 def masked(x, y, keep):                                          # a flat sheet that only covers the lake
