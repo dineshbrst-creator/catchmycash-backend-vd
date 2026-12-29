@@ -8,8 +8,8 @@ import numpy as np
 from mathutils import Vector
 import lib, kit, parts, land
 from land import *
-F0, F1 = 834, 1206; SC, C = scene('T Trap', F0, F1); FR = range(F0, F1 + 1); r = np.random.default_rng(12); BASE = -18.0; POOL, LAKE, SPILL = .80, -5.8, .62
-bed = lambda x: np.interp(x, [-40, -26, -16, -12.5, -10, -6, -2, 0, 1.8, 4.4, 5.2, 7.6, 9.4, 10.6, 12.2, 15, 40], [7.0, 4.6, 1.9, .1, -1.6, -3.3, -4.5, -4.9, -5.1, -5.2, -5.4, -5.5, -6.1, -8.0, -10.3, -11.6, -12.0]) + .05 * np.sin(np.asarray(x) * 1.9) * (np.abs(np.asarray(x) - 3.2) > 2)
+F0, F1 = 834, 1206; SC, C = scene('T Trap', F0, F1); FR = range(F0, F1 + 1); r = np.random.default_rng(12); BASE = -18.0; POOL, LAKE, SPILL = .80, -5.8, .62; DEEP = .65      # DEEP: Sukhna 35 % less deep, as in build_lake_v2.py (1 = draft v3)
+bed = lambda x: np.interp(x, [-40, -26, -16, -12.5, -10, -6, -2, 0, 1.8, 4.4, 5.2, 7.6, 9.4, 10.6, 12.2, 15, 40], [7.0, 4.6, 1.9, .1, -1.6, -3.3, -4.5, -4.9, -5.1, -5.2, -5.4, -5.5, *(LAKE + DEEP * (z - LAKE) for z in (-6.1, -8.0, -10.3, -11.6, -12.0))]) + .05 * np.sin(np.asarray(x) * 1.9) * (np.abs(np.asarray(x) - 3.2) > 2)
 kit_smooth = lambda a, n: np.convolve(np.pad(a, n, 'edge'), np.hanning(2 * n + 1) / np.hanning(2 * n + 1).sum(), 'valid')
 SHAPE_ = lambda x: np.interp(x, [-11.4, -10, -7, -4, -1, 1.9, 2.4], [0, .55, 1.7, 2.5, 3.0, 3.2, 0]); grow = lambda f: .10 + .90 * smooth((f - 880) / 270)
 silt_z = lambda x, f: bed(x) + SHAPE_(x) * grow(f)
@@ -68,7 +68,7 @@ base = g.m('MULTIPLY', g.attr('path'), float(NS)); a = at_(g.m('ADD', base, fl))
 o = mesh_points('Grains of mud', np.zeros((N, 3)), C['Things'], {'path': pid, 't0': np.array(T0)[pid] + jt, 'len': np.array(LEN_)[pid], 'pick': r.integers(0, 4, N), 'size': r.uniform(.07, .17, N)}, {'jit': np.c_[jx, r.uniform(0, .25, N), jz]}); modifier(o, g, 'Path'); print('paths', len(LEN_), 'that pass the dam', sum(CLS), 'grains', N)
 # ------------------------------------------------------------------ fish and boat in the lake, trees, stones, grass
 for i, (a, b, s, y0, z0, w, per, ph) in enumerate((('#FF7A2C', '#FFE0B0', 1.5, .7, -7.2, 2.6, 130, .2), ('#F0486A', '#FFD3DA', 1.2, 1.5, -9.2, 2.2, 110, 2.4), ('#FFD21F', '#FFF6CC', 1.3, .4, -8.4, 2.4, 150, 4.2))):
-    o = fish(C['Things'], f'Fish {i}', a, b); last = None
+    s *= .45 + .45 * DEEP; z0 = LAKE + DEEP * (z0 - LAKE); o = fish(C['Things'], f'Fish {i}', a, b); last = None
     for f in FR: t = TAU * f / per + ph; tr = math.degrees(math.atan2(-.75 * math.sin(t) * (1 if i % 2 else -1), math.cos(t))); tr = tr if last is None else last + ((tr - last + 180) % 360 - 180); last = tr; o.location = (14.2 + w * math.sin(t), y0 + .3 * (1 + math.sin(t * 2)), z0 + .25 * math.sin(t * 1.7 + i)); o.rotation_euler = (0, math.radians(7 * math.cos(t * 1.7 + i)), math.radians(tr)); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
 afloat(swan(C['Things']), FR, lambda f: (12.6 + (f - 1130) * .006, 2.6, 12), scale=1.9, z=lambda f: LAKE); afloat(pedal(C['Things']), FR, lambda f: (17.2 - (f - 1130) * .008, 5.5, 170), scale=1.8, phase=2, z=lambda f: LAKE); [setattr(o, 'visible_shadow', False) for o in C['Things'].objects if 'oat' in o.name]
 from bisect import bisect

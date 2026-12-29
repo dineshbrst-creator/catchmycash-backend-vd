@@ -2,7 +2,7 @@
   blender -b --python build_lake_v2.py  ->  lake2.blend, lake_points_v2.json
 Real: the outline of the lake (OpenStreetMap, lake.json) with its curved stone bank and its ragged forest shore, turned so that you look up the lake (bearing 300 degrees) from a cut between bank and forest; after photographs:
 the promenade on the bank, the brick tower with its concrete ring and footbridge, the floating jetty with painted rowing boats, the white geese in a line, the garden island with the wind wheel, the low hills to the right.
-Illustration: the depth (far too deep, the picture says so), sizes of trees and boats. "Sukhna Lake bani 1958 mein. Sirf 30 saal baad, 1988 tak, bas 34% storage capacity bachi thi." 8,710 acre-feet in 1958, 2,970 in 1988:
+Illustration: the depth (still too deep, the picture says so), sizes of trees and boats. "Sukhna Lake bani 1958 mein. Sirf 30 saal baad, 1988 tak, bas 34% storage capacity bachi thi." 8,710 acre-feet in 1958, 2,970 in 1988:
 the share of the CUT FACE that is mud is exactly that share (measured below)."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, math, random, json
@@ -11,7 +11,7 @@ from mathutils import Vector
 import lib, kit, parts, land
 from lib import Mesh
 from land import *
-F0, F1 = 504, 756; SC, C = scene('L Lake', F0, F1); FR = range(F0, F1 + 1); r = np.random.default_rng(5); LOST = 1 - 2970 / 8710; D_, BASE = 6.7, -10.9
+F0, F1 = 504, 756; SC, C = scene('L Lake', F0, F1); FR = range(F0, F1 + 1); r = np.random.default_rng(5); LOST = 1 - 2970 / 8710; DEEP = .65; D_, BASE = 6.7 * DEEP, -9.0      # DEEP: the owner's wish after draft v3 (35 % less deep; 1 and BASE -10.9 = draft v3)
 # ------------------------------------------------------------------ the real outline, in units of 49 m: origin in the middle of the cut, +y up the lake, +x to the forest
 J = np.array(json.load(open(os.path.join(HERE, 'lake.json')))['lake']); K_, MID = 2.035, np.array([-1.143, -1.26]); RX, BK = np.array([.5, .8660]), np.array([-.8660, .5]); loc = lambda P: np.stack([(np.asarray(P) - MID) @ RX, (np.asarray(P) - MID) @ BK], -1) * K_
 LK = loc(J); a, b = [int(np.argmin(np.hypot(*(J - np.array(q)).T))) for q in ((-9.85, 2.03), (7.36, -3.55))]; EMB = LK[a:b + 1]; NAT = np.concatenate([LK[b:], LK[:a + 1]]); ISL = loc([[-9.35, 3.98]])[0]; print('outline', len(LK), 'stone bank', len(EMB), 'island', ISL.round(1), 'lake reaches back to', LK[:, 1].max().round(1))
@@ -49,12 +49,13 @@ x, y = np.linspace(-120, 120, 860), YB - .3 + 115 * np.linspace(0, 1, 280) ** 1.
 # ------------------------------------------------------------------ mud: front face and top, both follow the level
 def follow(face):
     g = NG('Mud ' + ('face' if face else 'top')); L = value(g, 'Level', lambda f: lvl(f) if share(f) > 1e-5 else BASE - 1); x, y, z = g.sep(g.n('GeometryNodeInputPosition').outputs[0]); wv = g.m('MULTIPLY', g.m('SINE', g.m('ADD', g.m('MULTIPLY', x, 1.3), g.m('MULTIPLY', y, .7))), .05); lv = g.m('ADD', L, g.m('ADD', wv, g.m('MULTIPLY', g.m('SINE', g.m('MULTIPLY', x, 3.1)), .025)))
-    nz = g.m('ADD', g.attr('zb'), g.m('MULTIPLY', g.attr('v'), g.m('MAXIMUM', g.m('SUBTRACT', lv, g.attr('zb')), 0.0))) if face else lv; sp = g.n('GeometryNodeSetPosition'); g.L.new(g.i.outputs[0], sp.inputs['Geometry']); g.L.new(g.xyz(x, y, nz), sp.inputs['Position']); g.L.new(sp.outputs[0], g.o.inputs[0]); return g
+    nz = g.m('ADD', g.attr('zb'), g.m('MULTIPLY', g.attr('v'), g.m('MAXIMUM', g.m('SUBTRACT', lv, g.attr('zb')), 0.0))) if face else lv; sp = g.n('GeometryNodeSetPosition'); g.L.new(g.i.outputs[0], sp.inputs['Geometry']); g.L.new(g.xyz(x, y if face else g.m('ADD', y, g.m('MULTIPLY', g.m('GREATER_THAN', g.attr('zb'), g.m('SUBTRACT', lv, .02)), .15)), nz), sp.inputs['Position'])      # the top sheet: where the bed is higher than the mud its front edge goes behind the cut
+    g.L.new(sp.outputs[0], g.o.inputs[0]); return g
 def masked(x, y, keep):                                          # a flat sheet that only covers the lake
     X, Y = np.meshgrid(x, y); F = grid_faces(len(y), len(x)); k = keep(X, Y).ravel(); return np.stack([X, Y, 0 * X], -1).reshape(-1, 3), F[k[F].all(1)]
 wet = lambda X, Y: inside(X, Y) | (np.minimum(seg(X, Y, EMB), seg(X, Y, NAT)) < .16)
 silt(base=-D_, freq=30 / (level_of(LOST) + D_)); xf = np.linspace(W0 + .01, W1 - .01, 500); v = np.linspace(0, 1, 40); zz = np.broadcast_to(bedline(xf), (40, 500)); o = mesh_from('Mud, cut face', np.stack([np.broadcast_to(xf, zz.shape), np.full(zz.shape, -.045), zz], -1).reshape(-1, 3), grid_faces(40, 500), C['Land'], 'silt', attrs={'zb': zz.ravel(), 'v': np.broadcast_to(v[:, None], zz.shape).ravel()}); modifier(o, follow(True), 'Level')
-P, F = masked(np.linspace(-12, 16, 260), np.linspace(-.045, 26, 240), lambda X, Y: wet(X, Y) & ((Y > .06) | (bedline(X) < level_of(LOST) + .02))); o = mesh_from('Mud, top', P, F, C['Land'], 'silt'); modifier(o, follow(False), 'Level')
+P, F = masked(np.linspace(-12, 16, 260), np.linspace(-.045, 26, 240), lambda X, Y: wet(X, Y) & ((Y > .06) | (bedline(X) < level_of(LOST) + .02))); o = mesh_from('Mud, top', P, F, C['Land'], 'silt', attrs={'zb': bedline(P[:, 0])}); modifier(o, follow(False), 'Level')
 # ------------------------------------------------------------------ water: Sukhna's grey green, clear enough to look into
 water('lake', '#4E9C8C', '#79BFA6', .9, .42); sheet_water('sheet', '#7FD6BE', '#1F6C6C', D_, .20, mudf=lambda f: .34 * math.exp(-((f - 628) / 30) ** 2))
 P, F = masked(np.linspace(-12, 16, 420), np.linspace(-.05, 26, 390), wet); o = mesh_from('Water surface', P, F, C['Water'], 'lake'); o.visible_shadow = False
@@ -69,6 +70,7 @@ kit.fly('Sinking mud', C['Things'], kit.flying('Sinking mud', GR), L)
 # ------------------------------------------------------------------ fish as they live here: big golden and silver carp
 FISH = [('#D99A3C', '#F8DFA8', 2.2, .75, .16, 5.0, 150, .2), ('#9DB0A8', '#F4F2E2', 1.8, 1.7, .55, 4.4, 126, 2.4), ('#C8783A', '#F6CE98', 2.0, .45, .84, 4.7, 168, 4.2), ('#B9BE9A', '#F7F3DC', 1.6, 1.2, .36, 4.8, 136, 5.4), ('#A98B4E', '#F1DDA9', 1.4, 2.2, .68, 4.1, 144, 1.3)]
 for i, (a, b, s, y0, u, w, per, ph) in enumerate(FISH):
+    s *= .45 + .45 * DEEP
     o = fish(C['Things'], f'Fish {i}', a, b, a); last = None
     for f in FR:
         t = TAU * f / per + ph; x0 = w * math.sin(t) - .6; lo, hi = lvl(f) + .24 * s, -.30 * s; z0 = lerp(lo, hi, clamp(u + .10 * math.sin(t * 1.7 + i))); d = math.cos(t); turn = math.degrees(math.atan2(-.75 * math.sin(t) * (1 if i % 2 else -1), d)); turn = turn if last is None else last + ((turn - last + 180) % 360 - 180); last = turn; o.location = (x0, y0 + .35 * (1 + math.sin(t * 2)), z0); o.rotation_euler = (0, math.radians(8 * math.cos(t * 1.7 + i)), math.radians(turn)); o.scale = (s,) * 3
@@ -104,7 +106,7 @@ k = Mesh(); W_ = S('#FFFFFF'); k.ball((0, 0, .05), .12, 'paint', 12, 8, W_, (1.4
 for i in range(1, 15): o = bpy.data.objects.new(f'Goose {i}', G0.data); C['Things'].objects.link(o); GE.append(o)
 gp = lambda u: (-3.6 + 2.4 * math.sin(u * .55), 1.3 + u * .62)
 for i, o in enumerate(GE): afloat(o, FR, lambda f, i=i: (lambda u: (*gp(u), math.degrees(math.atan2(gp(u - .1)[1] - gp(u)[1], gp(u - .1)[0] - gp(u)[0]))))(i * .62 + 1.2 - (f - F0) * .0045), scale=1.0, bob=.012, period=33, phase=i * .9)
-[setattr(o, 'visible_shadow', False) for o in [swan1, *sh, *BO, *GE]]
+[setattr(o, 'visible_shadow', False) for o in [swan1, *sh, *BO, *GE, bpy.data.objects['Tower'], bpy.data.objects['Footbridge']]]      # their shadows would lie on the bed like dark fish
 # ------------------------------------------------------------------ the island with trees and the wind wheel; a white dome on the hill
 k = Mesh(); k.tube([Vector((ISL[0] + .5, ISL[1], .2)), Vector((ISL[0] + .5, ISL[1], 2.5))], [.05, .03], 8, 'ivory', (1, 1, 1)); k.build('Wind wheel mast', C['Things']); k = Mesh(); [k.box((-.035, -.02, .05), (.035, .02, .92), 'ivory', (1, 1, 1)) for _ in (0,)]; blade = k.build('Blade 0', C['Things'])
 for i in range(3):
@@ -137,7 +139,7 @@ L = []                                                           # the round sto
 for _ in range(9000): s = S9 + .5 - 22 * r.uniform() ** 1.5; p, h = along(clamp(s, 0, sl[-1]), r.uniform(-1.0, .80)); L.append((p[0], p[1], H(p) - .02)) if p[1] > .03 else None
 L = np.array(L); n = len(L); stand('Bank stones', C['Plants'], pebble_types(), L, r.uniform(0, TAU, n), r.uniform(.16, .30, n), r.integers(0, 5, n))
 # ------------------------------------------------------------------ camera, light
-CAM = pose_of([(F0, (-.6, 9.0, -1.0), 39.0, -15, 50), (524, (-.4, 4.6, -1.5), 28.5, -13, 33), (560, (-.2, 0, -2.3), 20.8, -9, 16.0), (668, (0, 0, -2.4), 19.0, 3, 11.0), (F1, (.2, 0, -2.0), 17.2, 8, 9.6)])
+CAM = pose_of([(F0, (-.6, 9.0, -1.0), 39.0, -15, 50), (524, (-.4, 4.6, -.9), 28.5, -13, 33), (560, (-.2, 0, -1.4), 20.8, -9, 16.0), (668, (0, 0, -1.5), 19.0, 3, 11.0), (F1, (.2, 0, -1.2), 17.2, 8, 9.6)])
 parts.bake('Camera L', SC, C['Studio'], CAM, F0, F1, None, (.5, 4000)); soft_sky(SC, 'Morning', .95, '#FFE7C4', '#A9D3D6', '#4C93A8'); air('table', '#FFE3B6', 30, 105, 1.0); air('hill', '#E9DDC2', 60, 165, .72)
 parts.light('Sun', SC, 'SUN', (-46, -40, 50), (0, 0, 0), 4.3, colour='#FFEDD0', angle=2.0); parts.light('Fill', SC, 'AREA', (6, -26, 9), (0, 0, -3), 1500, 16, '#E4F5FF', glossy=False)
 key_values(FR); px = {n: {f: kit.pixel('Camera L', f, p(f)) for f in FR} for n, p in {'top': lambda f: (W0 + .5, 0, 0), 'mud': lambda f: (W0 + 2.2, 0, lvl(f)), 'bed': lambda f: (0, 0, float(zb.min())), 'waterR': lambda f: (4.6, 0, lvl(f) / 2), 'mudR': lambda f: (3.2, 0, (lvl(f) + bedline(3.2)) / 2)}.items()}
