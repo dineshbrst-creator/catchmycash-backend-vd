@@ -8,7 +8,9 @@ import {createRequire} from 'module';
 const root = path.resolve(import.meta.dirname, '..'), {openBrowser, renderStill, selectComposition} = createRequire(path.join(root, 'package.json'))('@remotion/renderer');
 const [comp, out, ...list] = process.argv.slice(2); if (!comp || !out || !list.length) { console.log('usage: VIDEO=<id> node scripts/stills.mjs <composition> <out dir> <frame | name=frame> ...'); process.exit(2); }
 const dir = process.env.BUNDLE ?? fs.mkdtempSync(path.join(os.tmpdir(), 'stills-')), t0 = Date.now(), chrome = '/opt/pw-browsers/chromium';
-if (!process.env.BUNDLE_READY) execFileSync('npx', ['remotion', 'bundle', 'src/index.ts', '--out-dir', dir], {cwd: root, stdio: ['ignore', 'ignore', 'inherit']});
+if (!process.env.BUNDLE_READY) { const pub = process.env.PUBLIC_DIR && path.resolve(root, process.env.PUBLIC_DIR), empty = pub && fs.mkdtempSync(path.join(os.tmpdir(), 'empty-'));      // the footage is linked into the bundle, not copied
+  execFileSync('npx', ['remotion', 'bundle', 'src/index.ts', '--out-dir', dir], {cwd: root, stdio: ['ignore', 'ignore', 'inherit'], env: {...process.env, ...(pub ? {PUBLIC_DIR: empty} : {})}});
+  if (pub) { const to = path.join(dir, 'public'); fs.rmSync(to, {recursive: true, force: true}); try { execFileSync('cp', ['-al', fs.realpathSync(pub), to], {stdio: 'ignore'}); } catch { fs.rmSync(to, {recursive: true, force: true}); fs.cpSync(fs.realpathSync(pub), to, {recursive: true}); } fs.rmSync(empty, {recursive: true, force: true}); } }
 fs.mkdirSync(out, {recursive: true}); const jobs = list.map((x) => x.includes('=') ? x.split('=') : [`f${String(x).padStart(4, '0')}`, x]), n = jobs.length; let bad = 0;
 const opt = {...(fs.existsSync(chrome) ? {browserExecutable: chrome} : {}), chromiumOptions: {gl: 'swangle'}, logLevel: 'error'}, envVariables = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith('REMOTION_')));
 await Promise.all(Array.from({length: Math.min(4, n)}, async () => {

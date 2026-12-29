@@ -1,0 +1,281 @@
+{
+ "length": 62.0,
+ "lufs": -14,
+ "voice": {
+  "file": "voice.wav",
+  "gain": 0,
+  "until": 61.5
+ },
+ "bed": {
+  "file": "bed_v1_ducked.mp3",
+  "gain": -5,
+  "duck": false,
+  "fade_out": 0.75
+ },
+ "sfx": [
+  {
+   "file": "sfx_ambience.mp3",
+   "at": 0,
+   "gain": 0
+  },
+  {
+   "file": "sfx_sink.wav",
+   "at": 0.667,
+   "gain": -7
+  },
+  {
+   "file": "sfx_boat.wav",
+   "at": 2.0,
+   "gain": -9
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 2.333,
+   "gain": -4
+  },
+  {
+   "file": "sfx_tap190.wav",
+   "at": 2.8,
+   "gain": -7
+  },
+  {
+   "file": "sfx_lens.wav",
+   "at": 4.867,
+   "gain": -8
+  },
+  {
+   "file": "sfx_head_a.wav",
+   "at": 5.933,
+   "gain": -13
+  },
+  {
+   "file": "sfx_eyes.wav",
+   "at": 8.2,
+   "gain": -7
+  },
+  {
+   "file": "sfx_look.wav",
+   "at": 9.733,
+   "gain": -9
+  },
+  {
+   "file": "sfx_head_b.wav",
+   "at": 11.0,
+   "gain": -13
+  },
+  {
+   "file": "sfx_plip0.wav",
+   "at": 11.133,
+   "gain": -9
+  },
+  {
+   "file": "sfx_plip1.wav",
+   "at": 11.333,
+   "gain": -10
+  },
+  {
+   "file": "sfx_plip2.wav",
+   "at": 11.533,
+   "gain": -11
+  },
+  {
+   "file": "sfx_plip3.wav",
+   "at": 11.7,
+   "gain": -12
+  },
+  {
+   "file": "sfx_head_a.wav",
+   "at": 14.133,
+   "gain": -13
+  },
+  {
+   "file": "sfx_ring.wav",
+   "at": 17.067,
+   "gain": -17
+  },
+  {
+   "file": "sfx_years.wav",
+   "at": 19.333,
+   "gain": -5
+  },
+  {
+   "file": "sfx_p34.wav",
+   "at": 22.467,
+   "gain": -6
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 23.0,
+   "gain": -4
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 23.267,
+   "gain": -4
+  },
+  {
+   "file": "sfx_photo.wav",
+   "at": 24.9,
+   "gain": -11
+  },
+  {
+   "file": "sfx_head_a.wav",
+   "at": 25.133,
+   "gain": -13
+  },
+  {
+   "file": "sfx_mudrise.wav",
+   "at": 26.5,
+   "gain": -8
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 28.8,
+   "gain": -4
+  },
+  {
+   "file": "sfx_dial.wav",
+   "at": 30.933,
+   "gain": -7
+  },
+  {
+   "file": "sfx_head_a.wav",
+   "at": 34.667,
+   "gain": -13
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 35.333,
+   "gain": -4
+  },
+  {
+   "file": "sfx_head_b.wav",
+   "at": 37.867,
+   "gain": -13
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 38.6,
+   "gain": -4
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 39.8,
+   "gain": -25,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_num190.wav",
+   "at": 40.133,
+   "gain": -7
+  },
+  {
+   "file": "sfx_plate.wav",
+   "at": 41.467,
+   "gain": -9
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 43.0,
+   "gain": -4
+  },
+  {
+   "file": "sfx_plip2.wav",
+   "at": 43.933,
+   "gain": -10
+  },
+  {
+   "file": "sfx_plip3.wav",
+   "at": 44.133,
+   "gain": -11
+  },
+  {
+   "file": "sfx_plip4.wav",
+   "at": 44.533,
+   "gain": -12
+  },
+  {
+   "file": "sfx_head_b.wav",
+   "at": 46.867,
+   "gain": -13
+  },
+  {
+   "file": "sfx_head_c.wav",
+   "at": 50.1,
+   "gain": -13
+  },
+  {
+   "file": "sfx_photo.wav",
+   "at": 51.867,
+   "gain": -12
+  },
+  {
+   "file": "sfx_ring.wav",
+   "at": 53.0,
+   "gain": -9
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 53.733,
+   "gain": -26,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_boat.wav",
+   "at": 54.467,
+   "gain": -11
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 55.0,
+   "gain": -4
+  },
+  {
+   "file": "sfx_eyes.wav",
+   "at": 55.333,
+   "gain": -9
+  },
+  {
+   "file": "sfx_head_b.wav",
+   "at": 55.733,
+   "gain": -13
+  },
+  {
+   "file": "sfx_look.wav",
+   "at": 55.8,
+   "gain": -10
+  },
+  {
+   "file": "sfx_plip0.wav",
+   "at": 56.8,
+   "gain": -11
+  },
+  {
+   "file": "sfx_plip1.wav",
+   "at": 57.067,
+   "gain": -12
+  },
+  {
+   "file": "sfx_plip2.wav",
+   "at": 57.2,
+   "gain": -13
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 58.733,
+   "gain": -20
+  },
+  {
+   "file": "sfx_type.wav",
+   "at": 58.833,
+   "gain": -6
+  },
+  {
+   "file": "sfx_falls_pre.wav",
+   "at": 61.4,
+   "gain": -4
+  }
+ ]
+}

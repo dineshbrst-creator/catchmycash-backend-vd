@@ -8,7 +8,9 @@ cd "$(dirname "$0")/.."
 VID=${1:?video id}; OUT=${2:?out.mp4}; COMP=${3:-Preview}; LOOK=${4:-lite}; N=${5:-$(nproc)}
 CH=/opt/pw-browsers/chromium; W=$(mktemp -d); B=$W/bundle
 export VIDEO=$VID REMOTION_LOOK=$LOOK
-npx remotion bundle src/index.ts --out-dir $B >/dev/null
+# PUBLIC_DIR=public/ges/<name>: that footage is linked into the bundle (hard links: no second copy on the disk); copied only where links are not possible
+if [ -n "$PUBLIC_DIR" ]; then mkdir -p $W/empty; PUBLIC_DIR=$W/empty npx remotion bundle src/index.ts --out-dir $B >/dev/null; rm -rf $B/public; cp -al "$(realpath "$PUBLIC_DIR")" $B/public 2>/dev/null || { rm -rf $B/public; cp -r "$(realpath "$PUBLIC_DIR")" $B/public; }
+else npx remotion bundle src/index.ts --out-dir $B >/dev/null; fi
 TOTAL=$(npx remotion compositions $B --browser-executable=$CH --gl=swangle 2>/dev/null | awk -v c=$COMP '$1==c {print $4}')
 echo "frames: $TOTAL in $N processes ($COMP, $LOOK)"
 STEP=$(( (TOTAL + N - 1) / N )); : > $W/list.txt; PIDS=()

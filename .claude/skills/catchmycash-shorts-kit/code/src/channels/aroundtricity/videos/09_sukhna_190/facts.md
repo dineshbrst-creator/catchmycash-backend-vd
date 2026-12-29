@@ -29,3 +29,6 @@ Sentinel-2 satellite pictures (10 m a pixel) of 5 November 2023, 15 October 2025
 The points are rounded to 0.001° (up to about 70 m off), so these are probably the sampled waters, but that is not proven. Google's picture can be from another month. A ring in the edit needs water that is visible in the owner's own frame. The same pictures show 19 such water bodies in the hills north-east of the lake; that is our own count for framing, not a figure for the Reel.
 
 Contains modified Copernicus Sentinel data 2023, 2025, 2026. Lake outline © OpenStreetMap contributors.
+
+## Checked in the owner's renders (29 December 2026)
+All 19 water places lie on visible water in the owner's frames E2, E3 and E4. The reel puts ten drops on nine of these places and says "Jungle mein paani" and "satellite mein bhi dikhta hai", never "baandh". The number 190 stands apart, as "Poore catchment ka reported total".

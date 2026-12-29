@@ -21,7 +21,7 @@
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
 >   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107. C3.30: a new hook, one 3D shot that ends on map 01's own camera (draft v2), D108–D110.
->   Then C3.35 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies, D114, D115.
+>   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119).
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -826,7 +826,8 @@ A 62 s Hinglish Reel from the owner's kit (C3.35; full detail in `HANDOFF.md` B3
 - **The four study points** are survey examples, never "four of the 190". Satellite pictures show water 55–97 m from each; a ring needs water that is visible in the owner's own frame.
 - **Guides** drawn from a Sentinel-2 picture, because no earlier render shows this forest (D115).
 - **E1 opens fine** in the owner's Earth Studio (C3.36); the `_v2` files are frozen.
-- **Next:** the owner's four renders (`E1.zip` to `E4.zip`), then stage 2.
+- **The four renders are here** (C3.37): 181 / 151 / 181 / 241 frames, tracked camera at most 1.5 px from the plan, joins pixel-equal, credits readable. The KML was left out, so every icon is drawn in the edit (D117): swan boat and shoreline on Sukhna, a magnifying glass, a pair of eyes, ten drops on nine real water places. The reel is a draft (HANDOFF B33).
+- **Next:** the owner's yes to the full-size 3D render, then finals.
 
 ## 12. Decisions D49–D115
 
@@ -1106,7 +1107,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.33 | "make the ghaati not that much deep" | `aroundtricity/08_leisure_valley` v2 draft: the 3D valley at 47 % of its depth, before/after sheet and moving draft; D113 | `1306b53` |
 | C3.34 | "Start full render" | `aroundtricity/08_leisure_valley` v2: 726 new 3D frames, eight videos, report, project ZIP; only the valley scenes differ from v1 | `9a25bfe` |
 | C3.35 | "here is the new video production kit please start with : 00_START_HERE.md" | `aroundtricity/09_sukhna_190`: four supplied `.esp` checked, heights corrected in `_v2` copies (750 frames), gates, steps, framing picture and guide from satellite pictures; D114, D115 | `135f089` |
-| C3.36 | "E1 opens fine" | the import test passed; the `_v2` files are frozen | this commit |
+| C3.36 | "E1 opens fine" | the import test passed; the `_v2` files are frozen | `5da76bf` |
+| C3.37 | the four renders, "I didn't add the KML by mistake so please add the icon at your end" | renders checked, icons from the tracked camera, voice, 3D scenes, edit and sound as a moving draft; D116–D119 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

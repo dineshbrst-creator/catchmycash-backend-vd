@@ -1,0 +1,10 @@
+# levelled nature sounds: python3 sounds_v1.py makes them again from the .mp3 files here (they are only needed by cues_v1.py)
+sfx_falls_loop.wav
+sfx_lap_long.wav
+sfx_rain.wav
+sfx_rain_in.wav
+sfx_mud.wav
+sfx_under.wav
+sfx_settle.wav
+sfx_deer.wav
+sfx_geese_far.wav

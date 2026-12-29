@@ -1,0 +1,18 @@
+# "Sukhna Lake: 190 baandh?" v1: the owner's voice text, word for word (story/Hinglish_VO.txt and Hindi_VO.txt), one line per spoken unit.
+# start second in the kit | Roman caption (/ = line break, // = a new caption, as in story/Hinglish.srt) | spoken line (Hindi words and Indian names in Devanagari, English words in Latin letters: D61). _ joins spoken words that are one caption word
+0.0|Chandigarh waalo, / Sukhna Lake ko // bachaane ke liye / 190 baandh?|चंडीगढ़ वालो, सुखना Lake को बचाने के लिए एक_सौ_नब्बे बाँध?
+5.0|Par itne saare baandh / hain kahaan?|पर इतने सारे बाँध हैं कहाँ?
+8.0|Boating waali side se / nazar hatao.|Boating वाली side से नज़र हटाओ।
+10.5|Aur peeche, / jungle ki taraf dekho.|और पीछे, जंगल की तरफ़ देखो।
+13.0|Baarish mein / Shivalik ki mitti // paani ke saath / behkar aati thi.|बारिश में शिवालिक की मिट्टी पानी के साथ बहकर आती थी।
+17.0|Sukhna Lake bani / 1958 mein.|सुखना Lake बनी उन्नीस_सौ_अट्ठावन में।
+19.5|Sirf 30 saal baad, / 1988 tak, // bas 34% storage / capacity bachi thi.|सिर्फ़ तीस साल बाद, उन्नीस_सौ_अट्ठासी तक, बस चौंतीस_percent storage capacity बची थी।
+25.0|Wajah? // Jheel ki teh mein / jami mitti.|वजह? झील की तह में जमी मिट्टी।
+28.0|Ab is chhote se / baandh ko dekho.|अब इस छोटे से बाँध को देखो।
+31.0|Iske peeche paani ki / raftaar kam hoti hai.|इसके पीछे पानी की रफ़्तार कम होती है।
+34.5|Mitti ka kuch hissa / yahin baith jaata hai, // aur jheel tak / kam mitti pahunchti hai.|मिट्टी का कुछ हिस्सा यहीं बैठ जाता है, और झील तक कम मिट्टी पहुँचती है।
+40.0|Aise 190 / silt retention dams // Sukhna ke peeche / pahaadiyon mein banaaye gaye.|ऐसे एक_सौ_नब्बे silt retention dams सुखना के पीछे पहाड़ियों में बनाए गए।
+46.0|Aur iska ek aur / faayda hua.|और इसका एक और फ़ायदा हुआ।
+48.5|Jungle mein jama / ye paani // jaanwaron ke bhi / kaam aata hai.|जंगल में जमा ये पानी जानवरों के भी काम आता है।
+54.0|Ab jab bhi / Sukhna jaao, // ek baar peeche ki / pahaadiyaan zaroor dekhna.|अब जब भी सुखना जाओ, एक बार पीछे की पहाड़ियाँ ज़रूर देखना।
+59.0|Aapne kabhi / ye baandh dekhe hain?|आपने कभी ये बाँध देखे हैं?

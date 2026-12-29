@@ -15,3 +15,7 @@ export const WATER: Record<string, {at: LonLat; ha: number; gap: number}> = {
   'Majla Wala 3': {at: [76.85336, 30.75098], ha: 0.23, gap: 97}, 'Julahe Wala 4': {at: [76.85847, 30.75574], ha: 0.45, gap: 89},
   'Kandalewla 2': {at: [76.87469, 30.76422], ha: 0.47, gap: 55}, 'Kandalewla 1': {at: [76.87693, 30.7643], ha: 0.07, gap: 70},
 };
+
+// Standing water in the forest behind the lake: 19 places that were water on at least 3 of 4 dates in 2025 (measured from Copernicus Sentinel-2 pictures, 10 m), [longitude, latitude, hectares].
+// Every one was compared with the owner's Google Earth frames: water is visible there. They are "water you can see", never "members of the 190 dams", and no line joins them.
+export const PONDS: [number, number, number][] = [[76.86163, 30.77614, 1.26], [76.85808, 30.77437, 0.75], [76.87092, 30.77243, 0.06], [76.84610, 30.77225, 0.18], [76.84353, 30.76721, 0.20], [76.87213, 30.76455, 0.12], [76.87469, 30.76422, 0.47], [76.87693, 30.76430, 0.07], [76.87765, 30.76410, 0.05], [76.87765, 30.76047, 0.04], [76.87905, 30.75738, 0.04], [76.85175, 30.75694, 0.10], [76.87227, 30.75664, 0.12], [76.85619, 30.75646, 0.16], [76.88038, 30.75611, 0.38], [76.85847, 30.75574, 0.45], [76.83967, 30.75561, 0.59], [76.87985, 30.75255, 0.31], [76.85336, 30.75098, 0.23]];
