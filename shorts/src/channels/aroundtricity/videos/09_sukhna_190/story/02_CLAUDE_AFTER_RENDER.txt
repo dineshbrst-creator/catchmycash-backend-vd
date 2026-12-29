@@ -1,0 +1,22 @@
+I have attached the production kit, my four rendered Google Earth Studio frame archives E1.zip to E4.zip, and my narration if available. Build the actual finished 62-second vertical Reel for @aroundtricity. Use the supplied assets and local tools. Save new outputs separately from the sources. Do not publish anything.
+
+Read the director's guide, the proof notes, the timed CSV, the SRT and the editable timeline JSON. The preview shows the pace. Replace all four dark locator slides with the supplied Earth shots. Use 1080 × 1920 at a constant 30 fps. Required shot counts are 180, 150, 180 and 240. Sort frames numerically. Inspect the first, middle and last of each sequence. Check for missing or repeated indexes, wrong orientation, black tiles, attribution, and the E1 to E2 transition. If there is a confirmed extra terminal hold frame, trim just that boundary frame. Do not silently trim content or duplicate missing frames.
+
+Assemble the first pass with 06_Edit/assemble.py if useful. It handles four ZIPs, captions and an optional timed voice track. Then refine the actual cut. The two HD cutaway MP4s are finished inserts. Import their GLBs into Blender only to customise. Do not use screenshots of the preview. Keep the real lake photographs separate from the generated runoff and deer illustrations. Preserve 'AI illustration', '3D model' and modern photo date labels. The cover art stays outside the timeline.
+
+Direct the edit as follows.
+00–02   Open immediately on the actual sunrise and '190 DAMS?' in warm yellow. The first word lands immediately.
+02–08   Cut to E1. Let the shoreline answer the location question and ease the viewer into the forest. Briefly show 'Sukhna Lake • Chandigarh' if clear of credits.
+08–13   Use E2. If imagery confirms a water body, add one thin animated ring at that location. Avoid a line across the sites. Use a wider forest shot when uncertain.
+13–17   Show Runoff.png. A short rain sound leads the muddy plume into the next cut.
+17–25   Use Capacity_1080x1920.mp4. Preserve 1958 to 1988 and 34% remaining, 66% lost. This is historical storage capacity. Align the percentage to the last two seconds of the animation.
+25–28   Cut to the real 2012 boats image and keep its date visible. No suggestion this was filmed in 1988.
+28–40   Use Trap_1080x1920.mp4, including the legend. The amber grains slow and settle. Leave the clean waterline and text visible.
+40–46   Use E3. Typeset '190 SILT RETENTION DAMS' as a reported catchment total, separate from the map. No individual IDs unless checked. The study's check dams are examples of the landscape, not a census of the 190.
+46–52   Hold the deer illustration with its AI disclosure. Add gentle water and bird sounds.
+52–54   Return to the real 2016 bird photo at Sukhna. Keep the location and date.
+54–62   E4. Pull back into the familiar lake framing. Ask 'Aapne kabhi ye baandh dekhe hain?' Match the final water sound to the start.
+
+Use the supplied narration or my authorized ElevenLabs workflow. If neither is available, return a timed silent cut and flag the absent voice. Never substitute a different voice without asking. Align captions to the recorded words. If you add audio, use original or cleared ambience, prioritize intelligibility and avoid a loud trailer mix. Make the Hindi feel spoken. No opening logo, fake satellite detail, plastic arrow graphics, generic stock footage or random transitions. Never crop, mask, re-type or obscure Google or provider attribution. Keep the final video educational and separate from advertisements. Check right-side UI and lower margins in a phone preview.
+
+Deliver final MP4 H.264 high quality, AAC 48 kHz if there is audio, clean textless master with all mandatory imagery credits intact, final SRT, editable project or reproducible render script, poster, credits and QA report. Verify exactly 1,860 frames, 62 seconds, 30 fps, no missing shots or clipped captions and a clean loop. Review a contact sheet and listen to the final mix if present. Report any manual fixes honestly.

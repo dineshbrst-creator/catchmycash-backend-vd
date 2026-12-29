@@ -1,0 +1,5 @@
+﻿File stem,Edit start seconds,Edit end exclusive,In frame,Last frame inclusive,Needed frames,Purpose
+E1_Lake_to_Forest,2,8,60,239,180,"Shoreline to forest, leave lake at lower left"
+E2_West_Pair,8,13,240,389,150,Forested valley near samples 1 and 2
+E3_East_Pair,40,46,1200,1379,180,Start wide then ease over samples 3 and 4
+E4_Return,54,62,1620,1859,240,Whole area then drift back to the familiar lake

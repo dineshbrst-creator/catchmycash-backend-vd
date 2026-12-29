@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Sukhna • scout only • hide before rendering</name>
+    <Placemark>
+      <name>Lake centre • approximate</name>
+      <description>Lake view. Fit the entire shoreline before approving. Visual check required. Published study points are rounded. Hide before export.</description>
+      <Point>
+        <coordinates>76.8214,30.7419,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>01 • Majla Wala Dam No. 3</name>
+      <description>Sampling point 1. Table 1. Visual check required. Published study points are rounded. Hide before export.</description>
+      <Point>
+        <coordinates>76.853,30.752,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>02 • Julahe Wala Dam No. 4</name>
+      <description>Sampling point 2. Table 1. Visual check required. Published study points are rounded. Hide before export.</description>
+      <Point>
+        <coordinates>76.857,30.755,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>03 • Kandalewla Dam No. 2</name>
+      <description>Sampling point 3. Table 1. Visual check required. Published study points are rounded. Hide before export.</description>
+      <Point>
+        <coordinates>76.875,30.765,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>04 • Kandalewla Dam No. 1</name>
+      <description>Sampling point 4. Table 1. Visual check required. Published study points are rounded. Hide before export.</description>
+      <Point>
+        <coordinates>76.876,30.764,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

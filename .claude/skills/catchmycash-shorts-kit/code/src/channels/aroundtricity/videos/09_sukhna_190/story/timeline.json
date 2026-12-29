@@ -1,0 +1,68 @@
+[
+  {
+    "in": 0,
+    "out": 2,
+    "file": "03_Real_CC0/The_Rainy_Sunrises.jpg",
+    "type": "Real still"
+  },
+  {
+    "in": 2,
+    "out": 8,
+    "file": "01_Earth/E1_Lake_to_Forest.esp",
+    "type": "Earth"
+  },
+  {
+    "in": 8,
+    "out": 13,
+    "file": "01_Earth/E2_West_Pair.esp",
+    "type": "Earth"
+  },
+  {
+    "in": 13,
+    "out": 17,
+    "file": "04_AI/Runoff.png",
+    "type": "AI illustration"
+  },
+  {
+    "in": 17,
+    "out": 25,
+    "file": "06_Edit/Capacity_1080x1920.mp4",
+    "type": "Rendered 3D"
+  },
+  {
+    "in": 25,
+    "out": 28,
+    "file": "03_Real_CC0/Boats_at_Sukhna_Lake.jpg",
+    "type": "Real still"
+  },
+  {
+    "in": 28,
+    "out": 40,
+    "file": "06_Edit/Trap_1080x1920.mp4",
+    "type": "Rendered 3D"
+  },
+  {
+    "in": 40,
+    "out": 46,
+    "file": "01_Earth/E3_East_Pair.esp",
+    "type": "Earth"
+  },
+  {
+    "in": 46,
+    "out": 52,
+    "file": "04_AI/Wildlife.png",
+    "type": "AI illustration"
+  },
+  {
+    "in": 52,
+    "out": 54,
+    "file": "03_Real_CC0/Sukhna_Lake_1.jpg",
+    "type": "Real still"
+  },
+  {
+    "in": 54,
+    "out": 62,
+    "file": "01_Earth/E4_Return.esp",
+    "type": "Earth"
+  }
+]

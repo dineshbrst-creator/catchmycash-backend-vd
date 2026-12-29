@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Speech,Arial,57,&H00FFFFFF,&H00FFFFFF,&H0013110A,&H80050603,-1,0,0,0,100,100,0,0,1,5,1,2,75,120,286,1
+Style: Label,Arial,35,&H00FCFAED,&H00FFFFFF,&H301F241B,&H00111111,-1,0,0,0,100,100,1,0,3,8,0,8,65,90,223,1
+Style: Hook,Arial,103,&H005AD5FF,&H00FFFFFF,&H0015100A,&H60211005,-1,0,0,0,96,100,-1,0,1,6,3,8,60,95,328,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.00,Speech,,0,0,0,,Chandigarh waalo,\NSukhna Lake ko
+Dialogue: 0,0:00:02.00,0:00:05.00,Speech,,0,0,0,,bachaane ke liye 190 baandh?
+Dialogue: 0,0:00:05.00,0:00:08.00,Speech,,0,0,0,,Par itne saare\Nbaandh hain kahaan?
+Dialogue: 0,0:00:08.00,0:00:10.50,Speech,,0,0,0,,Boating waali side\Nse nazar hatao.
+Dialogue: 0,0:00:10.50,0:00:13.00,Speech,,0,0,0,,Aur peeche, jungle\Nki taraf dekho.
+Dialogue: 0,0:00:13.00,0:00:15.00,Speech,,0,0,0,,Baarish mein\NShivalik ki mitti
+Dialogue: 0,0:00:15.00,0:00:17.00,Speech,,0,0,0,,paani ke saath\Nbehkar aati thi.
+Dialogue: 0,0:00:17.00,0:00:19.50,Speech,,0,0,0,,Sukhna Lake bani 1958 mein.
+Dialogue: 0,0:00:19.50,0:00:22.50,Speech,,0,0,0,,Sirf 30 saal baad, 1988 tak,
+Dialogue: 0,0:00:22.50,0:00:25.00,Speech,,0,0,0,,bas 34% storage\Ncapacity bachi thi.
+Dialogue: 0,0:00:25.00,0:00:28.00,Speech,,0,0,0,,Wajah? Jheel ki teh\Nmein jami mitti.
+Dialogue: 0,0:00:28.00,0:00:31.00,Speech,,0,0,0,,Ab is chhote se\Nbaandh ko dekho.
+Dialogue: 0,0:00:31.00,0:00:34.50,Speech,,0,0,0,,Iske peeche paani ki\Nraftaar kam hoti hai.
+Dialogue: 0,0:00:34.50,0:00:37.50,Speech,,0,0,0,,Mitti ka kuch hissa\Nyahin baith jaata hai,
+Dialogue: 0,0:00:37.50,0:00:40.00,Speech,,0,0,0,,aur jheel tak kam\Nmitti pahunchti hai.
+Dialogue: 0,0:00:40.00,0:00:43.00,Speech,,0,0,0,,Aise 190 silt retention dams
+Dialogue: 0,0:00:43.00,0:00:46.00,Speech,,0,0,0,,Sukhna ke peeche pahaadiyon\Nmein banaaye gaye.
+Dialogue: 0,0:00:46.00,0:00:48.50,Speech,,0,0,0,,Aur iska ek aur faayda hua.
+Dialogue: 0,0:00:48.50,0:00:51.00,Speech,,0,0,0,,Jungle mein jama ye paani
+Dialogue: 0,0:00:51.00,0:00:54.00,Speech,,0,0,0,,jaanwaron ke bhi\Nkaam aata hai.
+Dialogue: 0,0:00:54.00,0:00:56.00,Speech,,0,0,0,,Ab jab bhi Sukhna jaao,
+Dialogue: 0,0:00:56.00,0:00:59.00,Speech,,0,0,0,,ek baar peeche ki\Npahaadiyaan zaroor dekhna.
+Dialogue: 0,0:00:59.00,0:01:02.00,Speech,,0,0,0,,Aapne kabhi ye\Nbaandh dekhe hain?
+Dialogue: 0,0:00:00.00,0:00:02.00,Label,,0,0,0,,CHANDIGARH   /   SUKHNA LAKE
+Dialogue: 0,0:00:13.00,0:00:17.00,Label,,0,0,0,,AI ILLUSTRATION
+Dialogue: 0,0:00:25.00,0:00:28.00,Label,,0,0,0,,SUKHNA LAKE   /   2012
+Dialogue: 0,0:00:46.00,0:00:52.00,Label,,0,0,0,,AI ILLUSTRATION
+Dialogue: 0,0:00:52.00,0:00:54.00,Label,,0,0,0,,SUKHNA LAKE   /   2016
+Dialogue: 0,0:00:00.15,0:00:02.00,Hook,,0,0,0,,190 DAMS?

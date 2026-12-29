@@ -21,6 +21,7 @@
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
 >   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107. C3.30: a new hook, one 3D shot that ends on map 01's own camera (draft v2), D108–D110.
+>   Then C3.35 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies, D114, D115.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -46,6 +47,7 @@
 11F. Video 8: Morni Hills ki teesri jheel (`aroundtricity/06_morni_teesri_jheel`)
 11G. Video 9: Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
 11H. Video 10: Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
+11I. Video 11: Sukhna Lake, 190 baandh? (`aroundtricity/09_sukhna_190`)
 12. Decisions D49–D103
 13. Errors met and their fixes
 14. Numbers log
@@ -89,6 +91,7 @@
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
+| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **Stage 1 done** (C3.35): the kit's four camera projects checked and corrected in copies; waiting for the owner's renders |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -814,7 +817,17 @@ A 58 s Hinglish Reel from the owner's kit (C3.28; full detail in `HANDOFF.md` B3
 - **The hook (C3.30, full detail in `HANDOFF.md` B31):** one 3D shot of 240 frames; its camera ends on the camera of map 01 (the Rose Garden point, 560 m wide, 20° lens, heading 55°), stands three frames and dissolves over six (D109). The road, the roundabout and the garden's paths of the model lie on those of the satellite picture.
 - **Next:** the owner's yes to the hook, the full-size 3D render, finals.
 
-## 12. Decisions D49–D113
+## 11I. Video 11: Sukhna Lake, 190 baandh? (`aroundtricity/09_sukhna_190`)
+
+A 62 s Hinglish Reel from the owner's kit (C3.35; full detail in `HANDOFF.md` B32, claims in the video's `facts.md`): where are the 190 silt-retention dams that protect the lake? The kit brings four finished camera projects, 750 of 1,860 frames.
+
+- **Checked, not rebuilt:** the kit's `.esp` are in `ges/kit/`; `ges/make_v2.ts` writes corrected copies in which only the heights change (D114). Straight down, north up, 20° lens.
+- **E1** 2–8 s, the whole lake (3,739 m wide) to lake and forest (8,450 m) · **E2** 8–13 s, on to the western pair (1,851 m) · **E3** 40–46 s, eastern pair (4,320 → 1,460 m) · **E4** 54–62 s, everything (9,326 m) back to E1's first picture.
+- **The four study points** are survey examples, never "four of the 190". Satellite pictures show water 55–97 m from each; a ring needs water that is visible in the owner's own frame.
+- **Guides** drawn from a Sentinel-2 picture, because no earlier render shows this forest (D115).
+- **Next:** the owner's test of E1, four renders (`E1.zip` to `E4.zip`), then stage 2.
+
+## 12. Decisions D49–D115
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
 
@@ -885,6 +898,8 @@ The full wording, with the reasons, is in `HANDOFF.md` A9.
 | D111 | The owner's other projects on the shared GPU server go first: ours starts after 15 free minutes in a row | C3.31 |
 | D112 | A test with half and full samples decides the quality of a long render on the shared GPU | C3.32: 48 and 96 samples could not be told apart at three times the size |
 | D113 | An exaggerated depth is measured against real terrain data first; one number sets it | C3.33: real 3 m, v1 135 m, v2 64 m in scale |
+| D114 | A supplied camera project is checked by the width it shows with the default lens; wrong heights are corrected in a copy, one straight line per project | C3.35: 3.2 times too tight |
+| D115 | Places the earlier footage doesn't show: framing picture and guide from a public Sentinel-2 picture, with its credit | C3.35 |
 
 ## 13. Errors met and their fixes
 
@@ -1088,7 +1103,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.31 | "Start full render", then "please wait until the another project is rendering" | the hook is accepted; finals prepared; the render waits for the free GPU server; D111 | `8f01120` |
 | C3.32 | "I think GPU is free now" | `aroundtricity/08_leisure_valley` v1: the final, the exact 58 s version, both clean, project ZIP; 1,318 full-size 3D frames; each video with and without the music proposal; D112 | `e860455`, `6947b34`, `a2e4d97` |
 | C3.33 | "make the ghaati not that much deep" | `aroundtricity/08_leisure_valley` v2 draft: the 3D valley at 47 % of its depth, before/after sheet and moving draft; D113 | `1306b53` |
-| C3.34 | "Start full render" | `aroundtricity/08_leisure_valley` v2: 726 new 3D frames, eight videos, report, project ZIP; only the valley scenes differ from v1 | this commit |
+| C3.34 | "Start full render" | `aroundtricity/08_leisure_valley` v2: 726 new 3D frames, eight videos, report, project ZIP; only the valley scenes differ from v1 | `9a25bfe` |
+| C3.35 | "here is the new video production kit please start with : 00_START_HERE.md" | `aroundtricity/09_sukhna_190`: four supplied `.esp` checked, heights corrected in `_v2` copies (750 frames), gates, steps, framing picture and guide from satellite pictures; D114, D115 | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

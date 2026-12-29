@@ -1,0 +1,16 @@
+﻿File stem,Key boundary at 30fps,Manual UI frame 0-based,Target lat,Target lon,Camera altitude m absolute (project),Approx ground m ASL,Approx camera m above ground,Heading deg,Tilt off nadir,Roll,FOV,Arrive via,Review goal
+E1_Lake_to_Forest,0,0,30.7419,76.8214,6250,320,5930,0,0,0,Template default,start,"Shoreline to forest, leave lake at lower left"
+E1_Lake_to_Forest,12,12,30.7419,76.8214,6250,320,5930,0,0,0,Template default,hold,"Shoreline to forest, leave lake at lower left"
+E1_Lake_to_Forest,164,164,30.7517,76.8426,13750,350,13400,0,0,0,Template default,"smooth in/out, logarithmic height","Shoreline to forest, leave lake at lower left"
+E1_Lake_to_Forest,180,179,30.7517,76.8426,13750,350,13400,0,0,0,Template default,hold,"Shoreline to forest, leave lake at lower left"
+E2_West_Pair,0,0,30.7517,76.8426,13750,350,13400,0,0,0,Template default,start,Forested valley near samples 1 and 2
+E2_West_Pair,124,124,30.7535,76.855,3310,375,2935,0,0,0,Template default,"smooth in/out, logarithmic height",Forested valley near samples 1 and 2
+E2_West_Pair,150,149,30.7535,76.855,3310,375,2935,0,0,0,Template default,hold,Forested valley near samples 1 and 2
+E3_East_Pair,0,0,30.76,76.8666,7250,400,6850,0,0,0,Template default,start,Start wide then ease over samples 3 and 4
+E3_East_Pair,6,6,30.76,76.8666,7250,400,6850,0,0,0,Template default,hold,Start wide then ease over samples 3 and 4
+E3_East_Pair,138,138,30.7645,76.8755,2750,435,2315,0,0,0,Template default,"smooth in/out, logarithmic height",Start wide then ease over samples 3 and 4
+E3_East_Pair,180,179,30.7645,76.8755,2750,435,2315,0,0,0,Template default,hold,Start wide then ease over samples 3 and 4
+E4_Return,0,0,30.7518,76.8434,15150,360,14790,0,0,0,Template default,start,Whole area then drift back to the familiar lake
+E4_Return,48,48,30.7518,76.8434,15150,360,14790,0,0,0,Template default,hold,Whole area then drift back to the familiar lake
+E4_Return,218,218,30.7419,76.8214,6250,320,5930,0,0,0,Template default,"smooth in/out, logarithmic height",Whole area then drift back to the familiar lake
+E4_Return,240,239,30.7419,76.8214,6250,320,5930,0,0,0,Template default,hold,Whole area then drift back to the familiar lake

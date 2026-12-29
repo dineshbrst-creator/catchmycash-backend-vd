@@ -1,0 +1,15 @@
+Act as the Google Earth Studio camera lead for my @aroundtricity educational Instagram Reel. I have attached the Sukhna 190 production kit. I will open and render all Earth Studio projects manually. Work in a fresh copy of the folder.
+
+Start by reading 00_START_HERE.md, 02_Story/Hinglish_VO.txt, 02_Story/Edit_decisions.csv, 01_Earth/RENDER_GUIDE.md and 07_Proof/Sources.md. Watch the silent timing cut if you can. The hook asks how one Chandigarh lake could need 190 dams. The reveal is that low structures hold back silt upstream. Keep the historical loss and the separate count of check dams accurate.
+
+Please inspect the four supplied .esp files first. Preserve working files. Only adjust a copy if technical validation, visible imagery or a real import error calls for it. Check model version, camera group structure, normalized ranges, scene duration, playback end, registered dimensions, start and end keys, zero roll, north-up orientation and monotone keyframe times. They target WGS84 surface locations with absolute camera height. Use the original Earth Studio field of view. Avoid moving the camera vertically into terrain.
+
+The four required 30 fps portrait sequences are
+E1   02–08 s   180 frames   Recognisable Sukhna shoreline to the forest
+E2   08–13 s   150 frames   E1 endpoint to the vicinity of the western pair
+E3   40–46 s   180 frames   Second forest view, eastern pair
+E4   54–62 s   240 frames   Wide two-area context back to the lake
+
+The supplied scout KML contains one approximate lake reference and four rounded scientific sampling locations. These are independent study sites. No path through the dams is established. Ensure both points within each pair can sit in the same composition with breathing space. The imagery may be seasonally dry, obscured or offset. If a pond cannot be confirmed, prefer a wide forest view. Never invent pond outlines, individual dam IDs or a field of 190 pins. Hide the entire KML before rendering. Keep the Google Earth and imagery-provider information in every frame. No baked-in graphical labels.
+
+Deliver an E1 test procedure, then a checked manifest and any corrections as separate files. If import fails, use Camera_keyframes.csv for an immediate manual build. If a project export from my account is necessary, tell me exactly what test to export. Never claim Earth Studio import success without opening it there. Finish with the four ZIP names. Do not produce the final edit in this stage.
