@@ -6,7 +6,7 @@ The owner's kit is in `story/` (texts only; its photos, illustrations, films and
 | | |
 |---|---|
 | **Now** | Stage 2 (`story/02_CLAUDE_AFTER_RENDER.txt`): the owner's four map renders are in the edit; voice, 3D scenes, icons, sound and a music proposal are done as a **draft v3** with half-size 3D frames; since then the 3D lake is 35 % less deep (`DEEP` in `blender/build_lake_v2.py` and `build_trap.py`) (v3: mud-wave opening, real-looking lake, the lake's catchment with 190 marks; v2: 3D pins on 13 real dams, four with published names; v1 had water drops) |
-| **Next** | the full-size 3D render (approved; 1,426 frames, 48 samples; the 90 of the pin are done), finals, report, package |
+| **Next** | the full-size 3D render is done; 14 lake frames (584–597) once more (`RISE` in `blender/build_lake_v2.py`), then finals, report, package |
 
 **Different from the kit, on purpose:** the first five seconds are a 3D opening (a wave of mud, stopped by a dam that is the number 190), not the sunrise photo, and map E1 is cut in later (142 instead of 60); half of the kit's last forest map (E3) is a 3D view of the same land; the lake and the small dam are new 3D scenes with the kit's numbers and labels; a 5 s follow card follows the 62 s story.
 

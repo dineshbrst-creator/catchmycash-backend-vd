@@ -21,7 +21,7 @@
 >   Then C3.21: the owner's renders → the whole reel as a timing draft (§11F), D89–D92. Then C3.22: v1 finished.
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
 >   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107. C3.30: a new hook, one 3D shot that ends on map 01's own camera (draft v2), D108–D110.
->   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119), then 3D pins on 13 real dams (C3.38, D120, D121), then the lake's catchment and three new 3D scenes (C3.39, D122–D124), then the 3D lake 35 % less deep and the owner's yes to the full-size 3D render (C3.40, D125).
+>   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119), then 3D pins on 13 real dams (C3.38, D120, D121), then the lake's catchment and three new 3D scenes (C3.39, D122–D124), then the 3D lake 35 % less deep and the owner's yes to the full-size 3D render (C3.40, D125), done in C3.41.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -91,7 +91,7 @@
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
-| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **Draft v3** (C3.39), the lake then 35 % less deep (C3.40): the owner's four renders, 3D scenes, 3D pins on 13 real dams, the lake's catchment; the full-size 3D render is approved |
+| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **Draft v3** (C3.39), the lake then 35 % less deep (C3.40): the owner's four renders, 3D scenes, 3D pins on 13 real dams, the lake's catchment; the full-size 3D render is done (C3.41), the finals come next |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -1114,6 +1114,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.38 | "can we show the dam locations in the map that would make it more informative video ?" | 13 dam walls found in the owner's frames, 3D pins, four published names, draft v2; D120, D121 | this commit |
 | C3.39 | "make this bit similar to real sukna lake … in this area there are around 190 dams … from the sukna actual location … hook can bit improved" | draft v3: mud-wave opening over the real land, real-looking lake, the lake's catchment on maps E2 and E4 and in 3D with 190 marks; D122–D124 | this commit |
 | C3.40 | "reduce this water depth around 35% and once you done, start the full render" | the 3D lake at .65 of its depth in both scenes, before/after picture, sample test, full-size 3D render approved; D125 | `d2d2c21` |
+| C3.41 | "check the 3D render progress" | 1,426 frames done and checked, masters, watch copy; 14 lake frames corrected | `3a05924` |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
