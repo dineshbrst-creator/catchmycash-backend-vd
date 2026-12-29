@@ -825,7 +825,8 @@ A 62 s Hinglish Reel from the owner's kit (C3.35; full detail in `HANDOFF.md` B3
 - **E1** 2–8 s, the whole lake (3,739 m wide) to lake and forest (8,450 m) · **E2** 8–13 s, on to the western pair (1,851 m) · **E3** 40–46 s, eastern pair (4,320 → 1,460 m) · **E4** 54–62 s, everything (9,326 m) back to E1's first picture.
 - **The four study points** are survey examples, never "four of the 190". Satellite pictures show water 55–97 m from each; a ring needs water that is visible in the owner's own frame.
 - **Guides** drawn from a Sentinel-2 picture, because no earlier render shows this forest (D115).
-- **Next:** the owner's test of E1, four renders (`E1.zip` to `E4.zip`), then stage 2.
+- **E1 opens fine** in the owner's Earth Studio (C3.36); the `_v2` files are frozen.
+- **Next:** the owner's four renders (`E1.zip` to `E4.zip`), then stage 2.
 
 ## 12. Decisions D49–D115
 
@@ -1104,7 +1105,8 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.32 | "I think GPU is free now" | `aroundtricity/08_leisure_valley` v1: the final, the exact 58 s version, both clean, project ZIP; 1,318 full-size 3D frames; each video with and without the music proposal; D112 | `e860455`, `6947b34`, `a2e4d97` |
 | C3.33 | "make the ghaati not that much deep" | `aroundtricity/08_leisure_valley` v2 draft: the 3D valley at 47 % of its depth, before/after sheet and moving draft; D113 | `1306b53` |
 | C3.34 | "Start full render" | `aroundtricity/08_leisure_valley` v2: 726 new 3D frames, eight videos, report, project ZIP; only the valley scenes differ from v1 | `9a25bfe` |
-| C3.35 | "here is the new video production kit please start with : 00_START_HERE.md" | `aroundtricity/09_sukhna_190`: four supplied `.esp` checked, heights corrected in `_v2` copies (750 frames), gates, steps, framing picture and guide from satellite pictures; D114, D115 | this commit |
+| C3.35 | "here is the new video production kit please start with : 00_START_HERE.md" | `aroundtricity/09_sukhna_190`: four supplied `.esp` checked, heights corrected in `_v2` copies (750 frames), gates, steps, framing picture and guide from satellite pictures; D114, D115 | `135f089` |
+| C3.36 | "E1 opens fine" | the import test passed; the `_v2` files are frozen | this commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

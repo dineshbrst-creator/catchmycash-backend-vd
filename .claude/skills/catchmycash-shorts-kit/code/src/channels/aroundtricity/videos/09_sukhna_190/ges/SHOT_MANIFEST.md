@@ -55,4 +55,4 @@ The points are rounded to 0.001°, so each can be 50 to 70 m off. Clear of the h
 - All gates pass (`hard=0`), and all 8 faults planted on purpose were caught.
 - Fastest movement near the picture's edge: 19 pixels a frame (comfort limit 40).
 
-**Not tested here:** the import itself. Only Earth Studio in your account can do that, so please test E1 first.
+**Import:** `E1_Lake_to_Forest_v2.esp` opens fine in your Earth Studio (29 December 2026). The other three are built the same way.

@@ -5,7 +5,7 @@ The owner's kit is in `story/` (texts only; its photos, illustrations, films and
 
 | | |
 |---|---|
-| **Now** | Stage 1 of the kit (`story/01_CLAUDE_BEFORE_RENDER.txt`): the four supplied projects are checked, one fault found and corrected in copies (`ges/*_v2.esp`). They wait for the owner's import test and renders |
+| **Now** | Stage 1 of the kit (`story/01_CLAUDE_BEFORE_RENDER.txt`): the four supplied projects are checked, one fault found and corrected in copies (`ges/*_v2.esp`). E1 opens fine in the owner's Earth Studio (29 December 2026), so the `_v2` files are frozen; they wait for the owner's four renders |
 | **Next** | Stage 2 (`story/02_CLAUDE_AFTER_RENDER.txt`): voice, edit, sound, when `E1.zip` to `E4.zip` arrive |
 
 - `ges/README.md`: the owner's steps. `ges/SHOT_MANIFEST.md`, `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv`: the numbers. `facts.md`: places and claims.
