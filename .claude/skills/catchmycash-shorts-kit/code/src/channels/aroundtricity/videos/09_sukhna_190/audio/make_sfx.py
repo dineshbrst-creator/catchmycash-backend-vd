@@ -11,6 +11,8 @@ S = {'falls': (8, .5, 'Small waterfall pouring over a low stone dam into a calm 
      'underwater': (9, .5, 'Calm underwater ambience inside a lake, very soft low rumble with a few slow bubbles, peaceful, no music, no voices'),
      'grit': (6, .5, 'Fine sand and grit slowly settling and trickling under water, soft granular hiss that calms down, very close, no music, no voices'),
      'deer_drink': (7, .5, 'Quiet forest pool, a deer drinks water with soft small lapping sounds, a few distant forest birds, natural field recording, no music, no voices'),
+     'mudwave': (7, .5, 'Huge wall of thick muddy flood water roaring closer through a forest, deep constant rumble, wet mud and gravel, branches cracking, close, natural recording, no music, no voices'),
+     'slam': (3, .6, 'One massive stone block falls from the sky and lands in shallow water, a single deep heavy impact, then rock debris and a big splash, no music, no voices'),
      'geese': (4, .5, 'A few geese on a lake in the distance, soft calls, gentle water, natural field recording, no music, no voices')}
 def one(n):
     f = f'{H}/sfx_{n}.mp3'; d, p, t = S[n]

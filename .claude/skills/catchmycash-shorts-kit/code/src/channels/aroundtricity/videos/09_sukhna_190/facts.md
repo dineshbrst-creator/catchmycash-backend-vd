@@ -47,3 +47,10 @@ One more straight edge was 46° off, five places showed no clear wall: they get 
 - The other nine pins carry no name. "Ye sab baandh hain, satellite mein dikhte hain" speaks of the pins only.
 - No list with the positions of all 190 was found. OpenStreetMap has no mapped dam in the sanctuary.
 - Not used: a [Chandigarh environment newsletter of June 2021](https://chandigarhenvis.gov.in/sites/default/files/pdffiles/NL04062021.pdf) counts dams per stream (Kansal 63, Nathewala 42, Nepli 28, Ghareri 42 = 175, 150 of them silted). Seen only as a search result; its total differs from 190.
+
+## The area with the 190 dams (29 December 2026, for draft v3)
+- **What is shown:** the catchment of Sukhna Lake, every place from which rain runs down into the lake. Published: **4,207 ha, of it 3,312 ha in the Shivalik hills and 895 ha in villages** (e.g. [The Tribune](https://www.tribuneindia.com/news/chandigarh/chandigarh-administration-readies-5-year-plan-to-raise-sukhna-water-storage-capacity), seen as a search result). The kit: 190 silt retention dams are the reported total of the whole catchment.
+- **How the line was made** (`blender/area_data.py`): public terrain tiles, 20 m grid, water runs downhill until it reaches the lake. The stream bed that reaches the lake's eastern tip is on a flat plain, where the terrain data is not fine enough: it was read from the owner's own frame of map E1. Result **43.1 sq km**, hills 32.8 sq km: 2.4 % more and 1.0 % less than published. It is a picture of the area, not a legal boundary.
+- **The 190 marks** stand on small streams inside the area, at least 239 m apart. **They are a count.** No list with the places of all 190 was found, so the picture says "190 nishaan = ginti, jagah andaaze se". The dams whose walls can be seen (13) are pins on the maps, never among the marks.
+- **The opening is a dramatisation** ("3D ILLUSTRATION"): silt comes with every monsoon, not as one wave, and no dam looks like a number.
+- **The 3D lake** has the true outline (OpenStreetMap) and things that stand at Sukhna (promenade, stone bank, brick tower, rowing and swan boats, shikaras, geese); their size and the depth are not to scale.

@@ -1,0 +1,4 @@
+# made again by area_data.py (terrain and Sentinel-2 from public sources)
+area.npz
+area.jpg
+__pycache__/

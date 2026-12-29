@@ -9,25 +9,27 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import '@fontsource/archivo-black/400.css';
 import {projector, trackPose} from '../../../../engine/map/geo';
-import {AQUA, Captions, Chip, CommentBar, FONT, Follow, Framed, Handle, Headline, IVORY, LAKE, Layer, Lens, MODEL, MudRise, Outline, Rain, Ripple, Speed, Svg, Tag, TitlePlate, Toy, Wall, Years, clamp, full, mix, ramp, smooth, type XY} from './art';
-import {BAR, BEAT, BOAT, CAP, CARD, CARD_LEN, CHIPS, DAM_TAGS, EYES, FADES, HANDLE, HEADS, LAKE_TAG, LENS, MUD, PINS, PINS_OUT, PIN_W, SEGS, SPEED, STORY, TAGS, TITLE, WALLS, modelFrame, segAt} from './edit';
+import {AQUA, Area, Captions, Chip, CommentBar, FONT, Follow, Framed, Handle, Headline, IVORY, LAKE, Layer, Lens, MODEL, MudRise, Outline, Rain, Ripple, Speed, Svg, Tag, TitlePlate, Toy, Wall, Years, clamp, full, mix, ramp, smooth, type XY} from './art';
+import {AREA, BAR, BEAT, BOAT, CAP, CARD, CARD_LEN, CHIPS, DAM_TAGS, EYES, FADES, HANDLE, HEADS, LAKE_TAG, LENS, MUD, PINS, PINS_OUT, PIN_W, SEGS, SPEED, STORY, TAGS, TITLE, WALLS, modelFrame, segAt} from './edit';
 import {TRACKS} from './ges/tracks';
-import {DAMS, SUKHNA_LAKE} from './places';
+import {CATCHMENT, DAMS, SUKHNA_LAKE} from './places';
 import {PROFILE} from '../../profile';
 import captions from './captions.json';
-import lakePts from './blender/lake_points.json';
+import lakePts from './blender/lake_points_v2.json';
+import areaPts from './blender/area_points.json';
 import trapPts from './blender/trap_points.json';
 
 const pad = (n: number, w: number) => String(n).padStart(w, '0'), STEP = Number(process.env.REMOTION_STEP ?? 1);                    // STEP 2: a draft on every second 3D frame
 // ---------------------------------------------------------------- 3D
-const FIRST: Record<string, number> = {h: 82, l: 504, t: 834, n: 1206}, LAST: Record<string, number> = {h: 166, l: 756, t: 1206, n: 1380};
+const FIRST: Record<string, number> = {h: 82, l: 504, t: 834, a: 1196, n: 1206}, LAST: Record<string, number> = {h: 250, l: 756, t: 1206, a: 1346, n: 1380};
 const fileOf = (s: string, f: number) => { const q = clamp(modelFrame(s, f), FIRST[s], LAST[s]); return `${s}${pad(q - ((q - FIRST[s]) % STEP), 4)}`; };
 const Model: React.FC<{f: number; s: string; style?: React.CSSProperties}> = ({f, s, style}) => <Img src={staticFile(`${MODEL}/${fileOf(s, f)}.jpg`)} style={{...full, ...style}} />;
 
 // ---------------------------------------------------------------- Google Earth, with the camera it was tracked with
-type Shot = keyof typeof TRACKS; const START: Record<string, number> = Object.fromEntries(SEGS.filter((s) => s.kind === 'map').map((s) => [s.src, s.a])), LEN: Record<string, number> = {E1_Lake_to_Forest: 180, E2_West_Pair: 150, E3_East_Pair: 180, E4_Return: 240};
+type Shot = keyof typeof TRACKS; const START: Record<string, number> = Object.fromEntries(SEGS.filter((s) => s.kind === 'map').map((s) => [s.src, s.zero ?? s.a])), LEN: Record<string, number> = {E1_Lake_to_Forest: 180, E2_West_Pair: 150, E3_East_Pair: 180, E4_Return: 240};
 const idx = (n: string, f: number) => clamp(f - START[n], 0, LEN[n] - 1), lens = (n: string, f: number) => { const t = TRACKS[n as Shot]; return projector(trackPose(t, idx(n, f)), {w: 1080, h: 1920, fovV: t.fovV}); };
 const LAKE_H = 378, WOOD_H = 430, mid = (P: number[][]) => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length], C0 = mid(SUKHNA_LAKE);
+const Z0 = CATCHMENT.map((p) => Math.hypot(p[0] - C0[0], p[1] - C0[1])), i0 = Z0.indexOf(Math.min(...Z0)), BASIN = [...CATCHMENT.slice(i0), ...CATCHMENT.slice(0, i0)];          // the line round the catchment begins next to the lake
 const jpeg = (n: string, f: number) => staticFile(`${n}_v2/footage/${n}_v2_${pad(idx(n, f), 3)}.jpeg`);
 const Provider: React.FC = () => <div style={{position: 'absolute', left: 572, top: 1750, fontFamily: FONT, fontWeight: 500, fontSize: 34, lineHeight: '44px', color: '#fff', textShadow: '0 0 5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)'}}>Airbus</div>;
 const Above: React.FC<{children: React.ReactNode}> = ({children}) => <Svg><clipPath id="logo"><rect width={1080} height={1712} /></clipPath><g clipPath="url(#logo)">{children}</g></Svg>;   // lines on a map stop above the Google Earth logo
@@ -36,11 +38,10 @@ const Shade: React.FC<{o: number}> = ({o}) => o > 0 ? <div style={{position: 'ab
 /** a pin or a wall that the moving map carries under the headline or out of the picture fades before it gets there */
 const inside = (q: XY, w: number) => clamp((q.y - w * .88 - 404) / 44) * clamp((q.x - w * .26) / 40) * clamp((1080 - w * .26 - q.x) / 40);
 const Earth: React.FC<{n: string; f: number}> = ({n, f}) => { const p = lens(n, f), at = (l: number[], h: number): XY => p(l[0], l[1], h), S = SUKHNA_LAKE.map((l) => at(l, LAKE_H)), c = at(C0, LAKE_H), low = Math.max(...S.map((q) => q.y));
-  const boat = BOAT.find((b) => b.shot === n && f >= b.a - 6 && f < b.b), tag = LAKE_TAG.find(([a, b]) => f >= a && f < b), first = n === 'E1_Lake_to_Forest', back = n === 'E4_Return', shore = first ? ramp(f, 62, 92) : back ? ramp(f, 1640, 1672) : 0, leave = n === 'E2_West_Pair' ? 1 - ramp(f, 284, 296) : 1;
-  const pins = PINS.filter((d) => d.shot === n), w = boat ? mix(boat.w[0], boat.w[1], smooth(idx(n, f) / (LEN[n] - 30))) : 0, lx = LENS, u = (f - lx.a) / (lx.b - lx.a), T = TITLE, dout = PINS_OUT[n], gone = dout ? 1 - ramp(f, dout[0], dout[1]) : 1, foot = (d: number) => { const P = DAMS[d].wall.map((l) => at(l, WOOD_H)); return {P, x: (P[0].x + P[P.length - 1].x) / 2, y: (P[0].y + P[P.length - 1].y) / 2, m: P[Math.floor(P.length / 2)]}; }, top = (d: number): XY => { const q = foot(d); return q.P.length > 2 ? q.m : q; }, lit = WALLS[n] ?? 1e9, small = mix(1, T.k, ramp(f, T.small[0], T.small[1]));
+  const boat = BOAT.find((b) => b.shot === n && f >= b.a - 6 && f < b.b), tag = LAKE_TAG.find(([a, b]) => f >= a && f < b), first = n === 'E1_Lake_to_Forest', back = n === 'E4_Return', ar = AREA.find((a) => a.shot === n), shore = first ? ramp(f, 146, 172) : back ? ramp(f, 1640, 1672) : 0, leave = n === 'E2_West_Pair' ? 1 - ramp(f, 284, 296) : 1;
+  const pins = PINS.filter((d) => d.shot === n), w = boat ? mix(boat.w[0], boat.w[1], smooth(idx(n, f) / (LEN[n] - 30))) : 0, lx = LENS, u = (f - lx.a) / (lx.b - lx.a), dout = PINS_OUT[n], gone = dout ? 1 - ramp(f, dout[0], dout[1]) : 1, foot = (d: number) => { const P = DAMS[d].wall.map((l) => at(l, WOOD_H)); return {P, x: (P[0].x + P[P.length - 1].x) / 2, y: (P[0].y + P[P.length - 1].y) / 2, m: P[Math.floor(P.length / 2)]}; }, top = (d: number): XY => { const q = foot(d); return q.P.length > 2 ? q.m : q; }, lit = WALLS[n] ?? 1e9;
   return <><Img src={jpeg(n, f)} style={full} />
-    {n === 'E3_East_Pair' ? <Shade o={ramp(f, 1204, 1216) * (1 - ramp(f, T.b - 8, T.b + 4))} /> : null}
-    <Above>{shore > 0 && (first || back) ? <Outline P={S} col={AQUA} u={shore} w={first ? 7 : 6} o={first ? 1 - ramp(f, 170, 200) : 1} /> : null}
+    <Above>{ar && f >= ar.a ? <Area id={`area${n.slice(0, 2)}`} P={BASIN.map((l) => at(l, WOOD_H))} c={c} u={ramp(f, ar.a, ar.b)} o={1 - ramp(f, ar.out - 10, ar.out)} /> : null}{shore > 0 && (first || back) ? <Outline P={S} col={AQUA} u={shore} w={first ? 7 : 6} o={first ? 1 - ramp(f, 200, 226) : 1} /> : null}
       {boat && f >= boat.a && (n !== 'E2_West_Pair' || f < 296) ? <Ripple f={f} a={boat.a + 8} x={c.x} y={c.y + w * .06} r={w * .62} flat={.6} o={leave} /> : null}
       {f >= lit ? Object.keys(DAMS).map(Number).map((d) => { const p = pins.find((q) => q.dam === d), a = p ? p.at - 5 : lit + 14; return <Wall key={d} P={foot(d).P} u={ramp(f, a, a + 9)} w={back ? 7 : 10} o={gone * inside(top(d), 60)} />; }) : null}
       {pins.map((d) => { const q = top(d.dam); return <Ripple key={d.dam} f={f} a={d.at + 6} x={q.x} y={q.y} r={back ? 34 : 62} col="#FFE39A" o={gone * inside(q, PIN_W[n])} />; })}</Above>
@@ -50,7 +51,6 @@ const Earth: React.FC<{n: string; f: number}> = ({n, f}) => { const p = lens(n, 
     {[...pins].sort((a, b) => top(a.dam).y - top(b.dam).y).map((d) => { const q = top(d.dam); return <Toy key={d.dam} n={4} k={f - d.at} x={q.x} y={q.y} w={PIN_W[n]} o={gone * inside(q, PIN_W[n])} />; })}
     {DAM_TAGS.filter((t) => t.shot === n).map((t) => { const Q = t.dams.map(top), x = Q.reduce((s, q) => s + q.x, 0) / Q.length, y = Math.max(...Q.map((q) => q.y)); return <Tag key={t.a} f={f} a={t.a} b={t.b} x={Math.min(x + t.dx, 815)} y={y + t.dy} t={t.t} sub={t.sub} col="#FFD98A" />; })}
     {EYES.filter((e) => f >= e.a && f < e.b && SEGS.find((s) => s.src === n)!.a <= e.a && f < SEGS.find((s) => s.src === n)!.b + 10).map((e) => <Toy key={e.a} n={3} k={f - e.a} i={clamp(f - e.look + 30, 0, 89)} x={e.x} y={e.y + e.w * .36} w={e.w} o={1 - ramp(f, e.b - 8, e.b)} shade={.7} />)}
-    {n === 'E3_East_Pair' && f >= T.a && f < T.b ? <Img src={staticFile(`${MODEL}/${fileOf('n', f)}.webp`)} style={{position: 'absolute', left: 95, top: 268, width: 820, height: 492, transform: `scale(${small})`, transformOrigin: '412px 0', opacity: clamp((f - T.a + 1) / 5) * (1 - ramp(f, T.b - 6, T.b)), filter: 'drop-shadow(0 18px 22px rgba(0,0,0,.45))'}} /> : null}
     <Provider /></>; };
 
 // ---------------------------------------------------------------- the kit's illustrations and photos. Every movement is a plain function of the frame, so it runs on under a transition.
@@ -64,10 +64,10 @@ const Scene: React.FC<{f: number; end?: boolean}> = ({f, end}) => {
   if (q) { const A = segAt(q[0]), B = segAt(q[1]); return <><Shot f={f} id={A.id} /><div style={{...full, opacity: smooth((f - q[0] + 1) / (q[1] - q[0] + 1))}}><Shot f={f} id={B.id} /></div></>; }
   return <Shot f={f} id={segAt(f).id} />; };
 type Pt = Record<string, Record<string, number[]>>;
-const Over: React.FC<{f: number}> = ({f}) => { const left = 1 - (1 - CAP.v1 / CAP.v0) * smooth((f - CAP.roll[0]) / (CAP.roll[1] - CAP.roll[0]));
-  return <><Years f={f} a={CAP.show} b={CAP.end} year={Math.round(mix(CAP.y0, CAP.y1, clamp((f - CAP.roll[0]) / (CAP.roll[1] - CAP.roll[0]))))} left={left} v={CAP.v0 * left} big={CAP.big} />
-    {TAGS.map((m) => { const q = ((m.s === 'lake' ? lakePts : trapPts) as unknown as Pt)[m.p][String(f)]; return q ? <Tag key={m.p + m.s} f={f} a={m.a} b={m.b} x={q[0]} y={q[1]} side={m.side} t={m.t} sub={m.sub} col={m.col} r={m.r} /> : null; })}
-    <Speed f={f} a={SPEED.a} b={SPEED.b} u={1 - smooth((f - SPEED.drop[0]) / (SPEED.drop[1] - SPEED.drop[0]))} /><div style={{...full, transform: `scale(${mix(1, TITLE.k, ramp(f, TITLE.small[0], TITLE.small[1]))})`, transformOrigin: '507px 268px'}}><TitlePlate f={f} {...TITLE} /></div></>; };
+const Over: React.FC<{f: number}> = ({f}) => { const T = TITLE, small = mix(1, T.k, ramp(f, T.small[0], T.small[1])), left = 1 - (1 - CAP.v1 / CAP.v0) * smooth((f - CAP.roll[0]) / (CAP.roll[1] - CAP.roll[0]));
+  return <>{f >= T.a - 4 && f < T.b + 4 ? <Shade o={ramp(f, T.a - 2, T.a + 10) * (1 - ramp(f, T.b - 8, T.b + 4)) * (.42 + .58 * ramp(f, 1330, 1342))} /> : null}<Years f={f} a={CAP.show} b={CAP.end} year={Math.round(mix(CAP.y0, CAP.y1, clamp((f - CAP.roll[0]) / (CAP.roll[1] - CAP.roll[0]))))} left={left} v={CAP.v0 * left} big={CAP.big} />
+    {TAGS.map((m) => { const q = m.p === 'note' ? [800, 1262] : (({lake: lakePts, trap: trapPts, area: areaPts} as unknown as Record<string, Pt>)[m.s])[m.p][String(f)]; return q ? <Tag key={m.p + m.s} f={f} a={m.a} b={m.b} x={q[0]} y={q[1] + (m.p === 'lake' && m.s === 'area' ? 104 : 0)} side={m.side} t={m.t} sub={m.sub} col={m.col} r={m.r} /> : null; })}
+    <Speed f={f} a={SPEED.a} b={SPEED.b} u={1 - smooth((f - SPEED.drop[0]) / (SPEED.drop[1] - SPEED.drop[0]))} /><div style={{...full, transform: `scale(${small})`, transformOrigin: '507px 268px'}}>{f >= T.a && f < T.b ? <Img src={staticFile(`${MODEL}/${fileOf('n', f)}.webp`)} style={{position: 'absolute', left: 95, top: 268, width: 820, height: 492, opacity: clamp((f - T.a + 1) / 5) * (1 - ramp(f, T.b - 6, T.b)), filter: 'drop-shadow(0 18px 22px rgba(0,0,0,.45))'}} /> : null}<TitlePlate f={f} {...TITLE} /></div></>; };
 
 // the follow card hangs over the blurred last map; behind it the model of the same place comes, and its camera begins to fall
 const Card: React.FC<{f: number}> = ({f}) => { const c = ramp(f, BEAT.out, BEAT.out + 13), k = 1 - c, t = f - CARD, blur = 18 * k * clamp((t + 2) / 6);

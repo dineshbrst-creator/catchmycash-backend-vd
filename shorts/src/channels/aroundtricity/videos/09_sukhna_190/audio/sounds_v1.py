@@ -48,8 +48,8 @@ def bar(name, f0, T, peak, L, wet=.16, t60=.5, tail=.15): n = int(T * SR); y = n
 fa = low(rd('sfx_falls.mp3'), 7000); fa = longer(fa, 16); k = int(.6 * SR); i0 = int(2.0 * SR); lv = 10 ** ((-23 - lufs(fa)) / 20); put('falls_pre', fa[i0 - k:i0] * lv * np.linspace(0, 1, k)[:, None] ** 1.2); put('falls_loop', fa[i0:i0 + int(13 * SR)] * lv)      # the reel ends on falls_pre and starts on falls_loop: one recording, no step
 put('lap_long', level(longer(rd('sfx_lap.mp3'), 15), -23)); put('rain', level(low(rd('sfx_rain_leaves.mp3'), 9000), -23)); x = rd('sfx_rain_leaves.mp3'); n = len(x); u = np.clip(tt(n) / 1.0, 0, 1)[:, None]; put('rain_in', level(x * (1 - u) + low(x, 420) * u, -23))      # "Rain on leaves, then low pass": the camera goes under water
 put('mud', level(high(rd('sfx_mudflow.mp3'), 55), -23)); put('under', level(high(longer(rd('sfx_underwater.mp3'), 9), 60), -26)); put('settle', level(rd('sfx_grit.mp3'), -26)); put('deer', level(rd('sfx_deer_drink.mp3'), -24)); put('geese_far', level(low(rd('sfx_geese.mp3'), 3800), -26))
-# 22-50: the dam of numbers sinks into the forest: stone on soil, leaves close over it. 58: the dive onto the map
-f0 = 20; n = int(1.35 * SR); t = tt(n); e = sm(t / .18) * sm((1.12 - t) / .5); y = band(noise(n), 38, 150) * (e * 1.6 * slow(n, 22, .35, 1, 4))[:, None] + sweep(n, curve(n, [0, .8, 1.35], [420, 900, 2600], True), 2.0, 9) * (sm((t - .35) / .4) * sm((1.25 - t) / .4) * .55)[:, None]
+# 121-139: the dam of numbers sinks away: stone on soil, leaves close over it, and the rise to the map
+f0 = 119; n = int(1.35 * SR); t = tt(n); e = sm(t / .18) * sm((1.12 - t) / .5); y = band(noise(n), 38, 150) * (e * 1.6 * slow(n, 22, .35, 1, 4))[:, None] + sweep(n, curve(n, [0, .8, 1.35], [420, 900, 2600], True), 2.0, 9) * (sm((t - .35) / .4) * sm((1.25 - t) / .4) * .55)[:, None]
 for i in range(26): add(y, thud(R.uniform(70, 150), .03, 700, i), .06 + .9 * R.random(), R.uniform(-.7, .7), R.uniform(.06, .3))
 save('sink', under(fade(room(y, .5, .12), .01, .2), f0, 8), -8)
 # one low tap at "190" (the kit's own idea), and its plate; the plate's sound comes back for every headline
@@ -90,5 +90,20 @@ for i in range(26): add(y, drop(R.uniform(500, 1500), R.uniform(.02, .05), 1.8, 
 save('splash', fade(room(y, .5, .16), .001, .3), -9)
 # the pins on the real dams: every pin sets down on its wall 4 frames after it appears: a wooden tock with a small thud and a bright touch, each a step higher
 NOTE = (440, 523.25, 587.33, 659.26, 783.99, 880, 1046.5, 1174.66, 1318.5)
-for name, f0, FR, k0, pk in (('pins_a', 326, (326, 332, 338, 344), 0, -8), ('pins_b', 1302, (1302, 1308, 1314), 1, -9), ('pins_c', 1676, tuple(range(1676, 1709, 4)), 0, -11)):
+for name, f0, FR, k0, pk in (('pins_a', 326, (326, 332, 338, 344), 0, -8), ('pins_b', 1344, (1344, 1346, 1348), 1, -9), ('pins_c', 1676, tuple(range(1676, 1709, 4)), 0, -11)):
     bar(name, f0, 1.9, pk, [q for i, f in enumerate(FR) for q in ((f + 4, wood(NOTE[i + k0], .05, .9, i + 50), -.35 + .7 * i / max(1, len(FR) - 1), .9), (f + 4, thud(120, .035, 700, i + 50), 0, .5), (f + 4.4, ting(NOTE[i + k0] * 2, .10, i + 50), -.35 + .7 * i / max(1, len(FR) - 1), .10))], .16, .6)
+# ================ the opening of draft v3
+# the wave of mud: one recording for the start and for the last frames of the reel (the loop); it comes nearer, breaks at the dam (84) and is gone at 100
+wa = longer(high(rd('sfx_mudwave.mp3'), 32), 14); k = int(.6 * SR); i0 = int(2.0 * SR); n = int(3.6 * SR); fr = tt(n) * 30; lv = 10 ** ((-21 - lufs(wa)) / 20); g = np.interp(fr, [0, 40, 80, 86, 92, 108], [.62, .85, 1.25, 1.0, .35, 0]); put('wave_pre', wa[i0 - k:i0] * lv * .62 * np.linspace(0, 1, k)[:, None] ** 1.2); x = wa[i0:i0 + n] * lv * g[:, None]; r = sm(tt(n) / .12)[:, None]; put('wave', x * (1 - r) + under(x, 0, 11) * r)      # it begins as loud as wave_pre ends and steps back within the first word
+# 84: the number lands: a deep blow, stones and water; the voice says "190" one frame later, so the low part carries it
+f0 = 82; n = int(2.4 * SR); y = np.zeros((n, 2)); x = rd('sfx_slam.mp3'); p = int(np.argmax(np.abs(x).max(1) > .35 * np.abs(x).max())); x = x[max(0, p - 400):][:int(2.2 * SR)]; y[int(F(84, f0) * SR):][:len(x)] += low(x, 5200)[:n - int(F(84, f0) * SR)] / np.abs(x).max() * .8; add(y, thud(44, .26, 300, 5), F(84, f0), 0, 1.0); add(y, thud(70, .12, 600, 6), F(84, f0), 0, .6); save('slam', under(fade(room(y, .7, .14), .002, .5), f0, 7), -5)
+# 96-113: seven letters come up out of the lake, a step each
+bar('letters', 96, 1.6, -13, [q for i, f in enumerate((220, 261.63, 293.66, 329.63, 392, 440, 523.25)) for q in ((97 + 1.3 * i, drop(f, .05, 1.8, i + 60), -.6 + .2 * i, .8), (101 + 1.3 * i, wood(f, .04, .6, i + 60), -.6 + .2 * i, .4))], .16)
+# the area lights up: a soft breath of air that opens, with a few high touches (278 on map E2, 1236 in 3D, 1626 on map E4)
+def lights(name, f0, T, peak, seed):
+    n = int(T * SR); t = tt(n); y = sweep(n, curve(n, [0, T * .7, T], [500, 3200, 2200], True), 1.7, seed) * (sm(t / (T * .6)) * sm((T - t) / (T * .4)) * .35)[:, None]
+    for i in range(9): add(y, ting(A5[2 + i % 9] * 2, .12, i + seed), T * (.12 + .085 * i), -.6 + .15 * i, .10 + .012 * i)
+    save(name, under(fade(room(y, .6, .22), .02, .3), f0, 5), peak)
+lights('area_a', 278, 1.9, -15, 70); lights('area_b', 1236, 2.6, -15, 71); lights('area_c', 1626, 1.8, -17, 72)
+# 1262-1321: 190 small touches, one for every mark (they come in the same rhythm as in blender/build_area.py), rising
+f0 = 1262; n = int(2.4 * SR); y = np.zeros((n, 2)); [add(y, wood(700 + 900 * i / 189 + R.uniform(-60, 60), .010, 1.0, i % 89), F(1264 + 48 * i / 189, f0), R.uniform(-.7, .7), R.uniform(.10, .24)) for i in range(190)]; save('count', under(fade(room(y, .4, .14), .001, .3), f0, 5), -14)

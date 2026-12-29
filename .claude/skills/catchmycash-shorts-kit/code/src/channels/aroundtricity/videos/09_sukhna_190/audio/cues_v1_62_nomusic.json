@@ -8,34 +8,44 @@
  },
  "sfx": [
   {
+   "file": "sfx_wave.wav",
+   "at": 0.0,
+   "gain": 0
+  },
+  {
    "file": "sfx_ambience.mp3",
    "at": 0,
    "gain": 0
   },
   {
+   "file": "sfx_slam.wav",
+   "at": 2.733,
+   "gain": -3
+  },
+  {
+   "file": "sfx_letters.wav",
+   "at": 3.2,
+   "gain": -6
+  },
+  {
    "file": "sfx_sink.wav",
-   "at": 0.667,
-   "gain": -7
+   "at": 3.967,
+   "gain": -8
   },
   {
    "file": "sfx_boat.wav",
-   "at": 2.0,
+   "at": 4.8,
    "gain": -9
-  },
-  {
-   "file": "sfx_label.wav",
-   "at": 2.333,
-   "gain": -4
-  },
-  {
-   "file": "sfx_tap190.wav",
-   "at": 2.8,
-   "gain": -7
   },
   {
    "file": "sfx_lens.wav",
    "at": 4.867,
    "gain": -8
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 5.0,
+   "gain": -4
   },
   {
    "file": "sfx_head_a.wav",
@@ -46,6 +56,16 @@
    "file": "sfx_eyes.wav",
    "at": 8.2,
    "gain": -7
+  },
+  {
+   "file": "sfx_area_a.wav",
+   "at": 9.267,
+   "gain": -6
+  },
+  {
+   "file": "sfx_head_a.wav",
+   "at": 9.467,
+   "gain": -13
   },
   {
    "file": "sfx_look.wav",
@@ -160,9 +180,29 @@
    "gain": -7
   },
   {
+   "file": "sfx_label.wav",
+   "at": 40.333,
+   "gain": -4
+  },
+  {
+   "file": "sfx_area_b.wav",
+   "at": 41.2,
+   "gain": -6
+  },
+  {
    "file": "sfx_plate.wav",
    "at": 41.467,
    "gain": -9
+  },
+  {
+   "file": "sfx_count.wav",
+   "at": 42.067,
+   "gain": -6
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 42.733,
+   "gain": -4
   },
   {
    "file": "sfx_label.wav",
@@ -170,13 +210,20 @@
    "gain": -4
   },
   {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 44.333,
+   "gain": -25,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
    "file": "sfx_pins_b.wav",
-   "at": 43.4,
+   "at": 44.8,
    "gain": -8
   },
   {
    "file": "sfx_label.wav",
-   "at": 44.0,
+   "at": 45.0,
    "gain": -4
   },
   {
@@ -205,6 +252,11 @@
    "gain": -26,
    "dur": 1.2,
    "fade_out": 0.4
+  },
+  {
+   "file": "sfx_area_c.wav",
+   "at": 54.2,
+   "gain": -7
   },
   {
    "file": "sfx_boat.wav",
@@ -252,9 +304,9 @@
    "gain": -6
   },
   {
-   "file": "sfx_falls_pre.wav",
+   "file": "sfx_wave_pre.wav",
    "at": 61.4,
-   "gain": -4
+   "gain": 0
   }
  ]
 }
