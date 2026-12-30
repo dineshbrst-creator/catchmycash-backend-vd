@@ -1,0 +1,6 @@
+﻿Project,In seconds,Out exclusive,Image count,First edit frame,Last inclusive,Coverage
+E01_Rose_Garden,6.5,11.5,150,195,344,"Rose Garden, Sector 16. Keep park boundaries visible."
+E02_Sectors,16.5,21.5,150,495,644,Sector 36 towards Sector 53. Show context around the two survey sites.
+E03_PCA_Mohali,21.5,26.5,150,645,794,"The oval of IS Bindra Stadium, Phase 9 Mohali. Keep roads outside the stands."
+E04_Beyond_Mohali,31.5,37.5,180,945,1124,"Pull to regional scale. Whole corridor, Chandigarh in upper half and Ghaggar near bottom."
+E05_Ghaggar,37.5,41.5,120,1125,1244,"Ghaggar reach by Sarala Khurd. Keep a broad view, no exact junction pin."

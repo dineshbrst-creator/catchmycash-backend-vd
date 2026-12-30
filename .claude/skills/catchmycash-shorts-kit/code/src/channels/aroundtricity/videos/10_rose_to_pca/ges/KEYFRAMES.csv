@@ -1,0 +1,21 @@
+project,frame,time_s,latitude_N,longitude_E,frame_width_m,altitude_above_sea_level_m,ground_m,heading_deg,tilt_deg,roll_deg,lens_vertical_deg,height_in_the_kits_sheet_m,note
+E01_Rose_Garden_v2,0,0.000,30.746600,76.784000,1250,6673,372,0,0,0,20,,hold
+E01_Rose_Garden_v2,7,0.233,30.746600,76.784000,1250,6673,372,0,0,0,20,,the move starts
+E01_Rose_Garden_v2,137,4.567,30.745480,76.781710,800,4405,372,0,0,0,20,,the move ends; still from here
+E01_Rose_Garden_v2,149,4.967,30.745480,76.781710,800,4405,372,0,0,0,20,,last frame; same view
+E02_Sectors,0,0.000,30.731166,76.753100,2309,12000,358,0,0,0,20,11500,hold
+E02_Sectors,6,0.200,30.731166,76.753100,2309,12000,358,0,0,0,20,11500,the move starts
+E02_Sectors,134,4.467,30.723766,76.740200,2687,13900,352,0,0,0,20,13400,the move ends; still from here
+E02_Sectors,149,4.967,30.723766,76.740200,2687,13900,352,0,0,0,20,13400,last frame; same view
+E03_PCA_Mohali,0,0.000,30.694266,76.737440,1480,7800,339,0,0,0,20,7300,hold
+E03_PCA_Mohali,4,0.133,30.694266,76.737440,1480,7800,339,0,0,0,20,7300,the move starts
+E03_PCA_Mohali,131,4.367,30.690816,76.737430,555,3140,341,0,0,0,20,2640,the move ends; still from here
+E03_PCA_Mohali,149,4.967,30.690816,76.737430,555,3140,341,0,0,0,20,2640,last frame; same view
+E04_Beyond_Mohali,0,0.000,30.690816,76.737430,1718,9000,341,0,0,0,20,8500,hold
+E04_Beyond_Mohali,6,0.200,30.690816,76.737430,1718,9000,341,0,0,0,20,8500,the move starts
+E04_Beyond_Mohali,155,5.167,30.534766,76.712000,42489,214498,305,0,0,0,20,214000,the move ends; still from here
+E04_Beyond_Mohali,179,5.967,30.534766,76.712000,42489,214498,305,0,0,0,20,214000,last frame; same view
+E05_Ghaggar,0,0.000,30.310266,76.628000,3266,16750,284,0,0,0,20,16250,hold
+E05_Ghaggar,5,0.167,30.310266,76.628000,3266,16750,284,0,0,0,20,16250,the move starts
+E05_Ghaggar,98,3.267,30.307266,76.627800,2106,10900,283,0,0,0,20,10400,the move ends; still from here
+E05_Ghaggar,119,3.967,30.307266,76.627800,2106,10900,283,0,0,0,20,10400,last frame; same view

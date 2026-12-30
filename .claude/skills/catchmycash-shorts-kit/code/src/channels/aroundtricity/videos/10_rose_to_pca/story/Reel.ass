@@ -1,0 +1,33 @@
+[Script Info]
+Title: Rose Garden to PCA
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Line,Arial,54,&H00FFF8F5,&H009AF8FF,&H000F1C10,&H50141F12,-1,0,0,0,100,100,0,0,1,5,2,2,60,136,427,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.50,Line,,0,0,0,,{\c&H59DBFF&}Chandigarh{\c&HFFFFFF&} ke\N{\c&H59DBFF&}Rose{\c&HFFFFFF&} Garden ki baarish…
+Dialogue: 0,0:00:02.50,0:00:05.50,Line,,0,0,0,,Mohali ke\N{\c&H59DBFF&}PCA{\c&HFFFFFF&} Stadium ke paas?
+Dialogue: 0,0:00:05.50,0:00:06.50,Line,,0,0,0,,{\c&H59DBFF&}Kaise{\c&HFFFFFF&}?
+Dialogue: 0,0:00:06.50,0:00:09.40,Line,,0,0,0,,Dono ke paas se guzarti hai\Nek hi barsaati {\c&H59DBFF&}dhaara{\c&HFFFFFF&}.
+Dialogue: 0,0:00:09.40,0:00:11.50,Line,,0,0,0,,Naam hai {\c&H59DBFF&}N-Choe{\c&HFFFFFF&}.
+Dialogue: 0,0:00:11.50,0:00:14.00,Line,,0,0,0,,Ye {\c&H59DBFF&}boond{\c&HFFFFFF&} dekho.
+Dialogue: 0,0:00:14.00,0:00:16.50,Line,,0,0,0,,Agar ye {\c&H59DBFF&}dhaara{\c&HFFFFFF&} mein gire,
+Dialogue: 0,0:00:16.50,0:00:19.20,Line,,0,0,0,,toh raaste mein aata hai\NSector {\c&H59DBFF&}chhattees{\c&HFFFFFF&},
+Dialogue: 0,0:00:19.20,0:00:21.50,Line,,0,0,0,,phir {\c&H59DBFF&}tirpan{\c&HFFFFFF&}…\Naur phir Mohali!
+Dialogue: 0,0:00:21.50,0:00:23.50,Line,,0,0,0,,Ab ye {\c&H59DBFF&}oval{\c&HFFFFFF&} pehchaana?
+Dialogue: 0,0:00:23.50,0:00:26.50,Line,,0,0,0,,Mohali, Phase nau\Nka {\c&H59DBFF&}PCA{\c&HFFFFFF&} Stadium!
+Dialogue: 0,0:00:26.50,0:00:29.00,Line,,0,0,0,,Choe iske {\c&H59DBFF&}bagal{\c&HFFFFFF&} se\Nguzarti hai.
+Dialogue: 0,0:00:29.00,0:00:31.50,Line,,0,0,0,,Par aage {\c&H59DBFF&}kahaan{\c&HFFFFFF&} jaati hai?
+Dialogue: 0,0:00:31.50,0:00:34.40,Line,,0,0,0,,Zoom out karo.\NMohali bhi peechhe chhoot gaya!
+Dialogue: 0,0:00:34.40,0:00:37.50,Line,,0,0,0,,Aage isey\N{\c&H59DBFF&}Pachisdhara{\c&HFFFFFF&} bhi kehte hain.
+Dialogue: 0,0:00:37.50,0:00:39.30,Line,,0,0,0,,Patiala ke\NSarala Khurd ke paas,
+Dialogue: 0,0:00:39.30,0:00:41.50,Line,,0,0,0,,ye {\c&H59DBFF&}Ghaggar{\c&HFFFFFF&} nadi\Nse milti hai.
+Dialogue: 0,0:00:41.50,0:00:44.00,Line,,0,0,0,,{\c&H59DBFF&}Chandigarh{\c&HFFFFFF&} mein jahaan se\Nye shuru hoti hai,
+Dialogue: 0,0:00:44.00,0:00:46.40,Line,,0,0,0,,wahaan se yahaan tak…\Nkareeb {\c&H59DBFF&}sattar{\c&HFFFFFF&} kilometre!
+Dialogue: 0,0:00:46.40,0:00:49.40,Line,,0,0,0,,Aapne is choe ko\Nkis {\c&H59DBFF&}sector{\c&HFFFFFF&} mein dekha hai?

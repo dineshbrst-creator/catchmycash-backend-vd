@@ -22,6 +22,7 @@
 >   Then C3.23 (2026-12-25): "Chandigarh aisa hota?", `aroundtricity/07_chandigarh_aisa_hota` (§11G): two camera projects and a 3D world that takes over from the map, D93–D97. In C3.24 the owner's two renders arrived and drive the edit; the full 3D render started. In C3.25 Rudra's voice and all sounds came in; the owner approved the music (C3.26). In C3.27 v1 was finished and delivered, D100.
 >   Then C3.28 (2026-12-26): the Leisure Valley reel, `aroundtricity/08_leisure_valley` (§11H): four camera projects with a turned camera, D101–D103. In C3.29 the owner's four renders were checked and put into the edit; voice, 3D scenes and sound run as a moving draft, D104–D107. C3.30: a new hook, one 3D shot that ends on map 01's own camera (draft v2), D108–D110.
 >   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119), then 3D pins on 13 real dams (C3.38, D120, D121), then the lake's catchment and three new 3D scenes (C3.39, D122–D124), then the 3D lake 35 % less deep and the owner's yes to the full-size 3D render (C3.40, D125), done in C3.41; **v1 finished** in C3.42.
+>   Then C3.47 (2026-12-30): the Rose Garden to PCA Stadium reel, `aroundtricity/10_rose_to_pca` (§11J): five supplied camera projects checked, E01 corrected in a copy, D128.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -48,6 +49,7 @@
 11G. Video 9: Chandigarh aisa hota? (`aroundtricity/07_chandigarh_aisa_hota`)
 11H. Video 10: Chandigarh ke gardens ka 8 km connection (`aroundtricity/08_leisure_valley`)
 11I. Video 11: Sukhna Lake, 190 baandh? (`aroundtricity/09_sukhna_190`)
+11J. Video 12: Rose Garden se PCA Stadium tak? (`aroundtricity/10_rose_to_pca`)
 12. Decisions D49–D103
 13. Errors met and their fixes
 14. Numbers log
@@ -92,6 +94,7 @@
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
 | **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **v3** (C3.45): the voice repaired at 34–39 s, clean file delivered. **v2** (C3.44): a clearer 3D opening; the map shots did not change. **v1** is kept (C3.42). music approved (C3.46), v3 clean is the final file |
+| **"Rose Garden se PCA Stadium tak?"** `aroundtricity/10_rose_to_pca` (an edited reel, 50 s) | aroundtricity | Hinglish | **Stage 1** (C3.47): five camera projects checked, 750 frames; waits for the owner's renders |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -831,6 +834,15 @@ A 62 s Hinglish Reel from the owner's kit (C3.35; full detail in `HANDOFF.md` B3
 - **The lake's catchment on the maps** (C3.39, D122): computed from public terrain tiles (`blender/area_data.py`), checked against the published 42.07 sq km, drawn from the lake outwards (`Area` in `art.tsx`). On E4's first picture (9.3 km wide) almost the whole area is seen. The 3D opening ends in E1's tracked camera (`blender/e1_cam.ts`, D124); E1 is cut in 82 frames later than in the kit and keeps its own times (`zero` in `edit.ts`).
 - **Next:** the owner's yes to the full-size 3D render, then finals.
 
+## 11J. Video 12: Rose Garden se PCA Stadium tak? (`aroundtricity/10_rose_to_pca`)
+
+A 50 s Hinglish Reel from the owner's kit (C3.47; full detail in `HANDOFF.md` B39, claims in the video's `facts.md`): one raindrop's possible path down the N-Choe, from the Rose Garden past Mohali's cricket ground to the Ghaggar. The kit brings five finished camera projects, 750 of 1,500 frames.
+
+- **E01** 6.5–11.5 s, the whole Rose Garden (1,250 → 800 m wide, corrected copy) · **E02** 16.5–21.5 s, Sector 36 to 53 · **E03** 21.5–26.5 s, the oval (1,480 → 555 m) · **E04** 31.5–37.5 s, out to 42.5 km · **E05** 37.5–41.5 s, the Ghaggar near Sarala Khurd. Straight down, north up, 20° lens.
+- **Checked by the picture, not by the sheet** (D128): a `.esp` opens at the height its own scale gives. The kit's files declare a scale from 0 but were computed from −500 m, so all five open 500 m high; only E01 needed a new framing.
+- **Names on the maps in the edit:** no channel line and no junction pin (the owner's rule); the blue Hockey Stadium beside the PCA ground and the straight canal in E05 must not be mistaken for the ground and the river.
+- **Next:** the owner's import test of `E01_Rose_Garden_v2.esp`, the five renders, then stage 2.
+
 ## 12. Decisions D49–D115
 
 The full wording, with the reasons, is in `HANDOFF.md` A9.
@@ -1120,6 +1132,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.44 | "Start full render" (the new opening) | 169 frames at full size, only the changed parts of the film rendered again, eight v2 files checked and delivered | this entry's commit |
 | C3.45 | "voice is little breaking here … share me only the clean version" | the cut in the voice moved to the breath, new mix, clean v3; D127 | this entry's commit |
 | C3.46 | "Keep the music" | Sukhna 190: music approved, the clean v3 is final; documents only | this entry's commit |
+| C3.47 | "here is the new topic please start with : Start with 01_BEFORE_EARTH.txt" | `aroundtricity/10_rose_to_pca`: five supplied `.esp` checked (750 frames), E01 corrected in a copy, checklist, guides, D128 | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

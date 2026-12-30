@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>N-Choe | Hide before render</name>
+<Placemark><name>Rose Garden, Sector 16</name><description>Garden area, tourism plan p.50</description><Point><coordinates>76.78253,30.74671,0</coordinates></Point></Placemark>
+<Placemark><name>NCC-01, Sector 36</name><description>CPCB Table 1, channel sample</description><Point><coordinates>76.751379,30.73082,0</coordinates></Point></Placemark>
+<Placemark><name>NCC-02, Sector 53</name><description>CPCB Table 1, channel sample</description><Point><coordinates>76.731728,30.721836,0</coordinates></Point></Placemark>
+<Placemark><name>IS Bindra Stadium, Mohali</name><description>OSM way 664455147, field reference only</description><Point><coordinates>76.73743,30.69085,0</coordinates></Point></Placemark>
+<Placemark><name>NCM-03, Mohali</name><description>CPCB Table 1, channel sample</description><Point><coordinates>76.724407,30.658143,0</coordinates></Point></Placemark>
+<Placemark><name>NCP-06, upstream reach</name><description>CPCB Table 1, about 1 km above junction</description><Point><coordinates>76.628347,30.315357,0</coordinates></Point></Placemark>
+<Placemark><name>NCP-05, Ghaggar</name><description>CPCB Table 1, river below junction</description><Point><coordinates>76.62738,30.305502,0</coordinates></Point></Placemark>
+</Document></kml>

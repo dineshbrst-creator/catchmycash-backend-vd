@@ -1,0 +1,21 @@
+﻿Shot,Zero-based frame,Lat,Lon,Camera m absolute,Approx local ground m,Approx m above ground,Pan,Tilt,Roll,Approx vertical FOV,Arrive via,Check
+E01_Rose_Garden,0,30.74671,76.78253,4460,340,4120,0,0,0,20 deg assumed,start,"Rose Garden, Sector 16. Keep park boundaries visible."
+E01_Rose_Garden,7,30.74671,76.78253,4460,340,4120,0,0,0,20 deg assumed,hold,"Rose Garden, Sector 16. Keep park boundaries visible."
+E01_Rose_Garden,137,30.74655,76.78218,2750,340,2410,0,0,0,20 deg assumed,"ease in and out, log height","Rose Garden, Sector 16. Keep park boundaries visible."
+E01_Rose_Garden,149,30.74655,76.78218,2750,340,2410,0,0,0,20 deg assumed,hold,"Rose Garden, Sector 16. Keep park boundaries visible."
+E02_Sectors,0,30.7312,76.7531,11500,325,11175,0,0,0,20 deg assumed,start,Sector 36 towards Sector 53. Show context around the two survey sites.
+E02_Sectors,6,30.7312,76.7531,11500,325,11175,0,0,0,20 deg assumed,hold,Sector 36 towards Sector 53. Show context around the two survey sites.
+E02_Sectors,134,30.7238,76.7402,13400,325,13075,0,0,0,20 deg assumed,"ease in and out, log height",Sector 36 towards Sector 53. Show context around the two survey sites.
+E02_Sectors,149,30.7238,76.7402,13400,325,13075,0,0,0,20 deg assumed,hold,Sector 36 towards Sector 53. Show context around the two survey sites.
+E03_PCA_Mohali,0,30.6943,76.73744,7300,310,6990,0,0,0,20 deg assumed,start,"The oval of IS Bindra Stadium, Phase 9 Mohali. Keep roads outside the stands."
+E03_PCA_Mohali,4,30.6943,76.73744,7300,310,6990,0,0,0,20 deg assumed,hold,"The oval of IS Bindra Stadium, Phase 9 Mohali. Keep roads outside the stands."
+E03_PCA_Mohali,131,30.69085,76.73743,2640,310,2330,0,0,0,20 deg assumed,"ease in and out, log height","The oval of IS Bindra Stadium, Phase 9 Mohali. Keep roads outside the stands."
+E03_PCA_Mohali,149,30.69085,76.73743,2640,310,2330,0,0,0,20 deg assumed,hold,"The oval of IS Bindra Stadium, Phase 9 Mohali. Keep roads outside the stands."
+E04_Beyond_Mohali,0,30.69085,76.73743,8500,300,8200,0,0,0,20 deg assumed,start,"Pull to regional scale. Whole corridor, Chandigarh in upper half and Ghaggar near bottom."
+E04_Beyond_Mohali,6,30.69085,76.73743,8500,300,8200,0,0,0,20 deg assumed,hold,"Pull to regional scale. Whole corridor, Chandigarh in upper half and Ghaggar near bottom."
+E04_Beyond_Mohali,155,30.5348,76.712,214000,300,213700,0,0,0,20 deg assumed,"ease in and out, log height","Pull to regional scale. Whole corridor, Chandigarh in upper half and Ghaggar near bottom."
+E04_Beyond_Mohali,179,30.5348,76.712,214000,300,213700,0,0,0,20 deg assumed,hold,"Pull to regional scale. Whole corridor, Chandigarh in upper half and Ghaggar near bottom."
+E05_Ghaggar,0,30.3103,76.628,16250,265,15985,0,0,0,20 deg assumed,start,"Ghaggar reach by Sarala Khurd. Keep a broad view, no exact junction pin."
+E05_Ghaggar,5,30.3103,76.628,16250,265,15985,0,0,0,20 deg assumed,hold,"Ghaggar reach by Sarala Khurd. Keep a broad view, no exact junction pin."
+E05_Ghaggar,98,30.3073,76.6278,10400,265,10135,0,0,0,20 deg assumed,"ease in and out, log height","Ghaggar reach by Sarala Khurd. Keep a broad view, no exact junction pin."
+E05_Ghaggar,119,30.3073,76.6278,10400,265,10135,0,0,0,20 deg assumed,hold,"Ghaggar reach by Sarala Khurd. Keep a broad view, no exact junction pin."

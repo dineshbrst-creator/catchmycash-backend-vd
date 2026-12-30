@@ -1,0 +1,206 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "cuts": [
+  [
+   0,
+   2.5,
+   "Garden",
+   "Rose beds and PCA Stadium",
+   "Garden_Open.mp4 frames 0 to 74. Let the gold marker trace the channel."
+  ],
+  [
+   2.5,
+   6.5,
+   "B01_Connection",
+   "Rose and stadium",
+   "Pull back on the miniature. The little gold bead starts tracing the blue channel."
+  ],
+  [
+   6.5,
+   11.5,
+   "E01_Rose_Garden",
+   "N-Choe / Sector 16",
+   "Answer at once. Show N-Choe by 8 seconds even before the name is spoken."
+  ],
+  [
+   11.5,
+   16.5,
+   "B02_Runoff",
+   "One possible path",
+   "Track the bead falling from a rose, crossing a bank and entering the seasonal drain."
+  ],
+  [
+   16.5,
+   21.5,
+   "E02_Sectors",
+   "36 then 53",
+   "Move from the survey area of 36 to the edge of 53. No walking-trail implication."
+  ],
+  [
+   21.5,
+   26.5,
+   "E03_PCA_Mohali",
+   "Pehchaana?",
+   "Hold the oval unlabelled for two seconds. Name IS Bindra Stadium, Phase 9."
+  ],
+  [
+   26.5,
+   31.5,
+   "B03_Stadium",
+   "Beside the stadium",
+   "The bead skirts the ground. Keep following it past the stands as the second question lands."
+  ],
+  [
+   31.5,
+   37.5,
+   "E04_Beyond_Mohali",
+   "Where does it go?",
+   "Pull out to regional view. Introduce the downstream name. Hold back the distance."
+  ],
+  [
+   37.5,
+   41.5,
+   "E05_Ghaggar",
+   "Ghaggar / Sarala Khurd",
+   "Show the reach at regional scale. No precise confluence marker."
+  ],
+  [
+   41.5,
+   49,
+   "Route",
+   "Full channel length",
+   "Build labelled schematic. Reveal 70 km at 44.0 s. Leave visible for the question."
+  ],
+  [
+   49,
+   50,
+   "Garden",
+   "Loop",
+   "Garden_Open.mp4 frames 45 to 74. End on the opening composition."
+  ]
+ ],
+ "captions": [
+  [
+   0,
+   2.5,
+   "Chandigarh ke Rose Garden ki baarish…",
+   "चंडीगढ़ के रोज़ गार्डन की बारिश…"
+  ],
+  [
+   2.5,
+   5.5,
+   "Mohali ke PCA Stadium ke paas?",
+   "मोहाली के पी सी ए स्टेडियम के पास?"
+  ],
+  [
+   5.5,
+   6.5,
+   "Kaise?",
+   "कैसे?"
+  ],
+  [
+   6.5,
+   9.4,
+   "Dono ke paas se guzarti hai ek hi barsaati dhaara.",
+   "दोनों के पास से गुज़रती है एक ही बरसाती धारा।"
+  ],
+  [
+   9.4,
+   11.5,
+   "Naam hai N-Choe.",
+   "नाम है एन चो।"
+  ],
+  [
+   11.5,
+   14,
+   "Ye boond dekho.",
+   "ये बूँद देखो।"
+  ],
+  [
+   14,
+   16.5,
+   "Agar ye dhaara mein gire,",
+   "अगर ये धारा में गिरे,"
+  ],
+  [
+   16.5,
+   19.2,
+   "toh raaste mein aata hai Sector chhattees,",
+   "तो रास्ते में आता है सेक्टर छत्तीस,"
+  ],
+  [
+   19.2,
+   21.5,
+   "phir tirpan… aur phir Mohali!",
+   "फिर तिरपन… और फिर मोहाली!"
+  ],
+  [
+   21.5,
+   23.5,
+   "Ab ye oval pehchaana?",
+   "अब ये ओवल पहचाना?"
+  ],
+  [
+   23.5,
+   26.5,
+   "Mohali, Phase nau ka PCA Stadium!",
+   "मोहाली, फ़ेज़ नौ का पी सी ए स्टेडियम!"
+  ],
+  [
+   26.5,
+   29,
+   "Choe iske bagal se guzarti hai.",
+   "चो इसके बगल से गुज़रती है।"
+  ],
+  [
+   29,
+   31.5,
+   "Par aage kahaan jaati hai?",
+   "पर आगे कहाँ जाती है?"
+  ],
+  [
+   31.5,
+   34.4,
+   "Zoom out karo. Mohali bhi peechhe chhoot gaya!",
+   "ज़ूम आउट करो। मोहाली भी पीछे छूट गया!"
+  ],
+  [
+   34.4,
+   37.5,
+   "Aage isey Pachisdhara bhi kehte hain.",
+   "आगे इसे पचीसधारा भी कहते हैं।"
+  ],
+  [
+   37.5,
+   39.3,
+   "Patiala ke Sarala Khurd ke paas,",
+   "पटियाला के सराला खुर्द के पास,"
+  ],
+  [
+   39.3,
+   41.5,
+   "ye Ghaggar nadi se milti hai.",
+   "ये घग्गर नदी से मिलती है।"
+  ],
+  [
+   41.5,
+   44,
+   "Chandigarh mein jahaan se ye shuru hoti hai,",
+   "चंडीगढ़ में जहाँ से ये शुरू होती है,"
+  ],
+  [
+   44,
+   46.4,
+   "wahaan se yahaan tak… kareeb sattar kilometre!",
+   "वहाँ से यहाँ तक… क़रीब सत्तर किलोमीटर!"
+  ],
+  [
+   46.4,
+   49.4,
+   "Aapne is choe ko kis sector mein dekha hai?",
+   "आपने इस चो को किस सेक्टर में देखा है?"
+  ]
+ ]
+}
