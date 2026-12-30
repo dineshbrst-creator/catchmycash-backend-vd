@@ -5,13 +5,23 @@ The owner's kit is in `story/` (texts only; its illustration, films, 3D models, 
 
 | | |
 |---|---|
-| **Now** | Stage 1 of the kit (`story/01_BEFORE_EARTH.txt`): the five supplied projects are checked. Four are used as they are; E01 has a corrected copy (`ges/E01_Rose_Garden_v2.esp`: the whole garden stays in view). They wait for the owner's import test and renders |
-| **Next** | Stage 2 (`story/02_AFTER_EARTH.txt`): voice, edit, sound, when the five ZIPs arrive |
+| **Now** | **Draft v1**: the owner's five map renders, Rudra's voice, a 3D hook with a hint, drops as icons, sound, a music proposal; 3D frames at half size. Test pictures at full size are done |
+| **Next** | the owner's go-ahead, then 784 3D frames at 1080 × 1920, the final files and `REPORT.md` |
 
+**Different from the kit, on purpose** (the owner asked for a stunning hook and a hint that is open to the end): the first 7.8 s are one 3D shot with new words (a drop falls from a rose, "Ruko!", the stadium lights up inside it, then only a "?" is left); so the N-Choe is named at 11.4 s instead of 7.5 s. The "?" is answered at 38 s, at the Ghaggar. All other lines are the kit's. The kit's illustration, films and 3D models are not used: four new 3D scenes. A 5 s follow card follows the 50 s story; the 50 s version has none.
+
+- `edit.ts`: every beat. `art.tsx`, `Reel.tsx`, `Root.tsx`: the pictures. `blender/`: the 3D scenes. `audio/`: voice, sounds, music proposal, mix. `POST_CAPTION.md`: caption with credits, goes into every post.
 - `ges/README.md`: the owner's render checklist. `ges/SHOT_MANIFEST.md`: change notes and numbers. `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv`: every camera value. `facts.md`: places, claims, wording.
 - `shots.ts`: the views. `places.ts`: outlines and points (OpenStreetMap). `check.ts`: the gates.
 
 ```bash
 npx tsx src/channels/aroundtricity/videos/10_rose_to_pca/ges/make_v2.ts     # E01: kit file -> corrected copy (never over a changed file)
 VIDEO=aroundtricity/10_rose_to_pca npm run gates                            # hard=0 warnings=0 (5 projects, 750 frames); VERBOSE=1 prints every measurement
+```
+
+```bash
+export VIDEO=aroundtricity/10_rose_to_pca PUBLIC_DIR=public/ges/rosepca_v1   # the footage (gitignored)
+REMOTION_MODEL=draft_v1 npm run gates                                         # hard=0
+REMOTION_MODEL=draft_v1 bash scripts/cloud_render.sh $VIDEO out/<name>.mp4 Preview     # the draft: half-size 3D frames
+python3 src/channels/aroundtricity/videos/10_rose_to_pca/audio/master_v1.py <out folder>        # the four mixes (with and without music, 55 s and 50 s)
 ```

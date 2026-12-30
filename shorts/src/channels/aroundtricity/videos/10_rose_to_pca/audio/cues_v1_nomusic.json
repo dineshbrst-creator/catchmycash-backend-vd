@@ -1,0 +1,324 @@
+{
+ "length": 55.0,
+ "lufs": -14,
+ "voice": {
+  "file": "voice.wav",
+  "gain": 0
+ },
+ "sfx": [
+  {
+   "file": "sfx_ambience.mp3",
+   "at": 0,
+   "gain": 0
+  },
+  {
+   "file": "sfx_tear.wav",
+   "at": 1.1,
+   "gain": -10
+  },
+  {
+   "file": "sfx_fall.wav",
+   "at": 1.133,
+   "gain": -10
+  },
+  {
+   "file": "sfx_stop.wav",
+   "at": 2.9,
+   "gain": -7.5
+  },
+  {
+   "file": "sfx_hint.wav",
+   "at": 4.0,
+   "gain": -8
+  },
+  {
+   "file": "sfx_grow.wav",
+   "at": 4.133,
+   "gain": -8
+  },
+  {
+   "file": "sfx_lamps.wav",
+   "at": 4.733,
+   "gain": -9
+  },
+  {
+   "file": "sfx_ask.wav",
+   "at": 6.367,
+   "gain": -8
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 7.033,
+   "gain": -22,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_land_rose.wav",
+   "at": 8.067,
+   "gain": -7
+  },
+  {
+   "file": "sfx_duo.wav",
+   "at": 8.4,
+   "gain": -8
+  },
+  {
+   "file": "sfx_turn.wav",
+   "at": 8.467,
+   "gain": -7
+  },
+  {
+   "file": "sfx_ping.wav",
+   "at": 11.333,
+   "gain": -11
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 12.4,
+   "gain": -26,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_roll.wav",
+   "at": 13.0,
+   "gain": -7
+  },
+  {
+   "file": "sfx_splash_big.wav",
+   "at": 14.967,
+   "gain": -5
+  },
+  {
+   "file": "sfx_thread.wav",
+   "at": 15.233,
+   "gain": -8
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 15.8,
+   "gain": -24,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_land_36.wav",
+   "at": 17.367,
+   "gain": -7
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 17.667,
+   "gain": -4
+  },
+  {
+   "file": "sfx_hop.wav",
+   "at": 18.267,
+   "gain": -9
+  },
+  {
+   "file": "sfx_land_53.wav",
+   "at": 19.033,
+   "gain": -7
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 19.267,
+   "gain": -4
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 19.9,
+   "gain": -9
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 20.6,
+   "gain": -25,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_ring_in.wav",
+   "at": 20.967,
+   "gain": -7
+  },
+  {
+   "file": "sfx_land_oval.wav",
+   "at": 21.167,
+   "gain": -10
+  },
+  {
+   "file": "sfx_clock.wav",
+   "at": 21.933,
+   "gain": -7
+  },
+  {
+   "file": "sfx_name.wav",
+   "at": 23.067,
+   "gain": -10.4
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 26.2,
+   "gain": -4
+  },
+  {
+   "file": "sfx_lamps_out.wav",
+   "at": 26.867,
+   "gain": -8
+  },
+  {
+   "file": "sfx_ask_far.wav",
+   "at": 28.4,
+   "gain": -9
+  },
+  {
+   "file": "sfx_zoom.wav",
+   "at": 29.8,
+   "gain": -7
+  },
+  {
+   "file": "sfx_fingers.wav",
+   "at": 29.867,
+   "gain": -9
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 31.4,
+   "gain": -4
+  },
+  {
+   "file": "sfx_hops_far.wav",
+   "at": 31.667,
+   "gain": -8
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 33.933,
+   "gain": -9
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 35.333,
+   "gain": -25,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 36.133,
+   "gain": -11
+  },
+  {
+   "file": "sfx_found.wav",
+   "at": 38.067,
+   "gain": -7.5
+  },
+  {
+   "file": "sfx_flight.wav",
+   "at": 39.467,
+   "gain": -8
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 41.2,
+   "gain": -4
+  },
+  {
+   "file": "sfx_bloom_.wav",
+   "at": 41.667,
+   "gain": -9
+  },
+  {
+   "file": "sfx_run.wav",
+   "at": 42.167,
+   "gain": -8
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 43.2,
+   "gain": -4
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 43.467,
+   "gain": -4
+  },
+  {
+   "file": "sfx_seventy.wav",
+   "at": 43.733,
+   "gain": -8
+  },
+  {
+   "file": "sfx_sink.wav",
+   "at": 46.2,
+   "gain": -9
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 46.4,
+   "gain": -21
+  },
+  {
+   "file": "sfx_type.wav",
+   "at": 46.6,
+   "gain": -6
+  },
+  {
+   "file": "sfx_plate_left.wav",
+   "at": 49.633,
+   "gain": -10
+  },
+  {
+   "file": "sfx_plate_right.wav",
+   "at": 49.933,
+   "gain": -12
+  },
+  {
+   "file": "sfx_pop_soft.mp3",
+   "at": 50.167,
+   "gain": -18
+  },
+  {
+   "file": "sfx_trio.wav",
+   "at": 50.4,
+   "gain": -8
+  },
+  {
+   "file": "sfx_sign_click.mp3",
+   "at": 53.333,
+   "gain": -7
+  },
+  {
+   "file": "sfx_chime.mp3",
+   "at": 53.367,
+   "gain": -19,
+   "dur": 1.2,
+   "fade_out": 0.3
+  },
+  {
+   "file": "sfx_splash_card.wav",
+   "at": 53.367,
+   "gain": -9
+  },
+  {
+   "file": "sfx_hops.wav",
+   "at": 53.367,
+   "gain": -9
+  },
+  {
+   "file": "sfx_whoosh_soft.mp3",
+   "at": 54.033,
+   "gain": -25,
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "file": "sfx_garden_pre.wav",
+   "at": 54.6,
+   "gain": -3
+  }
+ ]
+}
