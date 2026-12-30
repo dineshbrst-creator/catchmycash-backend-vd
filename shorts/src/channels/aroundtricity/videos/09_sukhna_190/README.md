@@ -5,8 +5,8 @@ The owner's kit is in `story/` (texts only; its photos, illustrations, films and
 
 | | |
 |---|---|
-| **Now** | **v2 (draft)**: a clearer opening, `blender/build_hook_v3.py` (flood of mud, SUKHNA, 190, BAANDH?); all else as in v1. **v1 is finished** (`REPORT.md`): the owner's four map renders, Rudra's voice, 3D scenes at full size (the lake 35 % less deep than in the drafts, `DEEP` in `blender/build_lake_v2.py` and `build_trap.py`), pins on 13 real dams, the catchment, sound, a music proposal. Drafts v1 to v3 are kept |
-| **Next** | the owner's yes to the full-size render of the opening (h 82–250 into `model_v2/`), then v2 finals; yes or no to the music |
+| **Now** | **v2 is finished** (`REPORT.md`): a clearer opening, `blender/build_hook_v3.py` (flood of mud, SUKHNA, 190, BAANDH?); all else as in v1. **v1 is kept**: the owner's four map renders, Rudra's voice, 3D scenes at full size (the lake 35 % less deep than in the drafts, `DEEP` in `blender/build_lake_v2.py` and `build_trap.py`), pins on 13 real dams, the catchment, sound, a music proposal. Drafts v1 to v3 are kept |
+| **Next** | the owner's verdict on v2; yes or no to the music |
 
 **Different from the kit, on purpose:** the first five seconds are a 3D opening (a wave of mud, stopped by a dam that is the number 190), not the sunrise photo, and map E1 is cut in later (142 instead of 60); half of the kit's last forest map (E3) is a 3D view of the same land; the lake and the small dam are new 3D scenes with the kit's numbers and labels; a 5 s follow card follows the 62 s story.
 
