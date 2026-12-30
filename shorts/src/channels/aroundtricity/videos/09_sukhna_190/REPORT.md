@@ -66,7 +66,7 @@ All: 1080 × 1920, 30 fps, H.264 High, yuv420p, BT.709, and AAC 48 kHz stereo.
 
 ## Voice, music, sound
 - **Voice:** no recording was in the kit, so the lines are read by Rudra, the voice of your earlier reels (ElevenLabs). Your words are unchanged. Your voice can replace it: the package says how.
-- **Music:** a proposal cut from your channel's own earlier music. Please say yes or no.
+- **Music:** cut from your channel's own earlier music. You approved it on 30 December 2026.
 - **Level:** −14 LUFS, one constant level from start to end. The voice stands at least 8.3 dB above music and effects at every word (half of the words: more than 18.5 dB).
 
 ## What is real and what is an illustration
@@ -86,7 +86,7 @@ All: 1080 × 1920, 30 fps, H.264 High, yuv420p, BT.709, and AAC 48 kHz stereo.
 - **No photo or data credits on the picture**, as in your last reels (only Google Earth and Airbus): the caption in `POST_CAPTION.md` must go into every post.
 
 ## Your checklist before you post
-1. **Music:** choose the version with or without.
+1. **Music:** approved; it is in `sukhna_190_v3_clean.mp4`.
 2. **Caption:** `POST_CAPTION.md` must go into every post, because the photo and data credits are only there.
 3. **Cover:** upload `sukhna_190_v2_cover_1080x1920.jpg` as the Reel's cover (the same as v1's); it is not in the video.
 4. **One private upload first:** playback inside the Instagram app is not tested.

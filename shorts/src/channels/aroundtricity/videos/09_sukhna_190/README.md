@@ -6,7 +6,7 @@ The owner's kit is in `story/` (texts only; its photos, illustrations, films and
 | | |
 |---|---|
 | **Now** | **v3**: the voice repaired at 34–39 s ("… baith jaata hai," runs through; the cut lies at the breath), clean 67 s file delivered. **v2 is kept**: a clearer opening, `blender/build_hook_v3.py` (flood of mud, SUKHNA, 190, BAANDH?); all else as in v1. **v1 is kept**: the owner's four map renders, Rudra's voice, 3D scenes at full size (the lake 35 % less deep than in the drafts, `DEEP` in `blender/build_lake_v2.py` and `build_trap.py`), pins on 13 real dams, the catchment, sound, a music proposal. Drafts v1 to v3 are kept |
-| **Next** | the owner's verdict on v3; yes or no to the music; captioned and 62 s versions with v3's voice if they want them |
+| **Next** | nothing open: music approved (C3.46), `sukhna_190_v3_clean.mp4` is the final file; captioned and 62 s versions with v3's voice only if the owner wants them |
 
 **Different from the kit, on purpose:** the first five seconds are a 3D opening (a wave of mud, stopped by a dam that is the number 190), not the sunrise photo, and map E1 is cut in later (142 instead of 60); half of the kit's last forest map (E3) is a 3D view of the same land; the lake and the small dam are new 3D scenes with the kit's numbers and labels; a 5 s follow card follows the 62 s story.
 
