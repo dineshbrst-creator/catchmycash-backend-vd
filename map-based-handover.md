@@ -91,7 +91,7 @@
 | **"Morni Hills ki teesri jheel"** `aroundtricity/06_morni_teesri_jheel` (an edited reel, 56 s) | aroundtricity | Hinglish | **v1 finished** (C3.22): 61 s with the follow card, a clean version and the exact 56 s version (§11F) | **Waiting for the owner's verdict** |
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
-| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **v1 finished** (C3.42): the owner's four renders, 3D scenes, 3D pins on 13 real dams, the lake's catchment; waiting for the verdict and the music question |
+| **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **v1 finished** and kept (C3.42); **v2** with a clearer opening is a draft (C3.43), its full-size render waits for the owner's yes. The map shots did not change |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -1116,6 +1116,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.40 | "reduce this water depth around 35% and once you done, start the full render" | the 3D lake at .65 of its depth in both scenes, before/after picture, sample test, full-size 3D render approved; D125 | `d2d2c21` |
 | C3.41 | "check the 3D render progress" | 1,426 frames done and checked, masters, watch copy; 14 lake frames corrected | `3a05924` |
 | C3.42 | (the GPU became free) | 14 lake frames, eight final files, checks, report, package: **v1** | this entry's commit |
+| C3.43 | "can you just bit improve bit more and make more clear starting hook animation" | a new opening scene (flood of mud, SUKHNA, 190, BAANDH?), moving draft, before/after; D126 | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

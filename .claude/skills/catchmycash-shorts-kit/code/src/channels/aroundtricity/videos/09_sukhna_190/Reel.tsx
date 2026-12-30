@@ -1,6 +1,6 @@
 // "Sukhna Lake: 190 baandh?": the 62 s story, with or without the follow card. Every number is a frame of the story (30 fps); cuts, labels and beats are in edit.ts, words in captions.json.
 // Google Earth frames are drawn 1:1; nothing covers their logo or the provider's name while the map is in the picture. The owner's render holds no KML: every icon, ring and outline on it is drawn here, at the real place
-// (places.ts) with the camera that Earth Studio tracked (ges/track_*.json). Pictures: PUBLIC_DIR/pics (the kit's photos and illustrations); 3D frames: PUBLIC_DIR/<REMOTION_MODEL or model_v1>.
+// (places.ts) with the camera that Earth Studio tracked (ges/track_*.json). Pictures: PUBLIC_DIR/pics (the kit's photos and illustrations); 3D frames: PUBLIC_DIR/<REMOTION_MODEL or model_v2>.
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/poppins/500.css';

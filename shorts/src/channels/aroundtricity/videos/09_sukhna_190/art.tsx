@@ -17,7 +17,7 @@ export const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0,
 export const Svg: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{...full, overflow: 'visible', ...style}}>{children}</svg>;
 export const dOf = (P: XY[], close = false) => 'M' + P.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L') + (close ? 'Z' : '');
 const GLOW = '0 2px 3px rgba(4,24,19,.70), 0 6px 24px rgba(4,24,19,.62)', SHADOW = '0 14px 30px rgba(0,0,0,.36), 0 3px 7px rgba(0,0,0,.30)';
-export const MODEL = process.env.REMOTION_MODEL ?? 'model_v1';
+export const MODEL = process.env.REMOTION_MODEL ?? 'model_v2';
 
 // ---------------------------------------------------------------- pictures
 /** one flat layer of a picture; s grows about the fixed point (ox, oy), all in reel pixels */

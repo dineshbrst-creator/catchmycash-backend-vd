@@ -5,7 +5,7 @@ export type Seg = {id: string; a: number; b: number; kind: 'photo' | 'art' | 'mo
 export const STORY = 1860, CARD = 1842, CARD_LEN = 150;
 export const LIFT = 100, modelFrame = (src: string, f: number) => src === 'h' ? (f >= CARD - 8 ? Math.max(f, CARD) - STORY : f) + LIFT : f;
 export const SEGS: Seg[] = [
-  {id: 'H01', a: 0, b: 142, kind: 'model', src: 'h'},           // a wave of mud comes for the lake, the number 190 drops in as a dam and stops it; all of it sinks away while the camera rises into the moving camera of map E1
+  {id: 'H01', a: 0, b: 142, kind: 'model', src: 'h'},           // a flood of mud runs down a green valley to the lake (its name floats on it) and begins to turn it brown; the number 190 drops in as a dam: brown behind it, blue in front, SUKHNA turns over to BAANDH?; all of it sinks away while the camera rises into the moving camera of map E1
   {id: 'E1', a: 142, b: 240, kind: 'map', src: 'E1_Lake_to_Forest', zero: 60},
   {id: 'E2', a: 240, b: 390, kind: 'map', src: 'E2_West_Pair'},
   {id: 'A1', a: 390, b: 510, kind: 'art', src: 'runoff'},
