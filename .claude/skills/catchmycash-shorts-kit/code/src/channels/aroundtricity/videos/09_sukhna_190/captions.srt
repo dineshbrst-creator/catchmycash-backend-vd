@@ -68,12 +68,12 @@ Iske peeche paani ki
 raftaar kam hoti hai.
 
 15
-00:00:34,240 --> 00:00:37,731
+00:00:34,490 --> 00:00:37,251
 Mitti ka kuch hissa
 yahin baith jaata hai,
 
 16
-00:00:37,731 --> 00:00:40,090
+00:00:37,340 --> 00:00:39,702
 aur jheel tak
 kam mitti pahunchti hai.
 

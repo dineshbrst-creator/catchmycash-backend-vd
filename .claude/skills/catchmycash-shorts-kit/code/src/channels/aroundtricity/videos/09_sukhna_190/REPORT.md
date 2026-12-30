@@ -1,4 +1,13 @@
-# Render report: Sukhna Lake, 190 baandh?, v2 (30 December 2026)
+# Render report: Sukhna Lake, 190 baandh?, v3 (30 December 2026)
+
+## New in v3: the voice no longer breaks
+You heard it right: in "Mitti ka kuch hissa yahin baith jaata … hai" the word "hai" came 1.3 s too late. The recording was fine; I had cut it one word too early when placing it on the picture. Now the sentence runs through, and the pause comes after "hai", where the speaker breathes.
+
+- **Changed:** the sound between 34 and 39 s. Nothing else: the picture is v2's, bit for bit.
+- **Made:** `sukhna_190_v3_clean.mp4` (67 s, without captions, with the music proposal), as you asked. Loudness −14.0 LUFS, peak −1.5 dBFS; a speech recogniser hears the sentence without a gap.
+- **Not made yet:** v3 of the files with captions, of the 62 s files and of those without music. Their v2 still has the break: please do not post them.
+- **Subtitles:** the times of two captions moved; `captions.srt` of the project (sent on request as `sukhna_190_v3.srt`) is right for v3, `sukhna_190_v2.srt` is not.
+- The rest of this report is v2's and still holds.
 
 ## New in v2: a clearer opening
 You asked for a clearer starting hook. The first 4.7 seconds are a new 3D scene, with the same words, timing and sounds:

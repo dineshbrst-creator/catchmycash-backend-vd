@@ -10,7 +10,7 @@ AT = [(0, 0, .06), (0, 2, 1.12), (1, 0, 4.85),                   # the dam made 
       (4, 0, 13.10),                                             # brown water 390
       (5, 0, 16.78), (6, 0, 19.42), (6, 4, 20.80), (6, 6, 22.25),  # the lake cut open 510: 1958 ... 1988, 34 % is left
       (7, 0, 25.12), (7, 1, 25.95),                              # the boats, 2012, 750
-      (8, 0, 28.05), (9, 0, 31.00), (10, 0, 34.30), (10, 7, 37.35),   # the little dam cut open 840: the water slows down, the mud sinks, clearer water goes on to the lake
+      (8, 0, 28.05), (9, 0, 31.00), (10, 0, 34.55), (10, 8, 37.40),   # the little dam cut open 840: the water slows down, the mud sinks, clearer water goes on to the lake (v3: the cut lies at the comma after "hai"; before, it tore "jaata | hai" apart)
       (11, 0, 40.15),                                           # map E3 1200: 190
       (12, 0, 46.15), (13, 0, 48.50), (13, 5, 50.20),            # the deer 1380, the birds 1560
       (14, 0, 54.10), (14, 5, 55.75), (15, 0, 58.75)]            # map E4 1620: back to the lake, the question
@@ -36,6 +36,8 @@ MAIN = [n for n in range(len(L)) if n not in OWN]; SRC = {n: TAKE for n in MAIN}
 # the main take says every line in order; a replaced line is skipped by its neighbours' search (its words are not looked for)
 for n, w in zip(MAIN, times(TAKE, [L[n][2] for n in MAIN])): T[n] = w
 for n, take in OWN.items(): T[n] = times(take, [L[n][2]])[0]
+for n, k, _ in AT:                                               # inside a line a part may begin only where the reader breathes: after a mark, or after a pause of at least .1 s in the take
+    q = L[n][2].split(' '); assert k == 0 or q[k - 1][-1] in ',।?!' or T[n][k][0] - T[n][k - 1][1] >= .1, f'the cut before "{q[k]}" tears a phrase apart: … {q[k - 1]} | {q[k]} …'
 placed, parts, C, words = {}, [], [], []                          # parts: (source, from, to, at)
 for i, (n, k, at) in enumerate(AT):
     end = AT[i + 1][1] if i + 1 < len(AT) and AT[i + 1][0] == n else len(T[n]); W = T[n][k:end]; same = [w for m in range(len(L)) if SRC[m] == SRC[n] for w in T[m]]; q = same.index(W[0]); before = same[q - 1][1] if q else 0; z = same.index(W[-1]); after = same[z + 1][0] if z + 1 < len(same) else W[-1][1] + 1
