@@ -28,7 +28,7 @@ The owner's kit is in `story/` (texts only; its pictures, sounds, 3D models and 
 
 200 fish, 14 + 1 houses and 15 bills are true counts; the houses, their place (on the lake bed, on the water) and the bill are symbols (label "AI + 3D VISUAL · symbolic").
 
-- `edit.ts`: every beat. `art.tsx`, `middle.tsx`, `Reel.tsx`, `Root.tsx`: the pictures. `blender/`: the 3D scenes and icons; `lake.py` is the one world all outdoor scenes are built from. `audio/`: voice, sounds, music proposal, mix. `POST_CAPTION.md`: the caption with its sources, for every post.
+- `edit.ts`: every beat. `art.tsx`, `middle.tsx`, `Reel.tsx`, `Root.tsx`: the pictures. `blender/`: the 3D scenes and icons; `lake.py` is the one world all outdoor scenes are built from. `audio/`: voice, sounds, music (approved by the owner), mix. `POST_CAPTION.md`: the caption with its sources, for every post.
 - `ges/README.md`: the owner's render steps. `ges/SHOT_MANIFEST.md`: change notes and numbers. `ges/KEYFRAME_SHEET.md`, `ges/KEYFRAMES.csv`: every camera value. `facts.md`: claims, sources, wording.
 - `shots.ts`: the views. `places.ts`: outlines and points (OpenStreetMap). `check.ts`: the gates.
 
