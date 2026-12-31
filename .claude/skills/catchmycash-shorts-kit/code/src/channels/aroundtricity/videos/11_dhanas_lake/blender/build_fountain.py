@@ -8,7 +8,7 @@ from mathutils import Vector
 import lib, kit, parts, land, wet, real, lake, spray
 from land import *
 from real import *
-F0, F1 = 436, 541; SC, C = land.scene('F Favvaare', F0, F1); FR = range(F0, F1 + 1); setup(); ground_mat(); water_mat(film=lambda f: .30, ior=1.42, calm=.80, green='#3E5A3A', deep='#183A30'); SUN = (229.0, 9.5)
+F0, F1 = 436, 541; SC, C = land.scene('F Favvaare', F0, F1); FR = range(F0, F1 + 1); setup(); ground_mat(); water_mat(film=lambda f: .55, ior=1.42, calm=.80, tint='#3E5240', green='#66784F', deep='#3C5A45', low='#5A7450'); SUN = (229.0, 9.5)
 pulse(lambda f: lerp(-18.0, 46.0, clamp((f - 445) / 19, 0, 1.6))); lake.world(C, F0, F1, SUN, box=((-345, 110), (-330, 110)), lower=True, life=False)
 # ------------------------------------------------------------------ the three fountains
 W = Vector((.77, -.64)); WIND = tuple(W * 2.1); TALL, LEFT, RIGHT = (-138.0, -133.0), (-105.0, -112.0), (-167.0, -151.0); RATE = 1.30; spray.spray_mat()

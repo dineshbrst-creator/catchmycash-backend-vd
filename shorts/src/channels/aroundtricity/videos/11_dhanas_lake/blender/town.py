@@ -70,16 +70,22 @@ def golden(home, seed=5):
     for b in range(B_ + 1):
         if b in (4, 5): z1 = z0 + H
         else: z1 = z0
-        y = -W / 2 + b * W / B_; k.box((D / 2 - .7, y - .15, z1), (D / 2 + .34, y + .15, T_ + .5), 'goldw', (1, 1, 1))
+        y = -W / 2 + b * W / B_; k.box((D / 2 - .7, y - .15, z1), (D / 2 + .34, y + .15, T_ + .43), 'goldw', (1, 1, 1))
     pane(k, (D / 2 - .58, -1.3, z0 + .05), (D / 2 - .5, 1.3, z0 + 2.1), q, 1.0); k.box((D / 2 - .6, -2.1, z0 + H - .12), (D / 2 + 1.7, 2.1, z0 + H + .12), 'goldw', (1, 1, 1)); [k.tube([Vector((D / 2 + 1.4, s * 1.8, z0)), Vector((D / 2 + 1.4, s * 1.8, z0 + H))], [.11, .11], 12, 'goldw', (1, 1, 1)) for s in (-1, 1)]; k.box((-D / 2 - .1, -W / 2 - .12, T_), (D / 2 + .3, W / 2 + .12, T_ + .5), 'goldw', (1, 1, 1)); raft(k, W + 3.0, D + 5.0); o = k.build('Golden office', home, bevel=.02); return o, T_ + .5
-def letters(s, size, m, at, home, parent, depth=.05, rot=(math.pi / 2, 0, math.pi / 2), align='CENTER', bev=.0):
-    font = bpy.data.fonts.load(os.path.join(HERE, 'Poppins-Bold.ttf'), check_existing=True); cu = bpy.data.curves.new(s, 'FONT'); cu.body = s; cu.size = size; cu.extrude = depth; cu.bevel_depth = bev; cu.align_x = align; cu.align_y = 'CENTER'; cu.font = font; cu.materials.append(M[m]); o = bpy.data.objects.new(s, cu); home.objects.link(o); o.rotation_euler = rot; o.location = at; o.parent = parent; return o
+def letters(s, size, m, at, home, parent, depth=.05, rot=(math.pi / 2, 0, math.pi / 2), align='CENTER', bev=.0, follow=None):
+    """follow(y, z) = how far the paper behind the word stands forward there: the word is bent with it (a flat wide word sinks into a curved sheet)"""
+    font = bpy.data.fonts.load(os.path.join(HERE, 'Poppins-Bold.ttf'), check_existing=True); cu = bpy.data.curves.new(s, 'FONT'); cu.body = s; cu.size = size; cu.extrude = depth; cu.bevel_depth = bev; cu.align_x = align; cu.align_y = 'CENTER'; cu.font = font; cu.materials.append(M[m]); o = bpy.data.objects.new(s, cu); home.objects.link(o); o.rotation_euler = rot; o.location = at; o.parent = parent
+    if follow:
+        bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); me.name = s; bpy.data.objects.remove(o); o = bpy.data.objects.new(s, me); home.objects.link(o); o.rotation_euler = rot; o.location = at; o.parent = parent
+        for v in me.vertices: v.co.z += follow(at[1] + v.co.x, at[2] + v.co.y) - at[0]
+        me.update()
+    return o
 def bill(home, w=4.7, h=6.6):
     """a sheet of paper as high as a house, front = +x, its foot at z = 0. Returns the empty that carries it and the parts that move: the credit row (scale it), its seal, the twenty pieces of the total"""
     e = lib.empty('Bill', home); bow = lambda y, z: -.75 * (1 - (y / w) ** 2) * .9 + .30 * max(0, z / (2 * h) - .5) ** 2 * 4; ny, nz = 40, 50; zc = h
     def sheet(name, y0, y1, z0, z1, m, off): k = Mesh(); Y, Z_ = np.linspace(y0, y1, ny), np.linspace(z0, z1, nz); k.grid([[Vector((bow(y, z) + off, y, z)) for y in Y] for z in Z_], m); o = k.build(name, home, shade=True); o.parent = e; return o
     sheet('Paper', -w, w, 0, 2 * h, 'paperw', 0.0); b = sheet('Paper back', -w, w, 0, 2 * h, 'paperw', -.10); b.data.flip_normals(); sheet('Bill head', -w, w, 2 * h - 2.5, 2 * h, 'headg', .03)
-    R = lambda y: bow(y, h) + .10; letters('BIJLI BILL', 1.95, 'letter', (R(0) + .26, 0, 2 * h - 1.28), home, e, .05)
+    letters('BIJLI BILL', 1.95, 'letter', (0, 0, 2 * h - 1.28), home, e, .05, follow=lambda y, z: bow(y, z) + .10)
     def row(z, a, b_, m='ink', t=.17, name='Row'): o = sheet(name, a, b_, z - t, z + t, m, .03); return o
     for z, a, b_, c, d in ((2 * h - 3.55, -4.0, -.9, 2.2, 4.0), (2 * h - 4.55, -4.0, -1.7, 2.6, 4.0), (2 * h - 5.55, -4.0, -.4, 1.9, 4.0)): row(z, a, b_); row(z, c, d)
     cr = lib.empty('Credit', home, (0, 0, 4.55), e); k = Mesh(); W_, H_, rr = 4.35, 1.18, .42; pts = []
