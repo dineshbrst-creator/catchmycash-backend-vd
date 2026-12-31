@@ -9,7 +9,7 @@ import lib, kit, parts, land, wet, real, lake, spray, town
 from lib import settle
 from land import *
 from real import *
-F0, F1 = 1040, 1364; SC, C = land.scene('B Bills', F0, F1); FR = range(F0, F1 + 1); setup(); ground_mat(); water_mat(film=lambda f: .60, ior=1.45, calm=.62, tint='#4F6348', green='#7C8C5C', deep='#4A6A4E'); town.materials(); spray.spray_mat(); SUN = (243.0, 3.0)
+F0, F1 = 1040, 1364; SC, C = land.scene('B Bills', F0, F1); FR = range(F0, F1 + 1); setup(); ground_mat(); water_mat(film=lambda f: .55, ior=1.45, calm=.70, tint='#3E5240', green='#66784F', deep='#3C5A45'); town.materials(); spray.spray_mat(); SUN = (243.0, 3.0)
 CREDIT, SEAL, COUNT, GOLD, LAKE, ALL = 1084, 1121, (1147, 1198), 1217, 1294, (1324, 1354)      # the words: credit, adjust, fourteen buildings, one more, one lake, fifteen bills
 # ------------------------------------------------------------------ light in the panels, then a ring over the water; twice
 pulse(lambda f: lerp(-44.0, 60.0, clamp((f - 1044) / 16, 0, 1.0)) if f < 1200 else lerp(-44.0, 60.0, clamp((f - 1284) / 20, 0, 1.0)), along=(1.0, .08), width=2.6, tail=17.0, strength=34.0, colour='#FFB020')
