@@ -1153,6 +1153,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.48 | "here is the esp exported files link … hook needs a attractive and stunning animation … there was a hint" | `aroundtricity/10_rose_to_pca`: the reel on the five renders, 3D hook with a hint, drop icons, sound, draft v1, D129, D130 | this entry's commit |
 | C3.49 | "Start full render"; "check the 3D render progress" | `aroundtricity/10_rose_to_pca` v1: final files, cover, report, project ZIP, D131 | this entry's commit |
 | C3.50 | the Dhanas Lake kit: "both hooks more factful and interesting", "very stunning and realistic" opening | `aroundtricity/11_dhanas_lake`: three `.esp` files, both hooks as moving drafts, D132, D133 | this entry's commit |
+| C3.51 | (five sites allowed) | the Dhanas Lake claims read in the original, `facts.md` | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown

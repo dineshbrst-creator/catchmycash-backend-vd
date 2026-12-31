@@ -6,7 +6,7 @@ The owner's kit is in `story/` (texts only; its pictures, sounds, 3D models and 
 | | |
 |---|---|
 | **Now** | both new hooks as moving drafts (half size, stand-in maps): hook 1 = reel 0–11.5 s, hook 2 = 23.7–31.3 s. Three new Earth Studio files for the owner |
-| **Next** | the owner's yes to the hooks and their three map renders; then the scenes marked `later` in `edit.ts` (fountains, oxygen, bills, 15 buildings, end), the full-size 3D render and the finals |
+| **Next** | the owner's yes to the hooks and their three map renders; then the scenes marked `later` in `edit.ts` (fountains, oxygen, bills, 15 buildings, end), the full-size 3D render and the finals. Planned for the middle, because the laboratory report is stronger than the line now recorded: line 8 = "Aur machhliyan? 2019 mein yahaan kareeb 200 machhliyan mar gayi thi. Wajah: oxygen ki kami." (new voice for this line, everything after it moves by about 1 s). And the 3D water a little more yellow-green, like the owner's map pictures |
 
 **The two hooks**
 1. *"Chandigarh ki ek jheel par… ye kya tair raha hai? Itna bada, ki space se bhi dikhta hai! Ek hint: iska raaz machhliyon se juda hai."* A 3D flight at dawn: a shape in the mist, "UFO?" "Helipad?", up to the satellite view, down under the water (the hint: a rohu), then "Dhanas Lake … solar panel!" at 10.8 s. The fish is explained at 18–23 s.
