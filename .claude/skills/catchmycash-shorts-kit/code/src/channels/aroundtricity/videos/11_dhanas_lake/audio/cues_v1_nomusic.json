@@ -1,0 +1,160 @@
+{
+ "length": 53.0,
+ "lufs": -14,
+ "voice": {
+  "file": "voice.wav",
+  "gain": 0
+ },
+ "sfx": [
+  {
+   "file": "sfx_wake.wav",
+   "at": 0.0,
+   "gain": -5
+  },
+  {
+   "file": "sfx_ambience.mp3",
+   "at": 0,
+   "gain": 0
+  },
+  {
+   "file": "sfx_lift.wav",
+   "at": 0.867,
+   "gain": -4
+  },
+  {
+   "file": "sfx_guess.wav",
+   "at": 1.867,
+   "gain": -7
+  },
+  {
+   "file": "sfx_rise.wav",
+   "at": 2.433,
+   "gain": -9.5
+  },
+  {
+   "file": "sfx_size.wav",
+   "at": 3.2,
+   "gain": -12.5
+  },
+  {
+   "file": "sfx_sat.wav",
+   "at": 3.933,
+   "gain": -5
+  },
+  {
+   "file": "sfx_here.wav",
+   "at": 4.6,
+   "gain": -13
+  },
+  {
+   "file": "sfx_fall.wav",
+   "at": 5.0,
+   "gain": -7
+  },
+  {
+   "file": "sfx_plunge_in.wav",
+   "at": 5.367,
+   "gain": -4
+  },
+  {
+   "file": "sfx_hint.wav",
+   "at": 5.633,
+   "gain": -6.5
+  },
+  {
+   "file": "sfx_fish.wav",
+   "at": 6.533,
+   "gain": -4
+  },
+  {
+   "file": "sfx_out.wav",
+   "at": 8.0,
+   "gain": -5
+  },
+  {
+   "file": "sfx_dive.wav",
+   "at": 8.1,
+   "gain": -5
+  },
+  {
+   "file": "sfx_name.wav",
+   "at": 8.3,
+   "gain": -9
+  },
+  {
+   "file": "sfx_answer.wav",
+   "at": 10.733,
+   "gain": -10
+  },
+  {
+   "file": "sfx_solved.wav",
+   "at": 11.0,
+   "gain": -11
+  },
+  {
+   "file": "sfx_swell.wav",
+   "at": 23.7,
+   "gain": -5
+  },
+  {
+   "file": "sfx_twist.wav",
+   "at": 24.133,
+   "gain": -9.5
+  },
+  {
+   "file": "sfx_bolt.wav",
+   "at": 24.933,
+   "gain": -6
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 25.467,
+   "gain": -4
+  },
+  {
+   "file": "sfx_bill_out.wav",
+   "at": 26.267,
+   "gain": -4
+  },
+  {
+   "file": "sfx_far.wav",
+   "at": 26.833,
+   "gain": -5
+  },
+  {
+   "file": "sfx_hops.wav",
+   "at": 26.867,
+   "gain": -7
+  },
+  {
+   "file": "sfx_land9.wav",
+   "at": 28.3,
+   "gain": -6
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 28.433,
+   "gain": -4
+  },
+  {
+   "file": "sfx_cable.wav",
+   "at": 28.767,
+   "gain": -5
+  },
+  {
+   "file": "sfx_pop.wav",
+   "at": 29.067,
+   "gain": -8
+  },
+  {
+   "file": "sfx_snip_.wav",
+   "at": 29.467,
+   "gain": -5.5
+  },
+  {
+   "file": "sfx_how.wav",
+   "at": 30.367,
+   "gain": -7
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+project,frame,time_s,latitude_N,longitude_E,frame_width_m,altitude_above_sea_level_m,height_above_ground_m,ground_m,heading_deg,tilt_deg,roll_deg,lens_vertical_deg,note
+01_Raft_to_Space,0,0.000,30.767463,76.758912,320,1981,1613,368,0,0,0,20,"the plant fills a quarter of the picture; already moving"
+01_Raft_to_Space,42,1.400,30.767463,76.758912,3600,18516,18148,368,0,0,0,20,"the move ends, still from here"
+01_Raft_to_Space,65,2.167,30.767463,76.758912,3600,18516,18148,368,0,0,0,20,"last picture, same view"
+02_Panel_Site_v2,0,0.000,30.767463,76.758912,330,2032,1664,368,0,0,0,20,"hold"
+02_Panel_Site_v2,2,0.067,30.767463,76.758912,330,2032,1664,368,0,0,0,20,"the move starts"
+02_Panel_Site_v2,60,2.000,30.767463,76.758912,190,1326,958,368,0,0,0,20,"the move ends, still from here: the panel rows are easy to see"
+02_Panel_Site_v2,71,2.367,30.767463,76.758912,190,1326,958,368,0,0,0,20,"last picture, same view"
+03_Four_Km,0,0.000,30.767463,76.758912,620,3494,3126,368,304,0,0,20,"hold on the plant"
+03_Four_Km,62,2.067,30.767463,76.758912,620,3494,3126,368,304,0,0,20,"the move starts"
+03_Four_Km,128,4.267,30.753187,76.783419,5600,28598,28230,368,304,0,0,20,"the move ends, still from here: the plant at the top, Sector 9 at the bottom"
+03_Four_Km,239,7.967,30.753187,76.783419,5600,28598,28230,368,304,0,0,20,"last picture, same view"

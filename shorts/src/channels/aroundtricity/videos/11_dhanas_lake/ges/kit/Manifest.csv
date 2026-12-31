@@ -1,0 +1,4 @@
+﻿Project,In seconds,Out exclusive,Image count,First edit frame,Last inclusive,Coverage
+01_Find_Dhanas,6.8,9.7,87,204,290,"City grid to the Dhanas lake area, north up. Retain the wooded perimeter."
+02_Panel_Site,23.8,26.2,72,714,785,Lake area only. Keep wider if resolution or acquisition date is unsuitable.
+03_One_Lake,37.1,40.0,87,1113,1199,Pull out over west Chandigarh. No guessed building pins.

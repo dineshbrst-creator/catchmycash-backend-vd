@@ -1,0 +1,13 @@
+﻿Shot,Zero-based frame,Lat,Lon,Camera m absolute,Approx local ground m,Approx m above ground,Pan,Tilt,Roll,Approx vertical FOV,Arrive via,Check
+01_Find_Dhanas,0,30.76032,76.76652,17200,342,16858,0,0,0,20 deg assumed,start,"City grid to the Dhanas lake area, north up. Retain the wooded perimeter."
+01_Find_Dhanas,2,30.76032,76.76652,17200,342,16858,0,0,0,20 deg assumed,hold,"City grid to the Dhanas lake area, north up. Retain the wooded perimeter."
+01_Find_Dhanas,76,30.7665278,76.7570917,2870,342,2528,0,0,0,20 deg assumed,"ease in and out, log height","City grid to the Dhanas lake area, north up. Retain the wooded perimeter."
+01_Find_Dhanas,86,30.7665278,76.7570917,2870,342,2528,0,0,0,20 deg assumed,hold,"City grid to the Dhanas lake area, north up. Retain the wooded perimeter."
+02_Panel_Site,0,30.7665278,76.7570917,2840,342,2498,0,0,0,20 deg assumed,start,Lake area only. Keep wider if resolution or acquisition date is unsuitable.
+02_Panel_Site,2,30.7665278,76.7570917,2840,342,2498,0,0,0,20 deg assumed,hold,Lake area only. Keep wider if resolution or acquisition date is unsuitable.
+02_Panel_Site,62,30.7665278,76.7570917,1860,342,1518,0,0,0,20 deg assumed,"ease in and out, log height",Lake area only. Keep wider if resolution or acquisition date is unsuitable.
+02_Panel_Site,71,30.7665278,76.7570917,1860,342,1518,0,0,0,20 deg assumed,hold,Lake area only. Keep wider if resolution or acquisition date is unsuitable.
+03_One_Lake,0,30.7665278,76.7570917,2860,342,2518,0,0,0,20 deg assumed,start,Pull out over west Chandigarh. No guessed building pins.
+03_One_Lake,2,30.7665278,76.7570917,2860,342,2518,0,0,0,20 deg assumed,hold,Pull out over west Chandigarh. No guessed building pins.
+03_One_Lake,74,30.76032,76.76652,17200,342,16858,0,0,0,20 deg assumed,"ease in and out, log height",Pull out over west Chandigarh. No guessed building pins.
+03_One_Lake,86,30.76032,76.76652,17200,342,16858,0,0,0,20 deg assumed,hold,Pull out over west Chandigarh. No guessed building pins.
