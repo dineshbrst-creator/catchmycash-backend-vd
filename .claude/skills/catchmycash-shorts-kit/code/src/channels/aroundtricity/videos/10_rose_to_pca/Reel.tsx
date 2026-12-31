@@ -9,7 +9,7 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import '@fontsource/archivo-black/400.css';
 import {projector, trackPose} from '../../../../engine/map/geo';
-import {AQUA, Captions, Chip, CommentBar, Drop, FONT, FOREST, Follow, Handle, HookWords, IVORY, Km, MARIGOLD, MODEL, Pinch, Rain, Ripple, Sparks, Spray, Stops, Svg, Tag, Titles, clamp, full, landing, mix, ramp, smooth, type XY} from './art';
+import {AQUA, Captions, Chip, CommentBar, Drop, FONT, FOREST, Follow, HEAD, Handle, HookWords, INK, INKED, IVORY, Km, MARIGOLD, MODEL, Pinch, Rain, Ripple, Sparks, Spray, Stops, Svg, Tag, Titles, clamp, full, landing, mix, ramp, smooth, type XY} from './art';
 import {BAR, BEAT, CARD, CARD_LEN, CHIPS, DUO, FADES, FAR, HANDLE, HOP, KM, LAND, NEAR, OVAL, PINCH, RAIN, RIVER, SEGS, STOPS, STORY, TITLES, TRAVEL, WAY, modelFrame, segAt} from './edit';
 import {TRACKS} from './ges/tracks';
 import {CHOE_CITY, CHOE_SOUTH, POINTS} from './places';
@@ -67,9 +67,16 @@ const Card: React.FC<{f: number}> = ({f}) => { const c = ramp(f, BEAT.out, BEAT.
   return <><div style={{...full, filter: blur > 0 ? `blur(${blur.toFixed(2)}px)` : undefined, transform: `scale(${1 + .05 * k * clamp((t + 2) / 6)})`}}>{c < 1 ? <Model f={CARD - 1} id="R01" /> : null}<Model f={CARD} id="O02" style={{opacity: c}} /></div><div style={{...full, background: `radial-gradient(circle at 50% 42%, rgba(30,120,86,.46), rgba(4,30,22,.88) 82%)`, opacity: k * clamp((t + 2) / 6)}} />
     {f < BEAT.out + 13 ? <div style={{opacity: 1 - ramp(f, BEAT.out + 1, BEAT.out + 11)}}><Follow f={f} a={CARD + 1} tap={BEAT.tap} handle={PROFILE.handle} lines={['Tricity ke interesting facts', 'aur updates, sabse pehle']} /></div> : null}</>; };
 
+const fontsReady = () => Promise.all(['500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '800 40px Poppins', '400 40px "Archivo Black"'].map((x) => document.fonts.load(x)));
+// the Reel's cover (a still, not in the video): the hook's rose and its drop, with the "?" that is open to the end. The words stand inside Instagram's 3:4 crop (y 240-1680)
+export const Cover: React.FC = () => { const [h] = useState(() => delayRender('fonts')); useEffect(() => { fontsReady().then(() => continueRender(h)); }, [h]);
+  return <AbsoluteFill style={{background: INK}}><div style={{width: 1080, height: 1920, position: 'relative', overflow: 'hidden'}}><Model f={15} id="O01" /><div style={{...full, background: 'linear-gradient(rgba(6,42,32,.62) 0, rgba(6,42,32,.36) 26%, transparent 42%, transparent 74%, rgba(6,42,32,.72) 88%)'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center', whiteSpace: 'nowrap'}}><div style={{fontFamily: FONT, fontWeight: 800, fontSize: 56, lineHeight: '70px', color: IVORY, ...INKED(14)}}>Chandigarh ke Rose Garden se</div><div style={{fontFamily: HEAD, fontSize: 158, lineHeight: '166px', letterSpacing: -3, ...INKED(28)}}><div style={{color: MARIGOLD}}>EK BOOND</div><div style={{color: IVORY, fontSize: 142, lineHeight: '152px'}}>KAHAN TAK?</div></div></div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1560, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 36, color: IVORY, letterSpacing: 1}}>3D illustration / {PROFILE.handle}</div></div></AbsoluteFill>; };
+
 export const Reel: React.FC<{captions: boolean; card: boolean}> = ({captions: show, card}) => {
   const g = useCurrentFrame(), {width} = useVideoConfig(), [h] = useState(() => delayRender('fonts')), inCard = card && g >= CARD && g < CARD + CARD_LEN, end = g >= CARD + (card ? CARD_LEN : 0), f = end && card ? g - CARD_LEN : g;
-  useEffect(() => { Promise.all(['500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '800 40px Poppins', '400 40px "Archivo Black"'].map((x) => document.fonts.load(x))).then(() => continueRender(h)); }, [h]);
+  useEffect(() => { fontsReady().then(() => continueRender(h)); }, [h]);
   return <AbsoluteFill style={{background: FOREST}}><div style={{width: 1080, height: 1920, position: 'absolute', left: 0, top: 0, overflow: 'hidden', transform: `scale(${width / 1080})`, transformOrigin: '0 0', color: IVORY}}>
     {inCard ? <Card f={g} /> : <><Scene f={f} end={end} />{!card && f >= CARD && f < CARD + 5 ? <Model f={CARD - 1} id="R01" style={{opacity: 1 - (f - CARD + 1) / 6}} /> : null}<Over f={f} /><Stops f={f} /><Chip f={f} list={CHIPS} /><Handle f={f} a={HANDLE[0]} b={HANDLE[1]} text={PROFILE.handle} /><Titles f={f} list={TITLES} /><HookWords f={f >= CARD ? f - STORY : f} /><CommentBar f={f} a={BAR.a} b={BAR.b} text={BAR.t} />{show ? <Captions f={f} data={captions as any} end={CARD} /> : null}</>}</div></AbsoluteFill>;
 };

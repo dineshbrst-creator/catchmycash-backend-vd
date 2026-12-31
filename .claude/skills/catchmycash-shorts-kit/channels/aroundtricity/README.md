@@ -63,7 +63,7 @@ Details and previews: [`../../global/CATALOG.md`](../../global/CATALOG.md). Chan
 - `aroundtricity/07_chandigarh_aisa_hota` (v1)
 - `aroundtricity/08_leisure_valley` (v2)
 - `aroundtricity/09_sukhna_190` (v3)
-- `aroundtricity/10_rose_to_pca` (v0)
+- `aroundtricity/10_rose_to_pca` (v1)
 - `aroundtricity/90_chandigarh_showcase` (v2)
 
 Make one: `npm run new-video -- aroundtricity 01_my_story` → `VIDEO=aroundtricity/01_my_story npm run gates` → `bash scripts/cloud_render.sh aroundtricity/01_my_story out/aroundtricity_01_my_story_v1.mp4 Preview lite 4`

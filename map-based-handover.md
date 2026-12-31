@@ -24,6 +24,7 @@
 >   Then C3.35 to C3.37 (2026-12-29): the Sukhna 190 reel, `aroundtricity/09_sukhna_190` (§11I): the owner's four supplied camera projects checked and corrected in copies (D114, D115), their renders checked, icons drawn from the tracked camera, a moving draft (D116–D119), then 3D pins on 13 real dams (C3.38, D120, D121), then the lake's catchment and three new 3D scenes (C3.39, D122–D124), then the 3D lake 35 % less deep and the owner's yes to the full-size 3D render (C3.40, D125), done in C3.41; **v1 finished** in C3.42.
 >   Then C3.47 (2026-12-30): the Rose Garden to PCA Stadium reel, `aroundtricity/10_rose_to_pca` (§11J): five supplied camera projects checked, E01 corrected in a copy, D128.
 >   Then C3.48 (2026-12-30): the reel itself on the owner's five map renders, 3D hook with a hint, drops as icons on the maps, draft v1 (§11J), D129, D130.
+>   Then C3.49 (2026-12-31): v1 of that reel rendered (55 s, 50 s, both clean, with and without music), D131.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -95,7 +96,7 @@
 | **"Chandigarh aisa hota?"** `aroundtricity/07_chandigarh_aisa_hota` (an edited reel, 58 s) | aroundtricity | Hinglish | **v1 rendered** (C3.27): final, exact 58 s, both clean, project ZIP (§11G) | **The owner's verdict** |
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
 | **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **v3** (C3.45): the voice repaired at 34–39 s, clean file delivered. **v2** (C3.44): a clearer 3D opening; the map shots did not change. **v1** is kept (C3.42). music approved (C3.46), v3 clean is the final file |
-| **"Rose Garden se PCA Stadium tak?"** `aroundtricity/10_rose_to_pca` (an edited reel, 50 s + 5 s follow card) | aroundtricity | Hinglish | **Draft v1** (C3.48): on the owner's five map renders; waits for the go-ahead for the full-size 3D render |
+| **"Rose Garden se PCA Stadium tak?"** `aroundtricity/10_rose_to_pca` (an edited reel, 50 s + 5 s follow card) | aroundtricity | Hinglish | **v1** rendered (C3.49) on the owner's five map renders; waits for the owner's verdict and their yes or no to the music |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -844,7 +845,8 @@ A 50 s Hinglish Reel from the owner's kit (C3.47; full detail in `HANDOFF.md` B3
 - **Names on the maps in the edit:** no channel line and no junction pin (the owner's rule); the blue Hockey Stadium beside the PCA ground and the straight canal in E05 must not be mistaken for the ground and the river.
 - **The reel (C3.48, `HANDOFF.md` B40):** the owner's 750 frames, icons placed with Earth Studio's tracked camera. The icons are 3D drops: a "?" drop falls onto the Rose Garden and turns into a rose, drops 36 and 53 land on their sectors, a ring runs round the oval while everybody guesses, the "?" travels along the channel and turns into the river at the Ghaggar. A row of five drops at the top right shows what has been reached.
 - **E03 → 3D without a visible change of place:** `build_pca.py` starts with E03's last camera over streets, houses, trees and the channel drawn from OpenStreetMap, then tilts up into the evening.
-- **Next:** the owner's go-ahead, 784 full-size 3D frames, final files.
+- **v1 (C3.49):** 784 full-size 3D frames, final files, `REPORT.md`. The Google Earth logo is measured on every map frame of the exported file.
+- **Next:** the owner's verdict, and yes or no to the music.
 
 ## 12. Decisions D49–D115
 
@@ -1137,6 +1139,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.46 | "Keep the music" | Sukhna 190: music approved, the clean v3 is final; documents only | this entry's commit |
 | C3.47 | "here is the new topic please start with : Start with 01_BEFORE_EARTH.txt" | `aroundtricity/10_rose_to_pca`: five supplied `.esp` checked (750 frames), E01 corrected in a copy, checklist, guides, D128 | this entry's commit |
 | C3.48 | "here is the esp exported files link … hook needs a attractive and stunning animation … there was a hint" | `aroundtricity/10_rose_to_pca`: the reel on the five renders, 3D hook with a hint, drop icons, sound, draft v1, D129, D130 | this entry's commit |
+| C3.49 | "Start full render"; "check the 3D render progress" | `aroundtricity/10_rose_to_pca` v1: final files, cover, report, project ZIP, D131 | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
