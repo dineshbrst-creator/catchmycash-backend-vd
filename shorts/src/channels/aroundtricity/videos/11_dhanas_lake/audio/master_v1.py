@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The final sound: three stems (voice, music, effects) and the master, for the whole reel or for one hook. Needs numpy and ffmpeg.
-usage: python3 audio/master_v1.py <out folder> <hook1 | hook2 | full> [cues_v1 | cues_v1_nomusic]
+usage: python3 audio/master_v1.py <out folder> <hook1 | hook2 | story | full> [cues_v1 | cues_v1_nomusic]      story = the exact 50 s: the same sound without the 5 s of the follow card
 Same graph as the engine's mix.py, but the master is the sum of the stems at ONE constant gain (-14 LUFS) with a true-peak limiter (-1.5 dBTP). mix.py's loudnorm goes into its
 dynamic mode when a peak would pass the limit, and then the level drifts."""
 import json, os, re, subprocess, sys, tempfile, wave
@@ -32,7 +32,7 @@ def stems(cues, T):
     if 'until' in C['voice']: u = int(C['voice']['until'] * 48000); S[0][u - 480:u] *= np.linspace(1, 0, 480)[:, None]; S[0][u:] = 0      # the voice ends here (10 ms fade)
     return S, L, len(fx), M
 
-PARTS = {'hook1': (0, 346 / 30), 'hook2': (712 / 30, 938 / 30), '': (0, None)}                       # the drafts of the two hooks, cut out of the reel's sound; '' = the whole reel
+PARTS = {'hook1': (0, 346 / 30), 'hook2': (772 / 30, 998 / 30), 'story': (0, None), '': (0, None)}                       # the drafts of the two hooks, cut out of the reel's sound; '' = the whole reel
 def main():
     out, part = sys.argv[1], sys.argv[2]; only = sys.argv[3:]; os.makedirs(out, exist_ok=True); p0, p1 = PARTS[part if part != 'full' else '']
     for cues, name in (('cues_v1', 'dhanas_lake_v1'), ('cues_v1_nomusic', 'dhanas_lake_v1_nomusic')):
@@ -41,6 +41,7 @@ def main():
         with tempfile.TemporaryDirectory() as T:
             S, L, k, M = stems(os.path.join(HERE, cues + '.json'), T); L = p1 or L
             S = [s[int(p0 * 48000):int(L * 48000)].copy() for s in S]
+            if part == 'story': a, b, k_ = int(49.6 * 48000), int(54.6 * 48000), 480; w = np.linspace(0, 1, k_)[:, None]; S = [np.concatenate([s[:a - k_], s[a - k_:a] * (1 - w) + s[b - k_:b] * w * (n > 0), s[b:]]) for n, s in enumerate(S)]; L = 50.0      # the card is cut out; the voice's follow line goes with it
             for s in S: s[-1440:] *= np.linspace(1, 0, 1440)[:, None]; (p0 and s[:240].__imul__(np.linspace(0, 1, 240)[:, None]))      # 30 ms at the end, 5 ms at the start of a part
             F = [f'{out}/{name}_stem_{s}.wav' for s in ('voice', 'music', 'effects')]; master = f'{out}/{name}_final_mix.wav'; g = 0.0; wr(f'{T}/sum.wav', sum(S) * 0.5)
             for _ in range(5):

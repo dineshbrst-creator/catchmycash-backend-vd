@@ -1,17 +1,19 @@
-"""Music PROPOSAL for the two hooks (it needs the owner's yes):   python3 audio/score_v1.py   (numpy, scipy, ffmpeg with rubberband)
+"""Music PROPOSAL for the whole reel (it needs the owner's yes):   python3 audio/score_v1.py   (numpy, scipy, ffmpeg with rubberband)
   bed_v1    a new cut of the channel's own first score, the city drawn as a human body (01, 92.00 bpm, D minor: a quiet drone that starts to breathe and then to walk), brought to 90 bpm without a change of pitch.
             One beat = 20 frames. Every part starts on one of its own strong beats exactly at a beat of the picture (list P, seconds of the reel).
             Under water (5.43-8.13 s) the SAME music goes on behind the surface: a low filter closes with the splash and opens when the camera comes out.
-            The strongest beat of the piece stands on "Solar panel!" (10.80 s). In hook 2 the scissors cut the cable AND the music (29.90 s): "Kaise?" stands in silence, on one held chord.
-  bed_v1_ducked   the bed under this voice: 11 dB down from just before each phrase until just after it (audio/words.json)
-State: hook 1 (0-11.53 s) and hook 2 (23.73-31.27 s)."""
+            The strongest beat of the piece stands on "Solar panel!" (10.80 s). The last bubble of oxygen stops the music (23.30 s), the first drops of the fountains bring it back (23.53 s).
+            In hook 2 the scissors cut the cable AND the music (31.90 s): "Kaise?" stands in silence, on one held chord of the Morni score, which then carries the answer. The buildings jump up to its drums,
+            the golden one stands on the strongest beat of the end (41.23 s). Then only the drone of the beginning is left, so the last picture runs into the first.
+  bed_v1_ducked   the bed under this voice: 11 dB down from just before each phrase until just after it (audio/words.json)"""
 import json, os, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; LEN = 53.0; N = int(SR * LEN); BEAT = 60 / 90; db = lambda g: 10 ** (g / 20)
+H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; LEN = 55.0; N = int(SR * LEN); BEAT = 60 / 90; db = lambda g: 10 ** (g / 20)
 def load(f, tempo): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-af', f'rubberband=tempo={tempo:.6f}:transients=crisp:detector=compound:phase=laminar:window=standard:pitchq=quality', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
 def save(name, x): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '256k', f'{H}/{name}.mp3'], input=np.clip(x, -1, 1).astype(np.float32).tobytes(), check=True)
 def lufs(x): a = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585], x, axis=0); b = lfilter([1, -2, 1], [1, -1.99004745483398, 0.99007225036621], a, axis=0); return -0.691 + 10 * np.log10(np.mean(b ** 2, axis=0).sum() + 1e-12)      # BS.1770, no gate
-DEEP = [(38, 45, 6), (77, 81, 9), (147, 150, 8), (207, 235, 10), (270, 278, 6), (334, 344, 6)]                # (from, to in frames, dB): the last, quiet words of a sentence need more room
+DEEP = [(38, 45, 6), (77, 81, 9), (147, 150, 8), (207, 235, 10), (270, 278, 6), (334, 344, 6),
+        (425, 440, 4), (517, 526, 5), (589, 597, 3), (650, 656, 7), (697, 705, 4), (761, 768, 11), (1033, 1044, 3), (1131, 1138, 3), (1216, 1234, 7), (1269, 1274, 8), (1352, 1358, 6), (1403, 1413, 8)]                # (from, to in frames, dB): the last, quiet words of a sentence need more room
 q3 = lambda u: (lambda v: v * v * (3 - 2 * v))(np.clip(u, 0, 1))
 def duck(n, depth, pre=.16, post=.12, down=.16, up=.55):       # gain curve: `depth` dB under every phrase of the voice; phrases closer than 0.5 s stay one
     P = []
@@ -31,10 +33,18 @@ P = [('c', 0, 0, F(76), -23.5, .02, .30),              # the drone alone: a lake
      ('c', 20, F(76), F(116), -21.5, .10, .06),        # a soft pulse: the camera goes up
      ('c', 32, F(116), F(163), -19.5, .02, .03),       # the first drums: seen from space
      ('c', 34, F(163), F(244), -21.0, .02, .03),       # under water: the same music behind the surface
-     ('c', 48, F(244), F(442), -18.0, .01, .40),       # out of the water; four beats later its strongest beat: "Solar panel!"
-     ('c', 40, F(725), F(897), -19.5, .02, .012),      # "Asli twist!": it walks; the scissors cut it off
-     ('m', 39, F(917), F(948), -22.0, .03, .40)]       # one held chord: "Kaise?"
-WET = [(F(163), F(244))]                                # the filter is closed here
+     ('c', 48, F(244), F(536), -18.0, .01, .03),       # out of the water; four beats later its strongest beat: "Solar panel!"; in the B flat part the fountains rise
+     ('c', 4, F(536), F(699), -22.5, .03, .05),        # under water again, only the drone: 200 fish. It ends with the last bubble
+     ('c', 64, F(706), F(772), -19.0, .02, .05),       # the first drops: the music is back
+     ('c', 40, F(785), F(957), -19.5, .02, .012),      # "Asli twist!": it walks; the scissors cut it off
+     ('m', 39, F(977), F(1044), -22.5, .03, .10),      # one held chord: "Kaise?", then "Panel toh jheel par"
+     ('m', 42, F(1044), F(1147), -20.0, .03, .03),     # the bill; two beats later "credit"
+     ('c', 72, F(1147), F(1237), -18.5, .02, .02),     # fourteen buildings, and one more grows
+     ('c', 80, F(1237), F(1360), -17.5, .02, .30),     # it stands: "UT Secretariat"; "one lake, fifteen buildings"
+     ('c', 4, F(1360), F(1488), -23.0, .20, .12),      # back in the mist: the drone
+     ('m', 56, F(1488), F(1638), -21.0, .04, .30),     # the follow card
+     ('c', 7, F(1638), F(1650), -24.0, .30, .002)]     # the breath before the first picture
+WET = [(F(163), F(244)), (F(536), F(702))]              # the filter is closed here
 y = np.zeros((N + SR, 2))
 for s, n0, a, b, L, fi, fo in P:
     i0 = int((T0[s] + n0 * BEAT - fi) * SR); pad = max(0, -i0); i0 = max(0, i0); m = int((b - a + fi + fo) * SR) - pad; x = B[s][i0:i0 + m].copy(); m = len(x); c = x[int(fi * SR) - pad:int((fi + b - a) * SR) - pad]; x *= db(L - lufs(c)); g = np.ones(m); q = max(1, int(fi * SR) - pad); g[:q] = np.sin(np.linspace(0, np.pi / 2, q)); q = min(m, int(fo * SR)); g[-q:] *= np.cos(np.linspace(0, np.pi / 2, q)) ** 1.5

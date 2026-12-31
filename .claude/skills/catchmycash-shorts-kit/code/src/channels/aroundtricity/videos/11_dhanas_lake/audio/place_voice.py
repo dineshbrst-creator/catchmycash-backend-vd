@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""One natural take (voice_rudra_v1f, speed 1.14), no word changed, stretched or cut: every part between two breaths is moved to the picture it belongs to; only silences differ.
-python3 audio/place_voice.py -> audio/voice.wav (53 s; the first 48 s are the story, then the follow line), audio/words.json, captions.json, captions.srt, and a table of words in frames"""
+"""One natural take (voice_rudra_v1f, speed 1.14) and, for the fish line, its own take (voice_line8b, the same voice and speed: the line was written again after the laboratory report of 2019 was found, facts.md).
+No word changed, stretched or cut: every part between two breaths is moved to the picture it belongs to; only silences differ.
+python3 audio/place_voice.py -> audio/voice.wav (55 s; the first 50 s are the story, then the follow line), audio/words.json, captions.json, captions.srt, and a table of words in frames"""
 import json, os, re, subprocess
-H = os.path.dirname(os.path.abspath(__file__)); TAKE, FOLLOW, LEN, CARD, T_FOLLOW = 'voice_rudra_v1f', 'voice_follow', 53.0, 47.6, 47.86
-OWN = {}                                                      # lines with their own take
+H = os.path.dirname(os.path.abspath(__file__)); TAKE, FOLLOW, LEN, CARD, T_FOLLOW = 'voice_rudra_v1f', 'voice_follow', 55.0, 49.6, 49.86
+OWN = {7: 'voice_line8b'}                                                      # lines with their own take
 # (line, first word of the part, second in the reel). A part starts at a breath of the take. Picture beats in brackets (frames / 30)
 AT = [(0, 0, .10), (0, 5, 1.76),                                 # the plant in the mist; the question
       (1, 0, 3.00), (1, 2, 3.82),                                # the camera shoots up 66-114, the real satellite map from 114
       (2, 0, 5.50), (2, 2, 6.32),                                # the hint: the fish 163-244
       (3, 0, 8.25), (4, 0, 9.62), (5, 0, 11.85), (6, 0, 15.08),  # the dive to the lake 244, the plant in daylight, 500 kilowatt, the fountains
-      (7, 0, 17.86), (7, 2, 18.75), (8, 0, 21.70),                # the hint is paid off: oxygen, the fish, the fountains
-      (9, 0, 24.00), (9, 3, 25.06), (9, 6, 26.22),                # hook 2: made here ... the bill four kilometres away
-      (10, 0, 28.80), (10, 7, 30.47),                             # no wire of its own. How?
-      (11, 0, 31.45), (12, 0, 33.00), (13, 0, 36.35), (14, 0, 38.37),
-      (15, 0, 40.85), (16, 0, 43.85), (17, 0, 45.25), (17, 1, 46.15)]
+      (7, 0, 17.867), (7, 2, 18.667), (7, 4, 19.90), (7, 11, 22.133), (7, 12, 22.633),      # the hint is paid off: 200 fish, 2019. The reason: oxygen
+      (8, 0, 23.70),                                              # the fountains mix air into the water
+      (9, 0, 26.00), (9, 3, 27.06), (9, 6, 28.22),                # hook 2 (picture 772): made here ... the bill four kilometres away
+      (10, 0, 30.80), (10, 7, 32.47),                             # no wire of its own. How?
+      (11, 0, 33.45), (12, 0, 35.00), (13, 0, 38.35), (14, 0, 40.37),
+      (15, 0, 42.85), (16, 0, 45.85), (17, 0, 47.25), (17, 1, 48.15)]
 LEVEL = 'acompressor=threshold=0.05:ratio=2:attack=6:release=140:knee=6:makeup=2.6'      # a light 2:1 levelling: the quiet ends of the sentences stay clear on a phone; the loudness stays the same
 L = [l.rstrip('\n').split('|') for l in open(f'{H}/script_pairs.txt', encoding='utf-8') if l.strip() and l[0] != '#']
 def silences(f):
@@ -53,7 +55,7 @@ for n, cc in enumerate(CAPS):
         C.append({'s': R[0][0]['s'], 'e': R[-1][-1]['e'], 'rows': R}); words += [w for r in R for w in r]
 for n, c in enumerate(C): c['s'] = round(max(0, c['s'] - .06, C[n - 1]['rows'][-1][-1]['e'] if n else 0), 3)
 for n, c in enumerate(C): c['e'] = round(min(c['e'] + .6, C[n + 1]['s'] if n + 1 < len(C) else CARD), 3)
-C[-1]['e'] = 47.5                                             # the last question stays until the follow card
+C[-1]['e'] = 49.5                                             # the last question stays until the follow card
 json.dump(words, open(f'{H}/words.json', 'w'), ensure_ascii=False, indent=0); json.dump(C, open(f'{H}/../captions.json', 'w'), ensure_ascii=False, indent=0)
 ts = lambda x: f'{int(x // 3600):02}:{int(x % 3600 // 60):02}:{int(x % 60):02},{int(round(x % 1 * 1000)) % 1000:03}'
 open(f'{H}/../captions.srt', 'w', encoding='utf-8').write('\n'.join(f"{i + 1}\n{ts(c['s'])} --> {ts(c['e'])}\n" + '\n'.join(' '.join(w['w'] for w in r) for r in c['rows']) + '\n' for i, c in enumerate(C)))

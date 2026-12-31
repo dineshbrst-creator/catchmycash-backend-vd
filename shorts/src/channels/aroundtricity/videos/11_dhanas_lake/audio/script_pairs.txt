@@ -11,7 +11,7 @@
 8.62|Yahaan paani par tairte hain / solar panel.|यहाँ पानी पर तैरते हैं सोलर पैनल।
 11.58|Is plant ki peak capacity hai / 500 kilowatt.|इस plant की peak capacity है पाँच_सौ kilowatt।
 15.22|Isi se jheel ke teenon / favvaaron ko bhi bijli mili.|इसी से झील के तीनों फव्वारों को भी बिजली मिली।
--|Aur machhliyan? // Paani mein oxygen ghat rahi thi, / machhliyan mar rahi thi.|और मछलियाँ? पानी में oxygen घट रही थी, मछलियाँ मर रही थीं।
+-|Aur machhliyan? // 2019 mein yahaan kareeb / 200 machhliyan mar gayi thi. // Wajah: oxygen ki kami.|और मछलियाँ? दो_हज़ार_उन्नीस में, यहाँ क़रीब दो_सौ मछलियाँ मर गई थीं। वजह: oxygen की कमी।
 -|Ye favvaare / paani mein hawa milaate hain.|ये फव्वारे पानी में हवा मिलाते हैं।
 -|Par asli twist! // Bijli bani yahaan… // aur bill mein fayda mila / kareeb chaar kilometre door!|पर असली twist! बिजली बनी यहाँ… और bill में फ़ायदा मिला क़रीब चार kilometre दूर!
 -|Beech mein koi alag taar / bhi nahi. // Kaise?|बीच में कोई अलग तार भी नहीं। कैसे?

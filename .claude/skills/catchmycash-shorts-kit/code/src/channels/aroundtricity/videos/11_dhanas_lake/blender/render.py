@@ -1,6 +1,6 @@
 """Render frames of one of this reel's .blend files with Cycles on the GPU (CUDA).
   blender -b --python render.py -- hook.blend <outdir> <width> <samples> <frames>      frames: h44-158,s200-240/2 or h46,h100 (first letter of the scene name + reel frame)
-Files are named by scene and reel frame (h0046.png). Frames that exist are skipped, so a stopped render continues. Motion blur: the scene property "blur" (frame ranges)."""
+Files are named by scene and reel frame (h0046.png). Frames that exist are skipped, so a stopped render continues. Motion blur: the scene property "blur" (frame ranges). "shift" = Blender frame minus reel frame (the ending is built in frames before 0, so that it runs into the opening)."""
 import bpy, sys, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; blend, out, w, spp, spec = a[0], a[1], int(a[2]), int(a[3]), a[4]; bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); SC = {s.name[0].lower(): s for s in bpy.data.scenes}
 p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'CUDA'; p.get_devices()
@@ -14,5 +14,5 @@ for part in spec.split(','):
     for f in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1, int(st or 1)):
         q = os.path.join(out, f'{part[0]}{f:04d}.png')
         if os.path.exists(q): continue
-        t = time.time(); s.frame_set(f); s.render.use_motion_blur = blur(s, f); s.render.filepath = os.path.abspath(q + '.tmp.png'); bpy.ops.render.render(write_still=True, scene=s.name); os.replace(q + '.tmp.png', q); n += 1; print(f'FRAME {part[0]}{f} {time.time() - t:.1f} s', flush=True)
+        t = time.time(); s.frame_set(f + int(s.get('shift', 0))); s.render.use_motion_blur = blur(s, f); s.render.filepath = os.path.abspath(q + '.tmp.png'); bpy.ops.render.render(write_still=True, scene=s.name); os.replace(q + '.tmp.png', q); n += 1; print(f'FRAME {part[0]}{f} {time.time() - t:.1f} s', flush=True)
 print(f'DONE {n} frames in {time.time() - T:.0f} s')
