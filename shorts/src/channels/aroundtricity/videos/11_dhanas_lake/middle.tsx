@@ -2,10 +2,10 @@
 // Numbers and frames come from edit.ts, places in the 3D pictures from blender/fountain_points.json and credit_points.json (the same cameras).
 import React from 'react';
 import {AQUA, CommentBar, DEEP, FONT, HEAD, INK, INKED, IVORY, MARIGOLD, Pill, Slam, Svg, Target, clamp, mix, ramp, settle, smooth, type XY} from './art';
-import {AIR, COUNT, END, JETS, METER, PLUS, SITE, SUM} from './edit';
+import {AIR, COUNT, END, JETS, LATER, METER, PLUS, SITE, SUM} from './edit';
 import FP from './blender/fountain_points.json';
 import CP from './blender/credit_points.json';
-type Points = Record<string, Record<string, number[]>>; const near = (P: Points, k: string, f: number): XY => { const q = P[k][f] ?? P[k][Object.keys(P[k]).slice(-1)[0]]; return {x: q[0], y: q[1]}; };
+type Points = Record<string, Record<string, number[]>>; const near = (P: Points, k: string, f: number): XY => { const q = P[k][f - LATER] ?? P[k][Object.keys(P[k]).slice(-1)[0]]; return {x: q[0], y: q[1]}; };
 const plate = 'rgba(6,42,32,.90)', lift = {filter: 'drop-shadow(0 6px 10px rgba(2,20,14,.45))'};
 
 /** the meter: three drums in a plate. From 000 on; a drum turns fast, slows down and stops with a small knock; when the last one stops, the frame is gold. All digits have one colour: a red last digit means a decimal on real meters, and 500 would read as 50.0 */

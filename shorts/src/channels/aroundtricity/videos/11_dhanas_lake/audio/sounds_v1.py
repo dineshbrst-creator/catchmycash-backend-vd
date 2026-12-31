@@ -1,5 +1,6 @@
 """Sound effects made in code for this reel, and its recorded sounds cut to the picture:   python3 audio/sounds_v1.py   ->  sfx_*.wav beside this file   (numpy, scipy, ffmpeg)
 Water, wood, brass, air. Times are the reel frames of the pictures (edit.ts), so every sound sits on its picture. The recorded sounds come from make_sfx.py, birds, wind and chime from the channel's earlier reels.
+The frames here are those of the FIRST draft (before the second secret of 140 frames came in at 244): words_v1.json has the word times that go with them, cues_v2.py moves the finished files. The sounds of the second secret and of the follow scene are in sounds_v2.py.
 Order: nature, hook 1 (0-346), hook 2 (772-998), then the middle (442-772), the bill and the buildings (1045-1360), the end (1360-1500) and the follow card (1488-1638)."""
 import json, os, random, subprocess, numpy as np
 from scipy.signal import butter, sosfiltfilt, sosfilt, fftconvolve
@@ -13,7 +14,7 @@ def save(name, x, peak):
     x = x * 10 ** (peak / 20) / np.abs(x).max(); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', f'{H}/sfx_{name}.wav'], input=x.astype(np.float32).tobytes(), check=True); print(f'{name:10s} {len(x) / SR:5.2f} s  peak {peak} dB  rms {20 * np.log10(np.sqrt(np.mean(x ** 2))):.1f} dB')
 def under(x, f0, depth):                                      # a long sound steps back under the words of the voice (f0 = its start in the reel, frames)
     t = np.arange(len(x)) / SR + f0 / 30; g = np.zeros(len(x))
-    for w in json.load(open(f'{H}/words.json')): g = np.maximum(g, sm((t - w['s'] + .16) / .12) * sm((w['e'] + .30 - t) / .26))
+    for w in json.load(open(f'{H}/words_v1.json')): g = np.maximum(g, sm((t - w['s'] + .16) / .12) * sm((w['e'] + .30 - t) / .26))
     return x * 10 ** (-depth * g / 20)[:, None]
 def add(y, x, t, pan, g):
     i = int(t * SR); a = (np.clip(pan, -1, 1) + 1) * np.pi / 4; x = x[:max(0, len(y) - i)]

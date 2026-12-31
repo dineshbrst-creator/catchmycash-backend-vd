@@ -1,4 +1,4 @@
-// "Dhanas Lake: ye kya tair raha hai?": the 50 s story, with or without the follow card. Every number is a frame of the reel (30 fps); cuts, labels and beats are in edit.ts, words in captions.json.
+// "Dhanas Lake: ye kya tair raha hai?": the story (54.7 s) with or without the follow scene (with it exactly 60 s). Every number is a frame of the reel (30 fps); cuts, labels and beats are in edit.ts, words in captions.json.
 // Google Earth frames are drawn 1:1; nothing covers their logo or the provider's name. What stands on the maps is drawn here at the real place (places.ts) with the camera of the shot (ges/tracks.ts).
 // No line of electricity between the lake and an office: there is none (the kit's rule). The dashed line is a distance; the cable is there only to be cut.
 import React, {useEffect, useState} from 'react';
@@ -9,13 +9,14 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import '@fontsource/archivo-black/400.css';
 import {projector, trackPose} from '../../../../engine/map/geo';
-import {AQUA, Across, Bubble, Burst, Cable, Captions, Chip, FONT, FOREST, Float, Follow, HookWords, INK, IVORY, MARIGOLD, MODEL, Marks, PIC, Pill, Ripple, Slam, Snip, Sparks, Svg, Tag, Target, Titles, clamp, dOf, full, landing, mix, ramp, settle, smooth, type XY} from './art';
+import {AQUA, Across, Bubble, Burst, Cable, Captions, Chip, Ding, FONT, FOREST, Float, HereArrow, HookWords, INK, IVORY, MARIGOLD, MODEL, Marks, PIC, Pill, Ripple, Slam, Snip, Sparks, Svg, Tag, Target, Titles, clamp, dOf, full, landing, mix, ramp, settle, smooth, type XY} from './art';
 import {Air, Count, End, Jets, Meter, MeterNote, Site} from './middle';
-import {BILL, BOLT, CABLE, CARD, CARD_LEN, CHIPS, FADES, FAR, HERE, HOW, RING, SAT, SEGS, SIZE, STORY, TITLES, TWIST, mapFrame, modelFrame, segAt} from './edit';
+import {BILL, BOLT, CABLE, CALL, CARD, CARD_LEN, CHIPS, FADES, FAR, HERE, HOW, RING, SAT, SEGS, SIZE, STORY, TITLES, TWIST, mapFrame, modelFrame, segAt} from './edit';
 import {TRACKS} from './ges/tracks';
 import {RAFT, SECTOR9, SECTOR9_MID, from} from './places';
-import {PROFILE} from '../../profile';
 import captions from './captions.json';
+import callWords from './captions_call.json';
+import callPoints from './blender/follow_points.json';
 import points from './blender/hook_points.json';
 
 const pad = (n: number, k: number) => String(n).padStart(k, '0'), DRAFT = MODEL.startsWith('draft'), seg = (id: string) => SEGS.find((s) => s.id === id)!;
@@ -36,7 +37,7 @@ const Space: React.FC<{f: number; id: string}> = ({f, id}) => { const at = lens(
     {id === 'E01' ? <><Img src={PIC(8)} style={{position: 'absolute', left: sx - 170, top: sy - 170, width: 340, height: 340, transform: `rotate(${mix(9, -9, v)}deg)`, filter: 'drop-shadow(0 16px 18px rgba(2,20,14,.45))'}} /><Pill f={f} a={S.say[0]} b={S.say[1]} x={540} y={346} t={S.label} size={52} /><Bubble f={f} a={HERE.a} b={HERE.b} x={772} y={1150} to={{x: q.x + r * .8, y: q.y + r * .8}} t={HERE.t} tilt={4} gold /></> : null}</>; };
 
 /** 03, the second question: made here, paid there, no cable between. How? */
-const FourKm: React.FC<{f: number}> = ({f}) => { const at = lens('E03', f), p = at(RAFT), z = at(SECTOR9_MID), h = half(at), L = Math.hypot(z.x - p.x, z.y - p.y) || 1, d = {x: (z.x - p.x) / L, y: (z.y - p.y) / L}, zoom = smooth((f - 834) / 62);
+const FourKm: React.FC<{f: number}> = ({f}) => { const at = lens('E03', f), p = at(RAFT), z = at(SECTOR9_MID), h = half(at), L = Math.hypot(z.x - p.x, z.y - p.y) || 1, d = {x: (z.x - p.x) / L, y: (z.y - p.y) / L}, zoom = smooth((f - 974) / 62);
   const B = BOLT, bt = f - B.hit, bl = landing(bt, B.hit - B.a, 1050), bw = mix(330, 210, zoom), pulse = bt >= 0 ? .55 + .35 * Math.sin(f * .24) : 0;
   const C = BILL, ct = f - C.a, go = clamp((f - C.go) / (C.there - C.go)), s = Math.min(L, mix(0, 780, smooth(go) * .6 + go * .4)), aside = 235 * (1 - smooth(go / .5)), b = {x: p.x + d.x * s + d.y * aside, y: p.y + d.y * s - d.x * aside}, cw = mix(200, 270, go) * (.35 + .65 * settle(ct / 12)), home = f - C.there, hop = go > 0 && go < 1 ? 26 * Math.abs(Math.sin((f - C.go) * .22)) : 0, ask = f >= HOW.a ? .07 * Math.sin((f - HOW.a) * .55) : 0;
   const F = FAR, line = f >= F.a && f < F.b && s > 330, m0 = 62, m1 = s - cw * .98, area = ramp(f, F.area[0], F.area[0] + 12), A: XY = {x: p.x + d.x * m0, y: p.y + d.y * m0}, Z: XY = {x: p.x + d.x * Math.max(m0 + 10, m1), y: p.y + d.y * Math.max(m0 + 10, m1)}, lo = clamp((f - F.a + 1) / 6) * (1 - ramp(f, F.b - 6, F.b)), mid: XY = {x: (A.x + Z.x) / 2, y: (A.y + Z.y) / 2}, r = Math.atan2(d.y, d.x) * 180 / Math.PI;
@@ -59,15 +60,16 @@ const Scene: React.FC<{f: number}> = ({f}) => { const q = FADES.find(([a, b]) =>
 const Size: React.FC<{f: number}> = ({f}) => { const S = SIZE; if (f < S.a || f >= S.b) return null; const P = points as unknown as Record<string, Record<string, number[]>>, xy = (n: string): XY => { if (f >= 116) { const a = lens('E01', f), k = {w: [-38, -3.4], e: [38, 3.4], s: [3.4, -36.2], mid: [0, 0]}[n]!; return a(from(k[0], k[1])); } const q = P[n][f]; return {x: q[0], y: q[1]}; }, m = xy('mid'), s = xy('s'), k = 1.3, off = {x: (s.x - m.x) * k, y: (s.y - m.y) * k}, w = xy('w'), e = xy('e');
   return <Across f={f} a={S.a} b={S.b} p={{x: w.x + off.x, y: w.y + off.y}} q={{x: e.x + off.x, y: e.y + off.y}} t={S.t} />; };
 
-// the follow card hangs over the blurred misty lake, which comes back clear for the last 12 frames and the loop
-const Card: React.FC<{f: number}> = ({f}) => { const t = f - CARD, c = ramp(f, CARD + 137, CARD + 149), k = 1 - c; return <><div style={{...full, filter: k > 0 ? `blur(${(18 * k * clamp((t + 2) / 6)).toFixed(2)}px)` : undefined}}><Model f={CARD} id="H03" /></div><div style={{...full, background: `radial-gradient(circle at 50% 42%, rgba(30,120,86,.46), rgba(4,30,22,.88) 82%)`, opacity: k * clamp((t + 2) / 6)}} />
-    {f < CARD + 150 ? <div style={{opacity: 1 - ramp(f, CARD + 138, CARD + 148)}}><Follow f={f} a={CARD + 1} tap={CARD + 113} handle={PROFILE.handle} lines={['Tricity ke interesting facts', 'aur updates, sabse pehle']} /></div> : null}</>; };
+// follow and subscribe: a sign comes out of the lake and the fish do it first (blender/build_follow.py). The scene starts and ends on the reel's own picture of the misty lake, so it can also be left out
+const Call: React.FC<{f: number; words: boolean}> = ({f, words}) => { const C = CALL, t = f - CARD, n = t < C.cut ? t + C.lead : t - C.cut, P = callPoints as unknown as Record<string, Record<string, number[]>>, at = (k: string): XY => ({x: P[k][n][0], y: P[k][n][1]}), a = at('follow'), b = at('subscribe'), d = at('bell');
+  return <><Img src={staticFile(`${MODEL}/c${pad(n, 4)}.jpg`)} style={full} /><Svg><Sparks t={t - C.hit[0]} x={a.x} y={a.y} r={330} /><Sparks t={t - C.hit[1]} x={b.x} y={b.y} r={330} /><Sparks t={t - C.ding} x={d.x} y={d.y} r={150} /><Ding t={t - C.ding} x={d.x} y={d.y} /></Svg><HereArrow f={t} a={C.arrow[0]} b={C.arrow[1]} /><Burst f={t} at={[C.cut]} />
+    <Chip f={0} list={[[0, 1, 'AI + 3D VISUAL']]} />{words ? <Captions f={f} data={callWords as never} end={CARD + C.cut - 4} wait /> : null}</>; };
 
 const fontsReady = () => Promise.all(['500 40px Poppins', '600 40px Poppins', '700 40px Poppins', '800 40px Poppins', '400 40px "Archivo Black"'].map((x) => document.fonts.load(x)));
 export const Reel: React.FC<{captions: boolean; card: boolean; from?: number}> = ({captions: show, card, from: f0 = 0}) => {
   const g = useCurrentFrame() + f0, {width} = useVideoConfig(), [h] = useState(() => delayRender('fonts')), inCard = card && g >= CARD && g < CARD + CARD_LEN, f = card && g >= CARD + CARD_LEN ? g - CARD_LEN : g;
   useEffect(() => { fontsReady().then(() => continueRender(h)); }, [h]);
   return <AbsoluteFill style={{background: FOREST}}><div style={{width: 1080, height: 1920, position: 'absolute', left: 0, top: 0, overflow: 'hidden', transform: `scale(${width / 1080})`, transformOrigin: '0 0', color: IVORY}}>
-    {inCard ? <Card f={g} /> : <><Scene f={f} /><Size f={f} /><Burst f={f} /><Marks f={f} /><Chip f={f} list={CHIPS} /><Titles f={f} list={TITLES} /><Meter f={f} /><MeterNote f={f} /><Jets f={f} /><Air f={f} /><Count f={f} /><End f={f} /><Slam f={f} a={TWIST.a} b={TWIST.b} hit={TWIST.slam} t={TWIST.t} y={420} size={128} /><HookWords f={f >= CARD ? f - STORY : f} />{show ? <Captions f={f} data={captions.filter((c) => c.rows.flat().slice(-1)[0].e * 30 > f0) as never} end={CARD} /> : null}</>}
+    {inCard ? <Call f={g} words={show} /> : <><Scene f={f} /><Size f={f} /><Burst f={f} /><Marks f={f} /><Chip f={f} list={CHIPS} /><Titles f={f} list={TITLES} /><Meter f={f} /><MeterNote f={f} /><Jets f={f} /><Air f={f} /><Count f={f} /><End f={f} /><Slam f={f} a={TWIST.a} b={TWIST.b} hit={TWIST.slam} t={TWIST.t} y={420} size={128} /><HookWords f={f >= CARD ? f - STORY : f} />{show ? <Captions f={f} data={captions.filter((c) => c.rows.flat().slice(-1)[0].e * 30 > f0) as never} end={CARD} /> : null}</>}
   </div></AbsoluteFill>;
 };

@@ -16,12 +16,16 @@
 | "Bill mein fayda mila kareeb chaar kilometre door" | The Additional Deluxe Building stands in Sector 9. Measured from the plant: 4.0 km to the middle of the sector, 3.4 km to the nearest edge, 4.7 km to the farthest corner. This belongs to that **one** building; where the 14 Forest Department buildings stand is not known to me | [The Tribune, 18 January 2018](https://www.tribuneindia.com/news/archive/chandigarh/mha-okays-rs-72-cr-secretariat-project-530315); OpenStreetMap relation 7892784, measured |
 | "Beech mein koi alag taar bhi nahi" | Confirmed: with virtual net metering "the entire energy generated/injected is exported to the grid" and "adjusted in more than one electricity service connection(s)"; the picture there says "Virtual Flow of Power" | [the same presentation, pages 11 and 12](https://cdnbbsr.s3waas.gov.in/s316026d60ff9b54410b3435b403afd226/uploads/2023/02/2023022310-1.pdf#page=11); JERC net metering rules 2019: [text](https://indiankanoon.org/doc/74078013/), [explained by CEEW](https://www.ceew.in/gfc/quick-reads/explains/virtual-net-metering-group-net-metering) |
 
+| "Aur doosra raaz? Woh 15 buildings mein band hai… aur khulega sabse aakhir mein!" (on the picture: a town of 14 + 1 small houses on the lake bed, a padlock with the number 15) | A teaser for the line above: the credit went into the bills of 14 + 1 buildings. The town, the chains and the lock are symbols and say so on the picture; nothing like it lies in the lake | the same presentation, page 15 |
+
 ## Wording to keep
 - **500 kilowatt is the peak capacity**, never what the plant makes all day.
 - **The fish:** only what happened and what the fountains are for. The 200 fish died in 2019 after heavy rain, three years before this plant: never say it was built because of them. Nobody measured the result afterwards, so never "machhliyan bach gayi".
 - **Power and credit in the past tense.** The plant still floats there, but no report after 2023 says that it still runs or credits.
 - **No "North India's largest", no yearly units, no rupees saved:** those figures belong to this plant and the one in Sector 39 together.
 - **15 buildings**, not 15 meters or 15 whole bills. The 3D shows exactly 14 + 1 houses and 15 small bills; they are symbols ("AI + 3D VISUAL · symbolic"), no real building is copied, and their place on the water says nothing about where the real ones stand. No amount, number or name is on any bill.
+- **The second secret** may say "15 buildings", but not yet what is in them (no "bill", "bijli", "credit" before the second hook: a gate checks it).
+- **The follow scene is play**, not a claim: fish that press buttons. No platform's logo, colours or button shape is copied.
 - **200 fish** is a true count in the 3D scene too. They are shown gasping at the surface (what fish do when oxygen runs low); no dead fish is shown, and the change to clearer water shows what fountains are for, not a measured result.
 - **"Alag taar"** = a private line to those offices. The plant itself has cables, of course.
 - **No pin on a building.** The map shows Sector 9 as an area.

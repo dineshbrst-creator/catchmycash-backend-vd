@@ -1,15 +1,15 @@
 """K, this reel's 3D icons for the maps and the row at the top: every thing stands on its own small round float, like the plant on the lake. Square pictures with a clear background, one frame each:
-1 the floating plant, 2 the rohu, 3 a bill with a question mark, 4 the same bill with the credit, 5 a bolt, 6 an office building, 7 the fountain, 8 a satellite (no float), 9 an empty float.
+1 the floating plant, 2 the rohu, 3 a bill with a question mark, 4 the same bill with the credit, 5 a bolt, 6 an office building, 7 the fountain, 8 a satellite (no float), 9 an empty float, 10 the padlock of the second secret, 11 the same lock open.
 blender -b --python build_icons.py  ->  icons.blend        Original models. The bill has no numbers on purpose (none are known)."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, math, random
 import numpy as np
 from mathutils import Vector
-import lib, kit, parts, land, wet, rohu
+import lib, kit, parts, land, wet, rohu, props
 from lib import Mesh, M, TAU, lerp, srgb as S, mat
 from land import scene, key_values, noise, obj, ramp_of
 from parts import node_mat, mix
-N = 9; SC, C = scene('K Icons', 1, N); SC['tall'] = 1.0; T, ST = C['Things'], C['Studio']; HERE = os.path.dirname(os.path.abspath(__file__)); wet.water_mat(); land.foam_mat(); font = bpy.data.fonts.load(os.path.join(HERE, 'Poppins-Bold.ttf'), check_existing=True)
+N = 11; SC, C = scene('K Icons', 1, N); SC['tall'] = 1.0; T, ST = C['Things'], C['Studio']; HERE = os.path.dirname(os.path.abspath(__file__)); wet.water_mat(); land.foam_mat(); font = bpy.data.fonts.load(os.path.join(HERE, 'Poppins-Bold.ttf'), check_existing=True)
 def show(o, *fr):
     for f in range(1, N + 1): o.hide_render = f not in fr; o.keyframe_insert('hide_render', frame=f)
 for n, c, r, kw in (('float', '#F7F3E6', .34, dict(coat=.5)), ('floatd', '#C9C2AE', .5, {}), ('pv2', '#0C2F63', .12, dict(metal=.25, coat=1.0)), ('grid', '#DCE8F2', .35, dict(metal=.4)), ('paper', '#FFFDF4', .6, dict(emit=.10)), ('head', '#0E5A48', .45, dict(emit=.08)), ('ink', '#A9B3AC', .6, {}), ('gold', '#FFBE1E', .20, dict(metal=.60, coat=.8, emit=.42)), ('goldd', '#D98A06', .30, dict(metal=.6, emit=.20)),
@@ -80,6 +80,10 @@ for s in (-1, 1):
     for j in range(2):
         for i in range(3): x0 = s * (.42 + i * .27); x1 = x0 + s * .255; z0 = -.28 + j * .285; k.box((min(x0, x1), -.014, z0), (max(x0, x1), .014, z0 + .27), 'pv2'); k.box((min(x0, x1), -.019, z0 + .128), (max(x0, x1), -.015, z0 + .142), 'grid'); k.box(((x0 + x1) / 2 - .007, -.019, z0), ((x0 + x1) / 2 + .007, -.015, z0 + .27), 'grid')
 o = k.build('Satellite body', T, bevel=.010); o.parent = sat; show(o, 8); k = Mesh(); k.lathe([(.02, 0), (.12, .018), (.22, .07), (.29, .15), (.275, .155), (.20, .085), (.10, .035), (.01, .02)], 48, 'white'); k.tube([Vector((0, 0, .02)), Vector((0, 0, .24))], [.012, .012], 8, 'silver'); k.ball((0, 0, .25), .032, 'red', 14, 10); o = k.build('Dish', T, shade=True); o.parent = sat; o.location = (0, -.40, -.05); o.rotation_euler = (math.radians(112), 0, math.radians(18)); show(o, 8)
+# 10, 11 the padlock, shut and open
+props.materials()
+for f_, open_ in ((10, 0.0), (11, 1.0)):
+    lock, bow, key = props.padlock(T, f'Lock {f_}'); lock.scale = (3.5,) * 3; lock.location = (0, .02, 1.55 if f_ == 10 else 1.50); lock.rotation_euler = (0, math.radians(-4), math.radians(-90 - 16)); props.bow_pose(bow, open_); key.color = (.9 if f_ == 11 else .35, 0, 0, 1); [show(q_, f_) for q_ in lock.children_recursive if q_.type != 'EMPTY']
 parts.light('Sun', SC, 'SUN', (-9, -12, 15), (0, 0, 0), 3.4, colour='#FFF0D2', angle=4.0); parts.light('Edge light', SC, 'AREA', (7, 7, 5), (0, 0, .6), 700, (4, 8), '#BFEFFF'); parts.light('Window', SC, 'AREA', (6, -8, 7), (0, 0, .6), 420, (6, 6), '#FFFFFF')
 SC.world = kit.sky('Studio air', '#CFE4C8', '#EAF4E6', '#9CCBDA', '#FFE2A8', (-14, -20, 22), 9.0, .5, .1, .85, below='#6E8C7C')
 cam = lambda f: ((0, 0, .30 if f in (1, 9) else .82 if f == 8 else .72), (2.55 if f in (1, 9) else 2.62 if f == 8 else 3.05) / (2 * math.tan(math.radians(13))), 0, {1: 38, 9: 38, 8: 6}.get(f, 17), 26, None); co = parts.bake('Camera K', SC, ST, cam, 1, N, None, (.05, 100)); co.data.sensor_fit = 'HORIZONTAL'

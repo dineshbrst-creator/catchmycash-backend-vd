@@ -1,12 +1,13 @@
 # "Dhanas Lake" v1: one line per spoken unit.
 # start second in the kit (- = new) | Roman caption (/ = line break, // = a new caption) | spoken line (Hindi words and Indian names in Devanagari, English words in Latin letters: D61). _ joins spoken words that are one caption word
-# NEW are the two hooks (the owner, 2026-12-31: "it's both hooks more factful and interesting"), the fish line that answers the first hint, and the last three words. Every other word is the kit's:
+# NEW are the two hooks (the owner, 2026-12-31: "it's both hooks more factful and interesting"), the fish line that answers the first hint, the second secret (the owner, later that day: "after iska raaz machliyon se juda hai … there is also another secret or reveal"), and the last three words. Every other word is the kit's:
 #   kit 0.0|Chandigarh ki is jheel mein bijli banti hai. Ab batao… Paani se ya dhoop se? Dhoop se!
 #   kit 18.68|Par is jheel ka… shehar ki in buildings ke bijli bill se kya connection hai?
 #   kit 41.68|Paani ya dhoop?
 -|Chandigarh ki ek jheel par… / ye kya tair raha hai?|चंडीगढ़ की एक झील पर… ये क्या तैर रहा है?
 -|Itna bada, / ki space se bhi dikhta hai!|इतना बड़ा, कि space से भी दिखता है!
 -|Ek hint: iska raaz / machhliyon se juda hai.|एक hint: इसका राज़ मछलियों से जुड़ा है।
+-|Aur doosra raaz? // Woh 15 buildings mein / band hai… // aur khulega / sabse aakhir mein!|और दूसरा राज़? वो पंद्रह buildings में बंद है… और खुलेगा सबसे आख़िर में!
 6.80|Ye hai Dhanas Lake.|ये है धनास लेक।
 8.62|Yahaan paani par tairte hain / solar panel.|यहाँ पानी पर तैरते हैं सोलर पैनल।
 11.58|Is plant ki peak capacity hai / 500 kilowatt.|इस plant की peak capacity है पाँच_सौ kilowatt।

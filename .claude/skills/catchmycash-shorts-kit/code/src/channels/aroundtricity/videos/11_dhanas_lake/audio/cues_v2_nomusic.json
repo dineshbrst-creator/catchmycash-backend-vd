@@ -1,0 +1,430 @@
+{
+ "length": 60.0,
+ "lufs": -14,
+ "voice": {
+  "file": "voice.wav",
+  "gain": 0
+ },
+ "sfx": [
+  {
+   "file": "sfx_wake.wav",
+   "at": 0.0,
+   "gain": -5
+  },
+  {
+   "file": "sfx_ambience.mp3",
+   "at": 0,
+   "gain": 0
+  },
+  {
+   "file": "sfx_lift.wav",
+   "at": 0.867,
+   "gain": -4
+  },
+  {
+   "file": "sfx_guess.wav",
+   "at": 1.867,
+   "gain": -7
+  },
+  {
+   "file": "sfx_rise.wav",
+   "at": 2.433,
+   "gain": -9.5
+  },
+  {
+   "file": "sfx_size.wav",
+   "at": 3.2,
+   "gain": -12.5
+  },
+  {
+   "file": "sfx_sat.wav",
+   "at": 3.933,
+   "gain": -5
+  },
+  {
+   "file": "sfx_here.wav",
+   "at": 4.6,
+   "gain": -13
+  },
+  {
+   "file": "sfx_fall.wav",
+   "at": 5.0,
+   "gain": -7
+  },
+  {
+   "file": "sfx_plunge_in.wav",
+   "at": 5.367,
+   "gain": -4
+  },
+  {
+   "file": "sfx_hint.wav",
+   "at": 5.633,
+   "gain": -6.5
+  },
+  {
+   "file": "sfx_fish.wav",
+   "at": 6.533,
+   "gain": -4
+  },
+  {
+   "file": "sfx_ask2.wav",
+   "at": 8.4,
+   "gain": -7
+  },
+  {
+   "file": "sfx_windows.wav",
+   "at": 9.467,
+   "gain": -8
+  },
+  {
+   "file": "sfx_chains_.wav",
+   "at": 10.133,
+   "gain": -10.5
+  },
+  {
+   "file": "sfx_lock_falls.wav",
+   "at": 10.733,
+   "gain": -12
+  },
+  {
+   "file": "sfx_snap.wav",
+   "at": 11.067,
+   "gain": -3.5
+  },
+  {
+   "file": "sfx_dark.wav",
+   "at": 11.133,
+   "gain": -8
+  },
+  {
+   "file": "sfx_young.wav",
+   "at": 11.2,
+   "gain": -8
+  },
+  {
+   "file": "sfx_keyhole.wav",
+   "at": 11.333,
+   "gain": -9
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 11.567,
+   "gain": -10
+  },
+  {
+   "file": "sfx_solved.wav",
+   "at": 12.0,
+   "gain": -17
+  },
+  {
+   "file": "sfx_out.wav",
+   "at": 12.667,
+   "gain": -5
+  },
+  {
+   "file": "sfx_dive.wav",
+   "at": 12.767,
+   "gain": -5
+  },
+  {
+   "file": "sfx_name.wav",
+   "at": 12.967,
+   "gain": -9
+  },
+  {
+   "file": "sfx_answer.wav",
+   "at": 15.4,
+   "gain": -10
+  },
+  {
+   "file": "sfx_solved.wav",
+   "at": 15.667,
+   "gain": -11
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 16.867,
+   "gain": -14
+  },
+  {
+   "file": "sfx_meter.wav",
+   "at": 17.067,
+   "gain": -8
+  },
+  {
+   "file": "sfx_light1.wav",
+   "at": 19.467,
+   "gain": -7
+  },
+  {
+   "file": "sfx_jets.wav",
+   "at": 20.067,
+   "gain": -9
+  },
+  {
+   "file": "sfx_metres.wav",
+   "at": 20.533,
+   "gain": -9
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 20.667,
+   "gain": -11
+  },
+  {
+   "file": "sfx_plunge_in.wav",
+   "at": 22.467,
+   "gain": -9
+  },
+  {
+   "file": "sfx_date.wav",
+   "at": 23.167,
+   "gain": -9
+  },
+  {
+   "file": "sfx_many.wav",
+   "at": 25.033,
+   "gain": -8
+  },
+  {
+   "file": "sfx_drain.wav",
+   "at": 26.733,
+   "gain": -13
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 27.1,
+   "gain": -12
+  },
+  {
+   "file": "sfx_last.wav",
+   "at": 27.933,
+   "gain": -8
+  },
+  {
+   "file": "sfx_break_in.wav",
+   "at": 28.133,
+   "gain": -8.5
+  },
+  {
+   "file": "sfx_fill.wav",
+   "at": 28.4,
+   "gain": -14
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 28.933,
+   "gain": -12
+  },
+  {
+   "file": "sfx_solved.wav",
+   "at": 29.933,
+   "gain": -18
+  },
+  {
+   "file": "sfx_out.wav",
+   "at": 30.267,
+   "gain": -7
+  },
+  {
+   "file": "sfx_swell.wav",
+   "at": 30.367,
+   "gain": -5
+  },
+  {
+   "file": "sfx_twist.wav",
+   "at": 30.8,
+   "gain": -9.5
+  },
+  {
+   "file": "sfx_bolt.wav",
+   "at": 31.6,
+   "gain": -6
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 32.133,
+   "gain": -4
+  },
+  {
+   "file": "sfx_bill_out.wav",
+   "at": 32.933,
+   "gain": -4
+  },
+  {
+   "file": "sfx_far.wav",
+   "at": 33.5,
+   "gain": -5
+  },
+  {
+   "file": "sfx_hops.wav",
+   "at": 33.533,
+   "gain": -7
+  },
+  {
+   "file": "sfx_land9.wav",
+   "at": 34.967,
+   "gain": -6
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 35.1,
+   "gain": -4
+  },
+  {
+   "file": "sfx_cable.wav",
+   "at": 35.433,
+   "gain": -5
+  },
+  {
+   "file": "sfx_pop.wav",
+   "at": 35.733,
+   "gain": -8
+  },
+  {
+   "file": "sfx_snip_.wav",
+   "at": 36.133,
+   "gain": -5.5
+  },
+  {
+   "file": "sfx_how.wav",
+   "at": 37.033,
+   "gain": -7
+  },
+  {
+   "file": "sfx_site.wav",
+   "at": 37.867,
+   "gain": -9
+  },
+  {
+   "file": "sfx_light2.wav",
+   "at": 39.433,
+   "gain": -7
+  },
+  {
+   "file": "sfx_bill_up.wav",
+   "at": 39.6,
+   "gain": -8
+  },
+  {
+   "file": "sfx_credit.wav",
+   "at": 40.733,
+   "gain": -9
+  },
+  {
+   "file": "sfx_seal.wav",
+   "at": 41.967,
+   "gain": -9.5
+  },
+  {
+   "file": "sfx_bill_down.wav",
+   "at": 42.6,
+   "gain": -9
+  },
+  {
+   "file": "sfx_fourteen.wav",
+   "at": 42.833,
+   "gain": -8
+  },
+  {
+   "file": "sfx_golden.wav",
+   "at": 45.167,
+   "gain": -9
+  },
+  {
+   "file": "sfx_unlock.wav",
+   "at": 45.4,
+   "gain": -9
+  },
+  {
+   "file": "sfx_label.wav",
+   "at": 46.0,
+   "gain": -4
+  },
+  {
+   "file": "sfx_light3.wav",
+   "at": 47.433,
+   "gain": -7
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 47.733,
+   "gain": -11
+  },
+  {
+   "file": "sfx_fifteen.wav",
+   "at": 48.733,
+   "gain": -8
+  },
+  {
+   "file": "sfx_word.wav",
+   "at": 50.467,
+   "gain": -11
+  },
+  {
+   "file": "sfx_type.wav",
+   "at": 50.7,
+   "gain": -5
+  },
+  {
+   "file": "sfx_ufo_up.wav",
+   "at": 51.633,
+   "gain": -8
+  },
+  {
+   "file": "sfx_ufo_word.wav",
+   "at": 51.833,
+   "gain": -9
+  },
+  {
+   "file": "sfx_heli_by.wav",
+   "at": 52.7,
+   "gain": -7
+  },
+  {
+   "file": "sfx_ufo_down.wav",
+   "at": 52.833,
+   "gain": -9
+  },
+  {
+   "file": "sfx_swoop.wav",
+   "at": 54.267,
+   "gain": -7
+  },
+  {
+   "file": "sfx_sign_up.wav",
+   "at": 54.467,
+   "gain": -8
+  },
+  {
+   "file": "sfx_tail_follow.wav",
+   "at": 54.9,
+   "gain": -7.5
+  },
+  {
+   "file": "sfx_spouts.wav",
+   "at": 55.567,
+   "gain": -8
+  },
+  {
+   "file": "sfx_tail_sub.wav",
+   "at": 56.067,
+   "gain": -9.5
+  },
+  {
+   "file": "sfx_ding.wav",
+   "at": 56.367,
+   "gain": -8.5
+  },
+  {
+   "file": "sfx_your_turn.wav",
+   "at": 57.7,
+   "gain": -8
+  },
+  {
+   "file": "sfx_last_splash.wav",
+   "at": 58.767,
+   "gain": -7
+  }
+ ]
+}
