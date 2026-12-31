@@ -25,7 +25,7 @@
 >   Then C3.47 (2026-12-30): the Rose Garden to PCA Stadium reel, `aroundtricity/10_rose_to_pca` (§11J): five supplied camera projects checked, E01 corrected in a copy, D128.
 >   Then C3.48 (2026-12-30): the reel itself on the owner's five map renders, 3D hook with a hint, drops as icons on the maps, draft v1 (§11J), D129, D130.
 >   Then C3.49 (2026-12-31): v1 of that reel rendered (55 s, 50 s, both clean, with and without music), D131.
->   Then C3.50 (2026-12-31): the Dhanas Lake reel, `aroundtricity/11_dhanas_lake` (§11K): three new camera projects, both hooks as moving drafts, D132, D133. Then C3.52 (same day): both hooks approved, the whole reel as a moving draft.
+>   Then C3.50 (2026-12-31): the Dhanas Lake reel, `aroundtricity/11_dhanas_lake` (§11K): three new camera projects, both hooks as moving drafts, D132, D133. Then C3.52 (same day): both hooks approved, the whole reel as a moving draft. Then C3.53: draft v2 with a second secret and a 3D follow scene (60 s), D138–D140.
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -99,7 +99,7 @@
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
 | **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **v3** (C3.45): the voice repaired at 34–39 s, clean file delivered. **v2** (C3.44): a clearer 3D opening; the map shots did not change. **v1** is kept (C3.42). music approved (C3.46), v3 clean is the final file |
 | **"Rose Garden se PCA Stadium tak?"** `aroundtricity/10_rose_to_pca` (an edited reel, 50 s + 5 s follow card) | aroundtricity | Hinglish | **v1** rendered (C3.49) on the owner's five map renders; waits for the owner's verdict and their yes or no to the music |
-| **"Dhanas Lake: ye kya tair raha hai?"** `aroundtricity/11_dhanas_lake` (an edited reel, 50 s + 5 s follow card) | aroundtricity | Hinglish | the whole reel as a moving draft (C3.52) on stand-in maps; waits for the owner's yes to the full-size 3D render and for their three map renders |
+| **"Dhanas Lake: ye kya tair raha hai?"** `aroundtricity/11_dhanas_lake` (an edited reel, 60 s with its 3D follow scene) | aroundtricity | Hinglish | the whole reel as a moving draft, v2 (C3.53), on stand-in maps; waits for the owner's yes to the full-size 3D render and for their three map renders |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -852,13 +852,13 @@ A 50 s Hinglish Reel from the owner's kit (C3.47; full detail in `HANDOFF.md` B3
 - **Next:** the owner's verdict, and yes or no to the music.
 
 ## 11K. Video 13: Dhanas Lake, ye kya tair raha hai? (`aroundtricity/11_dhanas_lake`)
-- **State (C3.52):** both hooks approved; the whole reel is a moving draft on stand-in maps; three `.esp` files wait for the owner's render. The whole story: HANDOFF B41 and B42, `README.md`, `facts.md`.
+- **State (C3.53):** both hooks approved; the whole reel is a moving draft (v2, 60 s) on stand-in maps; three `.esp` files wait for the owner's render, **unchanged by the new parts** (the maps play 140 frames later in the reel, the same pictures of them). The whole story: HANDOFF B41, B42 and B43, `README.md`, `facts.md`.
 - **The kit's files are replaced, not corrected:** 500 m higher than its sheet and 203 m beside the plant (its point is the official survey point of the lake, not the plant). The plant's own outline is on OpenStreetMap: 30.767463 N, 76.758912 E.
 - **`01_Raft_to_Space` (66 frames)** starts at full speed at the width (320 m) and in the direction of the last 3D picture, so the real picture takes over in flight; the same frames backwards are the dive to the lake.
 - **`03_Four_Km` (240 frames)** has heading 304°: the way from the lake to Sector 9 runs straight down the phone. In a turned map use the tracked camera for every point (`ges/tracks.ts`), never north-up arithmetic.
 - **Latitude scale (D132):** `es()` in `shots.ts`. Without it the plant sits 3.8 m off, 22 px in the close-up.
 - **Stand-in maps** are made from Sentinel-2 (credit: "contains modified Copernicus Sentinel data") and the 3D model; the draft says "TEST MAP" on each.
-- **Which pictures the edit uses:** `01` 2–48 at 3.9–5.4 s and backwards 42–3 at 8.1–9.5 s; `03` 0–225 at 25.7–33.3 s; `02` 2–48 at 33.3–34.8 s. The rest of each file is reserve. When the real frames are here, look at every label again: the stand-ins are soft, real roofs and water are not.
+- **Which pictures the edit uses:** `01` 2–48 at 3.9–5.4 s and backwards 42–3 at 12.8–14.1 s; `03` 0–225 at 30.4–37.9 s; `02` 2–48 at 37.9–39.5 s (times of draft v2). The rest of each file is reserve. When the real frames are here, look at every label again: the stand-ins are soft, real roofs and water are not.
 
 
 ## 12. Decisions D49–D115
@@ -1156,6 +1156,7 @@ Session 3: 2026-12-19, branch `claude/eager-faraday-obnjq9` (fast-forwarded from
 | C3.50 | the Dhanas Lake kit: "both hooks more factful and interesting", "very stunning and realistic" opening | `aroundtricity/11_dhanas_lake`: three `.esp` files, both hooks as moving drafts, D132, D133 | this entry's commit |
 | C3.51 | (five sites allowed) | the Dhanas Lake claims read in the original, `facts.md` | this entry's commit |
 | C3.52 | "Approve both hooks" | `aroundtricity/11_dhanas_lake`: the whole reel as a moving draft, new line 8, D134–D137 | this entry's commit |
+| C3.53 | the follow and subscribe call "in a very creative way", "another secret" after the fish hint | `aroundtricity/11_dhanas_lake`: draft v2 (60 s), D138–D140 | this entry's commit |
 
 **Template for a new entry here** (mirror it in `HANDOFF.md` Part C):
 ```markdown
