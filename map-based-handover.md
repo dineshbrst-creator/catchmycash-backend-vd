@@ -25,7 +25,7 @@
 >   Then C3.47 (2026-12-30): the Rose Garden to PCA Stadium reel, `aroundtricity/10_rose_to_pca` (§11J): five supplied camera projects checked, E01 corrected in a copy, D128.
 >   Then C3.48 (2026-12-30): the reel itself on the owner's five map renders, 3D hook with a hint, drops as icons on the maps, draft v1 (§11J), D129, D130.
 >   Then C3.49 (2026-12-31): v1 of that reel rendered (55 s, 50 s, both clean, with and without music), D131.
->   Then C3.50 (2026-12-31): the Dhanas Lake reel, `aroundtricity/11_dhanas_lake` (§11K): three new camera projects, both hooks as moving drafts, D132, D133. Then C3.52 (same day): both hooks approved, the whole reel as a moving draft. Then C3.53: draft v2 with a second secret and a 3D follow scene (60 s), D138–D140.
+>   Then C3.50 (2026-12-31): the Dhanas Lake reel, `aroundtricity/11_dhanas_lake` (§11K): three new camera projects, both hooks as moving drafts, D132, D133. Then C3.52 (same day): both hooks approved, the whole reel as a moving draft. Then C3.53: draft v2 with a second secret and a 3D follow scene (60 s), D138–D140. Then C3.54: the full-size 3D render started (D141).
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
