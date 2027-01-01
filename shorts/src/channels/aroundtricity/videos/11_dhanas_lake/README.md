@@ -5,8 +5,8 @@ The owner's kit is in `story/` (texts only; its pictures, sounds, 3D models and 
 
 | | |
 |---|---|
-| **Now** | both hooks approved by the owner (31 December 2026). The **whole reel** exists as a moving draft, version 2 (`Preview`, half size, stand-in maps). New in it, both wished by the owner before the full render: a **second secret** right after the fish hint, and a **follow and subscribe scene in 3D** |
-| **Next** | the owner's yes to the full-size 3D render (1,499 frames) and their three map renders (`ges/README.md`); then the finals (60 s with and 54.7 s without the follow scene, both also without captions), cover, report |
+| **Now** | both hooks approved by the owner (31 December 2026). The **whole reel** exists as a moving draft, version 2 (`Preview`, half size, stand-in maps). All 1,499 full-size 3D frames are rendered and checked (`model_v1`), and the music is approved. New in it, both wished by the owner before the full render: a **second secret** right after the fish hint, and a **follow and subscribe scene in 3D** |
+| **Next** | the owner's three map renders (`ges/README.md`); then the finals (60 s with and 54.7 s without the follow scene, both also without captions), cover, report |
 
 **The two hooks**
 1. *"Chandigarh ki ek jheel par… ye kya tair raha hai? Itna bada, ki space se bhi dikhta hai! Ek hint: iska raaz machhliyon se juda hai. Aur doosra raaz? Woh 15 buildings mein band hai… aur khulega sabse aakhir mein!"* A 3D flight at dawn: a shape in the mist, "UFO?" "Helipad?", up to the satellite view, down under the water (the hint: a rohu). **The second secret** (8.1–12.8 s): the camera follows the fish to a town of 14 + 1 small houses on the lake bed; their windows light up, two chains shoot across, a padlock with the number 15 snaps shut and the lights go out; behind the keyhole it glows, and a young rohu looks in. Then "Dhanas Lake … solar panel!" at 15.5 s. The fish is explained at 22.5–28 s; the lock hangs at the top right as the third open question and opens at 45.9 s, when building number 15 stands.
@@ -34,7 +34,7 @@ The owner's kit is in `story/` (texts only; its pictures, sounds, 3D models and 
 
 ```bash
 VIDEO=aroundtricity/11_dhanas_lake npx tsx scripts/map_shots.ts                   # the three .esp files (frozen once the owner has rendered them)
-export VIDEO=aroundtricity/11_dhanas_lake PUBLIC_DIR=public/ges/dhanas_v1 REMOTION_MODEL=draft_v2      # footage and 3D frames (gitignored)
+export VIDEO=aroundtricity/11_dhanas_lake PUBLIC_DIR=public/ges/dhanas_v1      # footage and 3D frames (gitignored); the full-size frames (model_v1) are the default, REMOTION_MODEL=draft_v2 = the draft's
 npm run gates                                                                      # hard=0
 bash scripts/cloud_render.sh $VIDEO out/<name>.mp4 Preview lite 4                  # Preview = the whole reel, half size; Video = 1080 × 1920; VideoStory = without the follow scene; …Clean = without captions
 python3 src/channels/aroundtricity/videos/11_dhanas_lake/audio/master_v2.py <out folder> full      # full (60 s) | story (54.7 s) | hook1 | hook2; third argument cues_v2_nomusic = without music
