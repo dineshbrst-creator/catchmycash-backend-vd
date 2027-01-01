@@ -19,14 +19,14 @@ import callWords from './captions_call.json';
 import callPoints from './blender/follow_points.json';
 import points from './blender/hook_points.json';
 
-const pad = (n: number, k: number) => String(n).padStart(k, '0'), DRAFT = MODEL.startsWith('draft'), seg = (id: string) => SEGS.find((s) => s.id === id)!;
+const pad = (n: number, k: number) => String(n).padStart(k, '0'), seg = (id: string) => SEGS.find((s) => s.id === id)!;
 const Model: React.FC<{f: number; id: string; style?: React.CSSProperties}> = ({f, id, style}) => <Img src={staticFile(`${MODEL}/${seg(id).src}${pad(modelFrame(id, f), 4)}.jpg`)} style={{...full, ...style}} />;
 
 // ---------------------------------------------------------------- the maps
 const GROUND = 368;                                                         // the lake's height in Earth Studio (shots.ts)
 const lens = (id: string, f: number) => { const t = TRACKS[seg(id).src], p = projector(trackPose(t, mapFrame(id, f)), {w: 1080, h: 1920, fovV: t.fovV}); return (q: readonly number[]): XY => p(q[0], q[1], GROUND); };
 const jpeg = (id: string, f: number) => { const n = seg(id).src; return staticFile(`${n}/footage/${n}_${pad(mapFrame(id, f), n === '03_Four_Km' ? 3 : 2)}.jpeg`); };
-const Provider: React.FC = () => <div style={{position: 'absolute', left: DRAFT ? 60 : 572, top: 1750, fontFamily: FONT, fontWeight: 500, fontSize: DRAFT ? 30 : 34, lineHeight: '44px', color: '#fff', textShadow: '0 0 5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)'}}>{DRAFT ? 'TEST MAP: your Earth Studio render comes here' : 'Airbus'}</div>;
+// the maps are Sentinel-2 pictures + our 3D model (ges/standin_s2/, D143), so there is no Google Earth logo and no provider line; the credit is in POST_CAPTION.md
 const Above: React.FC<{children: React.ReactNode}> = ({children}) => <Svg><clipPath id="logo"><rect width={1080} height={1712} /></clipPath><g clipPath="url(#logo)">{children}</g></Svg>;   // nothing drawn on a map reaches the Google Earth logo
 const half = (at: (q: readonly number[]) => XY) => { const a = at(from(-38, 0)), b = at(from(38, 0)); return Math.hypot(a.x - b.x, a.y - b.y) / 2; };        // the plant's half width on the screen
 
@@ -53,7 +53,7 @@ const FourKm: React.FC<{f: number}> = ({f}) => { const at = lens('E03', f), p = 
     <Snip f={f} x={cutAt.x} y={cutAt.y} /><Pill f={f} a={K.ask} b={K.cut} x={322} y={cutAt.y - 30} t={K.q} size={64} tilt={-3} /><Pill f={f} a={K.cut} b={K.b} x={322} y={cutAt.y - 30} t={K.t} size={104} bg="#D93A24" tilt={-5} />
     <Slam f={f} a={HOW.a} b={HOW.b + 30} hit={HOW.a + 5} t={HOW.t} y={cutAt.y - 110} size={200} tilt={-3} /></>; };
 
-const Shot: React.FC<{f: number; id: string}> = ({f, id}) => { const s = seg(id); return s.kind === 'model' ? <Model f={f} id={id} /> : TRACKS[s.src] ? <><Img src={jpeg(id, f)} style={full} />{id === 'E03' ? <FourKm f={f} /> : id === 'E02' ? <Site f={f} at={lens(id, f)(RAFT)} r={half(lens(id, f)) * 1.24} /> : <Space f={f} id={id} />}<Provider /></> : null; };
+const Shot: React.FC<{f: number; id: string}> = ({f, id}) => { const s = seg(id); return s.kind === 'model' ? <Model f={f} id={id} /> : TRACKS[s.src] ? <><Img src={jpeg(id, f)} style={full} />{id === 'E03' ? <FourKm f={f} /> : id === 'E02' ? <Site f={f} at={lens(id, f)(RAFT)} r={half(lens(id, f)) * 1.24} /> : <Space f={f} id={id} />}</> : null; };
 const Scene: React.FC<{f: number}> = ({f}) => { const q = FADES.find(([a, b]) => f >= a && f < b); if (!q) return <Shot f={f} id={segAt(f).id} />; const A = segAt(q[0]), B = segAt(q[1]); return <><Shot f={f} id={A.id} /><div style={{...full, opacity: smooth((f - q[0] + 1) / (q[1] - q[0] + 1))}}><Shot f={f} id={B.id} /></div></>; };
 
 /** the size across: first on the 3D picture (hook_points.json), then on the real one; the line stands just below the plant */

@@ -25,7 +25,7 @@
 >   Then C3.47 (2026-12-30): the Rose Garden to PCA Stadium reel, `aroundtricity/10_rose_to_pca` (§11J): five supplied camera projects checked, E01 corrected in a copy, D128.
 >   Then C3.48 (2026-12-30): the reel itself on the owner's five map renders, 3D hook with a hint, drops as icons on the maps, draft v1 (§11J), D129, D130.
 >   Then C3.49 (2026-12-31): v1 of that reel rendered (55 s, 50 s, both clean, with and without music), D131.
->   Then C3.50 (2026-12-31): the Dhanas Lake reel, `aroundtricity/11_dhanas_lake` (§11K): three new camera projects, both hooks as moving drafts, D132, D133. Then C3.52 (same day): both hooks approved, the whole reel as a moving draft. Then C3.53: draft v2 with a second secret and a 3D follow scene (60 s), D138–D140. Then C3.54 to C3.57: the full-size 3D render, 1,499 frames, complete and checked (D141, D142).
+>   Then C3.50 (2026-12-31): the Dhanas Lake reel, `aroundtricity/11_dhanas_lake` (§11K): three new camera projects, both hooks as moving drafts, D132, D133. Then C3.52 (same day): both hooks approved, the whole reel as a moving draft. Then C3.53: draft v2 with a second secret and a 3D follow scene (60 s), D138–D140. Then C3.54 to C3.57: the full-size 3D render, 1,499 frames, complete and checked (D141, D142). Then C3.58: v1 on maps made from Sentinel-2 only, no Google Earth (D143).
 > - **Keeping it current:** if map work continues, add a session entry in §16 (same template as `HANDOFF.md` Part C),
 >   rewrite §2–§4 so they are true, and mirror the entry in `HANDOFF.md`.
 
@@ -99,7 +99,7 @@
 | **"Chandigarh ke gardens ka 8 km connection"** `aroundtricity/08_leisure_valley` (an edited reel, 58 s) | aroundtricity | Hinglish | **v2 rendered** (C3.34, a gentler 3D valley; v1 kept): final, exact 58 s, both clean, project ZIP (§11H) | The owner's verdict; yes or no to the music |
 | **"Sukhna Lake, 190 baandh?"** `aroundtricity/09_sukhna_190` (an edited reel, 62 s) | aroundtricity | Hinglish | **v3** (C3.45): the voice repaired at 34–39 s, clean file delivered. **v2** (C3.44): a clearer 3D opening; the map shots did not change. **v1** is kept (C3.42). music approved (C3.46), v3 clean is the final file |
 | **"Rose Garden se PCA Stadium tak?"** `aroundtricity/10_rose_to_pca` (an edited reel, 50 s + 5 s follow card) | aroundtricity | Hinglish | **v1** rendered (C3.49) on the owner's five map renders; waits for the owner's verdict and their yes or no to the music |
-| **"Dhanas Lake: ye kya tair raha hai?"** `aroundtricity/11_dhanas_lake` (an edited reel, 60 s with its 3D follow scene) | aroundtricity | Hinglish | the whole reel as a moving draft, v2 (C3.53), on stand-in maps; the full-size 3D render is complete (C3.57); the finals wait for the owner's three map renders |
+| **"Dhanas Lake: ye kya tair raha hai?"** `aroundtricity/11_dhanas_lake` (an edited reel, 60 s with its 3D follow scene) | aroundtricity | Hinglish | **v1** rendered (C3.58) on maps made from Sentinel-2 and our 3D model, no Google Earth renders (the owner's decision, D143) |
 
 All versions are kept:
 - Whittier v1, v2 (stand-in map) and v3;
@@ -852,7 +852,7 @@ A 50 s Hinglish Reel from the owner's kit (C3.47; full detail in `HANDOFF.md` B3
 - **Next:** the owner's verdict, and yes or no to the music.
 
 ## 11K. Video 13: Dhanas Lake, ye kya tair raha hai? (`aroundtricity/11_dhanas_lake`)
-- **State (C3.57):** both hooks and the music approved; the whole reel is a moving draft (v2, 60 s) on stand-in maps, and all 1,499 full-size 3D frames are ready; three `.esp` files wait for the owner's render, **unchanged by the new parts** (the maps play 140 frames later in the reel, the same pictures of them). The whole story: HANDOFF B41, B42 and B43, `README.md`, `facts.md`.
+- **State (C3.58):** **v1** (60 s, captioned) is rendered. The owner wants no Google Earth renders, so the maps are drawn with the cameras of the three `.esp` files from Sentinel-2 pictures (`ges/standin_s2/`: `get.py`, `mos.py`, `maps.py`) with the 3D lake and trees in the close views (D143). The whole story: HANDOFF B41, B42 and B43, `README.md`, `facts.md`.
 - **The kit's files are replaced, not corrected:** 500 m higher than its sheet and 203 m beside the plant (its point is the official survey point of the lake, not the plant). The plant's own outline is on OpenStreetMap: 30.767463 N, 76.758912 E.
 - **`01_Raft_to_Space` (66 frames)** starts at full speed at the width (320 m) and in the direction of the last 3D picture, so the real picture takes over in flight; the same frames backwards are the dive to the lake.
 - **`03_Four_Km` (240 frames)** has heading 304°: the way from the lake to Sector 9 runs straight down the phone. In a turned map use the tracked camera for every point (`ges/tracks.ts`), never north-up arithmetic.

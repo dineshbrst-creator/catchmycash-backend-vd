@@ -5,7 +5,7 @@ The owner's kit is in `story/` (texts only; its pictures, sounds, 3D models and 
 
 | | |
 |---|---|
-| **Now** | both hooks approved by the owner (31 December 2026). The **whole reel** exists as a moving draft, version 2 (`Preview`, half size, stand-in maps). All 1,499 full-size 3D frames are rendered and checked (`model_v1`), and the music is approved. New in it, both wished by the owner before the full render: a **second secret** right after the fish hint, and a **follow and subscribe scene in 3D** |
+| **Now** | **v1** is rendered (60 s, captioned, approved music; C3.58). By the owner's decision (1 January 2027) it has **no Google Earth renders**: its maps are made from free Sentinel-2 pictures and our 3D model (`ges/standin_s2/`, D143). The 54.7 s, clean versions, cover, `REPORT.md` and project ZIP are made when the owner asks |
 | **Next** | the owner's three map renders (`ges/README.md`); then the finals (60 s with and 54.7 s without the follow scene, both also without captions), cover, report |
 
 **The two hooks**

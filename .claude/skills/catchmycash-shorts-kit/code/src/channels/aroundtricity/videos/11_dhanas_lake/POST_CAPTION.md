@@ -1,7 +1,7 @@
 # Post caption and credits: Dhanas Lake, ye kya tair raha hai?
 
-The video shows no data credits except the ones on the maps (your earlier wish, D82), so **this caption, with its sources, must go into every post**. It is built on the kit's caption; changed: the first question is the new hook's ("UFO ya helipad?"), the 200 fish of 2019 and the
-three fountains are told, the second secret of the hook is answered, and a "Visuals" line names the map data.
+The video shows no data credits (your earlier wish, D82), so **this caption, with its sources, must go into every post**. It is built on the kit's caption; changed: the first question is the new hook's ("UFO ya helipad?"), the 200 fish of 2019 and the
+three fountains are told, the second secret of the hook is answered, and a "Visuals" line names the map data. The reel has no Google Earth pictures (your decision of 1 January 2027), so Google Earth is not named.
 
 <!-- instagram -->
 Chandigarh ki ek jheel par… ye kya tair raha hai? Aapka pehla guess kya tha: UFO ya helipad? 👀
@@ -17,7 +17,7 @@ Aapne Dhanas Lake ke favvaare dekhe hain? 🌊
 Follow @aroundtricity for more stories from Chandigarh, Mohali & Panchkula.
 
 Sources • The Tribune (22 Aug 2019, 30 Dec 2022, 23 Jan 2023), government presentation on virtual net metering (23 Feb 2023), Chandigarh Administration.
-Visuals • Google Earth. AI aur 3D se banaye gaye illustrative visuals: machhliyan, dhund, bill, taala aur chhoti buildings symbolic hain. Lake and plant outlines: © OpenStreetMap contributors.
+Visuals • AI aur 3D se banaye gaye illustrative visuals: machhliyan, dhund, bill, taala aur chhoti buildings symbolic hain. Satellite tasveer: contains modified Copernicus Sentinel data 2026. Map data: © OpenStreetMap contributors.
 
 #Chandigarh #DhanasLake #AroundTricity #Mohali #Panchkula #FloatingSolar
 <!-- end -->

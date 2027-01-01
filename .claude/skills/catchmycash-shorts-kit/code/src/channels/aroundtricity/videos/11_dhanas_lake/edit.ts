@@ -35,7 +35,7 @@ export const HOOK = {ask: [-9, 88], small: 'Chandigarh ki ek jheel par', big: ['
   hint: [170, 240], sign: 'HINT', lamp: 207} as const;
 export const SIZE = {a: 97, b: 128, t: '≈ 75 m'} as const;                 // the size across, on the 3D picture and on over the change to the real one
 export const RING = {a: 124, b: 163, a2: 384, b2: 423} as const;           // the ring stays when the plant gets small
-export const SAT = {a: 119, b: 166, label: 'Satellite ki asli tasveer', say: [118, 163]} as const;
+export const SAT = {a: 119, b: 166, label: 'Satellite view + 3D', say: [118, 163]} as const;
 export const HERE = {a: 139, b: 163, t: 'Ye raha!'} as const;
 /** the second secret (blender/build_fish.py has the same beats, 160 frames earlier): the words, the frame in which the lock snaps shut, and when a small copy of it flies up to the marks (its way: blender/secret_points.json) */
 export const SECRET = {ask: [256, 312], t: 'DOOSRA RAAZ?', snap: 334, when: [347, 383], big: 'KHULEGA…', sub: 'sabse aakhir mein!', fly: [342, 360]} as const;
