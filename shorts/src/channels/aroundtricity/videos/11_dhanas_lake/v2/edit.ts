@@ -9,12 +9,13 @@ export const SEGS: Seg[] = [
   {id: 'F', a: 452, b: 526, kind: 'model', src: 'f', zero: -16},             // the three fountains (v1's pictures; from 468 on there is no panel in them)
   {id: 'L', a: 526, b: 618, kind: 'model', src: 'l', zero: 526},             // the lightning switches on fifteen houses (blender/build_bolt.py)
   {id: 'E2', a: 618, b: 743, kind: 'map', src: '02_Lake_to_Sector9', zero: 610},      // to Sector 9
-  {id: 'H', a: 743, b: 860, kind: 'model', src: 'h', zero: 743},             // the mist clears, the camera shoots up: the floating solar plant
+  {id: 'M', a: 743, b: 833, kind: 'model', src: 'm', zero: 743},             // the lake at dawn: a floating path leads into a bank of mist that hides the plant until "poora" (v2/mist.py on v1's pictures)
+  {id: 'H', a: 833, b: 860, kind: 'model', src: 'h', zero: 743},             // the camera shoots up: the floating solar plant
   {id: 'P', a: 860, b: 945, kind: 'model', src: 'p', zero: 576},             // down to the panels: 500 kilowatt
   {id: 'C', a: 945, b: LEN, kind: 'model', src: 'c', zero: 921},             // follow and subscribe
 ];
 export const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];
-export const HAVE: Record<string, [number, number]> = {r: [0, 322], f: [468, 541], l: [0, 168], h: [0, 124], p: [282, 441], c: [0, 160], '01_Lake_Dive': [0, 129], '02_Lake_to_Sector9': [0, 199]};
+export const HAVE: Record<string, [number, number]> = {r: [0, 322], f: [468, 541], l: [0, 168], m: [0, 90], h: [0, 124], p: [282, 441], c: [0, 160], '01_Lake_Dive': [0, 129], '02_Lake_to_Sector9': [0, 199]};
 export const picture = (s: Seg, f: number) => { const [lo, hi] = HAVE[s.src]; return Math.min(hi, Math.max(lo, f - s.zero)); };
 /** soft changes: first and last frame */
 export const BLENDS: [number, number][] = [[740, 747], [858, 862]];
