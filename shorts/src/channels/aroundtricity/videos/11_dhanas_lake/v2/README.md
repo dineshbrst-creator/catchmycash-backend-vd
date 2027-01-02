@@ -37,6 +37,6 @@ REMOTION_DRAFT=1 REMOTION_MODEL=draft_model bash scripts/cloud_render.sh $VIDEO 
 bash scripts/cloud_render.sh $VIDEO out/<name>.mp4 Short lite 4                                                          # 1080 × 1920; ShortClean = without captions
 python3 src/channels/aroundtricity/videos/11_dhanas_lake/v2/audio/sound_raaz.py <out folder>
 ```
-**Shown so far:** `shorts/out/dhanas_raaz_draft_v1.mp4` (2 January 2027, half size, with sound): opening = sketch, maps = stand-ins, the rest = v1's 3D frames.
+**Shown so far:** `shorts/out/dhanas_raaz_draft_v1.mp4` (2 January 2027, half size, with sound): opening = sketch, maps = stand-ins, the rest = v1's 3D frames. The owner: "Hook is good".
 
 **For the full size:** R 0–322 and L 0–91 (the plant switched off: it stands in the dark behind the houses) into a new folder `model_v2`; F 468–541, H 0–116, P 284–368, C 24–134 are v1's full-size frames; then `mist.py` makes M 0–90 from H. Then `scripts/map_track.ts` for the two exports.
