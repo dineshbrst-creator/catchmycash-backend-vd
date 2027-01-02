@@ -1,0 +1,10 @@
+# "Dhanas Lake" v2, the short one (the owner, 2 January 2027: one curiosity hook first, 30 to 40 seconds). Format as in ../../audio/script_pairs.txt
+-|Is jheel ne 15 buildings ke / bijli bill ghataye… // bina kisi alag taar ke! // Kaise?|इस झील ने पंद्रह buildings के बिजली bill घटाए… बिना किसी अलग तार के! कैसे?
+-|Ye hai Chandigarh ki / Dhanas Lake.|ये है चंडीगढ़ की धनास लेक।
+-|Aur ye jo tair raha hai, / ye hai solar plant! // Peak capacity: 500 kilowatt.|और ये जो तैर रहा है, ये है solar plant! Peak capacity: पाँच सौ kilowatt।
+-|Isi ki bijli se chale / jheel ke teen favvaare.|इसी की बिजली से चले झील के तीन फव्वारे।
+-|Par un 15 mein se ek building // toh yahaan se kareeb / chaar kilometre door hai!|पर उन पंद्रह में से एक building, तो यहाँ से क़रीब चार kilometre दूर है!
+-|Toh bill ghata kaise?|तो bill घटा कैसे?
+-|Bijli gayi grid mein… // aur uska credit seedha / bill mein!|बिजली गई grid में… और उसका credit सीधा bill में!
+-|14 buildings Forest Department ki, / ek Secretariat ki. // Ek jheel, / pandrah buildings ke bill!|चौदह buildings Forest Department की, एक Secretariat की। एक झील, पंद्रह buildings के bill!
+-|Tricity ke aise aur raaz ke liye, / follow karo!|ट्राई-सिटी के ऐसे और राज़ के लिए, follow करो!

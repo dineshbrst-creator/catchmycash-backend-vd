@@ -1,0 +1,10 @@
+project,frame,time_s,latitude_N,longitude_E,altitude_above_sea_level_m,heading_deg,tilt_deg,lens_vertical_deg,note
+01_Lake_Dive,0,0.000,30.767463,76.758912,35768,102.00,0.00,20,"straight down on Chandigarh, 7 km wide, already moving"
+01_Lake_Dive,50,1.667,30.754454,76.746189,3550,40.24,30.63,20,"diving, turning, tilting"
+01_Lake_Dive,96,3.200,30.757541,76.756172,1314,13.44,50.00,20,"arrived: the plant in the middle, seen at a slant"
+01_Lake_Dive,129,4.300,30.757991,76.757019,1260,9.81,50.00,20,"still circling slowly"
+02_Lake_to_Sector9,0,0.000,30.775037,76.745935,1538,124.00,52.00,20,"the plant, seen towards the city"
+02_Lake_to_Sector9,8,0.267,30.774930,76.746002,1528,123.76,52.00,20,"the flight starts"
+02_Lake_to_Sector9,62,2.067,30.819841,76.681681,11150,127.33,46.81,20,"high: lake and city in one picture"
+02_Lake_to_Sector9,120,4.000,30.777688,76.752354,6183,130.40,42.00,20,"arrived over Sector 9"
+02_Lake_to_Sector9,199,6.633,30.773962,76.754194,5742,128.03,42.00,20,"still pushing in slowly"
