@@ -20,8 +20,8 @@ CY, XF, BX, BY = 6.0, 46.0, 68.0, 7.75;      # middle and place of the sign; foo
 NEAR = lambda a, b: 84 < a < 190 and abs(b - 8) < 70
 flick = lambda f: .80 + .20 * math.sin(f * 2.4) * math.sin(f * 1.13 + 1) + (.50 if f in (134, 141, 142, 150) else 0)
 def power(f): return 0.0 if f < UP or f > OFF + 4 else (1.9 * math.exp(-(f - UP) / 4.0) + 1.0) * flick(f) * (1 - smooth((f - OFF + 5) / 8))
-hint = lambda f: (.20 + .20 * math.sin(f * .16) ** 2) * (1 - smooth((f - 52) / 8)) + smooth((f - 52) / 8) * (.35 + .75 * max(0.0, math.sin((f - 52) * math.pi / 25)) ** 2) * (1 - smooth((f - 108) / 8)) + 1.5 * smooth((f - 108) / 17) * (1 + .2 * math.sin(f * 2.1)) * (1 - smooth((f - UP - 6) / 24))      # the light deep in the lake: it pulses while nobody knows the name, swells before the strike
-ring(lambda f: 1.0 + 2.6 * max(0, f - UP), lambda f: 4.5 * smooth((f - UP) / 2) * math.exp(-max(0, f - UP) / 16), width=1.2, tail=9.0, colour='#5FC8FF', centre=(BX, BY))
+hint = lambda f: smooth((f - 50) / 8) * (.35 + .95 * max(0.0, math.sin((f - 52) * math.pi / 25)) ** 2) * (1 - smooth((f - 108) / 8)) + 1.5 * smooth((f - 108) / 17) * (1 + .2 * math.sin(f * 2.1)) * (1 - smooth((f - UP - 6) / 24))      # the light deep in the lake: it pulses while nobody knows the name, swells before the strike
+ring(lambda f: 1.0 + 2.6 * max(0, f - UP), lambda f: 2.4 * smooth((f - UP) / 2) * math.exp(-max(0, f - UP) / 16), width=1.2, tail=9.0, colour='#5FC8FF', centre=(BX, BY))
 lake.plant = lambda home, **k: (0, []); lake.bridge = lambda home, **k: None      # the secret is not in the picture: no panel, no footbridge
 lake.world(C, F0, F1, (243.0, 3.0), box=((-345, 150), (-330, 130)), lower=True, life=False, clear=NEAR)
 # ------------------------------------------------------------------ the sign
@@ -31,7 +31,7 @@ def enamel(name, base, glow, e, rough=.22, metal=0.0):
 def bulbs_mat(name, colour, e):
     """Col = (order along the letter, place in the chase); the object's colour = (how many are on, brightness, chase)"""
     m, g, b, o = node_mat(name); u, k, _ = g.sep(sattr(g, 'Col')[0]); fr, br, ph = g.sep(g.n('ShaderNodeObjectInfo').outputs['Color']); ch = g.m('LESS_THAN', g.m('ABSOLUTE', g.m('SUBTRACT', k, ph)), .1); on = g.m('MULTIPLY', g.m('LESS_THAN', u, fr), g.m('MULTIPLY', br, g.m('ADD', .62, g.m('MULTIPLY', ch, .75)))); b.inputs['Base Color'].default_value = (*S('#C9B79A'), 1); b.inputs['Roughness'].default_value = .12; b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Emission Color'].default_value = (*S(colour), 1); g.L.new(g.m('MULTIPLY', on, e), b.inputs['Emission Strength']); m.cycles.emission_sampling = 'NONE'; M[name] = m
-enamel('enamel', '#B8141C', '#FF2A14', .95); enamel('trim', '#E9E2D0', '#FFD9A0', .55, .35); enamel('neon', '#F4EFE0', '#FFD58A', 3.2, .3); enamel('gold', '#F2A51E', '#FFA21A', 1.0, .22, .55); enamel('goldtrim', '#FFF1CF', '#FFE3A8', .9, .3); bulbs_mat('bulb', '#FFC66B', 15.0); bulbs_mat('askbulb', '#FFD98A', 17.0)
+enamel('enamel', '#C20A12', '#FF1206', .42); enamel('trim', '#E9E2D0', '#FFC878', .30, .35); enamel('neon', '#F4EFE0', '#FFD58A', 3.2, .3); enamel('gold', '#FFA400', '#FF9400', .26, .24, .35); enamel('goldtrim', '#FFF1CF', '#FFDE96', .5, .3); bulbs_mat('bulb', '#FFB23C', 7.5); bulbs_mat('askbulb', '#FFC23E', 7.0)
 M['board'] = mat('Board', S('#0B2C38'), .35, coat=.7); M['steel'] = mat('Steel', S('#4C565C'), .42, metal=.7); M['deck'] = mat('Deck', S('#3A4145'), .6, noise=.3, nscale=2.0); M['edge'] = mat('Deck edge', S('#E8A31C'), .45, coat=.4)
 def plate(name, home, shape, at, sx, sz, m, half, offset=0.0, bevel=.05, parent=None):
     """a flat drawing (polygons with holes, metres) as a standing plate that faces the viewer (+x)"""
@@ -59,14 +59,14 @@ for i, L in enumerate(SIGN['letters']):
     x0, x1 = L['x']; cx = (x0 + x1) / 2; at = (XF, CY, Z1); a = plate(f'Letter {i} {L["c"]}', C['Things'], L['shape'], at, 1, TALL, 'enamel', .42); b = plate(f'Trim {i}', C['Things'], L['shape'], (XF - .34, CY, Z1), 1, TALL, 'trim', .30, .16, .04); u = bulbs(f'Bulbs {i}', C['Things'], L['bulbs'], (XF + .56, CY, Z1), 1, TALL, .19, 'bulb', 0)
     for o in (a, b): keyed(o, lambda f, i=i: (lit(i, f), 0, 0))
     keyed(u, lambda f, i=i: (1.01 if f < T_HIT[i] else clamp((f - T_HIT[i] + 1) / 4, 0, 1.01), lit(i, f), (f // 3 % 4) / 4)); tops.append(Vector((XF, CY + cx, Z1 + SIGN['cap'] * TALL + .2))); pts[f'L{i}'] = (XF, CY + cx, Z1 + SIGN['cap'] * TALL / 2)
-    l = parts.light(f'Letter light {i}', SC, 'POINT', (XF + 5.0, CY + cx, Z1 + 3.0), (0, 0, 0), 1.0, 1, '#FF9A4A', glossy=False); l.data.shadow_soft_size = 1.4; l.visible_camera = False
-    for f in FR: l.data.energy = 1500.0 * lit(i, f); l.data.keyframe_insert('energy', frame=f)
+    l = parts.light(f'Letter light {i}', SC, 'POINT', (XF + 5.0, CY + cx, Z1 + 3.0), (0, 0, 0), 1.0, 1, '#FFA24E', glossy=False); l.data.shadow_soft_size = 1.4; l.visible_camera = False
+    for f in FR: l.data.energy = 800.0 * lit(i, f); l.data.keyframe_insert('energy', frame=f)
 ROW = [(SIGN['hindi'], -14.5), (SIGN['punjabi'], 14.5)]; row = lambda f: sum(lit(i, f) for i in (3, 4, 5, 6)) / 4
 for q, (w, y) in enumerate(ROW): o = plate(f'Word {q}', C['Things'], w['shape'], (XF + .75, CY + y, Z2), LOW, LOW, 'neon', .16, 0, .03); keyed(o, lambda f: (row(f), 0, 0))
 k = Mesh(); k.box((XF - .45, CY - 24.5, .95), (XF + .45, CY + 24.5, 7.25), 'board'); o = k.build('Board', C['Things'], bevel=.18); P = [(y, z) for y in np.arange(-24.0, 24.1, 1.2) for z in (1.35, 6.85)] + [(y, z) for z in np.arange(2.45, 6.0, 1.1) for y in (-24.0, 24.0)]; o = bulbs('Board bulbs', C['Things'], P, (XF + .55, CY, 0), 1, 1, .11, 'bulb', 0); keyed(o, lambda f: (1.01, .55 * row(f), (f // 3 % 4) / 4))
 q_ = []                                                            # a rose of bulbs between the two words: Chandigarh, the city of the Rose Garden
 for n_, (rr, m_) in enumerate(((.18, 1), (.62, 6), (1.16, 11), (1.72, 16))): q_ += [(rr * (1 + .10 * math.cos(5 * a_)) * math.cos(a_), rr * (1 + .10 * math.cos(5 * a_)) * math.sin(a_)) for a_ in np.linspace(0, TAU, m_, endpoint=False) + n_ * .5]
-bulbs_mat('rosebulb', '#FF5A6E', 11.0); o = bulbs('Rose', C['Things'], q_, (XF + .55, CY, 4.1), 1, 1, .15, 'rosebulb', 1); keyed(o, lambda f: (1.01, row(f), (f // 3 % 4) / 4))
+bulbs_mat('rosebulb', '#FF3E62', 7.0); o = bulbs('Rose', C['Things'], q_, (XF + .55, CY, 4.1), 1, 1, .15, 'rosebulb', 1); keyed(o, lambda f: (1.01, row(f), (f // 3 % 4) / 4))
 k = Mesh(); k.box((XF - 4.6, CY - 35.0, -.6), (XF + 2.4, CY + 35.0, .55), 'deck'); k.box((XF + 2.35, CY - 35.0, .12), (XF + 2.47, CY + 35.0, .40), 'edge'); k.build('Deck', C['Things'], bevel=.05); k = Mesh()
 for z in (Z1 - .32,): k.box((XF - .55, CY - 34.4, z - .22), (XF + .55, CY + 34.4, z + .22), 'steel')
 for i in range(21):
@@ -82,19 +82,20 @@ for o in W_:
     for f, h in ((F0, True), (289, True), (290, False)): o.hide_render = h; o.keyframe_insert('hide_render', frame=f)
 for f in range(283, F1 + 1):                                        # it comes up out of the water while the camera flies over the letters
     up_ = -19.5 * (1 - settle((f - 290) / 16)) if f > 290 else -19.5; E[0].rotation_euler[2] = .10 * math.sin((f - 300) * .09); E[0].location.z = AZ + up_ + .12 * math.sin(f * .12); o.location.z = up_; E[0].keyframe_insert('rotation_euler', index=2, frame=f); E[0].keyframe_insert('location', index=2, frame=f); o.keyframe_insert('location', index=2, frame=f)
-storm.skirt('Up 2', C['Water'], (AX - 5, AX + 5, AY - 5, AY + 5), 292, 12000, 26, (1.0, 5.0), (3.0, 9.0), .020, 7)
-for nm, at, e_ in (('Ask light', (AX + 7, AY, AZ + 9), 7000.0), ('Ask back', (AX - 5, AY, AZ + 8), 9000.0)):
+storm.skirt('Up 2', C['Water'], (AX - 5, AX + 5, AY - 5, AY + 5), 292, 20000, 26, (.5, 5.0), (2.5, 9.0), .011, 10, whole=True)
+for nm, at, e_ in (('Ask light', (AX + 8, AY, AZ + 9), 1700.0), ('Ask back', (AX - 5, AY, AZ + 8), 7000.0)):
     l = parts.light(nm, SC, 'POINT', at, (0, 0, 0), 1.0, 1, '#FFB552', glossy=False); l.data.shadow_soft_size = 2.0; l.visible_camera = False
     for f in FR: l.data.energy = e_ * ask(f); l.data.keyframe_insert('energy', frame=f)
 # ------------------------------------------------------------------ the strike: out of the middle of the lake, an arm for every letter
-K = Vector((BX - 1, BY - .5, 36.0)); HM = C['Things']; storm.bolt('Trunk', HM, (BX, BY, -.4), K, 11, .40, .26, .085, 17, UP, OFF, grow=4, flick=flick)
-for j, (dx, dy, dz) in enumerate(((-5, -16.5, 11.5), (-3, 14.5, 14.5), (-9, 2, 18), (2, 8, 10.5), (0, -7.5, 15.5))): storm.bolt(f'Crown {j}', HM, K, K + Vector((dx, dy, dz)), 50 + j, .17, .02, .16, 7, UP + 3, OFF, grow=4, lev=5, bright=.75, hold=.5, flick=flick)
-for i, p in enumerate(tops): storm.bolt(f'Arm {i}', HM, K, p, 100 + i, .15, .10, .085, 6, T_HIT[i] - 3, OFF, grow=3, arch=3.0, lev=6, hold=.45, flick=flick); storm.burst(f'Sparks {i}', C['Water'], p, T_HIT[i], 300 + i, 420, 15, r=(.035, .095))
-storm.crown('Crown of water', C['Water'], BX, BY, UP, 42000, 4, v=(7, 16), r=.017); spray.splashes('Boiling', C['Water'], (BX, BY), 8.0, 5000, UP - 14, 9, v=(1.5, 6.0), r=(.015, .05)).hide_render = False
-storm.deep_glow(C['Water'], 'Deep glow', BX, BY, lambda f: 1.15 * hint(f), r=36, wide=7.0, core=2.2, ragged=12.0)
-for nm, at, e_, s_ in (('Bolt low', (BX, BY, 6), 15000, 2.0), ('Bolt high', (BX, BY, 27), 70000, 5.0)):
+K = Vector((BX - 1, BY - .5, 36.0)); HM = C['Things']; storm.bolt('Trunk', HM, (BX, BY, -.4), K, 11, .36, .24, .085, 17, UP, OFF, grow=2, flick=flick)
+for j, (dx, dy, dz) in enumerate(((-5, -16.5, 11.5), (-3, 14.5, 14.5), (-9, 2, 18), (2, 8, 10.5), (0, -7.5, 15.5))): storm.bolt(f'Crown {j}', HM, K, K + Vector((dx, dy, dz)), 50 + j, .17, .02, .16, 7, UP + 2, OFF, grow=4, lev=5, bright=.75, hold=.5, flick=flick)
+for i, p in enumerate(tops): storm.bolt(f'Arm {i}', HM, K, p, 100 + i, .15, .10, .085, 6, T_HIT[i] - 2, OFF, grow=2, arch=3.0, lev=6, hold=.45, flick=flick); storm.burst(f'Sparks {i}', C['Water'], p, T_HIT[i], 300 + i, 420, 15, r=(.035, .095))
+WET = [storm.crown('Crown of water', C['Water'], BX, BY, UP, 15000, 4, v=(6, 13), r=.016), spray.splashes('Boiling', C['Water'], (BX, BY), 7.0, 3500, UP - 14, 9, v=(1.5, 5.0), r=(.015, .045))]; WET[1].hide_render = False
+storm.deep_glow(C['Water'], 'Deep glow', BX, BY, lambda f: 1.15 * hint(f), r=44, wide=10.5, core=2.6, ragged=14.0)
+for nm, at, e_, s_ in (('Bolt low', (BX, BY, 6), 15000, 2.0), ('Bolt high', (BX, BY, 27), 70000, 5.0), ('Bolt wet', (BX - 7, BY, 5), 2600, 1.5)):
     l = parts.light(nm, SC, 'POINT', at, (0, 0, 0), 1.0, 1, '#9CD4FF', glossy=False); l.data.shadow_soft_size = s_; l.visible_camera = False
-    for f in FR: l.data.energy = e_ * (power(f) + (.30 * hint(f) if nm == 'Bolt low' else 0)); l.data.keyframe_insert('energy', frame=f)
+    for f in FR: l.data.energy = e_ * (power(f) + (.42 * hint(f) if nm == 'Bolt low' else 0)); l.data.keyframe_insert('energy', frame=f)
+storm.only(['Bolt low', 'Bolt high'], WET, False); storm.only(['Bolt wet'], WET, True)
 mist(C['Water'], 'Mist', box=(-120, 36, -95, 105), top=15.0, density=.016, h=5.0, scale=.030, clear=.30, colour='#DCEBFF')
 # ------------------------------------------------------------------ the two wrong answers: each comes up out of the water, is struck out, goes down again
 def family(e): return [o for o in bpy.data.objects if o.parent is e]
@@ -107,13 +108,13 @@ def rise(e, at, t, deep):
     show(family(e), t[0], t[1] + 12)
 DX = 84.0; d, foam = suspects.dam(HM); rise(d, (DX, CY), DAM, 15.5); foam.location = (DX, CY, 0); show(family(foam), DAM[0] + 7, DAM[1] + 5)
 p, py = suspects.power_house(HM), CY - 1.2; rise(p, (DX, py), POWER, 31.0)
-for n_, (box, t) in enumerate((((DX - 2, DX + 9.5, CY - 12.6, CY + 12.6), DAM), ((DX - 7.5, DX + 5.6, py - 11.5, py + 12.5), POWER))): storm.skirt(f'Up {n_}', C['Water'], box, t[0] + 1, 22000, 6 + n_, (1.0, 5.5), (3.0, 11.0), .020, 7); storm.skirt(f'Down {n_}', C['Water'], box, t[1] + 4, 16000, 16 + n_, (-2.0, 3.0), (2.0, 8.0), .018, 7)
+for n_, (box, t) in enumerate((((DX - 2, DX + 9.5, CY - 12.6, CY + 12.6), DAM), ((DX - 7.5, DX + 5.6, py - 11.5, py + 12.5), POWER))): storm.skirt(f'Up {n_}', C['Water'], box, t[0] + 1, 52000, 6 + n_, (.6, 5.5), (2.0, 11.0), .0115, 9); storm.boil(f'Down {n_}', C['Water'], (box[0] + 1, box[1] - 1, box[2] + 2, box[3] - 2), t[1] + 4, 26000, 16 + n_)
 for n_, (hit, t, x, y) in enumerate(((DAMX, DAM, DX + 13.0, CY), (POWX, POWER, DX + 9.5, CY))):
     e = suspects.cross(f'Cross {n_}', HM, (x, y, 7.2), 13.5, 1.75)
     for f in range(hit - 6, t[1] + 14): u = clamp((f - hit + 6) / 6); v = f - hit; s = lerp(2.7, 1.0, u * u) if v < 0 else 1.0 + .13 * math.exp(-v / 3.0) * math.cos(v * 1.1); e.scale = (s, s, s); e.location = (x + 9 * (1 - u), y, 7.2 - 22 * smooth((f - t[1]) / 12) ** 1.25); e.rotation_euler[0] = .10 * math.exp(-max(0, v) / 4.0) * math.sin(v * 1.3) * (v >= 0) + .5 * (1 - u); [e.keyframe_insert(c_, frame=f) for c_ in ('scale', 'location', 'rotation_euler')]
-    show(family(e), hit - 5, t[1] + 12); storm.burst(f'Clang {n_}', C['Water'], (x + .6, y, 7.2), hit, 700 + n_, 900, 16, r=(.02, .06), up=-1.2); pts[f'X{n_}'] = (x, y, 7.2)
+    show(family(e), hit - 5, t[1] + 12); storm.burst(f'Clang {n_}', C['Water'], (x + .6, y, 7.2), hit, 700 + n_, 900, 17, r=(.018, .05), up=-1.2, life=(.15, .50)); pts[f'X{n_}'] = (x, y, 7.2)
 # ------------------------------------------------------------------ sky and light
-storm.night(SC, power, glow=.70); mo = parts.light('Moon', SC, 'SUN', (80, -60, 90), (40, 0, 0), .9, 1, '#9FC4FF', 1.5)
+storm.night(SC, power, glow=.70, stars=1.0); mo = parts.light('Moon', SC, 'SUN', (80, -60, 90), (40, 0, 0), .9, 1, '#9FC4FF', 1.5)
 fl = parts.light('Front light', SC, 'AREA', (150, -30, 46), (80, 6, 5), 15000.0, 46.0, '#A9C6FF', glossy=False); fl.visible_camera = False; wl = parts.light('Warm light', SC, 'AREA', (128, 46, 20), (84, 6, 6), 1.0, 20.0, '#FFC58A', glossy=False); wl.visible_camera = False
 for f in FR: up_ = smooth((f - DAM[0]) / 10) * (1 - smooth((f - POWER[1] - 2) / 10)); fl.data.energy = 15000 + 30000 * up_; wl.data.energy = 12000 * up_; fl.data.keyframe_insert('energy', frame=f); wl.data.keyframe_insert('energy', frame=f)
 haze(('leaf', 'bark', 'ground'), lambda f: .9, 243.0, 3.0, 900.0, sunny=(.03, .07, .11), shade=(.022, .05, .085), most=.86)

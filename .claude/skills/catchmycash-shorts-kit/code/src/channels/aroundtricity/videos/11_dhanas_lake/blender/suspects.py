@@ -10,7 +10,7 @@ from land import noise, value
 CON, PALE, DARK = S('#BDB7A8'), S('#DAD5C6'), S('#6E6A60')
 def materials():
     land.falls('falls'); M['lampw'] = mat('Warm lamps', S('#FFD9A0'), .4, emit=16.0); M['lampr'] = mat('Red lamps', S('#FF3A2A'), .4, emit=14.0); M['gate'] = mat('Gate steel', S('#2C6FA3'), .42, metal=.3, coat=.3); M['rail'] = mat('Rails', S('#E9ECEA'), .45, metal=.3)
-    M['xred'] = mat('Cross', S('#E3150B'), .30, emit=1.5, coat=.6); M['xtube'] = mat('Cross tube', S('#FF5A45'), .4, emit=11.0)
+    M['xred'] = mat('Cross', S('#E3150B'), .30, emit=.9, coat=.6); M['xtube'] = mat('Cross tube', S('#FF4A32'), .4, emit=7.0)
 def prism(k, P, y0, y1, m, c):
     """a side view (x, z), drawn clockwise when seen from -y, pulled from y0 to y1"""
     n, i = len(P), len(k.v); k.v += [(x, y0, z) for x, z in P] + [(x, y1, z) for x, z in P]; k.c += [tuple(c)] * (2 * n); k.f.append(tuple(i + j for j in range(n))[::-1]); k.m.append(m); k.f.append(tuple(i + n + j for j in range(n))); k.m.append(m)
@@ -36,7 +36,7 @@ def dam(home):
     for s in (-1, 1): [k.ball((2.2 + (8.2 - z) * .75 * (z < 8.2), s * 9.6, z), .16, 'lampw', 8, 6) for z in (9.2,)]
     o = k.build('Dam fittings', home); o.parent = e
     P = np.array(OGEE[2:-1], float); d = np.gradient(P, axis=0); n = np.c_[-d[:, 1], d[:, 0]]; n = n / np.linalg.norm(n, axis=1)[:, None] * np.sign(n[:, 1:2] + 1e-9); t = np.linspace(0, 1, 40); s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; X, Z = [np.interp(t * s_[-1], s_, P[:, j] + n[:, j] * .20) for j in (0, 1)]
-    for i in (1, 2, 3): u = np.linspace(0, 1, 13); U, V = np.meshgrid(u, t); Y = E[i] + .44 + U * (4.8 - .88); q = mesh_from(f'Sheet {i}', np.stack([np.repeat(X[:, None], 13, 1), Y, np.repeat(Z[:, None], 13, 1)], -1).reshape(-1, 3), grid_faces(40, 13), home, 'falls', attrs={'u': U.ravel(), 'v': (V * s_[-1]).ravel()}); q.parent = e
+    for i in (1, 2, 3): u = np.linspace(0, 1, 13); U, V = np.meshgrid(u, t); Y = E[i] + .44 + U * (4.8 - .88); q = mesh_from(f'Sheet {i}', np.stack([np.repeat(X[:, None], 13, 1), Y, np.repeat(Z[:, None], 13, 1)], -1).reshape(-1, 3), grid_faces(40, 13), home, 'falls', attrs={'u': U.ravel(), 'v': (V * s_[-1]).ravel() * .20}); q.parent = e      # v is squeezed: long strands that run down
     w = lib.empty('Dam foam', home)
     for i in (1, 2, 3): land.foam_patch(f'Foam {i}', home, w, 8.6, (E[i] + E[i + 1]) / 2, 2.9, 2.9, .05)
     return e, w
