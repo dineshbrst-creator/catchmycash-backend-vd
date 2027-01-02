@@ -78,8 +78,10 @@ ask = lambda f: smooth((f - ASK) / 4) * (.55 + .45 * smooth((f - 306) / 5)) * (1
 for o in W_[:2]: keyed(o, lambda f: (ask(f), 0, 0))
 keyed(W_[2], lambda f: (clamp((f - ASK + 1) / 11, 0, 1.01) if f >= ASK else 0.0, 1.0 + .6 * math.exp(-max(0, f - 308) / 4.0) * (f >= 308), (f // 3 % 4) / 4)); k = Mesh(); k.lathe([(.01, .55), (4.6, .55), (4.9, .35), (4.9, -.6)], 48, 'deck'); k.lathe([(4.93, .12), (4.99, .26), (4.93, .40)], 48, 'edge'); o = k.build('Ask float', C['Things']); o.location = (AX, AY, 0); W_.append(o)
 for o in W_:
-    for f, h in ((F0, True), (283, True), (284, False)): o.hide_render = h; o.keyframe_insert('hide_render', frame=f)
-for f in range(284, F1 + 1): E[0].rotation_euler[2] = .10 * math.sin((f - 300) * .09); E[0].location.z = AZ + .12 * math.sin(f * .12); E[0].keyframe_insert('rotation_euler', index=2, frame=f); E[0].keyframe_insert('location', index=2, frame=f)
+    for f, h in ((F0, True), (289, True), (290, False)): o.hide_render = h; o.keyframe_insert('hide_render', frame=f)
+for f in range(283, F1 + 1):                                        # it comes up out of the water while the camera flies over the letters
+    up_ = -19.5 * (1 - settle((f - 290) / 16)) if f > 290 else -19.5; E[0].rotation_euler[2] = .10 * math.sin((f - 300) * .09); E[0].location.z = AZ + up_ + .12 * math.sin(f * .12); o.location.z = up_; E[0].keyframe_insert('rotation_euler', index=2, frame=f); E[0].keyframe_insert('location', index=2, frame=f); o.keyframe_insert('location', index=2, frame=f)
+storm.skirt('Up 2', C['Water'], (AX - 5, AX + 5, AY - 5, AY + 5), 292, 12000, 26, (1.0, 5.0), (3.0, 9.0), .020, 7)
 for nm, at, e_ in (('Ask light', (AX + 7, AY, AZ + 9), 7000.0), ('Ask back', (AX - 5, AY, AZ + 8), 9000.0)):
     l = parts.light(nm, SC, 'POINT', at, (0, 0, 0), 1.0, 1, '#FFB552', glossy=False); l.data.shadow_soft_size = 2.0; l.visible_camera = False
     for f in FR: l.data.energy = e_ * ask(f); l.data.keyframe_insert('energy', frame=f)
@@ -117,7 +119,7 @@ haze(('leaf', 'bark', 'ground'), lambda f: .9, 243.0, 3.0, 900.0, sunny=(.03, .0
 # ------------------------------------------------------------------ camera: low over the water before the sign; thrown back by the strike; up, so that the letters stand over the dam; then over the letters into the mist
 HITS = [(UP, 1.5, 6.0)] + [(t, .22, 2.5) for t in T_HIT] + [(DAM[0] + 4, .5, 5.0), (DAMX, .7, 3.5), (POWER[0] + 4, .5, 5.0), (POWX, .7, 3.5), (308, .25, 4.0)]
 sh = lambda f: sum(a * math.exp(-(f - t) / d_) for t, a, d_ in HITS if f >= t)
-KEYS = [(0, (121.5, 6.0, 5.2), (XF, 6.0, 11.5), 56.0), (40, (119.0, 6.0, 4.8), (XF, 6.0, 12.0), 55.5), (UP - 1, (115.5, 6.0, 4.4), (XF, 6.0, 14.0), 55.5), (UP + 8, (121.5, 6.0, 6.5), (XF, 6.0, 23.0), 59.0), (158, (121.5, 6.0, 8.5), (XF, 6.0, 19.0), 58.0), (190, (121.5, 4.0, 18.5), (DX, 6.0, 8.0), 55.0), (226, (121.0, 8.5, 18.0), (DX, 6.0, 8.0), 54.0), (250, (121.0, 7.0, 18.0), (DX, 6.0, 9.5), 55.0), (273, (119.5, 4.5, 18.5), (DX - 2, 6.0, 9.5), 55.0), (296, (58.0, 5.0, 25.0), (6.0, 4.0, 10.0), 59.0), (307, (34.0, 4.2, 14.5), (0.0, 3.0, 9.6), 56.0), (F1, (27.0, 3.7, 11.0), (0.0, 3.0, 9.2), 54.0)]
+KEYS = [(0, (121.5, 6.0, 5.2), (XF, 6.0, 11.5), 56.0), (40, (119.0, 6.0, 4.8), (XF, 6.0, 12.0), 55.5), (UP - 1, (115.5, 6.0, 4.4), (XF, 6.0, 14.0), 55.5), (UP + 8, (121.5, 6.0, 6.5), (XF, 6.0, 23.0), 59.0), (158, (121.5, 6.0, 8.5), (XF, 6.0, 19.0), 58.0), (190, (121.5, 4.0, 18.5), (DX, 6.0, 8.0), 55.0), (226, (121.0, 8.5, 18.0), (DX, 6.0, 8.0), 54.0), (250, (121.0, 7.0, 18.0), (DX, 6.0, 9.5), 55.0), (273, (119.5, 4.5, 18.5), (DX - 2, 6.0, 9.5), 55.0), (296, (58.0, 5.0, 25.0), (6.0, 4.0, 10.0), 59.0), (307, (34.0, 4.2, 14.5), (0.0, 3.0, 9.6), 56.0), (F1, (23.5, 3.6, 10.2), (0.0, 3.0, 9.3), 54.0)]
 pose = lake.path(KEYS)
 def shaken(f): t, D_, az, el, h, fo = pose(f); s = sh(f) * .55; return (t[0], t[1] + s * math.sin(f * 2.9), t[2] + s * math.sin(f * 3.7 + 1)), D_, az, el, h, fo
 parts.bake('Camera R', SC, C['Studio'], shaken, F0, F1, None, (.3, 5000))

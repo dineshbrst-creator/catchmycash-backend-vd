@@ -852,6 +852,7 @@ A 50 s Hinglish Reel from the owner's kit (C3.47; full detail in `HANDOFF.md` B3
 - **Next:** the owner's verdict, and yes or no to the music.
 
 ## 11K. Video 13: Dhanas Lake, ye kya tair raha hai? (`aroundtricity/11_dhanas_lake`)
+- **v2 "Raaz" (C3.61):** the same two flights as in C3.59, used by the new story: on both a golden "?" covers the plant, because it is the answer (D145); `01` at 10.7–15.1 s (pictures 0–129), `02` at 20.6–24.8 s (pictures 8–132) with a kilometre counter and Sector 9 as an area. `v2/tracks.ts` holds the planned cameras; replace them with `scripts/map_track.ts` when the exports are here.
 - **v2 (C3.59):** two tilted flights, `01_Lake_Dive` and `02_Lake_to_Sector9`, in `v2/ges/` (made by `v2/build_esp.ts`), for the 34 s version.
 - **State (C3.58):** **v1** (60 s, captioned) is rendered. The owner wants no Google Earth renders, so the maps are drawn with the cameras of the three `.esp` files from Sentinel-2 pictures (`ges/standin_s2/`: `get.py`, `mos.py`, `maps.py`) with the 3D lake and trees in the close views (D143). The whole story: HANDOFF B41, B42 and B43, `README.md`, `facts.md`.
 - **The kit's files are replaced, not corrected:** 500 m higher than its sheet and 203 m beside the plant (its point is the official survey point of the lake, not the plant). The plant's own outline is on OpenStreetMap: 30.767463 N, 76.758912 E.

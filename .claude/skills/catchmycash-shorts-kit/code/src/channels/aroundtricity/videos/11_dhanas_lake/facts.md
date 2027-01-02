@@ -18,6 +18,15 @@
 
 | "Aur doosra raaz? Woh 15 buildings mein band hai… aur khulega sabse aakhir mein!" (on the picture: a town of 14 + 1 small houses on the lake bed, a padlock with the number 15) | A teaser for the line above: the credit went into the bills of 14 + 1 buildings. The town, the chains and the lock are symbols and say so on the picture; nothing like it lies in the lake | the same presentation, page 15 |
 
+## The short version "Raaz" (2 January 2027)
+| Said or shown | What holds | Source |
+|---|---|---|
+| "Chandigarh mein ek jheel hai, jiska naam shayad aapne suna bhi na ho" | "shayad" (perhaps) stays: a guess about the viewer, no claim | the owner's line |
+| "par yahan bijli banti hai!" (present tense) | **The owner's wording.** The plant stands there (satellite picture of 24 December 2026), but I found no report after 2023 that says it still runs. The owner was told | [The Tribune, 5 September 2022](https://www.tribuneindia.com/news/chandigarh/floating-solar-plant-at-dhanas-428617), searched on 2 January 2027 |
+| "Aur ye bijli na kisi dam se aati hai… na kisi power house se!" | True: it comes from 500 kWp of solar panels on the water. Never "yahan koi dam nahi": a stone bank stands between the two basins | the same |
+| "Iska raaz paani ke beecho-beech chhupa hai!", a golden "?" on both maps | The plant floats in the middle of the smaller basin. The "?" is a drawn sign that covers it until the answer; no map picture is changed | OpenStreetMap, measured |
+| Sign CHANDIGARH / चंडीगढ़ / ਚੰਡੀਗੜ੍ਹ, lightning, dam, power house, houses | Symbols ("· symbolic"). There is no such sign at the lake. Original models: no emblem, no real dam or power station. The rose of bulbs stands for the city of the Rose Garden. Letters made from Poppins and Mukta Mahee (SIL Open Font License) | |
+
 ## Wording to keep
 - **500 kilowatt is the peak capacity**, never what the plant makes all day.
 - **The fish:** only what happened and what the fountains are for. The 200 fish died in 2019 after heavy rain, three years before this plant: never say it was built because of them. Nobody measured the result afterwards, so never "machhliyan bach gayi".

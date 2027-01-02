@@ -1,5 +1,5 @@
-"""L, the hook of the short version v2 (reel frames 0-168): night on the lake. Light glows deep in the water, then lightning shoots UP out of it, splits into fifteen arms and each arm switches on one house (14 + 1, the golden one). Then it is gone, the houses stay lit, and the camera looks for a cable: there is none.
-Real: the shape of the lake and its plant; fourteen Forest Department buildings and one of the UT Secretariat got the credit. Illustration: everything else. Lightning is a symbol for "no cable", houses are symbols.
+"""L, first the (refused) hook of the short version, frames 0-168; the short "Raaz" shows its frames 0-91 at reel frames 526-617. night on the lake. Light glows deep in the water, then lightning shoots UP out of it, splits into fifteen arms and each arm switches on one house (14 + 1, the golden one). Then it is gone, the houses stay lit, and the camera looks for a cable: there is none.
+Real: the shape of the lake; fourteen Forest Department buildings and one of the UT Secretariat got the credit. Illustration: everything else. Lightning is a symbol for "no cable", houses are symbols.
 Word times of voice take v2c (frames): pandrah 18, buildings 28, bijli 43, ghataye 56, bina 91, taar 113, kaise 141.
   blender -b --python build_bolt.py  ->  bolt.blend, bolt_points.json"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +19,7 @@ flick = lambda f: .78 + .22 * math.sin(f * 2.4) * math.sin(f * 1.13 + 1) + (.55 
 def power(f): return 0.0 if f < UP else (1.9 * math.exp(-(f - UP) / 4.0) + 1.0) * flick(f) * (1 - smooth((f - OFF + 4) / 7))
 deepglow = lambda f: (.35 + .65 * smooth((f + 4) / 17)) * (1 + .15 * math.sin(f * 1.9)) * (1 - smooth((f - OFF) / 14))
 ring(lambda f: 1.0 + 2.2 * max(0, f - UP), lambda f: 4.5 * smooth((f - UP) / 2) * math.exp(-max(0, f - UP) / 16), width=1.2, tail=9.0, colour='#5FC8FF', centre=(BX, BY))
+lake.plant = lambda home, **k: (0, []); lake.bridge = lambda home, **k: None      # since the story "Raaz" (C3.61) the plant is the secret: it is not in this picture (the draft of the refused hook still had it in the dark behind the houses)
 lake.world(C, F0, F1, (243.0, 3.0), box=((-345, 150), (-330, 130)), lower=True, life=False, clear=NEAR)
 # ------------------------------------------------------------------ houses: seven on each side of a free lane, the golden one at its end
 T = [town.office(k, 3 + k, land.PROTO) for k in range(4)]; q = random.Random(21); H = []
@@ -84,7 +85,7 @@ mo = parts.light('Moon', SC, 'SUN', (80, -60, 90), (40, 0, 0), .9, 1, '#9FC4FF',
 haze(('leaf', 'bark', 'ground'), lambda f: .9, 243.0, 3.0, 900.0, sunny=(.03, .07, .11), shade=(.022, .05, .085), most=.86)
 # ------------------------------------------------------------------ camera: low over the water, thrown back by the strike; then slowly between the lit houses
 sh = lambda f: 0 if f < UP else 1.0 * math.exp(-(f - UP) / 6.0) + (.25 * sum(math.exp(-(f - t) / 2.5) for _, t in roofs if f >= t))
-KEYS = [(0, (116.0, 7.5, 6.5), (BX, BY, 10.0), 49.0), (UP, (112.0, 7.3, 6.0), (BX, BY, 10.5), 49.0), (UP + 8, (124.0, 7.0, 9.0), (BX, BY, 16.0), 54.0), (60, (132.0, 6.0, 14.0), (BX, BY, 13.0), 55.0), (92, (131.0, 5.0, 14.0), (60, BY, 10.0), 54.0), (122, (111.0, 4.8, 6.0), (54, BY, 6.5), 55.0), (F1, (131.0, 6.0, 15.5), (60, BY, 6.5), 57.0)]
+KEYS = [(0, (116.0, 7.5, 6.5), (BX, BY, 10.0), 49.0), (UP, (112.0, 7.3, 6.0), (BX, BY, 10.5), 49.0), (UP + 8, (124.0, 7.0, 9.0), (BX, BY, 16.0), 54.0), (60, (127.5, 6.0, 14.6), (BX, BY, 13.0), 58.0), (92, (127.0, 5.0, 14.8), (60, BY, 10.0), 57.0), (122, (111.0, 4.8, 6.0), (54, BY, 6.5), 55.0), (F1, (131.0, 6.0, 15.5), (60, BY, 6.5), 57.0)]
 pose = lake.path(KEYS)
 def shaken(f): t, D_, az, el, h, fo = pose(f); s = sh(f) * .55; return (t[0], t[1] + s * math.sin(f * 2.9), t[2] + s * math.sin(f * 3.7 + 1)), D_, az, el, h, fo
 parts.bake('Camera L', SC, C['Studio'], shaken, F0, F1, None, (.3, 5000))
