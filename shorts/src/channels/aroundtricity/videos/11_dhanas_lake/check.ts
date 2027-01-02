@@ -12,6 +12,7 @@ import CP from './blender/credit_points.json';
 import CAPS from './captions.json';
 import CAPC from './captions_call.json';
 import FOL from './blender/follow_points.json';
+import {checkShort} from './v2/check';
 const D = path.join(__dirname, 'ges'), R = __dirname; let hard = 0, warn = 0; const say = !!process.env.VERBOSE;
 const bad = (t: string) => { hard++; console.log('HARD', t); }, soft = (t: string) => { warn++; console.log('WARN', t); }, info = (t: string) => { if (say) console.log('    ', t); }, read = (f: string) => fs.readFileSync(path.join(R, f), 'utf8');
 const KEYS = ['longitude', 'latitude', 'altitude', 'rotationX', 'rotationY'], RANGE: Record<string, [number, number]> = {longitude: [-180, 180], latitude: [-89.9999, 89.9999], altitude: [1, 65117481], rotationX: [0, 360], rotationY: [0, 180]};
@@ -76,4 +77,6 @@ for (const [f, music] of [['cues_v2', true], ['cues_v2_nomusic', false]] as [str
 // 8. what is not here yet
 const ROOT = process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) : path.resolve(__dirname, '../../../../../public/ges/dhanas_v1'), MODEL_ = process.env.REMOTION_MODEL ?? 'model_v1', have = (f: string) => fs.existsSync(path.join(ROOT, f)), need = {maps: 0, model: 0, icons: 0}; for (const s of SHOTS) for (let i = 0; i < s.frames; i++) if (!have(`${s.name}/footage/${s.name}_${String(i).padStart(s.frames > 100 ? 3 : 2, '0')}.jpeg`)) need.maps++;
 for (const q of SEGS) if (q.kind === 'model') for (let f = q.a; f < q.b; f++) if (!have(`${MODEL_}/${q.src}${String(modelFrame(q.id, f)).padStart(4, '0')}.jpg`)) need.model++; for (let n = LAST.c[0]; n < LAST.c[1]; n++) if (!have(`${MODEL_}/c${String(n).padStart(4, '0')}.jpg`)) need.model++; for (let k = 1; k <= 11; k++) if (!have(`icons/k${k}.webp`)) need.icons++; if (need.maps) soft(`${need.maps} map frames are not here`); if (need.model) soft(`${need.model} 3D frames are not here yet (${MODEL_})`); if (need.icons) soft(`${need.icons} icons are not here yet`); if (RING.b2 > 424 || mapFrame('E01r', 384) !== 42) bad('the dive must start on the last still picture of 01');
+// 9. the short version "Raaz" (v2/) has its own gates
+checkShort(bad, soft, info);
 console.log(`GATES hard=${hard} warnings=${warn}  (${SHOTS.length} projects, ${total} frames)`); process.exit(hard ? 1 : 0);

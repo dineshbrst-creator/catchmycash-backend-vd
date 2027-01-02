@@ -1,0 +1,12 @@
+# "Dhanas Lake" v2, story "Raaz" (the owner, 2 January 2027: "regional touch in the hook … Chandigarh mein ek jheel hai jiske baare mein aapne na suna ho, par wahan se bijli generate hoti hai … ye bijli kisi dam, power house se nahi, ye main bataunga … curious to watch till the end"). Format as in ../../audio/script_pairs.txt
+# One question, asked at the end of the hook ("Toh phir kahan se?") and answered only at the end. Until then no word and no picture may name or show the solar panels.
+-|Chandigarh mein / ek jheel hai, // jiska naam shayad / aapne suna bhi na ho… // par yahan / bijli banti hai!|चंडीगढ़ में एक झील है, जिसका नाम शायद आपने सुना भी ना हो… पर यहाँ बिजली बनती है!
+-|Aur ye bijli // na kisi dam / se aati hai… // na kisi / power_house se!|और ये बिजली, ना किसी डैम से आती है… ना किसी पावर_हाउस से!
+-|Toh phir / kahan se?|तो फिर… कहाँ से?
+-|Ye hai / Dhanas Lake. // Aur iska raaz… // paani ke beecho-beech / chhupa hai!|ये है धनास लेक। और इसका राज़… पानी के बीचों-बीच छुपा है!
+-|Isi bijli se chale / jheel ke teen favvaare.|इसी बिजली से चले, झील के तीन फव्वारे।
+-|Aur isi ne 15 buildings ke / bijli bill bhi ghataye!|और इसी ने पंद्रह buildings के बिजली bill भी घटाए!
+-|Ek building toh / yahaan se kareeb // chaar kilometre door hai!|एक building तो, यहाँ से क़रीब चार kilometre दूर है!
+-|Toh raaz kya hai?|तो राज़ क्या है?
+-|Paani par tairta hua… // poora solar plant! // Peak capacity: / 500 kilowatt.|पानी पर तैरता हुआ… पूरा solar plant! Peak capacity: पाँच_सौ kilowatt।
+-|Tricity ke aise aur raaz ke liye, / follow karo!|ट्राई-सिटी के ऐसे और राज़ के लिए, follow करो!
