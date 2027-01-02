@@ -16,11 +16,12 @@ F0, F1 = 0, 322; SC, C = land.scene('R Raaz', F0, F1); FR = range(F0, F1 + 1); s
 UP, OFF = 125, 160                                                  # lightning: first frame, last frame
 DAM, POWER, ASK = (187, 228), (234, 271), 297                       # comes up, goes down; the "?" starts to light up
 DAMX, POWX = 214, 258                                               # the red crosses
-CY, XF, BX, BY = 6.0, 46.0, 10.0, 5.0; NEAR = lambda a, b: 84 < a < 190 and abs(b - 8) < 70
+CY, XF, BX, BY = 6.0, 46.0, 68.0, 7.75;      # middle and place of the sign; foot of the lightning: in front of the sign, in line with the gap between D and I
+NEAR = lambda a, b: 84 < a < 190 and abs(b - 8) < 70
 flick = lambda f: .80 + .20 * math.sin(f * 2.4) * math.sin(f * 1.13 + 1) + (.50 if f in (134, 141, 142, 150) else 0)
 def power(f): return 0.0 if f < UP or f > OFF + 4 else (1.9 * math.exp(-(f - UP) / 4.0) + 1.0) * flick(f) * (1 - smooth((f - OFF + 5) / 8))
-hint = lambda f: (.20 + .20 * math.sin(f * .16) ** 2) * (1 - smooth((f - 52) / 8)) + smooth((f - 52) / 8) * (.35 + .75 * max(0.0, math.sin((f - 52) * math.pi / 25)) ** 2) * (1 - smooth((f - 108) / 8)) + 1.5 * smooth((f - 108) / 17) * (1 + .2 * math.sin(f * 2.1)) * (1 - smooth((f - UP - 6) / 24)) + .30 * smooth((f - 160) / 20)      # the light deep in the middle of the lake: it pulses while nobody knows the name, swells before the strike
-ring(lambda f: 1.0 + 2.6 * max(0, f - UP), lambda f: 4.5 * smooth((f - UP) / 2) * math.exp(-max(0, f - UP) / 16), width=1.6, tail=12.0, colour='#5FC8FF', centre=(BX, BY))
+hint = lambda f: (.20 + .20 * math.sin(f * .16) ** 2) * (1 - smooth((f - 52) / 8)) + smooth((f - 52) / 8) * (.35 + .75 * max(0.0, math.sin((f - 52) * math.pi / 25)) ** 2) * (1 - smooth((f - 108) / 8)) + 1.5 * smooth((f - 108) / 17) * (1 + .2 * math.sin(f * 2.1)) * (1 - smooth((f - UP - 6) / 24))      # the light deep in the lake: it pulses while nobody knows the name, swells before the strike
+ring(lambda f: 1.0 + 2.6 * max(0, f - UP), lambda f: 4.5 * smooth((f - UP) / 2) * math.exp(-max(0, f - UP) / 16), width=1.2, tail=9.0, colour='#5FC8FF', centre=(BX, BY))
 lake.plant = lambda home, **k: (0, []); lake.bridge = lambda home, **k: None      # the secret is not in the picture: no panel, no footbridge
 lake.world(C, F0, F1, (243.0, 3.0), box=((-345, 150), (-330, 130)), lower=True, life=False, clear=NEAR)
 # ------------------------------------------------------------------ the sign
@@ -45,9 +46,9 @@ def bulbs(name, home, P, at, sx, sz, r, m, order, parent=None):
     k = Mesh(); V = [(a * sx, b * sz) for a, b in P]; lo, hi = min(v[order] for v in V), max(v[order] for v in V)
     for i, (a, b) in enumerate(V): k.ball((0, a, b), r, m, 10, 6, (.02 + .96 * (V[i][order] - lo) / (hi - lo + 1e-6), (i % 4) / 4, 0))
     o = k.build(name, home, shade=True); o.location = at; o.parent = parent; o.visible_shadow = False; return o
-T_ON = [3 + 1.5 * i for i in range(10)]; T_CUT = [43 + .8 * (9 - i) for i in range(10)]; T_HIT = [UP + 4 + 2 * i for i in range(10)]
+T_ON = [.5 + .7 * i for i in range(10)]; T_CUT = [43 + .8 * (9 - i) for i in range(10)]; T_HIT = [UP + 4 + 2 * i for i in range(10)]
 def lit(i, f):
-    if f < T_CUT[i]: return (.40 + .60 * smooth((f - T_ON[i]) / 3)) * (.93 + .07 * math.sin(f * 1.7 + i * 2.1))
+    if f < T_CUT[i]: return (.66 + .34 * smooth((f - T_ON[i]) / 2)) * (.93 + .07 * math.sin(f * 1.7 + i * 2.1))
     if f < T_CUT[i] + 7: return (.15, .75, .0, .45, .08, .22, .0)[int(f - T_CUT[i])]
     if f < T_HIT[i]: return .16 if (i, f) in ((4, 70), (4, 71), (4, 74), (7, 92), (7, 93), (1, 104)) else 0.0
     return (1.0 + .9 * math.exp(-(f - T_HIT[i]) / 3.5)) * (.95 + .05 * math.sin(f * 1.3 + i))
@@ -86,14 +87,14 @@ for nm, at, e_ in (('Ask light', (AX + 7, AY, AZ + 9), 7000.0), ('Ask back', (AX
     l = parts.light(nm, SC, 'POINT', at, (0, 0, 0), 1.0, 1, '#FFB552', glossy=False); l.data.shadow_soft_size = 2.0; l.visible_camera = False
     for f in FR: l.data.energy = e_ * ask(f); l.data.keyframe_insert('energy', frame=f)
 # ------------------------------------------------------------------ the strike: out of the middle of the lake, an arm for every letter
-K = Vector((BX + 2, BY + 1, 92.0)); HM = C['Things']; storm.bolt('Trunk', HM, (BX, BY, -.5), K, 11, .82, .52, .075, 19, UP, OFF, grow=4, flick=flick)
-for j, (dx, dy, dz) in enumerate(((-10, -34, 26), (-6, 30, 32), (-18, 4, 40), (4, 16, 24), (0, -15, 34))): storm.bolt(f'Crown {j}', HM, K, K + Vector((dx, dy, dz)), 50 + j, .34, .04, .16, 7, UP + 3, OFF, grow=4, lev=5, bright=.75, hold=.5, flick=flick)
-for i, p in enumerate(tops): storm.bolt(f'Arm {i}', HM, K, p, 100 + i, .26, .17, .085, 6, T_HIT[i] - 3, OFF, grow=3, arch=5.0, lev=6, hold=.45, flick=flick); storm.burst(f'Sparks {i}', C['Water'], p, T_HIT[i], 300 + i, 420, 15, r=(.035, .095))
-storm.crown('Crown of water', C['Water'], BX, BY, UP, 46000, 4, v=(9, 21), r=.030); spray.splashes('Boiling', C['Water'], (BX, BY), 9.0, 5000, UP - 14, 9, v=(2.0, 7.5), r=(.03, .09)).hide_render = False
-storm.deep_glow(C['Water'], 'Deep glow', BX, BY, lambda f: 1.15 * hint(f), r=46, wide=9.0, core=2.8, ragged=15.0)
-for nm, at, e_, s_ in (('Bolt low', (BX, BY, 7), 42000, 2.0), ('Bolt high', (BX, BY, 62), 330000, 6.0)):
+K = Vector((BX - 1, BY - .5, 36.0)); HM = C['Things']; storm.bolt('Trunk', HM, (BX, BY, -.4), K, 11, .40, .26, .085, 17, UP, OFF, grow=4, flick=flick)
+for j, (dx, dy, dz) in enumerate(((-5, -16.5, 11.5), (-3, 14.5, 14.5), (-9, 2, 18), (2, 8, 10.5), (0, -7.5, 15.5))): storm.bolt(f'Crown {j}', HM, K, K + Vector((dx, dy, dz)), 50 + j, .17, .02, .16, 7, UP + 3, OFF, grow=4, lev=5, bright=.75, hold=.5, flick=flick)
+for i, p in enumerate(tops): storm.bolt(f'Arm {i}', HM, K, p, 100 + i, .15, .10, .085, 6, T_HIT[i] - 3, OFF, grow=3, arch=3.0, lev=6, hold=.45, flick=flick); storm.burst(f'Sparks {i}', C['Water'], p, T_HIT[i], 300 + i, 420, 15, r=(.035, .095))
+storm.crown('Crown of water', C['Water'], BX, BY, UP, 42000, 4, v=(7, 16), r=.017); spray.splashes('Boiling', C['Water'], (BX, BY), 8.0, 5000, UP - 14, 9, v=(1.5, 6.0), r=(.015, .05)).hide_render = False
+storm.deep_glow(C['Water'], 'Deep glow', BX, BY, lambda f: 1.15 * hint(f), r=36, wide=7.0, core=2.2, ragged=12.0)
+for nm, at, e_, s_ in (('Bolt low', (BX, BY, 6), 15000, 2.0), ('Bolt high', (BX, BY, 27), 70000, 5.0)):
     l = parts.light(nm, SC, 'POINT', at, (0, 0, 0), 1.0, 1, '#9CD4FF', glossy=False); l.data.shadow_soft_size = s_; l.visible_camera = False
-    for f in FR: l.data.energy = e_ * (power(f) + (.16 * hint(f) if nm == 'Bolt low' else 0)); l.data.keyframe_insert('energy', frame=f)
+    for f in FR: l.data.energy = e_ * (power(f) + (.30 * hint(f) if nm == 'Bolt low' else 0)); l.data.keyframe_insert('energy', frame=f)
 mist(C['Water'], 'Mist', box=(-120, 36, -95, 105), top=15.0, density=.016, h=5.0, scale=.030, clear=.30, colour='#DCEBFF')
 # ------------------------------------------------------------------ the two wrong answers: each comes up out of the water, is struck out, goes down again
 def family(e): return [o for o in bpy.data.objects if o.parent is e]

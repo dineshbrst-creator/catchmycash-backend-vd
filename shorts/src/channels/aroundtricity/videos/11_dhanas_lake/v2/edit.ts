@@ -32,8 +32,8 @@ export const TITLES: {a: number; b: number; t: string; sub?: string; col?: 'gold
 export const NO = [[214, 234], [258, 278]] as const;
 /** the name of the lake as a riddle: six empty tiles; on the map they turn over, one letter a time */
 export const NAME = {word: 'DHANAS', lake: 'LAKE', a: 56, b: 121, again: 325, end: 384, flip: [334, 337, 340, 343, 346, 349]} as const;
-/** the three clues at the top right: no dam, no power house, "?" . at = it leaves the place where it was struck out; the last one is solved with the answer */
-export const CLUES = {list: [{k: 'dam', at: 224, from: [540, 1120]}, {k: 'power', at: 268, from: [540, 1100]}, {k: 'ask', at: 302, from: [540, 980]}], fly: 13, solved: ANSWER + 6, b: 868} as const;
+/** the three clues at the top right: no dam, no power house, "?" . at = it leaves the place where it was struck out; the last one lights up in its place and is solved with the answer */
+export const CLUES = {list: [{k: 'dam', at: 224, from: [540, 1120]}, {k: 'power', at: 268, from: [540, 1100]}, {k: 'ask', at: 306, from: [966, 242]}], fly: 13, solved: ANSWER + 6, b: 868} as const;
 /** the "?" on the map: it covers the plant (r = times the plant's half width) */
 export const TOKEN = {r: 1.62, least: 62, hide: [412, 448], t: 'Yahin chhupa hai!'} as const;
 export const HITS = [...Array.from({length: 14}, (_, n) => 526 + Math.round(28 + (44 * n) / 13)), 526 + 80];       // houses 1 to 15 get light (build_bolt.py)
